@@ -11,7 +11,7 @@
 //  - B24 MAE: har basket ka sabse bura floating $ + max level + minute (TP-wali vs baaki) -> maeTable().
 //  - B26 Ulcer Index + Martin ratio: equity har ghante (peak se % neeche) -> UI = sqrt(mean(R^2)), Martin = return% / UI.
 // Walk-forward: data ko pehle 60% / baaki 40% me baant kar dono par alag (B22 ke number paper se fixed hain, data se chune nahi).
-// Usage: node shield.mjs <XAUUSDm_M1.csv.gz>        (Lab data: Exness XAUUSDm M1, INVESTOR-ID data/m1)
+// Usage: node shield.mjs [XAUUSDm_M1.csv.gz]       (default: ./data/XAUUSDm_M1.csv.gz = Exness XAUUSDm M1, INVESTOR-ID data/m1 ki copy, 4 Dec 2026)
 //        node shield.mjs --selftest                 (synthetic data par sirf code check — score ke liye NAHI)
 import { loadM1 } from './sim.mjs';
 
@@ -140,7 +140,7 @@ function synth(n = 30000, seed = 7) {   // sirf code check: random walk M1 (gold
 
 if (import.meta.url === 'file://' + process.argv[1]) {
   const self = process.argv[2] === '--selftest';
-  const M = self ? synth() : loadM1(process.argv[2] || 'XAUUSDm_M1.csv.gz');
+  const M = self ? synth() : loadM1(process.argv[2] || new URL('./data/XAUUSDm_M1.csv.gz', import.meta.url).pathname);
   const cut = Math.floor(M.n * 0.6);
   console.log(self ? 'SELFTEST (synthetic, score ke liye NAHI)' : 'DATA', M.n, 'bars', new Date(M.t[0] * 1000).toISOString().slice(0, 10), '->', new Date(M.t[M.n - 1] * 1000).toISOString().slice(0, 10), '| WF cut', new Date(M.t[cut] * 1000).toISOString().slice(0, 10));
   for (const [name, v] of VARIANTS) {
