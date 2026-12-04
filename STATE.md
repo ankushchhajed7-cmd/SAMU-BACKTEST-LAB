@@ -1,7 +1,7 @@
 # STATE — SAMU Backtest Lab
 
 ## Current version
-**v0.9.9** (branch `feature-v0.9.9`), 25 Nov 2026 — GOLD KILLER: START itihaas (history.mjs) for GK Command app
+**v0.9.10** (branch `feature-v0.9.10`), 4 Dec 2026 — GOLD KILLER v1.13 baseline + Idea Bank test script (shield.mjs) — data abhi nahi
 
 ## EA
 **AurumX Clone v1.00** — samusignal `vps-ea/AurumX Clone v1.00.mq5` (PR #236). Vantage AurumX scalper ka clone, sirf 1 din real 0.01 slippage test. Research: `research/aurumx/REPORT.md` (demo par +, slippage $0.05/side par −)
@@ -20,6 +20,7 @@
 | v0.8.1 | 19 Nov 2026 | **Trend Pyramid $10k (0.03)**: Ankush ka account $10,000, lot **0.03** (Ankush ka faisla). `strategies/trend-pyramid-10k.json` = 0.01 file ka ×3 (TP $45, recover $9, max loss −$60, daily +$90 / −$120), default COMBO_10, balance $10k. Strategy screen pe **Trend Pyramid $10k (0.03)** button. Test: 10k net = 3 × base (31 tests). `bt.js` mein `STRAT` env |
 | v0.8.0 | 19 Nov 2026 | **Trend Pyramid engine** (`runPyramid`, schema `samu-strategy/4`): H1 EMA 50/200 trend ki side **turant entry** (koi wait nahi, basket band hote hi agle M1 bar pe nayi), profit side har step pe add (max 5), har add ke baad SL = last add − trail gap, pure mode pehla SL ATR(M15)×1.5, combo mode loss grid (ATR×1, max 2, recover +$3, max loss −$20), basket TP $15, daily +$30 / −$40 ($), trend flip close + reverse, Friday 20:45 close. `strategies/trend-pyramid.json` (7 presets: PURE_2/3/10, COMBO_2/3/8/10, default COMBO_10, balance $1000), Strategy screen pe **Trend Pyramid** button + form (preset ke step/trail/grid/TP), Run/Report pe Exits + adds card, HTML report. `docs/PYRAMID-RULES.md`, `tests/pyramid.test.js` (29), `research/trend-pyramid/` (bt.js + REPORT.md) |
 | v0.7.0 | 19 Nov 2026 | **Liquidity Sweep engine** (`runSweep`, schema `samu-strategy/3`): Sumedh Kumar ke QUANT PILOT repo (github.com/sumedhkumar/sumedhkumarQP) ki strategy ka JS port — levels (PDH/PDL, Asia, 4H swing, EQH/EQL), sweep + displacement, rule-based confidence, Guardian (1% risk, max 2, DD 4%, London/NY, cooldown), BE 1R / TP1 50% / trailing / TP2. Presets: **REAL** (M1 fill + CSV spread), **QP** (unka apna backtester, trade-by-trade match), REAL_ALLDAY, REAL_CONF6. `strategies/liquidity-sweep-qp.json` (`default_balance` 10000 → button se load pe RUN balance $10k), Strategy screen pe **Liquidity Sweep (QUANT PILOT)** button + form, Run/Report pe Guardian + exits card, HTML report mein sweep trades (level, confidence). CSV loader ab **tick volume** bhi rakhta hai (`ds.v`, IndexedDB mein bhi). `docs/SWEEP-RULES.md`, `tests/sweep.test.js` (25). Header version fix (v0.6.4 dikh raha tha) |
+| v0.9.10 | 4 Dec 2026 | **research/gold-killer/shield.mjs** (Idea Bank, EA-STORAGE `7-IDEA-BANK`): GOLD KILLER **v1.13** tester niyam (auto START 09:00/22:30 IST, 60 min, 2 TP, SAFE EXIT $8/5m · $12/15m · L6, kul $5 close, deep L8) + B22 Alpha Engine (`ae`), B24 MAE table, B26 Ulcer / Martin, walk-forward 60/40. **Test nahi chala**: `XAUUSDm_M1.csv.gz` is repo me nahi (INVESTOR-ID me hai, scheduled task ko access nahi). Sirf `--selftest` (synthetic, score ke liye nahi). App code same (APP_VERSION v0.9.0) |
 | v0.9.9 | 25 Nov 2026 | **research/gold-killer/history.mjs**: har din har 30-min IST slot par START (60 min, 2 TP, $1 close, deep) ka nateeja + agle 60 min ka move, regime (calm/normal/fast) ke saath → SAMU-GOLD-KILLER-COMMAND `data/history.json` (3245 START, 101 din) |
 | v0.9.8 | 25 Nov 2026 | **GOLD KILLER owner idea**: manual START (ek baar calm check) + max 2 TP + session khatam par profit close → akele khatam 0/6/1 (bachav nahi). Lagatar 30m<$5 check + 2 TP + profit close + deep bounce → +$2.7k/+$3.6k/+$3.3k, khatam 0, DD 15–35 % (sabse safe). EA me abhi nahi |
 | v0.9.7 | 25 Nov 2026 | **GOLD KILLER care rules**: nayi basket tabhi jab pichhle 30 min ka range < $5 → 3 path +$9.7k / +$18.2k / +$12.0k, khatam 0, DD 36–62 %, baskets 626 → 136. Session-bahar level cap kaam ka nahi. $7+ range par ek path khatam. EA me abhi nahi |
@@ -153,6 +154,7 @@
 - Ankush (19 Nov): "Final karna" → naam **Trend Pyramid Grid v1.00**, EA bana (PAPER default). Agla: compile + PAPER forward test
 
 ## Pending / next
+- [ ] **GOLD KILLER Idea Bank test (`research/gold-killer/shield.mjs`)**: Exness `XAUUSDm_M1.csv.gz` (101 din) is repo me chahiye (jaise `research/gold-killer/data/XAUUSDm_M1.csv.gz`) — abhi sirf INVESTOR-ID me hai, Idea Bank scheduled task use padh nahi sakta. File aate hi: `node shield.mjs research/gold-killer/data/XAUUSDm_M1.csv.gz`.
 - [x] Trend Pyramid: Ankush ne final kiya (19 Nov) → EA `Trend Pyramid Grid v1.00.mq5` bana
 - [ ] **Trend Pyramid Grid v1.00: VPS pe compile + PAPER dashboard screenshot**, phir 2–4 hafte PAPER forward test; MT5 Strategy Tester (real ticks) vs Lab compare
 - **SAMU AI PRO:** AI AUTO demo par 3–4 hafte record (≥ 200 trade, ek kharab hafta milakar); AI-rejected signals ka paper (AI ki asli keemat); tab EA faisla. Real / lot nahi badhana.

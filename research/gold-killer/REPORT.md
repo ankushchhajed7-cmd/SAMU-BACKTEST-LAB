@@ -83,3 +83,12 @@ Session shuru par pichhle 60 min ka gold range: p10 $8.7, median $15.5 — "$5 s
 | B + 2 TP + profit close | +$6.0k / +$11.5k / +$6.7k | 0/0/0 | 46–76 | 137 |
 | **B + 2 TP + profit close + deep bounce** | **+$2.7k / +$3.6k / +$3.3k** | **0/0/0** | **15–35** | 138 |
 Seekh: START ke waqt ka ek baar ka check aage ka move nahi batata (11 Aug, 12 Oct, 11/16 Nov wale START shant dikhe the). Session-end close sirf profit wali basket band karta hai; account ko maarne wali basket loss me hoti hai. Bachav: lagatar calm check + gehri basket ka alag niyam (deep bounce / hard loss).
+
+## 4 Dec 2026 — Idea Bank: v1.13 baseline vs B22 (Alpha Engine) + B24 MAE + B26 Ulcer — **TEST TAIYAAR, DATA NAHI**
+Script: `shield.mjs` — v1.13 ke tester niyam (09:00 + 22:30 IST khud START, 60 min, max 2 TP, SAFE EXIT 5 min $8 / 15 min $12 / L6, START band ke baad BUY+SELL kul ≥ $5 par sab band, deep bounce L8, $4000 hard; news simulate nahi) + options:
+- `ae` = B22 Alpha Engine (L7+ gap 2×, lot ka badhna ruke; L11+ gap 4×, lot ½). Variants: B22a (deep L8 ON), B22b (deep OFF) + "v1.13 deep OFF" tulna.
+- `maeTable()` = B24: profit-wali vs loss-wali baskets ka level p50/p95/max, MAE $ p50/p5, minute p95.
+- `ui` / `martin` = B26: har ghante equity peak se % neeche → Ulcer Index, Martin = return% ÷ UI.
+- Walk-forward: data ke pehle 60% / baaki 40% par alag run (B22 ke number paper se fixed, data se nahi chune).
+**Nateeja: abhi koi nahi.** `XAUUSDm_M1.csv.gz` (Exness 101 din) is repo me nahi hai — INVESTOR-ID repo ke `data/m1/` me hai, jo Idea Bank scheduled task ko nahi milta. `node shield.mjs --selftest` (synthetic random walk) sirf code check ke liye chala — uske number kisi score ke liye NAHI.
+Chalao (data milte hi): `node shield.mjs XAUUSDm_M1.csv.gz`
