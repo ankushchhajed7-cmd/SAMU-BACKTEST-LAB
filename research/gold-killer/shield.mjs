@@ -10,6 +10,8 @@
 //  - B22 Alpha Engine: ae = {from1, g1, l1, from2, g2, l2}: level >= from1 -> gap x g1, lot = L(from1-1) x l1; level >= from2 -> gap x g2, lot = L(from1-1) x l2.
 //  - B24 MAE: har basket ka sabse bura floating $ + max level + minute (TP-wali vs baaki) -> maeTable().
 //  - B26 Ulcer Index + Martin ratio: equity har ghante (peak se % neeche) -> UI = sqrt(mean(R^2)), Martin = return% / UI.
+//  - B37 basket stop (5 Dec 2026): bstop = k (jaise 0.04) -> kisi side ka floating (deep trades samet) <= -k x balance -> poori side band ('BSTOP').
+//    Measuring run: balance $1M (stop-out kabhi nahi) -> sabse buri basket ka $ (MAE) -> capital ka andaaza.
 // Walk-forward: data ko pehle 60% / baaki 40% me baant kar dono par alag (B22 ke number paper se fixed hain, data se chune nahi).
 // Usage: node shield.mjs [XAUUSDm_M1.csv.gz]       (default: ./data/XAUUSDm_M1.csv.gz = Exness XAUUSDm M1, INVESTOR-ID data/m1 ki copy, 4 Dec 2026)
 //        node shield.mjs --selftest                 (synthetic data par sirf code check — score ke liye NAHI)
@@ -19,7 +21,7 @@ export const BASE = {
   D: 0.80, gap: 0.80, step: 0.05, lot0: 0.01, mult: 1.3, tp: 30, maxLv: 22, balance: 10000, path: 'auto',
   starts: [540, 1350], win: 60, maxTP: 2, safe5: 8, safe15: 12, safeLv: 6, netClose: 5,
   deep: { fromLv: 8, lot: 0.2, D: 2, gap: 2, max: 2, tp: 15, hard: 4000 },
-  ae: null, restart: true
+  ae: null, bstop: 0, restart: true
 };
 
 export function runShield(M, cfg, from = 0, to = M.n) {
@@ -65,6 +67,7 @@ export function runShield(M, cfg, from = 0, to = M.n) {
         if (n && !deep && prof(S, b, a) >= C.tp) { closeSide(S, b, a, t, 'TP'); countTP(); continue; }
         if (deep && prof(S, b, a) >= C.deep.tp) { closeSide(S, b, a, t, 'DEEP_TP'); countTP(); continue; }
         if (deep && C.deep.hard && prof(S, b, a) <= -C.deep.hard) { closeSide(S, b, a, t, 'HARD'); continue; }
+        if (n && C.bstop && prof(S, b, a) <= -C.bstop * bal) { closeSide(S, b, a, t, 'BSTOP'); continue; }
         if ((C.maxLv && n >= C.maxLv) || (n === 0 && !armed) || (deep && S.nb >= C.deep.max)) { S.pend = null; continue; }
         const k = n + 1;
         const dist = deep ? C.deep.D : C.D, gap = deep ? C.deep.gap : gapAt(k), lot = deep ? C.deep.lot : lotAt(k);
@@ -119,6 +122,8 @@ export function maeTable(r) {
 export function fmt(r) {
   return { net: Math.round(r.net), maxDD: Math.round(r.maxDD), maxDDpct: +r.maxDDpct.toFixed(1), worstFloat: Math.round(r.worstFloat), blown: r.blows.length,
     maxLv: r.maxLv, worstBasket: Math.round(r.worstBasket), hard: r.baskets.filter(x => x.why === 'HARD').length, baskets: r.baskets.length,
+    bstop: r.baskets.filter(x => x.why === 'BSTOP').length, bstopLoss: Math.round(r.baskets.filter(x => x.why === 'BSTOP').reduce((x, y) => x + y.pl, 0)),
+    tp: r.baskets.filter(x => x.why === 'TP' || x.why === 'DEEP_TP').length, worstMAE: Math.round(Math.min(0, ...r.baskets.map(x => x.mae))),
     starts: r.starts, safeExit: r.safeN, UI: +r.ui.toFixed(2), martin: r.martin === null ? null : +r.martin.toFixed(2) };
 }
 
@@ -127,6 +132,10 @@ export const VARIANTS = [
   ['B22a: L7+ gap 2x, lot ruke (deep L8 ON)', { ae: { from1: 7, g1: 2, l1: 1, from2: 11, g2: 4, l2: 0.5 } }],
   ['B22b: deep OFF, L7-10 gap 2x, L11+ gap 4x lot 1/2', { deep: null, ae: { from1: 7, g1: 2, l1: 1, from2: 11, g2: 4, l2: 0.5 } }],
   ['v1.13 deep OFF (B22b ki tulna)', { deep: null }],
+  ['B37 measuring run (balance $1M, v1.13 lot)', { balance: 1e6 }],
+  ['B37: basket stop 4% balance (mukhya)', { bstop: 0.04 }],
+  ['B37: basket stop 3% balance', { bstop: 0.03 }],
+  ['B37: basket stop 5% balance', { bstop: 0.05 }],
 ];
 
 function synth(n = 30000, seed = 7) {   // sirf code check: random walk M1 (gold jaisa $0.25 / min)

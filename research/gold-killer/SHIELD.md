@@ -38,3 +38,36 @@ Account khatam (blown) = 0 aur hard stop = 0, sab variant me.
 - Sirf 1 path (M1 OHLC 'auto': bullish O→L→H→C, bearish O→H→L→C). GOLD KILLER M1 par path-sensitive hai (v0.9.4) — tick data par number badal sakte hain.
 - News filter simulate nahi; spread CSV se.
 - B22 ke number paper (Alpha Engine) se fixed — data se chune nahi.
+
+---
+
+# Test 2 — B37 basket stop (balance ka k%) + measuring run (5 Dec 2026, Lab v0.9.13)
+
+**Data:** wahi file — INVESTOR-ID `data/m1/XAUUSDm_M1.csv.gz` 5 Dec ko dobara li, md5 same (`47b75359…`) → **10 Aug 2026 20:26 → 19 Nov 2026 14:24** (server time), 100,000 bar. INVESTOR-ID me 19 Nov ke baad naya gold M1 data nahi aaya.
+**Niyam (`bstop`):** kisi side (BUY ya SELL basket, deep bounce trades samet) ka floating ≤ −k × balance → poori side band (`BSTOP`). k = 4% mukhya (Petruschke ka default ~4.3% + B24 TP-wali P05 −$391 ≈ 3.9%); 3% / 5% sirf sensitivity. k data se chuna nahi — test se pehle tay.
+
+## Nateeja (poora 101 din, $10k)
+| Variant | Net $ | Max DD $ (%) | Ulcer | Martin | Basket stop (kitne / kul $) | Sabse buri basket $ | TP basket |
+|---|---|---|---|---|---|---|---|
+| **v1.13 baseline** | **5,659** | 3,772 (34.2%) | 2.58 | 21.97 | — | MAE −3,803 (band −19) | 93 |
+| B37 stop 4% (mukhya) | **−2,213** | 2,706 (26.0%) | 11.42 | −1.94 | 17 / −7,267 | −664 | 83 |
+| B37 stop 3% | −702 | 1,570 (14.6%) | 6.00 | −1.17 | 17 / −5,736 | −455 | 82 |
+| B37 stop 5% | −1,378 | 2,158 (21.4%) | 10.76 | −1.28 | 12 / −6,546 | −723 | 86 |
+
+## Walk-forward (cut 9 Oct)
+| Variant | WF-1 net / DD (60%) | WF-2 net / DD (40%) |
+|---|---|---|
+| v1.13 baseline | 3,566 / 3,772 (34.2%) | 2,092 / 2,781 (27.7%) |
+| B37 4% | −385 / 943 (9.1%) | −1,447 / 1,681 (16.7%) |
+| B37 3% | 309 / 624 (5.8%) | −1,160 / 1,295 (12.9%) |
+| B37 5% | −492 / 1,383 (13.7%) | −897 / 1,630 (16.2%) |
+
+## Measuring run (balance $1M, v1.13 lot — stop-out kabhi nahi)
+- Sabse buri basket ka floating (MAE): **−$3,803** (L8 + deep bounce 0.20 × 2). Deep OFF: −$3,432 (L19).
+- Petruschke ka thumb rule (account ≤ ~35% neeche): is lot par capital ≈ $3,803 ÷ 0.35 ≈ **$10.9k** — yaani $10k account is 101 din me hi apni had par tha. Ye sirf past ka sabse bura hai; aage bada aa sakta hai (B29 EVT).
+
+## Faisla
+- **B37 basket stop GOLD KILLER par FAIL** — teeno k par DD kam hua par net **plus se minus** ho gaya ($5,659 → −$702 … −$2,213), dono walk-forward hisson me bhi (sirf 3% WF-1 +$309). 17 stop ne −$5.7k…−$7.3k pakka kiya, jabki baseline me wahi baskets wapas aakar band hui (band hone wali sabse buri basket sirf −$19).
+- Matlab: GK ka profit gehri basket ke **wapas aane** se hi aata hai — stop lagate hi edge khatam. Ye B36 (null-model: "poonch bechna") wali shanka ko mazboot karta hai; khatra kam karne ka raasta "basket kaatna" nahi, **gehri basket banne se pehle rokna** (START gate / freeze / gap) hai.
+- Ulcer badha (2.58 → 6–11) kyunki loss pakka ho kar equity wapas nahi aati.
+- Dhyan: M1 OHLC path; stop bar ke andar ke point par lagta hai, isliye stop $400 par bhi basket −$664 tak gayi (deep bounce 0.4 lot tez). Tick data par stop thoda kam phisalega par net minus se plus hona mushkil (loss ka kul $ profit se bada).
