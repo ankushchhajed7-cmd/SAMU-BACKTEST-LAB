@@ -1,7 +1,9 @@
 # STATE — SAMU Backtest Lab
 
 ## Current version
-**v0.9.15** (branch `feature-v0.9.15`), 5 Dec 2026 — OTT 7 + filters test (`research/ott/REPORT.md` Part 2)
+**v0.9.16** (branch `feature-v0.9.16`), 5 Dec 2026 — OTT forward data log (`research/ott/collect.mjs`, `forward.mjs`, REPORT Part 3)
+
+**OTT forward data:** `research/ott/data/XAUUSD_TD_M5.csv` (Twelve Data XAU/USD M5, UTC) — abhi 2026-12-04 13:00 → 13:55 (sirf pipeline test ke 12 bar); roz scheduled task "OTT forward data" jodta hai. Forward C1: abhi data kam (shart pending).
 
 **Gold M1 data (Lab):** `research/gold-killer/data/XAUUSDm_M1.csv.gz` = INVESTOR-ID `data/m1` (5 Dec 2026 ko dobara check, md5 same) · **10 Aug 2026 20:26 → 19 Nov 2026 14:24** (server time), 100,000 bar. Sirf CSV (`.json` nahi).
 
@@ -22,6 +24,7 @@
 | v0.8.1 | 19 Nov 2026 | **Trend Pyramid $10k (0.03)**: Ankush ka account $10,000, lot **0.03** (Ankush ka faisla). `strategies/trend-pyramid-10k.json` = 0.01 file ka ×3 (TP $45, recover $9, max loss −$60, daily +$90 / −$120), default COMBO_10, balance $10k. Strategy screen pe **Trend Pyramid $10k (0.03)** button. Test: 10k net = 3 × base (31 tests). `bt.js` mein `STRAT` env |
 | v0.8.0 | 19 Nov 2026 | **Trend Pyramid engine** (`runPyramid`, schema `samu-strategy/4`): H1 EMA 50/200 trend ki side **turant entry** (koi wait nahi, basket band hote hi agle M1 bar pe nayi), profit side har step pe add (max 5), har add ke baad SL = last add − trail gap, pure mode pehla SL ATR(M15)×1.5, combo mode loss grid (ATR×1, max 2, recover +$3, max loss −$20), basket TP $15, daily +$30 / −$40 ($), trend flip close + reverse, Friday 20:45 close. `strategies/trend-pyramid.json` (7 presets: PURE_2/3/10, COMBO_2/3/8/10, default COMBO_10, balance $1000), Strategy screen pe **Trend Pyramid** button + form (preset ke step/trail/grid/TP), Run/Report pe Exits + adds card, HTML report. `docs/PYRAMID-RULES.md`, `tests/pyramid.test.js` (29), `research/trend-pyramid/` (bt.js + REPORT.md) |
 | v0.7.0 | 19 Nov 2026 | **Liquidity Sweep engine** (`runSweep`, schema `samu-strategy/3`): Sumedh Kumar ke QUANT PILOT repo (github.com/sumedhkumar/sumedhkumarQP) ki strategy ka JS port — levels (PDH/PDL, Asia, 4H swing, EQH/EQL), sweep + displacement, rule-based confidence, Guardian (1% risk, max 2, DD 4%, London/NY, cooldown), BE 1R / TP1 50% / trailing / TP2. Presets: **REAL** (M1 fill + CSV spread), **QP** (unka apna backtester, trade-by-trade match), REAL_ALLDAY, REAL_CONF6. `strategies/liquidity-sweep-qp.json` (`default_balance` 10000 → button se load pe RUN balance $10k), Strategy screen pe **Liquidity Sweep (QUANT PILOT)** button + form, Run/Report pe Guardian + exits card, HTML report mein sweep trades (level, confidence). CSV loader ab **tick volume** bhi rakhta hai (`ds.v`, IndexedDB mein bhi). `docs/SWEEP-RULES.md`, `tests/sweep.test.js` (25). Header version fix (v0.6.4 dikh raha tha) |
+| v0.9.16 | 5 Dec 2026 | **OTT forward data log** (owner: "data collect karte rehna, report me save, achha lage to batana"): `collect.mjs` (Twelve Data XAU/USD M5 → `data/XAUUSD_TD_M5.csv`, dedupe, weekend hatao, `--missing` = 19 Nov se chhoote din) + `forward.mjs` (19 Nov ke baad ka data, Exness M1 sirf warmup, spread 250, pehle se tay C1/C2/C3 + padosi N1/N2 + poora grid; REPORT Part 3 block `FWD:START…END` apne aap update; FINAL shart: ≥20 din, C1 ≥60 trade, net>0, PF≥1.2, DD≤net, dono side theek, padosi minus nahi). TD time = UTC = Exness server (19 Nov bars se milaya). M5-model check: C1 Exness par +$432 (M1 +$435). Scheduled task roz 07:47 IST (Tue–Sat). App code same |
 | v0.9.15 | 5 Dec 2026 | **OTT 7 + filters** (owner: "filter wala agla test"): `research/ott/filter.mjs` — gold M5/M15 × pct 0.4/0.6/1 × trend (H1/H4 EMA50/200) × ADX 20/25 × SL ATR×1.5/×2 × TP 2R × session 12:30–22:30 IST = 540 combo, M1 par SL/TP, IS 60% / OOS 40%. Best: **M5·0.4·SL ATR×2·TP 2R** +$435, DD $124 (bina filter $431), 4/4 mahine plus — par paas ki settings minus (M15 sab −), **forex 7/7 minus**, IS-plus me se OOS plus sirf 51%. H4 trend = sirf SELL (BUY 0). Faisla: filter se DD ghatta hai, edge nahi → EA nahi; chahe to M5·0.4·SL2·TP2R sirf PAPER. App code same |
 | v0.9.14 | 5 Dec 2026 | **OTT period 7 backtest** (owner: "OTT period 7 karke backtest"): `research/ott/bt.mjs` — TradingView OTT (VAR MAvg, cross OTT[2]), stop-and-reverse, 0.01, $10k, CSV spread; gold + 7 forex, M5/M15/M30/H1 × pct 0.2/0.4/0.6/1/1.4 (160 combo), WF 60/40. Gold best: M5·0.4 +$424 (DD $431, PF 1.17), M15·0.6 +$402 (DD $466). **20/20 gold combo me BUY side minus, sirf SELL plus** — gold −$680 gira (SELL & hold +$682 > OTT). October har combo minus. Forex chhota/mixed, USDJPY sab minus. Faisla: akela live ke laayak nahi; agla test trend/ADX filter + SL. Report: `research/ott/REPORT.md`. App code same |
 | v0.9.13 | 5 Dec 2026 | **GOLD KILLER Shield test 2 — B37 basket stop** (Idea Bank 17:13 run): `shield.mjs` me `bstop` (side floating ≤ −k × balance → poori side band) + measuring run ($1M). Data INVESTOR-ID se dobara liya — same file (10 Aug → 19 Nov). $10k, 101 din: v1.13 net $5,659 / DD $3,772 (34.2%) · stop 4% net **−$2,213** / DD $2,706 · 3% net −$702 / DD $1,570 · 5% net −$1,378 / DD $2,158 — teeno WF me bhi minus (sirf 3% WF-1 +$309) → **FAIL** (GK ka profit gehri basket ke wapas aane se). Measuring run: sabse buri basket floating −$3,803 → ≤35% DD ke liye ~$10.9k capital. Report: `research/gold-killer/SHIELD.md`. App code same |
@@ -74,7 +77,7 @@
 | `strategies/amc-last-candle.json` | AMC Last Candle (schema `samu-strategy/5`), EA defaults, $10k |
 | `docs/LASTCANDLE-RULES.md` | AMC Last Candle engine rules (= EA) |
 | `tests/lastcandle.test.js` | AMC Last Candle tests (`node tests/lastcandle.test.js`) |
-| `research/ott/` | OTT backtest (bt.mjs, filter.mjs, results.json, filter-results.json, REPORT.md) |
+| `research/ott/` | OTT backtest (bt.mjs, filter.mjs, results.json, filter-results.json, REPORT.md) + forward log (collect.mjs, forward.mjs, forward-results.json, data/XAUUSD_TD_M5.csv) |
 | `research/amc-last-candle/` | Backtest script (bt.js), results.json, REPORT.md |
 | `tests/pyramid.test.js` | Trend Pyramid tests (`node tests/pyramid.test.js`) |
 | `research/trend-pyramid/` | Trend Pyramid backtest script + REPORT.md |
@@ -163,7 +166,7 @@
 
 ## Pending / next
 - [x] OTT 7 filter test (v0.9.15): edge nahi mila
-- [ ] OTT 7: Ankush decide kare — chhod do, ya M5·0.4·SL ATR×2·TP 2R gold PAPER 3–4 hafte; naya (uptrend) M1 data aaye to dobara test
+- [ ] **OTT forward log** (scheduled task roz): data jodte raho, `forward.mjs` chalao; FINAL shart poori ho tabhi Ankush ko message → FINAL → PAPER EA
 - [x] GOLD KILLER Idea Bank test (`research/gold-killer/shield.mjs`) — data Lab me (v0.9.12); test 1: B22 (v0.9.12), test 2: B37 fail (v0.9.13). Har 17:13 run ek naya idea.
 - [ ] Gold M1 data 19 Nov 2026 par ruka hai — INVESTOR-ID me naya M1 export ho to Lab test lamba (aur naya walk-forward) ho jaayega.
 - [x] Trend Pyramid: Ankush ne final kiya (19 Nov) → EA `Trend Pyramid Grid v1.00.mq5` bana
