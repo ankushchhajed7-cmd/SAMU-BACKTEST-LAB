@@ -1,0 +1,93 @@
+{
+ "from": "2026-12-04 13:00",
+ "to": "2026-12-04 13:55",
+ "days": 1,
+ "spread": 250,
+ "res": {
+  "C1": {
+   "trades": 0,
+   "net": 0,
+   "dd": 0,
+   "pf": 0,
+   "win": 0,
+   "buy": 0,
+   "sell": 0,
+   "streak": 0,
+   "holdH": 0,
+   "months": "",
+   "exits": "REV 0, SL 0, TP 0, END 0",
+   "label": "M5·0.4·SL ATR×2·TP 2R (Part 2 best)"
+  },
+  "C2": {
+   "trades": 0,
+   "net": 0,
+   "dd": 0,
+   "pf": 0,
+   "win": 0,
+   "buy": 0,
+   "sell": 0,
+   "streak": 0,
+   "holdH": 0,
+   "months": "",
+   "exits": "REV 0, SL 0, TP 0, END 0",
+   "label": "M15·0.6·session 12:30–22:30 IST"
+  },
+  "C3": {
+   "trades": 0,
+   "net": 0,
+   "dd": 0,
+   "pf": 0,
+   "win": 0,
+   "buy": 0,
+   "sell": 0,
+   "streak": 0,
+   "holdH": 0,
+   "months": "",
+   "exits": "REV 0, SL 0, TP 0, END 0",
+   "label": "M5·0.4 bina filter (baseline)"
+  },
+  "N1": {
+   "trades": 0,
+   "net": 0,
+   "dd": 0,
+   "pf": 0,
+   "win": 0,
+   "buy": 0,
+   "sell": 0,
+   "streak": 0,
+   "holdH": 0,
+   "months": "",
+   "exits": "REV 0, SL 0, TP 0, END 0",
+   "label": "C1 ka padosi: M5·0.6·SL×2·TP 2R"
+  },
+  "N2": {
+   "trades": 0,
+   "net": 0,
+   "dd": 0,
+   "pf": 0,
+   "win": 0,
+   "buy": 0,
+   "sell": 0,
+   "streak": 0,
+   "holdH": 0,
+   "months": "",
+   "exits": "REV 0, SL 0, TP 0, END 0",
+   "label": "C1 ka padosi: M5·1.0·SL×2·TP 2R"
+  }
+ },
+ "grid": {
+  "n": 0,
+  "plus": 0,
+  "pf12": 0
+ },
+ "checks": {
+  "days": false,
+  "trades": false,
+  "net": false,
+  "pf": false,
+  "dd": true,
+  "sides": true,
+  "neighbors": true
+ },
+ "good": false
+}
