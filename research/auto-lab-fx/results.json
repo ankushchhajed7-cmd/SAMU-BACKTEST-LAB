@@ -1,0 +1,858 @@
+{
+ "data": {
+  "from": "2026-08-13",
+  "split": "2026-10-20",
+  "to": "2026-11-19"
+ },
+ "rules": {
+  "SL_ATR": 1.5,
+  "TP_ATR": 2,
+  "MAX_HOLD_H": 12,
+  "LOT": 0.01,
+  "MIN_T": 12,
+  "MIN_PF": 1.2
+ },
+ "allIS": {
+  "n": 5288,
+  "net": -421.19,
+  "win": 37.2,
+  "pf": 0.94,
+  "dd": 675.65
+ },
+ "allOOS": {
+  "n": 2793,
+  "net": -178.38,
+  "win": 38.9,
+  "pf": 0.95,
+  "dd": 644.17
+ },
+ "selected": [
+  "USDJPY SWEEP_REVERSAL",
+  "AUDUSD EMA_CROSS"
+ ],
+ "selectedIS": {
+  "n": 239,
+  "net": 22.07,
+  "win": 46,
+  "pf": 1.22,
+  "dd": 11.65
+ },
+ "selectedOOS": {
+  "n": 127,
+  "net": -15.05,
+  "win": 37.8,
+  "pf": 0.76,
+  "dd": 21.25
+ },
+ "first25": {
+  "n": 25,
+  "net": -5.79,
+  "win": 32,
+  "pf": 0.56,
+  "dd": 6.92
+ },
+ "board": [
+  {
+   "sym": "EURUSD",
+   "st": "TREND_PULLBACK",
+   "is": {
+    "n": 181,
+    "net": -24.08,
+    "win": 38.1,
+    "pf": 0.72,
+    "dd": 28.49
+   },
+   "oos": {
+    "n": 98,
+    "net": 5.38,
+    "win": 46.9,
+    "pf": 1.12,
+    "dd": 8.04
+   },
+   "pass": false
+  },
+  {
+   "sym": "EURUSD",
+   "st": "BREAKOUT_20",
+   "is": {
+    "n": 130,
+    "net": -13.62,
+    "win": 38.5,
+    "pf": 0.77,
+    "dd": 15.84
+   },
+   "oos": {
+    "n": 71,
+    "net": 1.91,
+    "win": 46.5,
+    "pf": 1.06,
+    "dd": 6.3
+   },
+   "pass": false
+  },
+  {
+   "sym": "EURUSD",
+   "st": "RSI_TREND",
+   "is": {
+    "n": 90,
+    "net": -9,
+    "win": 35.6,
+    "pf": 0.77,
+    "dd": 12.83
+   },
+   "oos": {
+    "n": 48,
+    "net": -8.05,
+    "win": 33.3,
+    "pf": 0.7,
+    "dd": 9.98
+   },
+   "pass": false
+  },
+  {
+   "sym": "EURUSD",
+   "st": "SWEEP_REVERSAL",
+   "is": {
+    "n": 157,
+    "net": -6.9,
+    "win": 40.1,
+    "pf": 0.9,
+    "dd": 14.02
+   },
+   "oos": {
+    "n": 81,
+    "net": -14.74,
+    "win": 34.6,
+    "pf": 0.67,
+    "dd": 23.88
+   },
+   "pass": false
+  },
+  {
+   "sym": "EURUSD",
+   "st": "EMA_CROSS",
+   "is": {
+    "n": 74,
+    "net": -8.12,
+    "win": 35.1,
+    "pf": 0.74,
+    "dd": 9.37
+   },
+   "oos": {
+    "n": 33,
+    "net": 4.5,
+    "win": 48.5,
+    "pf": 1.32,
+    "dd": 4.48
+   },
+   "pass": false
+  },
+  {
+   "sym": "GBPUSD",
+   "st": "TREND_PULLBACK",
+   "is": {
+    "n": 188,
+    "net": -30.52,
+    "win": 35.6,
+    "pf": 0.72,
+    "dd": 36.11
+   },
+   "oos": {
+    "n": 103,
+    "net": 21.15,
+    "win": 51.5,
+    "pf": 1.44,
+    "dd": 4.55
+   },
+   "pass": false
+  },
+  {
+   "sym": "GBPUSD",
+   "st": "BREAKOUT_20",
+   "is": {
+    "n": 119,
+    "net": -34.77,
+    "win": 29.4,
+    "pf": 0.54,
+    "dd": 36.76
+   },
+   "oos": {
+    "n": 72,
+    "net": -3.65,
+    "win": 41.7,
+    "pf": 0.91,
+    "dd": 11.81
+   },
+   "pass": false
+  },
+  {
+   "sym": "GBPUSD",
+   "st": "RSI_TREND",
+   "is": {
+    "n": 89,
+    "net": -15.49,
+    "win": 36,
+    "pf": 0.7,
+    "dd": 19.41
+   },
+   "oos": {
+    "n": 44,
+    "net": -3.82,
+    "win": 40.9,
+    "pf": 0.86,
+    "dd": 9.03
+   },
+   "pass": false
+  },
+  {
+   "sym": "GBPUSD",
+   "st": "SWEEP_REVERSAL",
+   "is": {
+    "n": 159,
+    "net": -2.68,
+    "win": 41.5,
+    "pf": 0.97,
+    "dd": 15.83
+   },
+   "oos": {
+    "n": 90,
+    "net": -12.03,
+    "win": 35.6,
+    "pf": 0.78,
+    "dd": 21.89
+   },
+   "pass": false
+  },
+  {
+   "sym": "GBPUSD",
+   "st": "EMA_CROSS",
+   "is": {
+    "n": 75,
+    "net": -9.29,
+    "win": 37.3,
+    "pf": 0.77,
+    "dd": 10.54
+   },
+   "oos": {
+    "n": 36,
+    "net": -5.28,
+    "win": 38.9,
+    "pf": 0.74,
+    "dd": 7.85
+   },
+   "pass": false
+  },
+  {
+   "sym": "USDJPY",
+   "st": "TREND_PULLBACK",
+   "is": {
+    "n": 189,
+    "net": -26.17,
+    "win": 37.6,
+    "pf": 0.77,
+    "dd": 32.27
+   },
+   "oos": {
+    "n": 99,
+    "net": -18.01,
+    "win": 33.3,
+    "pf": 0.68,
+    "dd": 18.01
+   },
+   "pass": false
+  },
+  {
+   "sym": "USDJPY",
+   "st": "BREAKOUT_20",
+   "is": {
+    "n": 111,
+    "net": 8.34,
+    "win": 45,
+    "pf": 1.14,
+    "dd": 11.22
+   },
+   "oos": {
+    "n": 55,
+    "net": -11.92,
+    "win": 36.4,
+    "pf": 0.62,
+    "dd": 14.21
+   },
+   "pass": false
+  },
+  {
+   "sym": "USDJPY",
+   "st": "RSI_TREND",
+   "is": {
+    "n": 90,
+    "net": 5.74,
+    "win": 45.6,
+    "pf": 1.12,
+    "dd": 8.19
+   },
+   "oos": {
+    "n": 51,
+    "net": -5.27,
+    "win": 37.3,
+    "pf": 0.81,
+    "dd": 8.89
+   },
+   "pass": false
+  },
+  {
+   "sym": "USDJPY",
+   "st": "SWEEP_REVERSAL",
+   "is": {
+    "n": 164,
+    "net": 16.41,
+    "win": 45.1,
+    "pf": 1.21,
+    "dd": 11.88
+   },
+   "oos": {
+    "n": 83,
+    "net": -19.68,
+    "win": 32.5,
+    "pf": 0.6,
+    "dd": 20.56
+   },
+   "pass": true
+  },
+  {
+   "sym": "USDJPY",
+   "st": "EMA_CROSS",
+   "is": {
+    "n": 73,
+    "net": -17.57,
+    "win": 32.9,
+    "pf": 0.62,
+    "dd": 17.57
+   },
+   "oos": {
+    "n": 38,
+    "net": 0.67,
+    "win": 44.7,
+    "pf": 1.04,
+    "dd": 5.39
+   },
+   "pass": false
+  },
+  {
+   "sym": "AUDUSD",
+   "st": "TREND_PULLBACK",
+   "is": {
+    "n": 184,
+    "net": -11.78,
+    "win": 38,
+    "pf": 0.82,
+    "dd": 14
+   },
+   "oos": {
+    "n": 113,
+    "net": -0.47,
+    "win": 42.5,
+    "pf": 0.99,
+    "dd": 14.84
+   },
+   "pass": false
+  },
+  {
+   "sym": "AUDUSD",
+   "st": "BREAKOUT_20",
+   "is": {
+    "n": 126,
+    "net": -10.58,
+    "win": 34.9,
+    "pf": 0.77,
+    "dd": 14.94
+   },
+   "oos": {
+    "n": 77,
+    "net": -11.03,
+    "win": 32.5,
+    "pf": 0.68,
+    "dd": 16.88
+   },
+   "pass": false
+  },
+  {
+   "sym": "AUDUSD",
+   "st": "RSI_TREND",
+   "is": {
+    "n": 89,
+    "net": 3.28,
+    "win": 42.7,
+    "pf": 1.12,
+    "dd": 4.08
+   },
+   "oos": {
+    "n": 45,
+    "net": 5.09,
+    "win": 51.1,
+    "pf": 1.34,
+    "dd": 4.74
+   },
+   "pass": false
+  },
+  {
+   "sym": "AUDUSD",
+   "st": "SWEEP_REVERSAL",
+   "is": {
+    "n": 160,
+    "net": -10.27,
+    "win": 37.5,
+    "pf": 0.82,
+    "dd": 12.87
+   },
+   "oos": {
+    "n": 72,
+    "net": -11.81,
+    "win": 31.9,
+    "pf": 0.65,
+    "dd": 16.24
+   },
+   "pass": false
+  },
+  {
+   "sym": "AUDUSD",
+   "st": "EMA_CROSS",
+   "is": {
+    "n": 75,
+    "net": 5.66,
+    "win": 48,
+    "pf": 1.26,
+    "dd": 2.36
+   },
+   "oos": {
+    "n": 44,
+    "net": 4.63,
+    "win": 47.7,
+    "pf": 1.34,
+    "dd": 4.98
+   },
+   "pass": true
+  },
+  {
+   "sym": "USDCAD",
+   "st": "TREND_PULLBACK",
+   "is": {
+    "n": 185,
+    "net": -6.74,
+    "win": 39.5,
+    "pf": 0.87,
+    "dd": 12.43
+   },
+   "oos": {
+    "n": 99,
+    "net": 2.04,
+    "win": 42.4,
+    "pf": 1.07,
+    "dd": 6.87
+   },
+   "pass": false
+  },
+  {
+   "sym": "USDCAD",
+   "st": "BREAKOUT_20",
+   "is": {
+    "n": 160,
+    "net": -18.65,
+    "win": 32.5,
+    "pf": 0.63,
+    "dd": 22.02
+   },
+   "oos": {
+    "n": 80,
+    "net": -5.85,
+    "win": 36.3,
+    "pf": 0.78,
+    "dd": 8.73
+   },
+   "pass": false
+  },
+  {
+   "sym": "USDCAD",
+   "st": "RSI_TREND",
+   "is": {
+    "n": 93,
+    "net": -13.55,
+    "win": 30.1,
+    "pf": 0.58,
+    "dd": 14.57
+   },
+   "oos": {
+    "n": 51,
+    "net": -3.54,
+    "win": 39.2,
+    "pf": 0.81,
+    "dd": 8.22
+   },
+   "pass": false
+  },
+  {
+   "sym": "USDCAD",
+   "st": "SWEEP_REVERSAL",
+   "is": {
+    "n": 183,
+    "net": -17.07,
+    "win": 32.8,
+    "pf": 0.71,
+    "dd": 20.81
+   },
+   "oos": {
+    "n": 86,
+    "net": -3.92,
+    "win": 38.4,
+    "pf": 0.86,
+    "dd": 7.96
+   },
+   "pass": false
+  },
+  {
+   "sym": "USDCAD",
+   "st": "EMA_CROSS",
+   "is": {
+    "n": 73,
+    "net": -0.39,
+    "win": 42.5,
+    "pf": 0.98,
+    "dd": 6.05
+   },
+   "oos": {
+    "n": 41,
+    "net": 3.56,
+    "win": 51.2,
+    "pf": 1.32,
+    "dd": 3.73
+   },
+   "pass": false
+  },
+  {
+   "sym": "USDCHF",
+   "st": "TREND_PULLBACK",
+   "is": {
+    "n": 200,
+    "net": -33.75,
+    "win": 32,
+    "pf": 0.69,
+    "dd": 33.75
+   },
+   "oos": {
+    "n": 102,
+    "net": -2.4,
+    "win": 41.2,
+    "pf": 0.96,
+    "dd": 12.11
+   },
+   "pass": false
+  },
+  {
+   "sym": "USDCHF",
+   "st": "BREAKOUT_20",
+   "is": {
+    "n": 123,
+    "net": -36.2,
+    "win": 26.8,
+    "pf": 0.51,
+    "dd": 41.02
+   },
+   "oos": {
+    "n": 88,
+    "net": -11.65,
+    "win": 35.2,
+    "pf": 0.76,
+    "dd": 12.74
+   },
+   "pass": false
+  },
+  {
+   "sym": "USDCHF",
+   "st": "RSI_TREND",
+   "is": {
+    "n": 104,
+    "net": -5.53,
+    "win": 39.4,
+    "pf": 0.89,
+    "dd": 13.12
+   },
+   "oos": {
+    "n": 51,
+    "net": 7.77,
+    "win": 51,
+    "pf": 1.32,
+    "dd": 5.4
+   },
+   "pass": false
+  },
+  {
+   "sym": "USDCHF",
+   "st": "SWEEP_REVERSAL",
+   "is": {
+    "n": 170,
+    "net": -16.4,
+    "win": 34.1,
+    "pf": 0.81,
+    "dd": 22.91
+   },
+   "oos": {
+    "n": 102,
+    "net": -15.81,
+    "win": 33.3,
+    "pf": 0.73,
+    "dd": 19.2
+   },
+   "pass": false
+  },
+  {
+   "sym": "USDCHF",
+   "st": "EMA_CROSS",
+   "is": {
+    "n": 83,
+    "net": -13.14,
+    "win": 33.7,
+    "pf": 0.71,
+    "dd": 15.5
+   },
+   "oos": {
+    "n": 46,
+    "net": -8.93,
+    "win": 32.6,
+    "pf": 0.68,
+    "dd": 12.15
+   },
+   "pass": false
+  },
+  {
+   "sym": "NZDUSD",
+   "st": "TREND_PULLBACK",
+   "is": {
+    "n": 206,
+    "net": -31.48,
+    "win": 31.1,
+    "pf": 0.6,
+    "dd": 33.29
+   },
+   "oos": {
+    "n": 116,
+    "net": -21.31,
+    "win": 29.3,
+    "pf": 0.54,
+    "dd": 21.94
+   },
+   "pass": false
+  },
+  {
+   "sym": "NZDUSD",
+   "st": "BREAKOUT_20",
+   "is": {
+    "n": 119,
+    "net": -13.45,
+    "win": 36.1,
+    "pf": 0.71,
+    "dd": 15.58
+   },
+   "oos": {
+    "n": 73,
+    "net": -15.39,
+    "win": 26,
+    "pf": 0.48,
+    "dd": 16.99
+   },
+   "pass": false
+  },
+  {
+   "sym": "NZDUSD",
+   "st": "RSI_TREND",
+   "is": {
+    "n": 121,
+    "net": -12.35,
+    "win": 34.7,
+    "pf": 0.73,
+    "dd": 14.07
+   },
+   "oos": {
+    "n": 50,
+    "net": -6.58,
+    "win": 34,
+    "pf": 0.67,
+    "dd": 10.42
+   },
+   "pass": false
+  },
+  {
+   "sym": "NZDUSD",
+   "st": "SWEEP_REVERSAL",
+   "is": {
+    "n": 177,
+    "net": -20.63,
+    "win": 32.2,
+    "pf": 0.69,
+    "dd": 20.99
+   },
+   "oos": {
+    "n": 93,
+    "net": -11.8,
+    "win": 32.3,
+    "pf": 0.67,
+    "dd": 13.5
+   },
+   "pass": false
+  },
+  {
+   "sym": "NZDUSD",
+   "st": "EMA_CROSS",
+   "is": {
+    "n": 88,
+    "net": -8.18,
+    "win": 35.2,
+    "pf": 0.74,
+    "dd": 10.37
+   },
+   "oos": {
+    "n": 36,
+    "net": -5.46,
+    "win": 33.3,
+    "pf": 0.6,
+    "dd": 5.62
+   },
+   "pass": false
+  },
+  {
+   "sym": "XAUUSD",
+   "st": "TREND_PULLBACK",
+   "is": {
+    "n": 187,
+    "net": 149.01,
+    "win": 46.5,
+    "pf": 1.12,
+    "dd": 184.69
+   },
+   "oos": {
+    "n": 95,
+    "net": 146.31,
+    "win": 50.5,
+    "pf": 1.25,
+    "dd": 163.31
+   },
+   "pass": false
+  },
+  {
+   "sym": "XAUUSD",
+   "st": "BREAKOUT_20",
+   "is": {
+    "n": 120,
+    "net": -106.03,
+    "win": 40,
+    "pf": 0.88,
+    "dd": 269.05
+   },
+   "oos": {
+    "n": 66,
+    "net": 22.17,
+    "win": 43.9,
+    "pf": 1.05,
+    "dd": 104.5
+   },
+   "pass": false
+  },
+  {
+   "sym": "XAUUSD",
+   "st": "RSI_TREND",
+   "is": {
+    "n": 107,
+    "net": 92.19,
+    "win": 43.9,
+    "pf": 1.13,
+    "dd": 110.52
+   },
+   "oos": {
+    "n": 39,
+    "net": 9.84,
+    "win": 43.6,
+    "pf": 1.04,
+    "dd": 107.86
+   },
+   "pass": false
+  },
+  {
+   "sym": "XAUUSD",
+   "st": "SWEEP_REVERSAL",
+   "is": {
+    "n": 189,
+    "net": 138.85,
+    "win": 43.4,
+    "pf": 1.11,
+    "dd": 152.65
+   },
+   "oos": {
+    "n": 94,
+    "net": -204.18,
+    "win": 33,
+    "pf": 0.72,
+    "dd": 258.06
+   },
+   "pass": false
+  },
+  {
+   "sym": "XAUUSD",
+   "st": "EMA_CROSS",
+   "is": {
+    "n": 77,
+    "net": -256.27,
+    "win": 31.2,
+    "pf": 0.59,
+    "dd": 266.93
+   },
+   "oos": {
+    "n": 32,
+    "net": 29.15,
+    "win": 46.9,
+    "pf": 1.15,
+    "dd": 47.63
+   },
+   "pass": false
+  }
+ ],
+ "weeksOOS": [
+  {
+   "week": "2026-10-19",
+   "n": 21,
+   "net": -6.11,
+   "win": 28.6,
+   "pf": 0.45,
+   "dd": 6.92
+  },
+  {
+   "week": "2026-10-26",
+   "n": 30,
+   "net": -3.14,
+   "win": 36.7,
+   "pf": 0.78,
+   "dd": 5.03
+  },
+  {
+   "week": "2026-11-02",
+   "n": 26,
+   "net": -4.15,
+   "win": 42.3,
+   "pf": 0.73,
+   "dd": 11.27
+  },
+  {
+   "week": "2026-11-09",
+   "n": 27,
+   "net": -3.04,
+   "win": 37,
+   "pf": 0.75,
+   "dd": 4.16
+  },
+  {
+   "week": "2026-11-16",
+   "n": 23,
+   "net": 1.38,
+   "win": 43.5,
+   "pf": 1.15,
+   "dd": 4.82
+  }
+ ]
+}

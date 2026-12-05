@@ -1,7 +1,7 @@
 # STATE — SAMU Backtest Lab
 
 ## Current version
-**v0.9.17** (branch `feature-v0.9.17`), 5 Dec 2026 — OTT collect `--skip` (chhutti ke din)
+**v0.9.18** (branch `feature-v0.9.18`), 5 Dec 2026 — SAMU AUTO LAB FX leaderboard backtest (`research/auto-lab-fx/`)
 
 **OTT forward data:** `research/ott/data/XAUUSD_TD_M5.csv` (Twelve Data XAU/USD M5, UTC) — abhi 2026-12-04 13:00 → 13:55 (sirf pipeline test ke 12 bar); roz scheduled task "OTT forward data" jodta hai. Forward C1: abhi data kam (shart pending).
 
@@ -19,6 +19,7 @@
 ## Version history
 | Version | Date | Kya aaya |
 |---|---|---|
+| v0.9.18 | 5 Dec 2026 | **SAMU AUTO LAB FX backtest** (`research/auto-lab-fx/` bt.mjs + REPORT.md): Instagram "Market Lab" reel ka forex version — 5 strategy (TREND_PULLBACK, BREAKOUT_20, RSI_TREND, SWEEP_REVERSAL, EMA_CROSS) × 8 symbol, M15, SL 1.5 ATR / TP 2 ATR, Exness M1 13 Aug–19 Nov. Leaderboard IS (→19 Oct) par chuna, OOS (20 Oct→19 Nov) par test: sab 40 combo IS −$421 / OOS −$178 (PF 0.94 / 0.95); chune 2 (USDJPY SWEEP, AUDUSD EMA_CROSS) IS +$22 → **OOS −$15**. Dono hisse plus sirf 4/40, sabse acha XAUUSD TREND_PULLBACK +$149 / +$146 (DD $185). EA abhi nahi bana — owner ka faisla baaki |
 | v0.9.0 | 20 Nov 2026 | **AMC Last Candle engine** (`runLastCandle`, schema `samu-strategy/5`): naye candle (M1…D1) ke open pe pichhli candle GREEN = BUY / RED = SELL / doji skip, har trade alag TP $, ek side ki `avg_after` single atki + naya trade = AVG group (common TP = avg price + $), max trades / side, daily % of balance (target pe close-all), spread, Friday 22:00 IST – Monday 03:30 IST stop, `pnl: base_usd` (USDJPY…). `strategies/amc-last-candle.json` (EA defaults, presets A / NOAVG / AVG5 / TP2, $10k). Strategy screen pe **AMC Last Candle** button + form, Run/Report pe Exits + AVG card. `docs/LASTCANDLE-RULES.md`, `tests/lastcandle.test.js` (23). **Backtest** (Exness M1, 14 Aug – 19 Nov, 8 symbol): EA default sab minus — EURUSD −$959, GBPUSD −$572, AUDUSD −$592, NZDUSD −$718, USDJPY −$459, USDCHF −$677, USDCAD −$478, XAUUSD −$6,084 (−61%). Forex pe 40 trades atak ke ~65% samay EA ruka rehta hai; daily target 85 din me 0–2 baar. Sabse kam bura NOAVG (USDJPY +$147). Report: `research/amc-last-candle/REPORT.md` |
 | EA TPG v1.00 | 19 Nov 2026 | **Trend Pyramid Grid v1.00.mq5**: Lab `runPyramid` ke same rules + order (daily target → loss → TP → max loss → recover → SL/trail → add → grid; new bar: Friday → flip → nayi basket turant). Inputs default = `trend-pyramid-10k.json` COMBO_10. PAPER default, restart-safe, broker SL (live), own P/L $10k, margin guard, magic 770400 (`TPG#`), news filter (USD High), trade/paper CSV, full-screen Gold Luxe dashboard. `tests/pyramid-ea.test.js` (30): inputs = JSON, rule order. Compile abhi VPS pe check karna hai (yahan MetaEditor nahi) |
 | v0.8.1 | 19 Nov 2026 | **Trend Pyramid $10k (0.03)**: Ankush ka account $10,000, lot **0.03** (Ankush ka faisla). `strategies/trend-pyramid-10k.json` = 0.01 file ka ×3 (TP $45, recover $9, max loss −$60, daily +$90 / −$120), default COMBO_10, balance $10k. Strategy screen pe **Trend Pyramid $10k (0.03)** button. Test: 10k net = 3 × base (31 tests). `bt.js` mein `STRAT` env |
