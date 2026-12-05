@@ -1,0 +1,48 @@
+# OTT (Optimized Trend Tracker) — period 7 backtest
+
+**Owner ka sawaal (5 Dec 2026):** "OTT period 7 karke backtest karke batana."
+Script: `research/ott/bt.mjs` · Results: `results.json` (160 combo) · Self-test: `node bt.mjs --selftest`
+
+## Setup
+- Data: Exness M1 (INVESTOR-ID `data/m1`), gold **11 Aug → 19 Nov 2026** (~100 din), forex 7 major (~26 Aug → 19 Nov)
+- OTT: TradingView (Anıl Özekşi) wala — VAR/VIDYA MAvg, **length 7**, percent sweep **0.2 / 0.4 / 0.6 / 1.0 / 1.4** (1.4 = default)
+- Timeframe: M5, M15, M30, H1
+- Niyam: MAvg OTT[2] ke upar cross = BUY, neeche = SELL. Candle band hone par signal, agli candle ke open par trade. Hamesha market me (ulta signal = band + palat). Koi SL/TP nahi
+- 0.01 lot, $10,000, CSV spread (gold ~$0.24–0.26). Swap / slippage nahi
+- Walk-forward: data ke pehle 60% (WF1) aur baad ke 40% (WF2) alag-alag
+
+## Gold (XAUUSD) — net $ (0.01 lot)
+| TF \ pct | 0.2 | 0.4 | 0.6 | 1.0 | 1.4 |
+|---|---|---|---|---|---|
+| M5 | −60 | **+424** | +37 | +369 | +153 |
+| M15 | +302 | +312 | **+402** | +230 | +41 |
+| M30 | +186 | +106 | +188 | +294 | +251 |
+| H1 | +58 | −29 | +324 | +131 | −310 |
+
+Sabse achhe 2:
+| | M5 · 0.4 | M15 · 0.6 |
+|---|---|---|
+| Trades | 289 (2.9/din) | 107 (1.1/din) |
+| Win % | 32.5 | 32.7 |
+| Avg win / loss | +$30.5 / −$12.5 | +$55.2 / −$21.2 |
+| PF | 1.17 | 1.26 |
+| **Max DD** | **$431** | **$466** |
+| Lagatar loss | 10 | 12 |
+| Avg / max hold | 8 h / 72 h | 22 h / 102 h |
+| WF1 / WF2 | +$159 / +$272 | +$141 / +$259 |
+| Mahine | Aug +251, Sep +5, **Oct −168**, Nov +336 | Aug +275, Sep +92, **Oct −330**, Nov +366 |
+
+## Asli baat (dhyaan se)
+1. **Saara profit SELL side ka hai.** 20 ke 20 gold combo me BUY side minus (−$121 … −$595), SELL side plus. Is period me gold **$4,389 → $3,706 (−$680)** gira. Sirf SELL karke hold karte (0.01) to +$682 — OTT ke har setting se zyada. Yaani ye trend ka faayda hai, OTT ka apna edge saabit nahi hota.
+2. **October har combo me minus** (sideways/chop) — trend-follower ki kamzori yahi hai.
+3. **DD ≈ profit:** M5 0.4 me +$424 kamaane ke liye $431 DD. Ek trade me −$40…−$110 tak.
+4. **Settings badalte hi result ulat jaata hai** (H1: 0.6 = +$324, 1.4 = −$310) → fragile.
+5. Win rate sirf ~25–35% — 10–14 loss lagatar aate hain.
+6. **Forex:** paise bahut chhote ($ −105 … +$54), M5 zyada tar minus, **USDJPY har jagah minus**. 160 me se 28 combo dono WF me plus (≥ 30 trade), zyada tar gold ke (downtrend) ya USDCAD/AUDUSD.
+7. Default **1.4%** chhote TF ke liye bahut bada — trades kam, hold din-din bhar (Ankush days tak hold nahi karta).
+
+## Faisla
+OTT 7 akela **live EA ke laayak abhi nahi**. Agar aage badhna ho:
+- Gold M15 · 0.6 (ya M5 · 0.4) ko **filter** ke saath dobara test: H1/H4 trend (sirf trend ki side), ADX > 20 (sideways skip), session filter
+- Fixed SL (OTT line) + TP / trailing jodna
+- Ek **uptrend wala period** bhi chahiye (naya M1 data) — warna BUY side ki kamzori chhupi rahegi
