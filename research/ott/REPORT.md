@@ -46,3 +46,47 @@ OTT 7 akela **live EA ke laayak abhi nahi**. Agar aage badhna ho:
 - Gold M15 · 0.6 (ya M5 · 0.4) ko **filter** ke saath dobara test: H1/H4 trend (sirf trend ki side), ADX > 20 (sideways skip), session filter
 - Fixed SL (OTT line) + TP / trailing jodna
 - Ek **uptrend wala period** bhi chahiye (naya M1 data) — warna BUY side ki kamzori chhupi rahegi
+
+---
+
+# Part 2 — OTT 7 + filters (v0.9.15)
+
+**Owner (5 Dec 2026):** "Filter wala agla test karke batana."
+Script: `research/ott/filter.mjs` (`--selftest`) · Results: `filter-results.json` (540 combo)
+
+## Setup
+- Gold M5 / M15 × pct 0.4 / 0.6 / 1.0 (Part 1 ke achhe zone)
+- Entry: OTT cross, **sirf jab filter haan bole**. Exit: ulta cross / SL / TP (M1 high-low par; ek M1 me dono → pehle SL)
+- Filters (har jodi): **trend** none / H1 / H4 (EMA 50 vs 200, band candle) · **ADX(14)** 0 / 20 / 25 · **SL** ATR(14)×1.5 / ×2 · **TP** none / 2R · **session** sab / 12:30–22:30 IST
+- Overfit check: setting **pehle 60% (11 Aug → ~10 Oct) par chuno**, baad ke 40% par dekho
+
+## Har filter akele (6 setting ka average, 0.01 lot)
+| Filter | Net | Max DD | BUY side | Baad ke 40% |
+|---|---|---|---|---|
+| Kuch nahi | +$297 | $489 | −$188 | +$249 |
+| H1 trend | +$33 | $229 | −$151 | +$102 |
+| H4 trend | +$338 | **$141** | $0 (BUY ek bhi nahi) | +$363 |
+| ADX 20 | +$76 | $433 | −$176 | +$16 |
+| ADX 25 | −$139 | $327 | −$127 | −$103 |
+| SL ATR×1.5 | +$58 | $373 | −$170 | −$26 |
+| SL ATR×2 + TP 2R | −$5 | $262 | −$145 | −$38 |
+| Session 12:30–22:30 IST | +$230 | $383 | +$31 | +$102 |
+
+## Sabse achha dikhne wala
+**M5 · 0.4 · SL ATR×2 · TP 2R** (baaki filter off): net **+$435**, DD **$124** (bina filter $431), 289 trade, PF 1.26, win 37%, avg hold 3.6 h, **chaaro mahine plus** (Aug +162, Sep +107, Oct +112, Nov +53), BUY side +$29.
+
+**Par ye kismat ka spot lagta hai:**
+- Paas ki settings minus: M5 0.6 = +$89 / baad ke 40% −$83 · M5 1.0 = −$3 · M15 (0.4 / 0.6 / 1.0) sab −$92 … −$235
+- **Forex par 7 / 7 pair minus** (same setting, M5 0.4): EURUSD −$16, GBPUSD −$54, AUDUSD −$22, NZDUSD −$37, USDJPY −$20, USDCHF −$66, USDCAD −$9
+- Kharcha +$0.10 / trade (slippage): +$320 · +$0.20: +$261 (patla hota jaata hai)
+- Baad ke 40% me BUY side phir bhi −$123
+
+## Overfit test
+- 540 me se 89 setting pehle 60% me plus. Unme se baad ke 40% me plus: **45 (51%) — sikka uchhaalne jaisa**
+- Pehle 60% ke top-10 me se baad me plus: 5 / 10
+- **H4 trend** ka DD kam hai, par isme BUY ek bhi nahi khula — ye sirf "gold neeche jaayega" wala daav hai, OTT ka edge nahi
+- Session filter (IST) wala M15 · 0.6 +$637 dikhata hai, par sirf 41 trade — bahut kam
+
+## Faisla (Part 2)
+Filter se **DD kam hota hai** (SL+TP ya H4 trend), par **edge nahi banta**. Achha result ek-do setting par atka hai, paas ki settings aur forex par minus. Isliye **OTT 7 ka EA abhi nahi**.
+Agar fir bhi dekhna ho: M5 · 0.4 · SL ATR×2 · TP 2R ko sirf **PAPER** me 3–4 hafte (gold), aur naya M1 data (uptrend wala) aate hi Lab me dobara test.

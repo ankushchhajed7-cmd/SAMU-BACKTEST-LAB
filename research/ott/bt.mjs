@@ -36,7 +36,7 @@ export function ott(close, len, pct) {
   return { mav, ott: out };
 }
 
-function load(dir, sym) {
+export function load(dir, sym) {
   const meta = JSON.parse(fs.readFileSync(path.join(dir, sym + 'm_M1.json'), 'utf8'));
   const L = zlib.gunzipSync(fs.readFileSync(path.join(dir, sym + 'm_M1.csv.gz'))).toString().split(/\r?\n/);
   const t = [], o = [], h = [], l = [], c = [], s = [];
@@ -46,7 +46,7 @@ function load(dir, sym) {
 }
 
 // M1 → TF candles (server time blocks)
-function resample(d, tfMin) {
+export function resample(d, tfMin) {
   const B = [], step = tfMin * 60;
   for (let i = 0; i < d.t.length; i++) {
     const k = Math.floor(d.t[i] / step) * step, b = B[B.length - 1];
@@ -120,7 +120,7 @@ function selftest() {
   console.log('selftest OK');
 }
 
-if (process.argv[2] === '--selftest') { selftest(); }
+if (process.argv[1].endsWith('bt.mjs') && process.argv[2] === '--selftest') { selftest(); }
 else if (process.argv[1].endsWith('bt.mjs')) {
   const DIR = process.argv[2] || '/home/claude/ankushchhajed7-cmd/investor-id/data/m1';
   const SYMS = (process.argv[3] || 'XAUUSD,EURUSD,GBPUSD,AUDUSD,NZDUSD,USDJPY,USDCHF,USDCAD').split(',');
