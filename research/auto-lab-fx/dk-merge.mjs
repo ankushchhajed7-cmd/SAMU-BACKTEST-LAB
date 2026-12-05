@@ -27,6 +27,15 @@ for (let y = 2021; y <= 2026; y++) {
     lines.push([t, ...b.map(v => v.toFixed(3)), ...a.map(v => v.toFixed(3))].join('\t'));
   }
   fs.writeFileSync(path.join(OUT, `XAUUSD_M1_${y}.csv.gz`), zlib.gzipSync(lines.join('\n')));
-  summary[y] = { bid: B.size, ask: A.size, joined: ts.length, from: new Date(ts[0] * 1000).toISOString(), to: new Date(ts[ts.length - 1] * 1000).toISOString(), avgSpread: +(spSum / ts.length).toFixed(3), askBelowBid: bad };
+  // data ki poornata: har weekday (Mon-Fri) par kitne minute? (gold ~23 ghante / din = ~1380 min)
+  const perDay = new Map(); for (const t of ts) { const d = new Date(t * 1000).toISOString().slice(0, 10); perDay.set(d, (perDay.get(d) || 0) + 1); }
+  const missing = [], thin = [];
+  const end = Math.min(Date.UTC(y + 1, 0, 1), ts[ts.length - 1] * 1000);
+  for (let d = Date.UTC(y, 0, 1); d < end; d += 86400000) {
+    const wd = new Date(d).getUTCDay(); if (wd === 0 || wd === 6) continue;
+    const k = new Date(d).toISOString().slice(0, 10), n = perDay.get(k) || 0;
+    if (n === 0) missing.push(k); else if (n < 600) thin.push(k + ':' + n);
+  }
+  summary[y] = { bid: B.size, ask: A.size, joined: ts.length, weekdaysNoData: missing, weekdaysUnder600min: thin, from: new Date(ts[0] * 1000).toISOString(), to: new Date(ts[ts.length - 1] * 1000).toISOString(), avgSpread: +(spSum / ts.length).toFixed(3), askBelowBid: bad };
 }
 fs.writeFileSync(path.join(OUT, 'summary.json'), JSON.stringify(summary, null, 1));
