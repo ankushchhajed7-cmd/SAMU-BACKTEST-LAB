@@ -12,17 +12,64 @@
 //  - B26 Ulcer Index + Martin ratio: equity har ghante (peak se % neeche) -> UI = sqrt(mean(R^2)), Martin = return% / UI.
 //  - B37 basket stop (5 Dec 2026): bstop = k (jaise 0.04) -> kisi side ka floating (deep trades samet) <= -k x balance -> poori side band ('BSTOP').
 //    Measuring run: balance $1M (stop-out kabhi nahi) -> sabse buri basket ka $ (MAE) -> capital ka andaaza.
+//  - B38 gol number cascade freeze (6 Dec 2026): rf = {step, off, k, min}: M1 CLOSE gol number R (= off + n x step, jaise $x00/$x50)
+//    se k x ATR(M15,14) paar (pichhla close abhi had ke andar, aur pichhle 60 min me price R ko chhua tha) -> ULTI side (upar paar = SELL,
+//    neeche paar = BUY) me agle 'min' minute koi naya order nahi (GK level + deep bounce). TP / hard / NET chalu. Agle bar se lagta (lookahead nahi).
+//    Placebo: same niyam, off = $13 / $37 (gol nahi) -> agar placebo bhi utna hi achha to "gol number" wajah nahi.
+//    crossStudy(): cross ke 15 / 60 / 120 min baad ki chaal (ATR me) gol vs placebo level.
 // Walk-forward: data ko pehle 60% / baaki 40% me baant kar dono par alag (B22 ke number paper se fixed hain, data se chune nahi).
+//  --dk : Dukascopy XAUUSD M1 2021-2026 (Lab data/dukascopy, bid + ask, UTC) par lamba check — sirf baseline vs B38 mukhya, saal-dar-saal.
 // Usage: node shield.mjs [XAUUSDm_M1.csv.gz]       (default: ./data/XAUUSDm_M1.csv.gz = Exness XAUUSDm M1, INVESTOR-ID data/m1 ki copy, 4 Dec 2026)
 //        node shield.mjs --selftest                 (synthetic data par sirf code check — score ke liye NAHI)
 import { loadM1 } from './sim.mjs';
+import fs from 'node:fs';
+import zlib from 'node:zlib';
 
 export const BASE = {
   D: 0.80, gap: 0.80, step: 0.05, lot0: 0.01, mult: 1.3, tp: 30, maxLv: 22, balance: 10000, path: 'auto',
   starts: [540, 1350], win: 60, maxTP: 2, safe5: 8, safe15: 12, safeLv: 6, netClose: 5,
   deep: { fromLv: 8, lot: 0.2, D: 2, gap: 2, max: 2, tp: 15, hard: 4000 },
-  ae: null, bstop: 0, restart: true
+  ae: null, bstop: 0, rf: null, restart: true
 };
+
+// ATR(14) of completed M15 bars, har M1 bar i par (sirf band M15 bars — lookahead nahi). Cache M par.
+export function atr15(M) {
+  if (M._atr15) return M._atr15;
+  const A = new Float64Array(M.n); const tr = []; let cur = -1, ho = 0, hh = 0, hl = 0, hc = 0, pc = null, last = 0;
+  for (let i = 0; i < M.n; i++) {
+    const b = Math.floor(M.t[i] / 900);
+    if (b !== cur) {
+      if (cur >= 0) { tr.push(pc === null ? hh - hl : Math.max(hh, pc) - Math.min(hl, pc)); pc = hc; if (tr.length > 14) tr.shift(); last = tr.length === 14 ? tr.reduce((x, y) => x + y, 0) / 14 : 0; }
+      cur = b; ho = M.o[i]; hh = M.h[i]; hl = M.l[i];
+    }
+    hh = Math.max(hh, M.h[i]); hl = Math.min(hl, M.l[i]); hc = M.c[i];
+    A[i] = last;
+  }
+  return (M._atr15 = A);
+}
+
+// B38: bar i ke CLOSE par gol number cross? -> +1 (upar paar) / -1 (neeche paar) / 0
+export function roundCross(M, i, rf, A) {
+  const a = A[i]; if (!(a > 0) || i < 1) return 0;
+  const c = M.c[i], p = M.c[i - 1], th = rf.k * a, lb = Math.max(0, i - 60);
+  const Ru = Math.floor((c - th - rf.off) / rf.step) * rf.step + rf.off;
+  if (c >= Ru + th && p < Ru + th) { for (let j = lb; j <= i; j++) if (M.l[j] <= Ru) return 1; }
+  const Rd = Math.ceil((c + th - rf.off) / rf.step) * rf.step + rf.off;
+  if (c <= Rd - th && p > Rd - th) { for (let j = lb; j <= i; j++) if (M.h[j] >= Rd) return -1; }
+  return 0;
+}
+
+export function crossStudy(M, rf, from = 0, to = M.n) {
+  const A = atr15(M), H = [15, 60, 120], out = { n: 0 };
+  for (const h of H) out[h] = { sum: 0, pos: 0, n: 0 };
+  for (let i = from + 1; i < to; i++) {
+    const d = roundCross(M, i, rf, A); if (!d) continue; out.n++;
+    for (const h of H) { if (i + h >= to) continue; const mv = (M.c[i + h] - M.c[i]) * d / A[i]; out[h].sum += mv; out[h].n++; if (mv > 0) out[h].pos++; }
+  }
+  const r = { events: out.n };
+  for (const h of H) r[h + 'm'] = { avgATR: +(out[h].sum / Math.max(1, out[h].n)).toFixed(3), contPct: +(100 * out[h].pos / Math.max(1, out[h].n)).toFixed(1) };
+  return r;
+}
 
 export function runShield(M, cfg, from = 0, to = M.n) {
   const C = Object.assign({}, BASE, cfg);
@@ -40,6 +87,7 @@ export function runShield(M, cfg, from = 0, to = M.n) {
   let bal = C.balance, peak = C.balance, maxDD = 0, maxDDpct = 0, pnl = 0, worstFloat = 0;
   const baskets = [], blows = [], R = [];
   let armed = false, armEnd = 0, armT0 = 0, armPx = 0, armTP = 0, lastArm = -1, safeN = 0, starts = 0;
+  const A15 = C.rf ? atr15(M) : null, frz = { '1': 0, '-1': 0 }; let rfN = 0, rfBlock = 0;
   const closeSide = (S, b, a, t, why) => {
     const pl = prof(S, b, a); bal += pl;
     baskets.push({ d: S.d, lv: S.lv, deep: S.nb, pl, mae: Math.min(S.mae, pl), min: Math.round((t - S.t0) / 60), why, t });
@@ -68,6 +116,7 @@ export function runShield(M, cfg, from = 0, to = M.n) {
         if (deep && prof(S, b, a) >= C.deep.tp) { closeSide(S, b, a, t, 'DEEP_TP'); countTP(); continue; }
         if (deep && C.deep.hard && prof(S, b, a) <= -C.deep.hard) { closeSide(S, b, a, t, 'HARD'); continue; }
         if (n && C.bstop && prof(S, b, a) <= -C.bstop * bal) { closeSide(S, b, a, t, 'BSTOP'); continue; }
+        if (n && C.rf && t < frz[S.d]) { if (S.pend) rfBlock++; S.pend = null; continue; }
         if ((C.maxLv && n >= C.maxLv) || (n === 0 && !armed) || (deep && S.nb >= C.deep.max)) { S.pend = null; continue; }
         const k = n + 1;
         const dist = deep ? C.deep.D : C.D, gap = deep ? C.deep.gap : gapAt(k), lot = deep ? C.deep.lot : lotAt(k);
@@ -99,6 +148,7 @@ export function runShield(M, cfg, from = 0, to = M.n) {
         pnl += bal - C.balance; bal = C.balance; peak = C.balance;
       }
     }
+    if (C.rf) { const d = roundCross(M, i, C.rf, A15); if (d) { rfN++; const k = String(-d); frz[k] = Math.max(frz[k], t + 60 + C.rf.min * 60); } }
     if (m % 60 === 0) { const eq = bal + side.reduce((x, S) => x + prof(S, c, c + sp), 0); R.push(Math.max(0, (peak - eq) / peak * 100)); }
   }
   const L = to - 1, b = M.c[L], a = b + (M.s[L] || 0.2);
@@ -106,7 +156,7 @@ export function runShield(M, cfg, from = 0, to = M.n) {
   pnl += bal - C.balance;
   const net = pnl + openPL;
   const ui = Math.sqrt(R.reduce((x, y) => x + y * y, 0) / Math.max(1, R.length));
-  return { net, openPL, maxDD, maxDDpct, worstFloat, blows, baskets, starts, safeN, ui, martin: ui > 0 ? (net / C.balance * 100) / ui : null,
+  return { net, openPL, maxDD, maxDDpct, worstFloat, blows, baskets, starts, safeN, ui, rfN, rfBlock, martin: ui > 0 ? (net / C.balance * 100) / ui : null,
     maxLv: Math.max(0, ...baskets.map(x => x.lv), ...side.map(S => S.lv)), worstBasket: Math.min(0, ...baskets.map(x => x.pl)), days: (M.t[L] - M.t[from]) / 86400 };
 }
 
@@ -124,7 +174,7 @@ export function fmt(r) {
     maxLv: r.maxLv, worstBasket: Math.round(r.worstBasket), hard: r.baskets.filter(x => x.why === 'HARD').length, baskets: r.baskets.length,
     bstop: r.baskets.filter(x => x.why === 'BSTOP').length, bstopLoss: Math.round(r.baskets.filter(x => x.why === 'BSTOP').reduce((x, y) => x + y.pl, 0)),
     tp: r.baskets.filter(x => x.why === 'TP' || x.why === 'DEEP_TP').length, worstMAE: Math.round(Math.min(0, ...r.baskets.map(x => x.mae))),
-    starts: r.starts, safeExit: r.safeN, UI: +r.ui.toFixed(2), martin: r.martin === null ? null : +r.martin.toFixed(2) };
+    starts: r.starts, safeExit: r.safeN, ...(r.rfN ? { rfCross: r.rfN } : {}), UI: +r.ui.toFixed(2), martin: r.martin === null ? null : +r.martin.toFixed(2) };
 }
 
 export const VARIANTS = [
@@ -136,6 +186,13 @@ export const VARIANTS = [
   ['B37: basket stop 4% balance (mukhya)', { bstop: 0.04 }],
   ['B37: basket stop 3% balance', { bstop: 0.03 }],
   ['B37: basket stop 5% balance', { bstop: 0.05 }],
+  ['B38 mukhya: $x00/$x50 paar 0.5 ATR -> ulti side 90 min freeze', { rf: { step: 50, off: 0, k: 0.5, min: 90 } }],
+  ['B38: 1.0 ATR / 90 min', { rf: { step: 50, off: 0, k: 1.0, min: 90 } }],
+  ['B38: 0.5 ATR / 60 min', { rf: { step: 50, off: 0, k: 0.5, min: 60 } }],
+  ['B38: 0.5 ATR / 120 min', { rf: { step: 50, off: 0, k: 0.5, min: 120 } }],
+  ['B38: sirf $x00 (step 100) 0.5 ATR / 90', { rf: { step: 100, off: 0, k: 0.5, min: 90 } }],
+  ['B38 PLACEBO: $x13/$x63 (gol nahi) 0.5 / 90', { rf: { step: 50, off: 13, k: 0.5, min: 90 } }],
+  ['B38 PLACEBO: $x37/$x87 (gol nahi) 0.5 / 90', { rf: { step: 50, off: 37, k: 0.5, min: 90 } }],
 ];
 
 function synth(n = 30000, seed = 7) {   // sirf code check: random walk M1 (gold jaisa $0.25 / min)
@@ -147,7 +204,27 @@ function synth(n = 30000, seed = 7) {   // sirf code check: random walk M1 (gold
   return M;
 }
 
-if (import.meta.url === 'file://' + process.argv[1]) {
+function loadDk(years) {   // Dukascopy (Lab data/dukascopy): time bo bh bl bc ao ah al ac -> bid OHLC + spread (ask close - bid close)
+  const M = { t: [], o: [], h: [], l: [], c: [], s: [], n: 0 };
+  for (const y of years) {
+    const L = zlib.gunzipSync(fs.readFileSync(new URL(`../../data/dukascopy/XAUUSD_M1_${y}.csv.gz`, import.meta.url))).toString().split('\n');
+    for (let i = 1; i < L.length; i++) { const p = L[i].split('\t'); if (p.length < 9) continue; const t = +p[0]; if (M.t.length && t <= M.t[M.t.length - 1]) continue;
+      M.t.push(t); M.o.push(+p[1]); M.h.push(+p[2]); M.l.push(+p[3]); M.c.push(+p[4]); M.s.push(Math.max(0.01, +p[8] - +p[4])); }
+  }
+  M.n = M.t.length; return M;
+}
+
+if (import.meta.url === 'file://' + process.argv[1] && process.argv[2] === '--dk') {
+  const ys = [2021, 2022, 2023, 2024, 2025, 2026];
+  // sp: fixed spread (Exness jaisa $0.26) — Dukascopy ka apna spread (~$0.4–0.8) se zyada hai, isliye dono dikhate hain
+  const V = [['v1.13 baseline', {}], ['v1.13 spread $0.26', {}, 0.26], ['B38 mukhya', { rf: { step: 50, off: 0, k: 0.5, min: 90 } }], ['B38 PLACEBO $x13', { rf: { step: 50, off: 13, k: 0.5, min: 90 } }]];
+  for (const y of ys) {
+    const M = loadDk([y]);
+    console.log('DUKASCOPY', y, M.n, 'bars', new Date(M.t[0] * 1000).toISOString().slice(0, 10), '->', new Date(M.t[M.n - 1] * 1000).toISOString().slice(0, 10));
+    console.log(''.padEnd(20), 'cross gol', JSON.stringify(crossStudy(M, V[2][1].rf)), '| placebo', JSON.stringify(crossStudy(M, V[3][1].rf)));
+    for (const [name, v, sp] of V) console.log(name.padEnd(20), JSON.stringify(fmt(runShield(sp ? { ...M, s: M.s.map(() => sp) } : M, v))));
+  }
+} else if (import.meta.url === 'file://' + process.argv[1]) {
   const self = process.argv[2] === '--selftest';
   const M = self ? synth() : loadM1(process.argv[2] || new URL('./data/XAUUSDm_M1.csv.gz', import.meta.url).pathname);
   const cut = Math.floor(M.n * 0.6);
@@ -158,6 +235,8 @@ if (import.meta.url === 'file://' + process.argv[1]) {
       console.log(name.padEnd(50), 'ALL', JSON.stringify(fmt(all)));
       console.log(''.padEnd(50), 'WF-1 (60%)', JSON.stringify(fmt(A)), '| WF-2 (40%)', JSON.stringify(fmt(B)));
       if (name === 'v1.13 baseline') console.log(''.padEnd(50), 'MAE (B24)', JSON.stringify(maeTable(all)));
+      if (name === 'v1.13 baseline' && !self) for (const [nm, rf] of [['gol $x00/$x50', { step: 50, off: 0, k: 0.5 }], ['gol $x00', { step: 100, off: 0, k: 0.5 }], ['placebo $x13', { step: 50, off: 13, k: 0.5 }], ['placebo $x37', { step: 50, off: 37, k: 0.5 }]])
+        console.log(''.padEnd(50), 'B38 cross study', nm.padEnd(14), JSON.stringify(crossStudy(M, rf)));
     }
   }
 }

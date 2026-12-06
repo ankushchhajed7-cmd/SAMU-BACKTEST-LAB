@@ -1,13 +1,13 @@
 # STATE — SAMU Backtest Lab
 
 ## Current version
-**v0.9.19** (branch `feature-v0.9.19`), 5 Dec 2026 — Gold TREND_PULLBACK 6 saal backtest (Dukascopy M1 bid+ask 2021–2026): har saal minus → EA nahi banaya
+**v0.9.20** (branch `feature-v0.9.20`), 6 Dec 2026 — GOLD KILLER Shield test 3: B38 gol number freeze FAIL + pehla 6-saal (Dukascopy) GK v1.13 check: 2021–2025 me 4 saal minus
 
 **Gold M1 2021–2026 (Lab):** `data/dukascopy/XAUUSD_M1_<saal>.csv.gz` (Dukascopy bid + ask, UTC, 26 lakh minute). Naya chahiye to Actions → "Dukascopy XAU data" (workflow_dispatch) ya `data-dukascopy-xau` branch par push.
 
 **OTT forward data:** `research/ott/data/XAUUSD_TD_M5.csv` (Twelve Data XAU/USD M5, UTC) — abhi 2026-12-04 13:00 → 13:55 (sirf pipeline test ke 12 bar); roz scheduled task "OTT forward data" jodta hai. Forward C1: abhi data kam (shart pending).
 
-**Gold M1 data (Lab):** `research/gold-killer/data/XAUUSDm_M1.csv.gz` = INVESTOR-ID `data/m1` (5 Dec 2026 ko dobara check, md5 same) · **10 Aug 2026 20:26 → 19 Nov 2026 14:24** (server time), 100,000 bar. Sirf CSV (`.json` nahi).
+**Gold M1 data (Lab):** `research/gold-killer/data/XAUUSDm_M1.csv.gz` = INVESTOR-ID `data/m1` (6 Dec 2026 ko dobara check, md5 same) · **10 Aug 2026 20:26 → 19 Nov 2026 14:24** (server time), 100,000 bar. Sirf CSV (`.json` nahi).
 
 ## EA
 **AurumX Clone v1.00** — samusignal `vps-ea/AurumX Clone v1.00.mq5` (PR #236). Vantage AurumX scalper ka clone, sirf 1 din real 0.01 slippage test. Research: `research/aurumx/REPORT.md` (demo par +, slippage $0.05/side par −)
@@ -21,6 +21,7 @@
 ## Version history
 | Version | Date | Kya aaya |
 |---|---|---|
+| v0.9.20 | 6 Dec 2026 | **GOLD KILLER Shield test 3 — B38 gol number cascade freeze** (Idea Bank 17:13 run): `shield.mjs` me `rf` ($x00/$x50 M1 close 0.5 ATR(M15) paar → ulti side 90 min naya order nahi) + placebo ($x13 / $x37) + `crossStudy` + **`--dk` mode (Dukascopy 2021–2026 saal-dar-saal)**. Exness 101 din: v1.13 net $5,659 / DD $3,772 · B38 net $5,318 / DD $3,772 → **FAIL** (placebo ka asar bhi utna hi bada = raaste ki kismat). **6 saal (Dukascopy, $10k har saal):** v1.13 net 2021 −$3,985 · 2022 +$1,039 · 2023 −$9,419 · 2024 −$7,080 · 2025 −$22,331 · 2026 +$10,900 (hard 19, blown 3); spread $0.26 par bhi 4/6 saal minus. Milaan: same Aug–Nov khidki Dukascopy $5,880 vs Exness $5,659. Report: `research/gold-killer/SHIELD.md`, raw `shield-result.txt` + `shield-result-dk.txt`. App code same |
 | v0.9.19 | 5 Dec 2026 | **Gold TREND_PULLBACK 6 saal** (owner: "pehle perfect backtest"): `data/dukascopy/` Dukascopy XAUUSD M1 bid+ask 2021-01-03 → 2026-12-04 (`.github/workflows/dukascopy-xau.yml`, `dk-merge.mjs`, sirf chhutti ke din khaali). `research/auto-lab-fx/engine.mjs` = ek hi niyam (bt.mjs + gold.mjs; gap me minute open par SL/TP, time-exit open par, gap ke baad pehla bar nahi). Exness milaan (Aug–Nov 2026): Exness +$231 / Dukascopy +$194, 77% same entry. **Nateeja:** 6,879 trade −$2,969 (PF 0.87), har saal minus, 24 me 3 quarter plus; fixed $0.24 par bhi −$1,061 (5/6 saal minus); random trend entry se behtar nahi (p 0.75); 144 parameter combo me 0 plus. `GOLD-REPORT.md`. v0.9.18 leaderboard number naye engine se dobara (OOS −$14). **Faisla: EA nahi** |
 | v0.9.18 | 5 Dec 2026 | **SAMU AUTO LAB FX backtest** (`research/auto-lab-fx/` bt.mjs + REPORT.md): Instagram "Market Lab" reel ka forex version — 5 strategy (TREND_PULLBACK, BREAKOUT_20, RSI_TREND, SWEEP_REVERSAL, EMA_CROSS) × 8 symbol, M15, SL 1.5 ATR / TP 2 ATR, Exness M1 13 Aug–19 Nov. Leaderboard IS (→19 Oct) par chuna, OOS (20 Oct→19 Nov) par test: chune 2 (USDJPY SWEEP, AUDUSD EMA_CROSS) OOS minus; sab 40 combo minus. (Number v0.9.19 ke engine se `REPORT.md` me update hue.) |
 | v0.9.0 | 20 Nov 2026 | **AMC Last Candle engine** (`runLastCandle`, schema `samu-strategy/5`): naye candle (M1…D1) ke open pe pichhli candle GREEN = BUY / RED = SELL / doji skip, har trade alag TP $, ek side ki `avg_after` single atki + naya trade = AVG group (common TP = avg price + $), max trades / side, daily % of balance (target pe close-all), spread, Friday 22:00 IST – Monday 03:30 IST stop, `pnl: base_usd` (USDJPY…). `strategies/amc-last-candle.json` (EA defaults, presets A / NOAVG / AVG5 / TP2, $10k). Strategy screen pe **AMC Last Candle** button + form, Run/Report pe Exits + AVG card. `docs/LASTCANDLE-RULES.md`, `tests/lastcandle.test.js` (23). **Backtest** (Exness M1, 14 Aug – 19 Nov, 8 symbol): EA default sab minus — EURUSD −$959, GBPUSD −$572, AUDUSD −$592, NZDUSD −$718, USDJPY −$459, USDCHF −$677, USDCAD −$478, XAUUSD −$6,084 (−61%). Forex pe 40 trades atak ke ~65% samay EA ruka rehta hai; daily target 85 din me 0–2 baar. Sabse kam bura NOAVG (USDJPY +$147). Report: `research/amc-last-candle/REPORT.md` |
