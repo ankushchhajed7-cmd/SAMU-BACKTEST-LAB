@@ -111,3 +111,49 @@ Account khatam (blown) = 0 aur hard stop = 0, sab variant me.
 - **B38 FAIL** — mukhya: net −6.0% ($5,659 → $5,318), DD wahi ($3,772); WF-2 me DD kam par net bhi kam. 6 saal me B38 6 / 6 saal baseline se kam. Placebo (gol nahi) ka asar bhi utna hi bada / ulta-pulta (ek placebo ka DD $2,781!) → farak **raaste ki kismat** (freeze se koi ek gehri basket bachi / nahi bachi), gol number ki wajah nahi. Cross study me bhi gol number paar hone ke baad koi khaas aage-chaal nahi.
 - **Sabse badi seekh (idea nahi, Lab ka naap):** v1.13 sirf 101 din (Aug–Nov 2026) par plus hai. Pichhle 5 saal me 4 saal minus, 3 baar account khatam (apna spread); $0.26 spread par bhi 6 me se 4 saal minus. Yaani 101-din ka test akela kisi idea ko "saabit" nahi kar sakta — **aage se har Shield idea `--dk` (6 saal) par bhi** chalana chahiye.
 - Dhyan: M1 OHLC path (tick nahi), news filter nahi, Dukascopy ≠ Exness feed (par 2026 khidki me milaan achha). Har saal $10k se alag shuru — lagatar account nahi.
+
+---
+
+# Test 4 — B53 "soft martingale" (seedhi-line lot) + DD dichotomy (9 Dec 2026, Lab v0.9.21)
+
+**Data:** (1) Exness — INVESTOR-ID `data/m1/XAUUSDm_M1.csv.gz` 9 Dec 17:13 ko dobara li, md5 same (`47b75359…`) → **10 Aug 2026 20:26 → 19 Nov 2026 14:24**, 100,000 bar (naya data nahi). (2) Dukascopy XAUUSD M1 2021-01-03 → 2026-12-04 (`node shield.mjs --dk --b53`, raw `shield-result-dk-b53.txt`).
+**Niyam (`lin`, test se pehle tay — IDEAS B53, Cheevirot et al. Algorithms 2026 `linspace(1,5,10)`):** lot har level +4/9 × 0.01 (guna nahi), 0.01 par round. Deep bounce (L8, 0.20 lot × 2, hard $4,000) same.
+| Level | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 10 | 12 | 16 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| v1.13 (1.3×) | 0.01 | 0.01 | 0.02 | 0.02 | 0.03 | 0.04 | 0.05 | 0.06 | 0.11 | 0.18 | 0.51 |
+| B53a linear | 0.01 | 0.01 | 0.02 | 0.02 | 0.03 | 0.03 | 0.04 | 0.04 | 0.05 | 0.06 | 0.08 |
+| B53b L7+ linear | 0.01 | 0.01 | 0.02 | 0.02 | 0.03 | 0.04 | 0.05 | 0.06 | 0.07 | 0.07 | 0.09 |
+
+Variants: **(a) poori linear (mukhya)**, (b) L1–6 1.3× + L7+ linear, (c) (a) + B22a gap (L7+ 2×, L11+ 4×). Naya scorecard: balance DD (sirf band trade) aur **equity DD ÷ balance DD** (paper ka "DD dichotomy").
+
+## Nateeja — Exness 101 din, $10k
+| Variant | Net $ | Max DD $ (%) | Balance DD $ | Eq ÷ Bal DD | Ulcer | Martin | Max level | WF-1 net / DD | WF-2 net / DD |
+|---|---|---|---|---|---|---|---|---|---|
+| **v1.13 baseline** | **5,659** | 3,772 (34.2%) | 19 | 204 | 2.58 | 21.97 | 8 | 3,566 / 3,772 | 2,092 / 2,781 |
+| **B53a linear** | **5,720** | **3,516 (31.7%)** | 15 | 241 | 2.53 | 22.58 | 8 | 3,582 / 3,516 | 2,138 / 2,589 |
+| B53b L7+ linear | 5,659 | 3,772 (34.2%) | 19 | 204 | 2.58 | 21.97 | 8 | same | same |
+| B53c linear + gap | 5,289 | 3,502 (31.7%) | 15 | 240 | 2.25 | 23.47 | 8 | 3,295 / 3,502 | 1,994 / 669 |
+
+- B53a: net **+1.1%**, DD **−6.8%**, dono WF hisson me net thoda upar + DD kam → 101 din par README ki shart poori.
+- B53b = baseline bilkul same: GK kabhi L8 se aage nahi gaya (deep bounce L8 par grid rok deta hai) aur L7–8 par dono seedhi ka lot same (0.05 / 0.06).
+- **DD dichotomy:** balance DD sirf $19 par equity DD $3,772 → anupaat **~200** (paper ke EURUSD grid me 5.7). Yaani GK ka band-trade record lagbhag bina loss dikhta hai, asli khatra sirf khuli basket me — MT5 report ka "balance" graph dhokha deta hai.
+
+## 6 saal (Dukascopy, $10k har saal alag) — net $ (max DD %, hard / blown)
+| Saal | v1.13 apna spread | B53a apna spread | B53c | v1.13 spread $0.26 | B53a spread $0.26 |
+|---|---|---|---|---|---|
+| 2021 | −3,985 (72.8%, 2/0) | **−19** (41.7%, 1/0) | −3,451 | −65 (40.2%) | −299 (40.3%) |
+| 2022 | +1,039 (38.9%, 1/0) | **+5,097** (11.6%, 0/0) | +5,124 | +5,412 (12.1%) | +5,275 (11.4%) |
+| 2023 | −9,419 (100.4%, 3/1) | −13,497 (100%, 4/1) | −9,376 | −4,363 (81.3%) | −4,058 (77.6%) |
+| 2024 | −7,080 (91.1%, 3/0) | −6,689 (87.3%, 3/0) | −2,398 | −2,200 (50.0%) | −2,111 (48.0%) |
+| 2025 | −22,331 (100.5%, 8/2) | −25,328 (102.1%, 8/2) | −27,706 | −12,592 (100.1%, 6/1) | **−19,900** (100.5%, 6/2) |
+| 2026 (→4 Dec) | +10,900 (63.7%, 2/0) | **+5,997** (63.0%, 3/0) | +1,736 | +5,360 (99.0%, 3/0) | +1,563 (100.4%, 3/1) |
+| **Kul** | **−30,876** | **−34,439** | −36,071 | **−8,448** | **−19,530** |
+
+- B53a 6 me se 3 saal behtar (2021, 2022, 2024), 3 saal bura (2023, 2025, 2026); kul net **−$3,563 bura** (apna spread) aur **−$11,082 bura** ($0.26 spread), 2025 / 2026 me ek blown zyada ($0.26).
+- Har bure saal ki sabse buri basket ≈ −$4,000 = deep hard stop (L8 + deep bounce 0.20 × 2) — seedhi ka aakar badle ya na badle, ye wahi rehta hai.
+
+## Faisla
+- **B53 ⭐⭐⭐ NAHI** — 101 din (Exness) par pass (net +1.1%, DD −6.8%, WF dono hisse), par Lab ke 6-saal check par net kam (−$3.6k / $0.26 par −$11.1k) aur 2025–26 me zyada nuksaan → README ki "baaki kharab nahi hua" shart toot-ti hai. 101-din ka +$61 ek path ka shor hai.
+- **Seekh:** GK me lot ki seedhi ka aakar asli khatra nahi badalta — max level L8 par ruk jaata hai aur sabse bura nuksaan **deep bounce (0.20 lot × 2) + $4,000 hard stop** se aata hai (6 saal me 19 hard). Agla kaam ka test: deep bounce ka lot / hard stop / deep OFF + gate (6 saal par), ya basket banne se pehle rokne wale gate (B52 PTH / B49 / B20 — sirf Dukascopy par, 101 din me 252-din history nahi).
+- Naya scorecard (balance DD, eq ÷ bal DD, basket umar P95) ab har variant me.
+- Dhyan: M1 OHLC path, news filter nahi, har saal $10k se alag shuru.
