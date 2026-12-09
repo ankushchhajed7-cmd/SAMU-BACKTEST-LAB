@@ -18,7 +18,10 @@
 //    Placebo: same niyam, off = $13 / $37 (gol nahi) -> agar placebo bhi utna hi achha to "gol number" wajah nahi.
 //    crossStudy(): cross ke 15 / 60 / 120 min baad ki chaal (ATR me) gol vs placebo level.
 // Walk-forward: data ko pehle 60% / baaki 40% me baant kar dono par alag (B22 ke number paper se fixed hain, data se chune nahi).
-//  --dk : Dukascopy XAUUSD M1 2021-2026 (Lab data/dukascopy, bid + ask, UTC) par lamba check — sirf baseline vs B38 mukhya, saal-dar-saal.
+//  - B53 soft martingale (9 Dec 2026): lin = {from, inc}: level k >= from -> lot = lot0 x [mult^(from-1) + (k-from+1) x inc] (seedhi line, guna nahi).
+//    (a) poori linear: from 1, inc 4/9 (Cheevirot 2026: linspace(1,5,10) -> L10 = 5x); (b) L1-6 1.3x, L7+ +4/9 x lot0 har level; (c) (a) + B22a gap (L7+ 2x, L11+ 4x).
+//    Lot 0.01 par round (MT5 jaisa). Deep bounce (L8, 0.20 lot) same. Scorecard me balance DD + equity DD / balance DD (paper ka "DD dichotomy").
+//  --dk : Dukascopy XAUUSD M1 2021-2026 (Lab data/dukascopy, bid + ask, UTC) par lamba check — baseline vs B38 mukhya, saal-dar-saal; --dk --b53 = baseline vs B53 a/b/c.
 // Usage: node shield.mjs [XAUUSDm_M1.csv.gz]       (default: ./data/XAUUSDm_M1.csv.gz = Exness XAUUSDm M1, INVESTOR-ID data/m1 ki copy, 4 Dec 2026)
 //        node shield.mjs --selftest                 (synthetic data par sirf code check — score ke liye NAHI)
 import { loadM1 } from './sim.mjs';
@@ -29,7 +32,7 @@ export const BASE = {
   D: 0.80, gap: 0.80, step: 0.05, lot0: 0.01, mult: 1.3, tp: 30, maxLv: 22, balance: 10000, path: 'auto',
   starts: [540, 1350], win: 60, maxTP: 2, safe5: 8, safe15: 12, safeLv: 6, netClose: 5,
   deep: { fromLv: 8, lot: 0.2, D: 2, gap: 2, max: 2, tp: 15, hard: 4000 },
-  ae: null, bstop: 0, rf: null, restart: true
+  ae: null, bstop: 0, rf: null, lin: null, restart: true
 };
 
 // ATR(14) of completed M15 bars, har M1 bar i par (sirf band M15 bars — lookahead nahi). Cache M par.
@@ -76,6 +79,7 @@ export function runShield(M, cfg, from = 0, to = M.n) {
   const r2 = x => Math.round(x * 100) / 100;
   const lotRaw = k => Math.max(0.01, r2(C.lot0 * Math.pow(C.mult, k - 1)));
   const lotAt = k => {
+    if (C.lin && k >= C.lin.from) return Math.max(0.01, r2(C.lot0 * (Math.pow(C.mult, C.lin.from - 1) + (k - C.lin.from + 1) * C.lin.inc - (C.lin.from === 1 ? C.lin.inc : 0))));
     if (C.ae && k >= C.ae.from1) { const base = lotRaw(C.ae.from1 - 1); return Math.max(0.01, r2(base * (k >= C.ae.from2 ? C.ae.l2 : C.ae.l1))); }
     return lotRaw(k);
   };
@@ -84,12 +88,12 @@ export function runShield(M, cfg, from = 0, to = M.n) {
   const prof = (S, b, a) => S.pos.reduce((x, p) => x + val(p, b, a), 0);
   const side = [1, -1].map(d => ({ d, pos: [], pend: null, nb: 0, mae: 0, t0: 0, lv: 0 }));
   const ist = t => (Math.floor((t + 19800) / 60) % 1440 + 1440) % 1440;
-  let bal = C.balance, peak = C.balance, maxDD = 0, maxDDpct = 0, pnl = 0, worstFloat = 0;
+  let bal = C.balance, peak = C.balance, maxDD = 0, maxDDpct = 0, pnl = 0, worstFloat = 0, bPeak = C.balance, balDD = 0;
   const baskets = [], blows = [], R = [];
   let armed = false, armEnd = 0, armT0 = 0, armPx = 0, armTP = 0, lastArm = -1, safeN = 0, starts = 0;
   const A15 = C.rf ? atr15(M) : null, frz = { '1': 0, '-1': 0 }; let rfN = 0, rfBlock = 0;
   const closeSide = (S, b, a, t, why) => {
-    const pl = prof(S, b, a); bal += pl;
+    const pl = prof(S, b, a); bal += pl; if (bal > bPeak) bPeak = bal; if (bPeak - bal > balDD) balDD = bPeak - bal;
     baskets.push({ d: S.d, lv: S.lv, deep: S.nb, pl, mae: Math.min(S.mae, pl), min: Math.round((t - S.t0) / 60), why, t });
     S.pos = []; S.pend = null; S.nb = 0; S.mae = 0; S.lv = 0;
   };
@@ -145,7 +149,7 @@ export function runShield(M, cfg, from = 0, to = M.n) {
       if (eq <= 0) {
         for (const S of side) if (S.pos.length) closeSide(S, b, a, t, 'BLOWN');
         blows.push(t); if (!C.restart) { i = to; break; }
-        pnl += bal - C.balance; bal = C.balance; peak = C.balance;
+        pnl += bal - C.balance; bal = C.balance; peak = C.balance; bPeak = C.balance;
       }
     }
     if (C.rf) { const d = roundCross(M, i, C.rf, A15); if (d) { rfN++; const k = String(-d); frz[k] = Math.max(frz[k], t + 60 + C.rf.min * 60); } }
@@ -156,7 +160,7 @@ export function runShield(M, cfg, from = 0, to = M.n) {
   pnl += bal - C.balance;
   const net = pnl + openPL;
   const ui = Math.sqrt(R.reduce((x, y) => x + y * y, 0) / Math.max(1, R.length));
-  return { net, openPL, maxDD, maxDDpct, worstFloat, blows, baskets, starts, safeN, ui, rfN, rfBlock, martin: ui > 0 ? (net / C.balance * 100) / ui : null,
+  return { net, openPL, maxDD, maxDDpct, balDD, worstFloat, blows, baskets, starts, safeN, ui, rfN, rfBlock, martin: ui > 0 ? (net / C.balance * 100) / ui : null,
     maxLv: Math.max(0, ...baskets.map(x => x.lv), ...side.map(S => S.lv)), worstBasket: Math.min(0, ...baskets.map(x => x.pl)), days: (M.t[L] - M.t[from]) / 86400 };
 }
 
@@ -174,6 +178,8 @@ export function fmt(r) {
     maxLv: r.maxLv, worstBasket: Math.round(r.worstBasket), hard: r.baskets.filter(x => x.why === 'HARD').length, baskets: r.baskets.length,
     bstop: r.baskets.filter(x => x.why === 'BSTOP').length, bstopLoss: Math.round(r.baskets.filter(x => x.why === 'BSTOP').reduce((x, y) => x + y.pl, 0)),
     tp: r.baskets.filter(x => x.why === 'TP' || x.why === 'DEEP_TP').length, worstMAE: Math.round(Math.min(0, ...r.baskets.map(x => x.mae))),
+    balDD: Math.round(r.balDD), ddRatio: r.balDD > 0 ? +(r.maxDD / r.balDD).toFixed(1) : null,
+    ageP95: q(r.baskets.map(x => x.min), .95), worstBasketLv: (r.baskets.find(x => x.pl === r.worstBasket) || {}).lv ?? null,
     starts: r.starts, safeExit: r.safeN, ...(r.rfN ? { rfCross: r.rfN } : {}), UI: +r.ui.toFixed(2), martin: r.martin === null ? null : +r.martin.toFixed(2) };
 }
 
@@ -193,7 +199,13 @@ export const VARIANTS = [
   ['B38: sirf $x00 (step 100) 0.5 ATR / 90', { rf: { step: 100, off: 0, k: 0.5, min: 90 } }],
   ['B38 PLACEBO: $x13/$x63 (gol nahi) 0.5 / 90', { rf: { step: 50, off: 13, k: 0.5, min: 90 } }],
   ['B38 PLACEBO: $x37/$x87 (gol nahi) 0.5 / 90', { rf: { step: 50, off: 37, k: 0.5, min: 90 } }],
+  ['B53a mukhya: poori seedhi linear (+4/9 x lot0 har level)', { lin: { from: 1, inc: 4 / 9 } }],
+  ['B53b: L1-6 1.3x, L7+ linear (+4/9 x lot0)', { lin: { from: 7, inc: 4 / 9 } }],
+  ['B53c: linear + B22a gap (L7+ 2x, L11+ 4x)', { lin: { from: 1, inc: 4 / 9 }, ae: { from1: 7, g1: 2, l1: 1, from2: 11, g2: 4, l2: 0.5 } }],
 ];
+export const LOTS = (cfg) => { const C = Object.assign({}, BASE, cfg); const r2 = x => Math.round(x * 100) / 100; const out = [];
+  for (let k = 1; k <= 16; k++) out.push(C.lin && k >= C.lin.from ? Math.max(0.01, r2(C.lot0 * (Math.pow(C.mult, C.lin.from - 1) + (k - C.lin.from + 1) * C.lin.inc - (C.lin.from === 1 ? C.lin.inc : 0)))) : Math.max(0.01, r2(C.lot0 * Math.pow(C.mult, k - 1))));
+  return out; };
 
 function synth(n = 30000, seed = 7) {   // sirf code check: random walk M1 (gold jaisa $0.25 / min)
   let s = seed; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
@@ -217,11 +229,14 @@ function loadDk(years) {   // Dukascopy (Lab data/dukascopy): time bo bh bl bc a
 if (import.meta.url === 'file://' + process.argv[1] && process.argv[2] === '--dk') {
   const ys = [2021, 2022, 2023, 2024, 2025, 2026];
   // sp: fixed spread (Exness jaisa $0.26) — Dukascopy ka apna spread (~$0.4–0.8) se zyada hai, isliye dono dikhate hain
-  const V = [['v1.13 baseline', {}], ['v1.13 spread $0.26', {}, 0.26], ['B38 mukhya', { rf: { step: 50, off: 0, k: 0.5, min: 90 } }], ['B38 PLACEBO $x13', { rf: { step: 50, off: 13, k: 0.5, min: 90 } }]];
+  const only53 = process.argv.includes('--b53');
+  const V = only53 ? [['v1.13 baseline', {}], ['B53a linear', { lin: { from: 1, inc: 4 / 9 } }], ['B53b L7+ linear', { lin: { from: 7, inc: 4 / 9 } }], ['B53c lin+gap', { lin: { from: 1, inc: 4 / 9 }, ae: { from1: 7, g1: 2, l1: 1, from2: 11, g2: 4, l2: 0.5 } }],
+      ['v1.13 sp $0.26', {}, 0.26], ['B53a sp $0.26', { lin: { from: 1, inc: 4 / 9 } }, 0.26], ['B53b sp $0.26', { lin: { from: 7, inc: 4 / 9 } }, 0.26]]
+    : [['v1.13 baseline', {}], ['v1.13 spread $0.26', {}, 0.26], ['B38 mukhya', { rf: { step: 50, off: 0, k: 0.5, min: 90 } }], ['B38 PLACEBO $x13', { rf: { step: 50, off: 13, k: 0.5, min: 90 } }]];
   for (const y of ys) {
     const M = loadDk([y]);
     console.log('DUKASCOPY', y, M.n, 'bars', new Date(M.t[0] * 1000).toISOString().slice(0, 10), '->', new Date(M.t[M.n - 1] * 1000).toISOString().slice(0, 10));
-    console.log(''.padEnd(20), 'cross gol', JSON.stringify(crossStudy(M, V[2][1].rf)), '| placebo', JSON.stringify(crossStudy(M, V[3][1].rf)));
+    if (!only53) console.log(''.padEnd(20), 'cross gol', JSON.stringify(crossStudy(M, V[2][1].rf)), '| placebo', JSON.stringify(crossStudy(M, V[3][1].rf)));
     for (const [name, v, sp] of V) console.log(name.padEnd(20), JSON.stringify(fmt(runShield(sp ? { ...M, s: M.s.map(() => sp) } : M, v))));
   }
 } else if (import.meta.url === 'file://' + process.argv[1]) {
