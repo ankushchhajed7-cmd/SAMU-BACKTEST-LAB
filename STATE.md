@@ -1,7 +1,7 @@
 # STATE — SAMU Backtest Lab
 
 ## Current version
-**v0.9.23** (branch `feature-v0.9.23`), 10 Dec 2026 — $1 CYCLE (BUY + $1 SELL scalp, jodi close, $15 daily TP) backtest: Exness 101 din +$593 par 6 saal FAIL (atki SELL cycle ko mahino lock, 2025 −$6,806)
+**v0.9.24** (branch `feature-v0.9.24`), 10 Dec 2026 — $1 CYCLE Part 2: SELL "neeche se upar" close (F1) — Exness 101 din +$769 / floating −$218 (A se behtar), par 6 saal me upar ki atki SELL se cycle phir bhi lock (2025 −$1,709) → abhi FAIL
 
 **Gold M1 2021–2026 (Lab):** `data/dukascopy/XAUUSD_M1_<saal>.csv.gz` (Dukascopy bid + ask, UTC, 26 lakh minute). Naya chahiye to Actions → "Dukascopy XAU data" (workflow_dispatch) ya `data-dukascopy-xau` branch par push.
 
@@ -21,6 +21,7 @@
 ## Version history
 | Version | Date | Kya aaya |
 |---|---|---|
+| v0.9.24 | 10 Dec 2026 | **$1 CYCLE Part 2 — neeche se upar close** (Ankush 20:05): `bt.mjs` me `mode: 'bottomUp'` (sabse neeche wali SELL se upar jodte jao, jod ≥ $1 tak sab band), `revUp` (F1 = trough se $1 palat par hi), `mode: 'none'` (F3), `--bu`. **Exness 101 din: F1 727 cycle +$769 ($8.8/din, 42 din $15), floating −$218** (A: +$593 / −$746) · F2 +$558 / −$637 · F3 +$707 / −$235. **Dukascopy har saal naya F1:** +$84 / +$151 / +$39 / +$69 / +$1 / +$436, har saal end par atka cycle −$213 se −$1,709; 2025 bura −$7,735 → −$1,942. Lagataar 6 saal F1: +$127, DD −$3,992. Seekh: SELL jama hone se cycle girte-girte hi band; asli problem upar ki 1–2 atki SELL. Report Part 2 `research/one-dollar-cycle/REPORT.md`. App code same |
 | v0.9.23 | 10 Dec 2026 | **$1 CYCLE backtest** (Ankush ka naya idea, 10 Dec): BUY 0.01 → +$1 cycle TP; 98 tak dekhna, phir 97/96/95… $1 gap SELL 0.01; SELLs akeli/jodi/tikdi jo bhi milkar ≥ +$1 saath band; cycle net ≥ +$1 sab band; daily TP $15 (00:00 IST); SL nahi. `research/one-dollar-cycle/bt.mjs` (+ `--selftest`, `--fresh`). **Exness 101 din: 565 cycle +$593 ($6.8/din, 29 din $15 hit), floating −$746.** Dukascopy same khidki +$204 / −$1,483. **6 saal (har saal naya):** +$106 / +$165 / +$45 / +$94 / **$0 (2025: 1 Jan ka cycle saal bhar atka, −$6,806)** / +$481, har saal end par atka cycle minus. Lagataar 6 saal: 147 cycle +$147, DD −$3,990. Jodi rule $1 gap = $1 TP ki wajah se lagbhag kabhi nahi lagta (2 baar). → **FAIL**, agla: cycle SL / max SELL rule Ankush decide kare. Report `research/one-dollar-cycle/REPORT.md`. App code same |
 | v0.9.22 | 10 Dec 2026 | **GOLD KILLER Shield test 5 — B55 swing-gated deep bounce** (Idea Bank 17:13 run): `shield.mjs` me `swings()` (M15 fractal n-n, pakka hone ke baad, lookahead nahi), `sw` (deep bounce order sirf basket shuru ke baad ke pakke swing par, price swing se 0.3 ATR se zyada paar nahi), `swingStudy()` base rate + placebo, `--b55` / `--dk --b55`, scorecard me `deepBounce`. Exness 101 din (10 Aug → 19 Nov 2026): v1.13 net $5,659 / DD $3,772 · B55a net $5,106 / DD $3,274 (net −9.8%) · B55b $5,298 / $3,110 · placebo $5,649 / $3,772. **6 saal Dukascopy:** B55a kul −$43,794 vs v1.13 −$30,876 ($0.26: −$28,118 vs −$8,448), hard 19 → 22 → **FAIL (⭐⭐⭐ nahi)**. Swing base rate: pakka swing par +1 ATR palat ~54–59% vs aam bar ~51–59% (edge ~1–3 point). Control note: deep lot 0.10 = 6 saal −$19,171 (hard 14) par 101 din net −12%. Report `research/gold-killer/SHIELD.md` (Test 5), raw `shield-result-b55.txt` + `shield-result-dk-b55.txt`. App code same |
 | v0.9.21 | 9 Dec 2026 | **GOLD KILLER Shield test 4 — B53 soft martingale** (Idea Bank 17:13 run): `shield.mjs` me `lin` (lot har level +4/9 × 0.01, Cheevirot 2026) + scorecard me balance DD, equity ÷ balance DD, basket umar P95 + `--dk --b53`. Exness 101 din (10 Aug → 19 Nov 2026): v1.13 net $5,659 / DD $3,772 · B53a net $5,720 / DD $3,516 (WF dono hisse pass) · B53b = same (max L8) · B53c $5,289 / $3,502. DD dichotomy: balance DD $19 vs equity DD $3,772 (~200×). **6 saal Dukascopy:** B53a kul −$34,439 vs v1.13 −$30,876 ($0.26 spread: −$19,530 vs −$8,448), 3 saal behtar / 3 bura → **FAIL (⭐⭐⭐ nahi)**. Seekh: sabse bura loss deep bounce + $4k hard se, seedhi ke aakar se nahi. Report `research/gold-killer/SHIELD.md` (Test 4), raw `shield-result.txt` + `shield-result-dk-b53.txt`. App code same |
@@ -87,7 +88,7 @@
 | `docs/LASTCANDLE-RULES.md` | AMC Last Candle engine rules (= EA) |
 | `tests/lastcandle.test.js` | AMC Last Candle tests (`node tests/lastcandle.test.js`) |
 | `research/ott/` | OTT backtest (bt.mjs, filter.mjs, results.json, filter-results.json, REPORT.md) + forward log (collect.mjs, forward.mjs, forward-results.json, data/XAUUSD_TD_M5.csv) |
-| `research/one-dollar-cycle/` | $1 CYCLE backtest (bt.mjs, results.json, fresh-results.json, REPORT.md) |
+| `research/one-dollar-cycle/` | $1 CYCLE backtest (bt.mjs `--fresh` / `--bu` / `--selftest`, results.json, fresh-results.json, bu-results.json, REPORT.md Part 1 + 2) |
 | `research/amc-last-candle/` | Backtest script (bt.js), results.json, REPORT.md |
 | `tests/pyramid.test.js` | Trend Pyramid tests (`node tests/pyramid.test.js`) |
 | `research/trend-pyramid/` | Trend Pyramid backtest script + REPORT.md |
@@ -175,7 +176,7 @@
 - Ankush (19 Nov): "Final karna" → naam **Trend Pyramid Grid v1.00**, EA bana (PAPER default). Agla: compile + PAPER forward test
 
 ## Pending / next
-- [ ] **$1 CYCLE** (v0.9.23 FAIL): Ankush se poochna — cycle SL ($X) / max khuli SELL / atki SELL time-close me se kaunsa rule; phir naya backtest. Rule ke bina EA nahi
+- [ ] **$1 CYCLE** (v0.9.24: F1 neeche se upar sabse achha, par lambe me FAIL): Ankush se poochna — upar ki atki SELL ke liye kaunsa rule (cycle SL $X / SELL time-close / max SELL); F1 + woh rule ka naya backtest. Rule ke bina EA nahi
 - [x] OTT 7 filter test (v0.9.15): edge nahi mila
 - [ ] **OTT forward log** (scheduled task roz): data jodte raho, `forward.mjs` chalao; FINAL shart poori ho tabhi Ankush ko message → FINAL → PAPER EA
 - [x] GOLD KILLER Idea Bank test (`research/gold-killer/shield.mjs`) — data Lab me (v0.9.12); test 1: B22 (v0.9.12), test 2: B37 fail (v0.9.13). Har 17:13 run ek naya idea.
