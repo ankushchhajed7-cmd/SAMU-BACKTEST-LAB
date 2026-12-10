@@ -5,7 +5,7 @@
 
 **Gold M1 2021–2026 (Lab):** `data/dukascopy/XAUUSD_M1_<saal>.csv.gz` (Dukascopy bid + ask, UTC, 26 lakh minute). Naya chahiye to Actions → "Dukascopy XAU data" (workflow_dispatch) ya `data-dukascopy-xau` branch par push.
 
-**OTT forward data:** `research/ott/data/XAUUSD_TD_M5.csv` (Twelve Data XAU/USD M5, UTC) — 2026-11-19 00:00 → 2026-12-04 13:55: poore din 19, 20, 23, 24 Nov + 4 Dec ke 12 bar (1,166 bar); baaki 25 Nov–8 Dec agle run (max 4 din/run). Forward C1 (19 Nov 14:25 se): 17 trade, net +$31, DD $128, PF 1.22 (BUY +48 / SELL −18) → shart 2/7 (net, PF) ⏳. ⚠ 9 Dec: TD ke 19 Nov bars Exness se match nahi (avg $12–20 farq, move-correlation ~0.05) + 23 Nov subah 12 ghante flat bars → feed pakka karna baaki (REPORT Part 3). OTT data warning bataya: 9 Dec 2026. OTT data fail: 0.
+**OTT forward data:** `research/ott/data/XAUUSD_TD_M5.csv` (Twelve Data XAU/USD M5, UTC) — 2026-11-19 00:00 → 2026-12-04 13:55: poore din 19, 20, 23, 24 Nov + 4 Dec ke 12 bar (1,166 bar); baaki 25 Nov–8 Dec agle run (max 4 din/run). Forward C1 (19 Nov 14:25 se): 17 trade, net +$31, DD $128, PF 1.22 (BUY +48 / SELL −18) → shart 2/7 (net, PF) ⏳. ⚠ 9 Dec: TD ke 19 Nov bars Exness se match nahi (avg $12–20 farq, move-correlation ~0.05) + 23 Nov subah 12 ghante flat bars → feed pakka karna baaki (REPORT Part 3). OTT data warning bataya: 9 Dec 2026. OTT data fail: 1 (10 Dec: Twelve Data connector 503, connect nahi hua; 25 Nov–9 Dec ke 11 din baaki).
 
 **Gold M1 data (Lab):** `research/gold-killer/data/XAUUSDm_M1.csv.gz` = INVESTOR-ID `data/m1` (9 Dec 2026 17:13 ko dobara check, md5 same `47b75359…`, naya data nahi) · **10 Aug 2026 20:26 → 19 Nov 2026 14:24** (server time), 100,000 bar. Sirf CSV (`.json` nahi).
 
