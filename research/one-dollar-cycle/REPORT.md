@@ -73,3 +73,49 @@ Isse bachane ke liye ek hard rule chahiye, jaise:
 Inke bina ye strategy live par nahi chalani chahiye. Aap jo rule chuno, uska backtest isi Lab mein `bt.mjs` se ho jaayega.
 
 Raw: `result.txt` / `results.json` (lagataar), `fresh-result.txt` / `fresh-results.json` (har saal naya). Selftest: `node research/one-dollar-cycle/bt.mjs --selftest`.
+
+---
+
+# Part 2 — SELL "neeche se upar" close (v0.9.24, 10 Dec 2026 20:05)
+
+**Ankush ka sudhaar:** SELL akeli $1 par band nahi hongi, girte waqt jama hoti rahengi (95, 94, 93, 92, 91). Close **neeche se upar** hoga: sabse neeche wali (loss wali) SELL se shuru karke upar ki profit wali jodte jao, aur jahan jod **≥ +$1** ho jaaye wahan tak sab ek saath band. Baaki rules same: BUY, 98 tak dekhna, 0.01 lot, cycle +$1, daily TP $15, SL nahi.
+
+**Variants:**
+- **F1:** girte waqt koi SELL band nahi. Price neeche (trough) se $1 palte, tab neeche se upar group close.
+- **F2:** neeche se upar group close hamesha chalu.
+- **F3:** SELL alag se band nahi, sirf cycle net +$1 par sab band.
+- **A:** v0.9.23 wala rule (har SELL akeli $1), tulna ke liye.
+
+Ek seekh: SELL jama hone se girte waqt hi cycle net +$1 ho jaata hai. BUY $1 girti hai, par 2+ SELL $2+ kamaati hain. Isliye zyada cycle girte-girte band ho jaate hain.
+
+## Exness 101 din (10 Aug → 19 Nov 2026)
+
+| Variant | Cycles | Kamaaya | $/din | $15 wale din | Sabse bura floating | End par khula |
+|---|---|---|---|---|---|---|
+| A (akeli $1) | 565 | +$593 | 6.8 | 29 | −$746 | — |
+| **F1 palat $1 → neeche se upar** | **727** | **+$769** | **8.8** | **42** | **−$218** | — |
+| F2 hamesha | 554 | +$558 | 6.4 | 27 | −$637 | 16 SELL, −$105 |
+| F3 sirf cycle | 685 | +$707 | 8.1 | 41 | −$235 | — |
+
+Is khidki mein F1 sabse achha hai: kamai +30% badhi aur sabse bura floating −$746 se ghatkar −$218 ho gaya.
+
+## Har saal naya (Dukascopy) — F1
+
+| Saal | Kamaaya | Saal ke end par khula atka cycle | Sabse bura floating | A (v0.9.23) floating |
+|---|---|---|---|---|
+| 2021 | +$84 | −$1,400 (10 SELL) | −$1,827 | −$1,022 |
+| 2022 | +$151 | −$213 | −$581 | −$578 |
+| 2023 | +$39 | −$768 | −$1,019 | −$1,076 |
+| 2024 | +$69 | −$644 | −$809 | −$809 |
+| 2025 | +$1 | **−$1,709** (6 Jan se atka, 2 SELL) | −$1,942 | −$7,735 |
+| 2026 | +$436 | −$1,351 | −$2,585 | −$1,086 |
+
+Lagataar 6 saal (F1): 127 cycle (+$127), max DD −$3,992, ek cycle 533 din atka. F2 aur F3 bhi isi tarah rahe (DD −$3,566 se −$3,987).
+
+## Faisla Part 2: ⚠ chhote samay mein behtar, lambe mein abhi bhi FAIL
+
+- **Aap sahi the:** neeche se upar close karne par beech ki SELLs upar walon ke saath nikal jaati hain. Exness khidki mein DD 3 guna kam hua aur kamai badhi. 2025 ka sabse bura loss bhi −$7,735 se −$1,942 par aa gaya.
+- **Problem abhi bhi bachi hai:** sabse upar wali 1–2 SELL (97 / 96) atak jaati hain jab gold lamba upar chala jaata hai. Unke upar koi SELL nahi hoti jiske saath jodi bane. Tab cycle mahino lock rehta hai, aur 2 SELL ke saamne 1 BUY hone se rally mein loss badhta rehta hai. Har saal ke end par −$200 se −$1,700 khula tha, jabki saal ka kamaaya sirf $1–$436 tha.
+- **Agla test:** F1 + ek rule upar wali atki SELL ke liye. Jaise: cycle SL, ya upar ki atki SELL ko X ghante / $Y ke baad band karna, ya 2 se zyada SELL na khulne dena. Ankush decide kare.
+
+Raw: `bu-result.txt` / `bu-results.json` (`node bt.mjs --bu`).

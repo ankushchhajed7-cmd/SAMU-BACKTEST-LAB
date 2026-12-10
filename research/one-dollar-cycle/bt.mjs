@@ -26,6 +26,8 @@ export const DEF = {
   grpTp: 1,        // SELL group close $ (akeli ya jodi/tikdi)
   group: true,     // false = sirf akeli SELL $1 TP (jodi rule band)
   stuckFirst: false, // true = atki SELL ho to profit wali SELL usko saath leke hi band hogi (variant E)
+  mode: 'free',    // 'free' = v0.9.23 (har SELL akeli $1 / jodi) · 'bottomUp' = NEECHE SE UPAR group (Ankush 10 Dec 20:05) · 'none' = SELL sirf cycle ke saath
+  revUp: 0,        // bottomUp: 0 = hamesha chalu, 1 = sirf tab jab price neeche (trough) se $1 palta ho
   cycTp: 1,        // cycle net TP $
   dayTp: 15,       // daily TP $ (0 = off)
   lot: 0.01,
@@ -61,7 +63,7 @@ export function run(M, cfg = {}) {
     if (d !== curDay) { curDay = d; dayPL = 0; paused = false; }
     if (!cyc) {
       if (paused) { prevB = b; return; }
-      cyc = { e: a, t0: t, real: 0, open: [], busy: new Set(), nScalp: 0, worst: 0, maxOpen: 0 };
+      cyc = { e: a, t0: t, real: 0, open: [], busy: new Set(), nScalp: 0, worst: 0, maxOpen: 0, trough: b, prevA: a };
       prevB = b;
     }
     // 3) SELL entries (bid neeche level tak)
@@ -76,7 +78,31 @@ export function run(M, cfg = {}) {
       }
     }
     // 4) SELL group close
-    if (cyc.open.length) {
+    if (b < cyc.trough) cyc.trough = b;
+    if (cyc.open.length && C.mode === 'bottomUp') {
+      // NEECHE SE UPAR: sabse neeche (sabse kam entry) wali SELL se shuru, upar wali jodte jao; jod >= $1 hote hi wahan tak sab band.
+      const T = C.grpTp * k - 1e-9;
+      if (!(C.revUp > 0) || b - cyc.trough >= C.revUp - 1e-9) {
+        for (let again = true; again && cyc.open.length;) {
+          again = false;
+          const srt = [...cyc.open].sort((x, y) => x.e - y.e);
+          let s = 0, se = 0;
+          for (let j = 0; j < srt.length; j++) {
+            s += fS(srt[j], a); se += srt[j].e;
+            if (s >= T) {
+              const n = j + 1, sPrev = (se - n * cyc.prevA) * k;   // pichhle kadam par yahi group kitna tha
+              cyc.real += (jump || sPrev >= T) ? s : C.grpTp * k;  // kadam ke andar cross = exact $1
+              const del = new Set(srt.slice(0, n));
+              for (const p of del) cyc.busy.delete(p.i);
+              cyc.open = cyc.open.filter(p => !del.has(p));
+              groupCloses++; if (n > 1) multiCloses++;
+              if (C.dbg) console.log('  BU close', b.toFixed(2), [...del].map(p => p.e.toFixed(2)).join(' '), 'sum', s.toFixed(2));
+              cyc.trough = b; again = true; break;
+            }
+          }
+        }
+      }
+    } else if (cyc.open.length && C.mode === 'free') {
       if (C.group) {
         // profit wali sab SELL (v > 0) + atki loss wali (v < 0) sabse badi loss pehle, jab tak jod >= $1 rahe.
         // Breakeven (v ~ 0, abhi khuli) SELL ko nahi chhedte — warna har TP par agli taaza SELL bhi 0 par kat jaati.
@@ -100,6 +126,7 @@ export function run(M, cfg = {}) {
           if (v >= C.grpTp * k - 1e-9) { cyc.real += jump ? v : C.grpTp * k; cyc.busy.delete(p.i); cyc.open.splice(j, 1); groupCloses++; } }
       }
     }
+    cyc.prevA = a;
     if (cyc.open.length > cyc.maxOpen) { cyc.maxOpen = cyc.open.length; if (cyc.maxOpen > maxOpen) maxOpen = cyc.maxOpen; }
     // 5) cycle net
     const n = net(b, a);
@@ -210,9 +237,18 @@ if (import.meta.url === 'file://' + process.argv[1]) {
     const rE = run(bars(VE), { dayTp: 0, stuckFirst: true }), rA = run(bars(VE), { dayTp: 0 });
     console.log('    E', rE.multiCloses, rE.open, '| A', rA.multiCloses, rA.open);
     chk('E: jodi hui (97 + 95 saath)', rE.multiCloses >= 1);
+    // 5) NEECHE SE UPAR (F1): 100 -> 90.8 (SELL 97..91 sab khuli, koi akeli band nahi) -> 92: 91 (-1) + 92 (0) + 93 (+1) + 94 (+2) => jod >= 1
+    const BU = [[100, 100, 100, 100], [100, 100, 90.8, 90.8], [90.8, 92.2, 90.8, 92.2]];
+    const rb = run(bars(BU), { dayTp: 0, mode: 'bottomUp', revUp: 1 });
+    console.log('    F1', rb.groupCloses, rb.multiCloses, rb.cycles.length, rb.open);
+    chk('F1: SELL girte waqt jama -> cycle net +1 girte-girte hi (palat se pehle) band', rb.cycles.length >= 1 && rb.cycles[0].pl === 1);
+    const rbn = run(bars([[100, 100, 100, 100], [100, 100, 90.8, 90.8]]), { dayTp: 0, mode: 'bottomUp', revUp: 1 });
+    chk('F1: 90.8 tak 7 SELL khuli ya cycle +1 se band', (rbn.open && rbn.open.sells === 7) || rbn.cycles.length >= 1);
+    const rn = run(bars(BU), { dayTp: 0, mode: 'none' });
+    chk('F3: SELL alag se band nahi', rn.groupCloses === 0);
     console.log(ok ? 'SELFTEST OK' : 'SELFTEST FAIL'); process.exit(ok ? 0 : 1);
   }
-  if (process.argv[2] === '--fresh') { /* neeche */ } else {
+  if (process.argv[2] === '--fresh' || process.argv[2] === '--bu') { /* neeche */ } else {
   const t0 = Date.now();
   const DK = loadDk([2021, 2022, 2023, 2024, 2025, 2026]);
   const EX = loadExness();
@@ -237,6 +273,28 @@ if (import.meta.url === 'file://' + process.argv[1]) {
   fs.writeFileSync(new URL('./results.json', import.meta.url), JSON.stringify(out, null, 1));
   console.log('time', ((Date.now() - t0) / 1000).toFixed(0), 's');
   }
+}
+
+// --bu: NEECHE SE UPAR close (Ankush 10 Dec 20:05) — F1 / F2 / F3 vs v0.9.23 owner, Exness + Dukascopy (lagataar + har saal naya)
+export const BU_VARIANTS = [
+  ['A v0.9.23 (akeli $1)', {}],
+  ['F1 palat $1 -> neeche se upar', { mode: 'bottomUp', revUp: 1 }],
+  ['F2 neeche se upar hamesha', { mode: 'bottomUp', revUp: 0 }],
+  ['F3 SELL sirf cycle ke saath', { mode: 'none' }],
+];
+if (import.meta.url === 'file://' + process.argv[1] && process.argv[2] === '--bu') {
+  const out = { exness: {}, dk: {}, fresh: {} };
+  const brief = (R) => { const s = summary(R); return { cycles: s.cycles, closedPL: s.closedPL, perDay: s.perDay, dayTpHit: s.dayTpHit, days: s.days, maxDD: +R.maxDD.toFixed(0),
+    worstFloat: +R.worstFloat.toFixed(0), stuck1d: s.stuck1d, maxCycleDays: +(s.cycleHrs.max / 24).toFixed(1), maxSells: s.maxSellsOpen, multi: R.multiCloses, endOpen: R.open }; };
+  const EX = loadExness();
+  for (const [nm, v] of BU_VARIANTS) { const r = brief(run(EX, v)); out.exness[nm] = r; console.log('EX ', nm.padEnd(32), JSON.stringify(r)); }
+  for (const y of [2021, 2022, 2023, 2024, 2025, 2026]) { const M = loadDk([y]);
+    for (const [nm, v] of BU_VARIANTS) { const r = brief(run(M, v)); (out.fresh[y] ||= {})[nm] = r; console.log(y, nm.padEnd(32), JSON.stringify(r)); } }
+  const DK = loadDk([2021, 2022, 2023, 2024, 2025, 2026]);
+  for (const [nm, v] of BU_VARIANTS) { const R = run(DK, v); const r = brief(R);
+    r.longest = R.cycles.map(c => ({ start: new Date(c.t0 * 1000).toISOString().slice(0, 10), days: +((c.t1 - c.t0) / 86400).toFixed(1), worst: +c.worst.toFixed(0) })).sort((x, z) => z.days - x.days).slice(0, 3);
+    out.dk[nm] = r; console.log('DK6', nm.padEnd(32), JSON.stringify(r)); }
+  fs.writeFileSync(new URL('./bu-results.json', import.meta.url), JSON.stringify(out, null, 1));
 }
 
 // --fresh: har saal (aur Exness wali khidki) NAYE sire se — kyunki owner cycle manually lagata hai, saal ke shuru me koi atka cycle nahi.
