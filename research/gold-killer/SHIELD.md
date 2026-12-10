@@ -157,3 +157,46 @@ Variants: **(a) poori linear (mukhya)**, (b) L1–6 1.3× + L7+ linear, (c) (a) 
 - **Seekh:** GK me lot ki seedhi ka aakar asli khatra nahi badalta — max level L8 par ruk jaata hai aur sabse bura nuksaan **deep bounce (0.20 lot × 2) + $4,000 hard stop** se aata hai (6 saal me 19 hard). Agla kaam ka test: deep bounce ka lot / hard stop / deep OFF + gate (6 saal par), ya basket banne se pehle rokne wale gate (B52 PTH / B49 / B20 — sirf Dukascopy par, 101 din me 252-din history nahi).
 - Naya scorecard (balance DD, eq ÷ bal DD, basket umar P95) ab har variant me.
 - Dhyan: M1 OHLC path, news filter nahi, har saal $10k se alag shuru.
+
+---
+
+# Test 5 — B55 "deep bounce sirf pakke swing par" + swing base rate (10 Dec 2026, Lab v0.9.22)
+
+**Data:** (1) Exness — INVESTOR-ID `data/m1/XAUUSDm_M1.csv.gz` 10 Dec 17:13 ko dobara li, md5 same (`47b75359…`) → **10 Aug 2026 20:26 → 19 Nov 2026 14:24**, 100,000 bar (naya data nahi). (2) Dukascopy XAUUSD M1 2021-01-03 → 2026-12-04 (`node shield.mjs --dk --b55`, raw `shield-result-dk-b55.txt`; 101 din raw `shield-result-b55.txt`).
+**Niyam (`sw`, test se pehle tay — IDEAS B55, Sokolovsky-Arnaboldi):** basket L8 par deep bounce (0.20 lot, $2 STOP, max 2) ka order **sirf tab** jab basket shuru hone ke baad ka **pakka M15 fractal swing** bana ho (BUY basket = swing Low, SELL = swing High; fractal 2-2 = 2 bar dono taraf, 2 bar baad pakka) aur price us swing se **0.3 × ATR(M15)** se zyada paar na gayi ho. Warna deep order hatao (basket L8 par TP $15 / hard $4,000 / NET ka intezaar). Variants: **(a) fractal 2-2 (mukhya)**, (b) fractal 3-3, **placebo** = pichhla band M15 bar ka Low / High (swing nahi), aur 2 control: deep lot 0.10 (aadha), deep OFF.
+
+## Swing base rate (swing par wapas 0.3 ATR andar aaye → pehle +1 ATR palat %, baaki 1 ATR paar)
+| Data | Swing Low 2-2 | Swing High 2-2 | Placebo Low | Placebo High |
+|---|---|---|---|---|
+| Exness 101 din | 53.8% (775) | 58.9% (755) | 53.0% (919) | 56.1% (907) |
+| Dukascopy 2021–26 (saal ki range) | 54.5–59.3% | 53.0–58.3% | 53.3–58.6% | 51.4–56.1% |
+- Pakka swing aam bar se sirf **~1–3 point** behtar (6 saal ka seedha average: Low 58.1 vs 56.2, High 56.0 vs 53.9). Placebo ki geometry thodi alag (pichhla bar price ke bahut paas) — isliye ye farak bhi upar ki had hai. Paper jaisa hi: swing par palat ka edge base rate se bahut chhota.
+
+## Nateeja — Exness 101 din, $10k
+| Variant | Net $ | Max DD $ (%) | Ulcer | Martin | Deep bounce | WF-1 net / DD | WF-2 net / DD |
+|---|---|---|---|---|---|---|---|
+| **v1.13 baseline** | **5,659** | 3,772 (34.2%) | 2.58 | 21.97 | 48 | 3,566 / 3,772 | 2,092 / 2,781 |
+| **B55a swing 2-2** | **5,106** | **3,274 (30.3%)** | 1.56 | 32.72 | 20 | 2,970 / 3,274 | 2,136 / 2,460 |
+| B55b swing 3-3 | 5,298 | 3,110 (28.5%) | 1.46 | 36.24 | 15 | 3,251 / 3,110 | 2,047 / 2,478 |
+| B55 placebo | 5,649 | 3,772 (33.8%) | 2.56 | 22.04 | 43 | 3,462 / 3,772 | 2,187 / 2,796 |
+| Control deep lot 0.10 | 4,972 | 2,657 (24.5%) | 1.90 | 26.14 | 49 | 3,029 / 2,657 | 1,943 / 1,962 |
+| Control deep OFF | 7,071 | 3,397 (24.6%) | 0.47 | 149.53 | 0 | 3,745 / 1,388 | 3,326 / 3,397 (max L19) |
+- B55a: DD **−13%** par net **−9.8%** (WF-1 net −17%) → 101 din par bhi README ki "net kam nahi" shart nahi.
+
+## 6 saal (Dukascopy, $10k har saal alag) — net $ (max DD %, hard / blown)
+| Saal | v1.13 | B55a | B55b | Placebo | Deep 0.10 | Deep OFF |
+|---|---|---|---|---|---|---|
+| 2021 | −3,985 (72.8%, 2/0) | −9,180 (100.4%, 3/1) | −9,224 | −9,004 | +3,252 (31.9%, 0/0) | +5,286 |
+| 2022 | +1,039 (38.9%, 1/0) | −3,165 (68.8%, 2/0) | −3,416 | +1,188 | −3,770 (59.3%, 2/0) | +7,007 |
+| 2023 | −9,419 (100.4%, 3/1) | −9,424 (100.4%, 3/1) | −4,276 | −9,458 | −9,125 (101%, 2/1) | −33,447 (0/3) |
+| 2024 | −7,080 (91.1%, 3/0) | −2,691 (57.2%, 2/0) | −3,086 | −6,710 | +570 (33%, 1/0) | +8,886 |
+| 2025 | −22,331 (100.5%, 8/2) | −15,335 (102.7%, 7/1) | −22,796 | −25,830 | −15,723 (100.1%, 6/1) | −46,430 (0/5) |
+| 2026 (→4 Dec) | +10,900 (63.7%, 2/0) | −3,999 (100.6%, 5/1) | −6,813 | +6,314 | +5,625 (53.1%, 3/0) | +28,206 |
+| **Kul** | **−30,876** (hard 19, blown 3) | **−43,794** (22 / 4) | −49,611 (22 / 3) | −43,500 (21 / 4) | **−19,171** (14 / 2) | −30,492 (0 / 8) |
+| Kul, spread $0.26 | −8,448 (14 / 1) | −28,118 (17 / 3) | −29,633 | −15,552 | **−7,328** (12 / 1) | −5,621 (0 / 5) |
+
+## Faisla
+- **B55 FAIL (⭐⭐⭐ nahi):** 101 din par net −9.8%, aur 6 saal me kul **−$12,918 bura** (apna spread) / **−$19,670 bura** ($0.26), hard 19 → 22, blown 3 → 4; sirf 2024 / 2025 behtar, 2021 / 2022 / 2026 kaafi bura. Placebo bhi kul utna hi bura → deep bounce ko rokna / der karna khud nuksaan deta hai (bounce wapas laane wala hissa chhoot jaata hai, basket L8 par atak kar hard tak jaati hai), swing ki wajah se nahi.
+- **Base rate:** gold M15 pakka swing par palat ~54–59%, aam bar ~51–59% → structure ka edge ~1–3 point. Ye Signal AI ke "swing par LIMIT" ke bharose ke liye bhi number hai: swing akela bahut kam batata hai.
+- **Control ki note (idea nahi, test se pehle tay variant nahi):** deep bounce lot **0.10** — 6 saal kul −$19,171 vs −$30,876 (hard 19 → 14, blown 3 → 2; $0.26 par −$7,328 vs −$8,448), par 101 din net −12% ($4,972) aur 2022 me bura (−$3,770 vs +$1,039). README shart (net kam nahi) poori nahi — agla test isko apna idea bana ke (lot 0.10 / 0.15, 6 saal + WF) kar sakte hain. Deep OFF: kabhi bahut achha, par 2023 / 2025 me 8 baar account khatam (max L22) — rasta nahi.
+- Dhyan: M1 OHLC path (tick nahi), news filter nahi, har saal $10k se alag shuru, Dukascopy ≠ Exness feed.
