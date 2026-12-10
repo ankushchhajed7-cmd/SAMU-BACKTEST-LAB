@@ -21,6 +21,9 @@
 //  - B53 soft martingale (9 Dec 2026): lin = {from, inc}: level k >= from -> lot = lot0 x [mult^(from-1) + (k-from+1) x inc] (seedhi line, guna nahi).
 //    (a) poori linear: from 1, inc 4/9 (Cheevirot 2026: linspace(1,5,10) -> L10 = 5x); (b) L1-6 1.3x, L7+ +4/9 x lot0 har level; (c) (a) + B22a gap (L7+ 2x, L11+ 4x).
 //    Lot 0.01 par round (MT5 jaisa). Deep bounce (L8, 0.20 lot) same. Scorecard me balance DD + equity DD / balance DD (paper ka "DD dichotomy").
+//  - B55 swing-gated deep bounce (10 Dec 2026): sw = {n, k}: deep bounce order sirf tab jab basket shuru ke baad ka pakka M15 fractal swing
+//    (n-n; BUY basket = swing Low, SELL = swing High) ho aur price swing se k x ATR(M15) se zyada paar na gayi ho. n = 0 = placebo (pichhla M15 bar).
+//    swingStudy(): swing par wapas aane ke baad +1 ATR palat vs 1 ATR paar ka base rate (placebo ke saath). Usage: --b55 / --dk --b55.
 //  --dk : Dukascopy XAUUSD M1 2021-2026 (Lab data/dukascopy, bid + ask, UTC) par lamba check — baseline vs B38 mukhya, saal-dar-saal; --dk --b53 = baseline vs B53 a/b/c.
 // Usage: node shield.mjs [XAUUSDm_M1.csv.gz]       (default: ./data/XAUUSDm_M1.csv.gz = Exness XAUUSDm M1, INVESTOR-ID data/m1 ki copy, 4 Dec 2026)
 //        node shield.mjs --selftest                 (synthetic data par sirf code check — score ke liye NAHI)
@@ -32,8 +35,58 @@ export const BASE = {
   D: 0.80, gap: 0.80, step: 0.05, lot0: 0.01, mult: 1.3, tp: 30, maxLv: 22, balance: 10000, path: 'auto',
   starts: [540, 1350], win: 60, maxTP: 2, safe5: 8, safe15: 12, safeLv: 6, netClose: 5,
   deep: { fromLv: 8, lot: 0.2, D: 2, gap: 2, max: 2, tp: 15, hard: 4000 },
-  ae: null, bstop: 0, rf: null, lin: null, restart: true
+  ae: null, bstop: 0, rf: null, lin: null, sw: null, restart: true
 };
+
+// B55 (10 Dec 2026): M15 fractal swing (n-n). Har M1 bar i par: sabse naya PAKKA swing Low / High (n M15 bar baad band hone par pakka)
+// aur uska M15 bar shuru-samay. n = 0 -> placebo: pichhla band M15 bar ka Low / High (swing nahi). Lookahead nahi. Cache M par.
+export function swings(M, n = 2) {
+  const key = '_sw' + n; if (M[key]) return M[key];
+  const bt = [], bh = [], bl = [], bi = []; let cur = -1;
+  for (let i = 0; i < M.n; i++) { const b = Math.floor(M.t[i] / 900);
+    if (b !== cur) { bt.push(b * 900); bh.push(M.h[i]); bl.push(M.l[i]); bi.push(i); cur = b; }
+    else { const k = bh.length - 1; if (M.h[i] > bh[k]) bh[k] = M.h[i]; if (M.l[i] < bl[k]) bl[k] = M.l[i]; } }
+  const K = bt.length, conf = new Array(K).fill(null);   // conf[j] = M15 bar j ke shuru par jo swing pakke hue
+  for (let k = n; k < K - n; k++) {
+    let lo = true, hi = true;
+    for (let d = 1; d <= n; d++) { if (!(bl[k] < bl[k - d] && bl[k] <= bl[k + d])) lo = false; if (!(bh[k] > bh[k - d] && bh[k] >= bh[k + d])) hi = false; }
+    if (n === 0) { lo = hi = true; }
+    const j = k + n + 1; if (j < K) { conf[j] = conf[j] || {}; if (lo) conf[j].lo = [bl[k], bt[k]]; if (hi) conf[j].hi = [bh[k], bt[k]]; }
+  }
+  const L = new Float64Array(M.n).fill(NaN), Lt = new Float64Array(M.n).fill(-1), H = new Float64Array(M.n).fill(NaN), Ht = new Float64Array(M.n).fill(-1);
+  let l = NaN, lt = -1, h = NaN, ht = -1, j = 0;
+  for (let i = 0; i < M.n; i++) {
+    while (j < K && bi[j] <= i) { const c = conf[j]; if (c) { if (c.lo) [l, lt] = c.lo; if (c.hi) [h, ht] = c.hi; } j++; }
+    L[i] = l; Lt[i] = lt; H[i] = h; Ht[i] = ht;
+  }
+  return (M[key] = { L, Lt, H, Ht, bt, bh, bl, bi });
+}
+
+// B55 base rate: pakka swing Low (High) ke baad price 24 ghante me wapas swing ke 0.3 ATR andar aaye -> wahan se pehle +1 ATR palat ya
+// swing se 1 ATR paar? Placebo = swing nahi, aam M15 bar Low / High (n = 0), same geometry.
+export function swingStudy(M, n = 2, k = 0.3, from = 0, to = M.n) {
+  const A = atr15(M), S = swings(M, n), out = { lo: { ev: 0, reb: 0, brk: 0 }, hi: { ev: 0, reb: 0, brk: 0 } };
+  const seen = new Set();
+  for (let i = from; i < to; i++) {
+    for (const [side, P, Pt] of [['lo', S.L, S.Lt], ['hi', S.H, S.Ht]]) {
+      const t0 = Pt[i]; if (t0 < 0 || seen.has(side + t0)) continue;
+      if (n === 0 && (Math.floor(t0 / 900) % 7)) { seen.add(side + t0); continue; }   // placebo: har 7wa bar (ginti kam rakho)
+      seen.add(side + t0);
+      const lv = P[i], a = A[i]; if (!(a > 0)) continue; const dir = side === 'lo' ? 1 : -1;
+      let touch = -1;
+      for (let j = i; j < Math.min(to, i + 1440); j++) { const px = dir > 0 ? M.l[j] : M.h[j]; if (dir > 0 ? px <= lv + k * a : px >= lv - k * a) { touch = j; break; } }
+      if (touch < 0) continue;
+      const p0 = dir > 0 ? Math.min(M.c[touch], lv + k * a) : Math.max(M.c[touch], lv - k * a), up = p0 + dir * a, dn = lv - dir * a;
+      let res = 0;
+      for (let j = touch + 1; j < Math.min(to, touch + 2880); j++) {
+        const good = dir > 0 ? M.h[j] >= up : M.l[j] <= up, bad = dir > 0 ? M.l[j] <= dn : M.h[j] >= dn;
+        if (bad) { res = -1; break; } if (good) { res = 1; break; } }
+      if (!res) continue; out[side].ev++; if (res > 0) out[side].reb++; else out[side].brk++;
+    }
+  }
+  const f = o => ({ events: o.ev, rebound: +(100 * o.reb / Math.max(1, o.ev)).toFixed(1) });
+  return { swingLow: f(out.lo), swingHigh: f(out.hi) };
+}
 
 // ATR(14) of completed M15 bars, har M1 bar i par (sirf band M15 bars — lookahead nahi). Cache M par.
 export function atr15(M) {
@@ -91,7 +144,10 @@ export function runShield(M, cfg, from = 0, to = M.n) {
   let bal = C.balance, peak = C.balance, maxDD = 0, maxDDpct = 0, pnl = 0, worstFloat = 0, bPeak = C.balance, balDD = 0;
   const baskets = [], blows = [], R = [];
   let armed = false, armEnd = 0, armT0 = 0, armPx = 0, armTP = 0, lastArm = -1, safeN = 0, starts = 0;
-  const A15 = C.rf ? atr15(M) : null, frz = { '1': 0, '-1': 0 }; let rfN = 0, rfBlock = 0;
+  const A15 = (C.rf || C.sw) ? atr15(M) : null, frz = { '1': 0, '-1': 0 }; let rfN = 0, rfBlock = 0;
+  const SW = C.sw ? swings(M, C.sw.n) : null; let swBlock = 0, swAllow = 0;
+  const swOk = (S, b, i) => { const t0 = Math.floor(S.t0 / 900) * 900, a = A15[i] || 0;
+    return S.d > 0 ? (SW.Lt[i] >= t0 && b >= SW.L[i] - C.sw.k * a) : (SW.Ht[i] >= t0 && b <= SW.H[i] + C.sw.k * a); };
   const closeSide = (S, b, a, t, why) => {
     const pl = prof(S, b, a); bal += pl; if (bal > bPeak) bPeak = bal; if (bPeak - bal > balDD) balDD = bPeak - bal;
     baskets.push({ d: S.d, lv: S.lv, deep: S.nb, pl, mae: Math.min(S.mae, pl), min: Math.round((t - S.t0) / 60), why, t });
@@ -122,6 +178,7 @@ export function runShield(M, cfg, from = 0, to = M.n) {
         if (n && C.bstop && prof(S, b, a) <= -C.bstop * bal) { closeSide(S, b, a, t, 'BSTOP'); continue; }
         if (n && C.rf && t < frz[S.d]) { if (S.pend) rfBlock++; S.pend = null; continue; }
         if ((C.maxLv && n >= C.maxLv) || (n === 0 && !armed) || (deep && S.nb >= C.deep.max)) { S.pend = null; continue; }
+        if (deep && SW) { if (!swOk(S, b, i)) { if (S.pend) swBlock++; S.pend = null; continue; } swAllow++; }
         const k = n + 1;
         const dist = deep ? C.deep.D : C.D, gap = deep ? C.deep.gap : gapAt(k), lot = deep ? C.deep.lot : lotAt(k);
         const want = S.d > 0 ? a + dist : b - dist;
@@ -160,7 +217,7 @@ export function runShield(M, cfg, from = 0, to = M.n) {
   pnl += bal - C.balance;
   const net = pnl + openPL;
   const ui = Math.sqrt(R.reduce((x, y) => x + y * y, 0) / Math.max(1, R.length));
-  return { net, openPL, maxDD, maxDDpct, balDD, worstFloat, blows, baskets, starts, safeN, ui, rfN, rfBlock, martin: ui > 0 ? (net / C.balance * 100) / ui : null,
+  return { net, openPL, maxDD, maxDDpct, balDD, worstFloat, blows, baskets, starts, safeN, ui, rfN, rfBlock, swBlock, martin: ui > 0 ? (net / C.balance * 100) / ui : null,
     maxLv: Math.max(0, ...baskets.map(x => x.lv), ...side.map(S => S.lv)), worstBasket: Math.min(0, ...baskets.map(x => x.pl)), days: (M.t[L] - M.t[from]) / 86400 };
 }
 
@@ -180,9 +237,19 @@ export function fmt(r) {
     tp: r.baskets.filter(x => x.why === 'TP' || x.why === 'DEEP_TP').length, worstMAE: Math.round(Math.min(0, ...r.baskets.map(x => x.mae))),
     balDD: Math.round(r.balDD), ddRatio: r.balDD > 0 ? +(r.maxDD / r.balDD).toFixed(1) : null,
     ageP95: q(r.baskets.map(x => x.min), .95), worstBasketLv: (r.baskets.find(x => x.pl === r.worstBasket) || {}).lv ?? null,
+    deepBounce: r.baskets.reduce((x, y) => x + (y.deep || 0), 0), ...(r.swBlock ? { swCancel: r.swBlock } : {}),
     starts: r.starts, safeExit: r.safeN, ...(r.rfN ? { rfCross: r.rfN } : {}), UI: +r.ui.toFixed(2), martin: r.martin === null ? null : +r.martin.toFixed(2) };
 }
 
+// B55 (10 Dec 2026, test se pehle tay): deep bounce (L8) ka order sirf tab jab basket shuru hone ke BAAD ka pakka M15 swing (fractal 2-2)
+// bana ho aur price us swing se 0.3 ATR(M15) se zyada paar na gayi ho (BUY basket: swing Low, SELL: swing High). Warna deep order hatao.
+export const B55V = [
+  ['B55a mukhya: deep bounce sirf pakke swing par (fractal 2-2, 0.3 ATR)', { sw: { n: 2, k: 0.3 } }],
+  ['B55b: fractal 3-3 (zyada pakka swing), 0.3 ATR', { sw: { n: 3, k: 0.3 } }],
+  ['B55 PLACEBO: pichhla M15 bar Low/High (swing nahi), 0.3 ATR', { sw: { n: 0, k: 0.3 } }],
+  ['Control deep 0.10: deep bounce lot 0.10 (aadha)', { deep: { ...BASE.deep, lot: 0.1 } }],
+  ['Control deep OFF: deep bounce band', { deep: null }],
+];
 export const VARIANTS = [
   ['v1.13 baseline', {}],
   ['B22a: L7+ gap 2x, lot ruke (deep L8 ON)', { ae: { from1: 7, g1: 2, l1: 1, from2: 11, g2: 4, l2: 0.5 } }],
@@ -202,6 +269,7 @@ export const VARIANTS = [
   ['B53a mukhya: poori seedhi linear (+4/9 x lot0 har level)', { lin: { from: 1, inc: 4 / 9 } }],
   ['B53b: L1-6 1.3x, L7+ linear (+4/9 x lot0)', { lin: { from: 7, inc: 4 / 9 } }],
   ['B53c: linear + B22a gap (L7+ 2x, L11+ 4x)', { lin: { from: 1, inc: 4 / 9 }, ae: { from1: 7, g1: 2, l1: 1, from2: 11, g2: 4, l2: 0.5 } }],
+  ...B55V,
 ];
 export const LOTS = (cfg) => { const C = Object.assign({}, BASE, cfg); const r2 = x => Math.round(x * 100) / 100; const out = [];
   for (let k = 1; k <= 16; k++) out.push(C.lin && k >= C.lin.from ? Math.max(0.01, r2(C.lot0 * (Math.pow(C.mult, C.lin.from - 1) + (k - C.lin.from + 1) * C.lin.inc - (C.lin.from === 1 ? C.lin.inc : 0)))) : Math.max(0.01, r2(C.lot0 * Math.pow(C.mult, k - 1))));
@@ -229,22 +297,26 @@ function loadDk(years) {   // Dukascopy (Lab data/dukascopy): time bo bh bl bc a
 if (import.meta.url === 'file://' + process.argv[1] && process.argv[2] === '--dk') {
   const ys = [2021, 2022, 2023, 2024, 2025, 2026];
   // sp: fixed spread (Exness jaisa $0.26) — Dukascopy ka apna spread (~$0.4–0.8) se zyada hai, isliye dono dikhate hain
-  const only53 = process.argv.includes('--b53');
-  const V = only53 ? [['v1.13 baseline', {}], ['B53a linear', { lin: { from: 1, inc: 4 / 9 } }], ['B53b L7+ linear', { lin: { from: 7, inc: 4 / 9 } }], ['B53c lin+gap', { lin: { from: 1, inc: 4 / 9 }, ae: { from1: 7, g1: 2, l1: 1, from2: 11, g2: 4, l2: 0.5 } }],
+  const only53 = process.argv.includes('--b53'), only55 = process.argv.includes('--b55');
+  const V = only55 ? [['v1.13 baseline', {}], ...B55V.map(([n, v]) => [n.split(':')[0], v]), ['v1.13 sp $0.26', {}, 0.26], ['B55a sp $0.26', B55V[0][1], 0.26], ['B55b sp $0.26', B55V[1][1], 0.26], ['PLACEBO sp $0.26', B55V[2][1], 0.26], ['deep 0.10 sp $0.26', B55V[3][1], 0.26], ['deep OFF sp $0.26', { deep: null }, 0.26]]
+    : only53 ? [['v1.13 baseline', {}], ['B53a linear', { lin: { from: 1, inc: 4 / 9 } }], ['B53b L7+ linear', { lin: { from: 7, inc: 4 / 9 } }], ['B53c lin+gap', { lin: { from: 1, inc: 4 / 9 }, ae: { from1: 7, g1: 2, l1: 1, from2: 11, g2: 4, l2: 0.5 } }],
       ['v1.13 sp $0.26', {}, 0.26], ['B53a sp $0.26', { lin: { from: 1, inc: 4 / 9 } }, 0.26], ['B53b sp $0.26', { lin: { from: 7, inc: 4 / 9 } }, 0.26]]
     : [['v1.13 baseline', {}], ['v1.13 spread $0.26', {}, 0.26], ['B38 mukhya', { rf: { step: 50, off: 0, k: 0.5, min: 90 } }], ['B38 PLACEBO $x13', { rf: { step: 50, off: 13, k: 0.5, min: 90 } }]];
   for (const y of ys) {
     const M = loadDk([y]);
     console.log('DUKASCOPY', y, M.n, 'bars', new Date(M.t[0] * 1000).toISOString().slice(0, 10), '->', new Date(M.t[M.n - 1] * 1000).toISOString().slice(0, 10));
-    if (!only53) console.log(''.padEnd(20), 'cross gol', JSON.stringify(crossStudy(M, V[2][1].rf)), '| placebo', JSON.stringify(crossStudy(M, V[3][1].rf)));
+    if (only55) console.log(''.padEnd(20), 'swing base rate 2-2', JSON.stringify(swingStudy(M, 2)), '| 3-3', JSON.stringify(swingStudy(M, 3)), '| placebo', JSON.stringify(swingStudy(M, 0)));
+    if (!only53 && !only55) console.log(''.padEnd(20), 'cross gol', JSON.stringify(crossStudy(M, V[2][1].rf)), '| placebo', JSON.stringify(crossStudy(M, V[3][1].rf)));
     for (const [name, v, sp] of V) console.log(name.padEnd(20), JSON.stringify(fmt(runShield(sp ? { ...M, s: M.s.map(() => sp) } : M, v))));
   }
 } else if (import.meta.url === 'file://' + process.argv[1]) {
   const self = process.argv[2] === '--selftest';
-  const M = self ? synth() : loadM1(process.argv[2] || new URL('./data/XAUUSDm_M1.csv.gz', import.meta.url).pathname);
+  const M = self ? synth() : loadM1((process.argv[2] && !process.argv[2].startsWith('--')) ? process.argv[2] : new URL('./data/XAUUSDm_M1.csv.gz', import.meta.url).pathname);
   const cut = Math.floor(M.n * 0.6);
   console.log(self ? 'SELFTEST (synthetic, score ke liye NAHI)' : 'DATA', M.n, 'bars', new Date(M.t[0] * 1000).toISOString().slice(0, 10), '->', new Date(M.t[M.n - 1] * 1000).toISOString().slice(0, 10), '| WF cut', new Date(M.t[cut] * 1000).toISOString().slice(0, 10));
-  for (const [name, v] of VARIANTS) {
+  if (!self) console.log('B55 swing base rate (palat 1 ATR %):', '2-2', JSON.stringify(swingStudy(M, 2)), '| 3-3', JSON.stringify(swingStudy(M, 3)), '| placebo', JSON.stringify(swingStudy(M, 0)));
+  const onlyNew = process.argv.includes('--b55');
+  for (const [name, v] of (onlyNew ? [VARIANTS[0], ...B55V] : VARIANTS)) {
     for (const path of ['auto']) {
       const all = runShield(M, { ...v, path }), A = runShield(M, { ...v, path }, 0, cut), B = runShield(M, { ...v, path }, cut, M.n);
       console.log(name.padEnd(50), 'ALL', JSON.stringify(fmt(all)));
