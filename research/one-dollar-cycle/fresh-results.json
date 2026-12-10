@@ -1,0 +1,380 @@
+{
+ "2021": {
+  "A OWNER": {
+   "days": 362,
+   "cycles": 106,
+   "closedPL": 106,
+   "perDay": 0.29,
+   "dayTpHit": 2,
+   "zeroDays": 351,
+   "worstCycleFloat": -609,
+   "cycleHrs": {
+    "p50": 0.1,
+    "p90": 8.5,
+    "p99": 305.9,
+    "max": 583.7
+   },
+   "stuck1d": 10,
+   "maxSellsOpen": 12,
+   "maxDD": 1022,
+   "endOpen": {
+    "since": "2021-03-08T16:12",
+    "pl": -784.79,
+    "sells": 6
+   },
+   "longest": {
+    "start": "2021-01-11",
+    "days": 24.3,
+    "worst": -609
+   }
+  },
+  "A spread $0.26": {
+   "days": 362,
+   "cycles": 110,
+   "closedPL": 110,
+   "perDay": 0.3,
+   "dayTpHit": 4,
+   "zeroDays": 348,
+   "worstCycleFloat": -430,
+   "cycleHrs": {
+    "p50": 0.1,
+    "p90": 20.3,
+    "p99": 305.6,
+    "max": 417.6
+   },
+   "stuck1d": 10,
+   "maxSellsOpen": 9,
+   "maxDD": 477,
+   "endOpen": {
+    "since": "2021-03-08T16:18",
+    "pl": 0.74,
+    "sells": 1
+   },
+   "longest": {
+    "start": "2021-01-17",
+    "days": 17.4,
+    "worst": -430
+   }
+  }
+ },
+ "2022": {
+  "A OWNER": {
+   "days": 362,
+   "cycles": 165,
+   "closedPL": 165,
+   "perDay": 0.46,
+   "dayTpHit": 4,
+   "zeroDays": 343,
+   "worstCycleFloat": -578,
+   "cycleHrs": {
+    "p50": 0.2,
+    "p90": 8.8,
+    "p99": 1338,
+    "max": 4296.4
+   },
+   "stuck1d": 8,
+   "maxSellsOpen": 10,
+   "maxDD": 578,
+   "endOpen": {
+    "since": "2022-09-28T08:47",
+    "pl": -210.51,
+    "sells": 2
+   },
+   "longest": {
+    "start": "2022-01-07",
+    "days": 179,
+    "worst": -578
+   }
+  },
+  "A spread $0.26": {
+   "days": 362,
+   "cycles": 167,
+   "closedPL": 167,
+   "perDay": 0.46,
+   "dayTpHit": 4,
+   "zeroDays": 340,
+   "worstCycleFloat": -441,
+   "cycleHrs": {
+    "p50": 0.1,
+    "p90": 12.4,
+    "p99": 1348.5,
+    "max": 3790.3
+   },
+   "stuck1d": 12,
+   "maxSellsOpen": 10,
+   "maxDD": 442,
+   "endOpen": {
+    "since": "2022-11-03T13:41",
+    "pl": -410.45,
+    "sells": 3
+   },
+   "longest": {
+    "start": "2022-01-28",
+    "days": 157.9,
+    "worst": -4
+   }
+  }
+ },
+ "2023": {
+  "A OWNER": {
+   "days": 360,
+   "cycles": 45,
+   "closedPL": 45,
+   "perDay": 0.13,
+   "dayTpHit": 0,
+   "zeroDays": 351,
+   "worstCycleFloat": -1076,
+   "cycleHrs": {
+    "p50": 0.4,
+    "p90": 52.8,
+    "p99": 5278.1,
+    "max": 5278.1
+   },
+   "stuck1d": 6,
+   "maxSellsOpen": 6,
+   "maxDD": 1077,
+   "endOpen": {
+    "since": "2023-10-06T12:30",
+    "pl": -255.98,
+    "sells": 2
+   },
+   "longest": {
+    "start": "2023-02-28",
+    "days": 219.9,
+    "worst": -1076
+   }
+  },
+  "A spread $0.26": {
+   "days": 360,
+   "cycles": 28,
+   "closedPL": 28,
+   "perDay": 0.08,
+   "dayTpHit": 0,
+   "zeroDays": 355,
+   "worstCycleFloat": -407,
+   "cycleHrs": {
+    "p50": 0.1,
+    "p90": 59.3,
+    "p99": 1087.4,
+    "max": 1087.4
+   },
+   "stuck1d": 3,
+   "maxSellsOpen": 6,
+   "maxDD": 1354,
+   "endOpen": {
+    "since": "2023-02-27T06:12",
+    "pl": -1023.9,
+    "sells": 5
+   },
+   "longest": {
+    "start": "2023-01-02",
+    "days": 45.3,
+    "worst": -407
+   }
+  }
+ },
+ "2024": {
+  "A OWNER": {
+   "days": 366,
+   "cycles": 94,
+   "closedPL": 94,
+   "perDay": 0.26,
+   "dayTpHit": 2,
+   "zeroDays": 355,
+   "worstCycleFloat": -172,
+   "cycleHrs": {
+    "p50": 0.2,
+    "p90": 8.2,
+    "p99": 635.9,
+    "max": 635.9
+   },
+   "stuck1d": 4,
+   "maxSellsOpen": 7,
+   "maxDD": 809,
+   "endOpen": {
+    "since": "2024-02-14T14:59",
+    "pl": -644.03,
+    "sells": 2
+   },
+   "longest": {
+    "start": "2024-01-18",
+    "days": 26.5,
+    "worst": -172
+   }
+  },
+  "A spread $0.26": {
+   "days": 366,
+   "cycles": 81,
+   "closedPL": 81,
+   "perDay": 0.22,
+   "dayTpHit": 2,
+   "zeroDays": 354,
+   "worstCycleFloat": -75,
+   "cycleHrs": {
+    "p50": 0.1,
+    "p90": 20.7,
+    "p99": 644.5,
+    "max": 644.5
+   },
+   "stuck1d": 5,
+   "maxSellsOpen": 8,
+   "maxDD": 808,
+   "endOpen": {
+    "since": "2024-02-14T14:53",
+    "pl": -641.94,
+    "sells": 2
+   },
+   "longest": {
+    "start": "2024-01-17",
+    "days": 26.9,
+    "worst": -65
+   }
+  }
+ },
+ "2025": {
+  "A OWNER": {
+   "days": 364,
+   "cycles": 0,
+   "closedPL": 0,
+   "perDay": 0,
+   "dayTpHit": 0,
+   "zeroDays": 364,
+   "worstCycleFloat": 0,
+   "cycleHrs": {
+    "p50": 0,
+    "p90": 0,
+    "p99": 0,
+    "max": 0
+   },
+   "stuck1d": 0,
+   "maxSellsOpen": 0,
+   "maxDD": 7735,
+   "endOpen": {
+    "since": "2025-01-01T00:00",
+    "pl": -6805.65,
+    "sells": 5
+   }
+  },
+  "A spread $0.26": {
+   "days": 364,
+   "cycles": 0,
+   "closedPL": 0,
+   "perDay": 0,
+   "dayTpHit": 0,
+   "zeroDays": 364,
+   "worstCycleFloat": 0,
+   "cycleHrs": {
+    "p50": 0,
+    "p90": 0,
+    "p99": 0,
+    "max": 0
+   },
+   "stuck1d": 0,
+   "maxSellsOpen": 0,
+   "maxDD": 7724,
+   "endOpen": {
+    "since": "2025-01-01T00:00",
+    "pl": -6798.78,
+    "sells": 5
+   }
+  }
+ },
+ "2026": {
+  "A OWNER": {
+   "days": 336,
+   "cycles": 461,
+   "closedPL": 481,
+   "perDay": 1.43,
+   "dayTpHit": 21,
+   "zeroDays": 292,
+   "worstCycleFloat": -922,
+   "cycleHrs": {
+    "p50": 0,
+    "p90": 1.5,
+    "p99": 177.4,
+    "max": 2939.9
+   },
+   "stuck1d": 19,
+   "maxSellsOpen": 19,
+   "maxDD": 1086,
+   "endOpen": {
+    "since": "2026-11-25T18:37",
+    "pl": -1076.76,
+    "sells": 5
+   },
+   "longest": {
+    "start": "2026-06-30",
+    "days": 122.5,
+    "worst": -751
+   }
+  },
+  "A spread $0.26": {
+   "days": 336,
+   "cycles": 840,
+   "closedPL": 901,
+   "perDay": 2.68,
+   "dayTpHit": 46,
+   "zeroDays": 259,
+   "worstCycleFloat": -5677,
+   "cycleHrs": {
+    "p50": 0,
+    "p90": 1.1,
+    "p99": 120.1,
+    "max": 2295.4
+   },
+   "stuck1d": 27,
+   "maxSellsOpen": 10,
+   "maxDD": 5677,
+   "endOpen": {
+    "since": "2026-11-25T18:34",
+    "pl": -535.94,
+    "sells": 3
+   },
+   "longest": {
+    "start": "2026-07-19",
+    "days": 95.6,
+    "worst": -5677
+   }
+  }
+ },
+ "dk-exness-window": {
+  "A OWNER": {
+   "days": 101,
+   "cycles": 199,
+   "closedPL": 204,
+   "perDay": 2.02,
+   "dayTpHit": 5,
+   "zeroDays": 75,
+   "worstCycleFloat": -1483,
+   "cycleHrs": {
+    "p50": 0.1,
+    "p90": 8,
+    "p99": 325.9,
+    "max": 358.5
+   },
+   "stuck1d": 16,
+   "maxSellsOpen": 11,
+   "maxDD": 1484,
+   "endOpen": null
+  },
+  "A spread $0.26": {
+   "days": 101,
+   "cycles": 381,
+   "closedPL": 391,
+   "perDay": 3.87,
+   "dayTpHit": 17,
+   "zeroDays": 63,
+   "worstCycleFloat": -269,
+   "cycleHrs": {
+    "p50": 0,
+    "p90": 2.4,
+    "p99": 198.2,
+    "max": 353
+   },
+   "stuck1d": 16,
+   "maxSellsOpen": 8,
+   "maxDD": 269,
+   "endOpen": null
+  }
+ }
+}
