@@ -1,0 +1,33 @@
+USDJPY data tak: 12-11 21:47 IST
+12-01 13:20 SELL E 159.77 (label farq -0.018) R 0.234 | SL se pehle max 0.31R | TP4-ya-SL: SL -1R
+12-01 17:10 BUY  E 159.844 (label farq 0.011) R 0.24 | SL se pehle max 2.02R | TP4-ya-SL: TP4 2R
+12-02 03:40 SELL E 160.817 (label farq 0.029) R 0.276 | SL se pehle max 1.4R | TP4-ya-SL: SL -1R
+12-02 11:35 BUY  E 160.792 (label farq 0.004) R 0.282 | SL se pehle max 2.05R | TP4-ya-SL: TP4 2R
+12-02 18:45 SELL E 161.099 (label farq 0.034) R 0.372 | SL se pehle max 2.08R | TP4-ya-SL: TP4 2R
+12-03 06:30 BUY  E 160.849 (label farq -0.011) R 0.33 | SL se pehle max 0.6R | TP4-ya-SL: SL -1R
+12-03 12:50 SELL E 160.861 (label farq 0.002) R 0.294 | SL se pehle max 2.05R | TP4-ya-SL: TP4 2R
+12-03 19:45 BUY  E 160.542 (label farq 0.019) R 0.414 | SL se pehle max 2.27R | TP4-ya-SL: TP4 2R
+12-04 00:35 SELL E 160.685 (label farq -0.005) R 0.408 | SL se pehle max 0.05R | TP4-ya-SL: SL -1R
+12-04 01:45 BUY  E 160.804 (label farq -0.004) R 0.39 | SL se pehle max 0.93R | TP4-ya-SL: SL -1R
+12-04 08:05 SELL E 160.843 (label farq 0.002) R 0.342 | SL se pehle max 2R | TP4-ya-SL: TP4 2R
+12-04 12:35 BUY  E 160.864 (label farq -0.012) R 0.33 | SL se pehle max 0.92R | TP4-ya-SL: SL -1R
+12-04 19:05 SELL E 160.475 (label farq -0.014) R 0.354 | SL se pehle max 0.08R | TP4-ya-SL: SL -1R
+12-05 00:50 BUY  E 160.693 (label farq 0.01) R 0.372 | SL se pehle max 0.78R | TP4-ya-SL: SL -1R
+12-07 09:50 SELL E 160.869 (label farq 0.005) R 0.318 | SL se pehle max 2.04R | TP4-ya-SL: TP4 2R
+12-08 00:40 BUY  E 160.393 (label farq -0.006) R 0.318 | SL se pehle max 2.1R | TP4-ya-SL: TP4 2R
+12-08 04:10 SELL E 160.33 (label farq 0.023) R 0.276 | SL se pehle max 0.64R | TP4-ya-SL: SL -1R
+12-08 06:45 BUY  E 160.381 (label farq 0.019) R 0.282 | SL se pehle max 2.03R | TP4-ya-SL: TP4 2R
+2026-12-11T16:45 BUY  R 0.389 — abhi khula / data nahi
+2026-12-11T19:50 SELL R 0.356 — abhi khula / data nahi
+
+Exit plan → trade, jeet, net R, net $ (0.01 lot)
+TP1 (0.5R)                                 18 trade · jeet 15 · net 4.50 R · $9
+TP2 (1R)                                   18 trade · jeet 10 · net 2.00 R · $3
+TP3 (1.5R)                                 18 trade · jeet 9 · net 4.51 R · $8
+TP4 (2R)                                   18 trade · jeet 9 · net 9.00 R · $17
+¼ har TP + TP1 ke baad BE                  18 trade · jeet 15 · net 4.25 R · $8
+TP1 (0.5R) + ulta signal par band          19 trade · jeet 14 · net 5.19 R · $10
+TP2 (1R) + ulta signal par band            19 trade · jeet 11 · net 5.55 R · $10
+TP3 (1.5R) + ulta signal par band          19 trade · jeet 11 · net 6.16 R · $11
+TP4 (2R) + ulta signal par band            19 trade · jeet 11 · net 8.66 R · $15
+¼ har TP + TP1 ke baad BE + ulta signal par band 19 trade · jeet 14 · net 4.97 R · $10
