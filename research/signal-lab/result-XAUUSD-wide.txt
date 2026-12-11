@@ -1,0 +1,38 @@
+XAUUSD M1 2610027 M5 522013 IS < 2025
+
+512 combo · IS aur OOS dono plus (IS ≥300 trade): 0
+
+IS (chunav) ke top 15 → OOS (jaanch):
+UT a1 c1                 SL 12×ATR TP 1.5R ignore | IS n1524 win 48.2% 0.008R/tr | OOS n726 win 45.7% -0.063R/tr R -45.7 | saal 13 -8.9 11.5 -4 -31.5 -14.3
+UT a1 c1                 SL 12×ATR TP 1R ignore | IS n1605 win 49.5% 0.003R/tr | OOS n765 win 47.8% -0.064R/tr R -49.3 | saal -9.9 5.4 12.8 -3.8 -33.1 -16.1
+LinReg 20 slope          SL 12×ATR TP 1.5R ignore | IS n1568 win 48.9% 0.003R/tr | OOS n766 win 48.8% -0.019R/tr R -14.3 | saal -7.4 25.7 20.3 -33.5 -12.5 -1.9
+UT a2 c1 + LinReg        SL 12×ATR TP 1R ignore | IS n1510 win 49.7% -0.004R/tr | OOS n723 win 48.8% -0.034R/tr R -24.5 | saal -12.2 7.2 18.7 -19.2 -25 0.5
+UT a1 c1                 SL 8×ATR TP 2R ignore | IS n1722 win 42.7% -0.005R/tr | OOS n813 win 44.4% 0.007R/tr R 5.6 | saal 0.9 -24.9 4.4 11.6 -26.9 32.5
+UT a2 c1                 SL 8×ATR TP 1R ignore | IS n1903 win 50% -0.006R/tr | OOS n928 win 46.3% -0.086R/tr R -79.6 | saal -0.3 18.7 0.7 -30.6 -45.4 -34.2
+UT a1 c10                SL 12×ATR TP 1R ignore | IS n1705 win 48.9% -0.011R/tr | OOS n829 win 48% -0.072R/tr R -59.8 | saal -20.5 10.9 -19.7 10.7 -26.1 -33.7
+Supertrend 10/2          SL 12×ATR TP 1R ignore | IS n1641 win 48.1% -0.012R/tr | OOS n789 win 48% -0.063R/tr R -49.6 | saal -13 2.6 8.6 -18.5 -33.8 -15.8
+UT a1 c1                 SL 8×ATR TP 1.5R ignore | IS n1803 win 44.1% -0.013R/tr | OOS n856 win 45% -0.046R/tr R -39.1 | saal -5.3 -5.5 4 -16.3 -46.5 7.4
+UT a2 c1 + LinReg        SL 12×ATR TP 1.5R ignore | IS n1421 win 46.4% -0.016R/tr | OOS n685 win 45.7% -0.047R/tr R -32.3 | saal -17.1 -22.6 11.2 5.9 -21.1 -11.2
+LinReg 20 slope          SL 12×ATR TP 2R ignore | IS n1551 win 47.5% -0.016R/tr | OOS n745 win 48.2% -0.01R/tr R -7.8 | saal -8 4.9 15.2 -36.3 0.6 -8.4
+UT a2 c1 + LinReg        SL 12×ATR TP 0.5R ignore | IS n1819 win 57.8% -0.017R/tr | OOS n905 win 57.6% -0.037R/tr R -33.2 | saal -14.5 -8 11.8 -20.7 -13.1 -20.1
+LinReg 20 slope          SL 12×ATR TP 0.5R ignore | IS n1998 win 56.5% -0.017R/tr | OOS n996 win 56.5% -0.047R/tr R -46.7 | saal -17 -4.7 7.2 -19.2 -24.6 -22.1
+UT a1 c10                SL 8×ATR TP 1.5R ignore | IS n1904 win 44.2% -0.018R/tr | OOS n930 win 44.2% -0.034R/tr R -31.5 | saal -26.8 13.4 -17.8 -3.2 -9.2 -22.3
+UT a2 c1                 SL 12×ATR TP 0.5R ignore | IS n1865 win 57.2% -0.018R/tr | OOS n911 win 56.6% -0.048R/tr R -43.4 | saal -11.9 -2.9 -8.9 -9.4 -19.5 -24
+
+Har niyam ka sabse achha IS combo (OOS ke saath):
+UT a1 c10                SL 12 TP 1R ignore | IS -0.011R/tr (n1705) | OOS -0.072R/tr (n829, win 48%)
+UT a2 c10                SL 12 TP 1R ignore | IS -0.039R/tr (n1653) | OOS -0.082R/tr (n795, win 47.3%)
+UT a3 c10                SL 12 TP 1R ignore | IS -0.036R/tr (n1602) | OOS -0.083R/tr (n764, win 47.3%)
+UT a2 c1                 SL 8 TP 1R ignore | IS -0.006R/tr (n1903) | OOS -0.086R/tr (n928, win 46.3%)
+UT a1 c1                 SL 12 TP 1.5R ignore | IS 0.008R/tr (n1524) | OOS -0.063R/tr (n726, win 45.7%)
+UT a1 c10 + LinReg       SL 8 TP 1.5R ignore | IS -0.019R/tr (n1829) | OOS 0.031R/tr (n875, win 46.3%)
+UT a2 c10 + LinReg       SL 8 TP 2R ignore | IS -0.037R/tr (n1731) | OOS -0.103R/tr (n861, win 39.5%)
+UT a2 c1 + LinReg        SL 12 TP 1R ignore | IS -0.004R/tr (n1510) | OOS -0.034R/tr (n723, win 48.8%)
+Supertrend 10/3          SL 12 TP 0.5R ignore | IS -0.031R/tr (n2002) | OOS -0.045R/tr (n930, win 58.3%)
+Supertrend 10/2          SL 12 TP 1R ignore | IS -0.012R/tr (n1641) | OOS -0.063R/tr (n789, win 48%)
+Supertrend 14/4          SL 12 TP 1.5R ignore | IS -0.042R/tr (n1391) | OOS -0.04R/tr (n666, win 45.5%)
+EMA 9x21 + EMA200        SL 12 TP 0.5R rev    | IS -0.035R/tr (n3955) | OOS -0.012R/tr (n1949, win 37.4%)
+LinReg 20 slope          SL 12 TP 1.5R ignore | IS 0.003R/tr (n1568) | OOS -0.019R/tr (n766, win 48.8%)
+LinReg 50 slope          SL 12 TP 0.5R ignore | IS -0.049R/tr (n2051) | OOS -0.064R/tr (n1021, win 57%)
+Hull 55                  SL 12 TP 0.5R rev    | IS -0.049R/tr (n15090) | OOS -0.03R/tr (n7262, win 31.4%)
+RANDOM (tulna)           SL 5 TP 0.5R ignore | IS -0.206R/tr (n5241) | OOS -0.144R/tr (n2644, win 56.8%)

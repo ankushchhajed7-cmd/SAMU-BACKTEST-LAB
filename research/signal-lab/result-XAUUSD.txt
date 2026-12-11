@@ -1,0 +1,38 @@
+XAUUSD M1 2610027 M5 522013 IS < 2025
+
+512 combo · IS aur OOS dono plus (IS ≥300 trade): 0
+
+IS (chunav) ke top 15 → OOS (jaanch):
+UT a2 c1                 SL 3×ATR TP 1.5R ignore | IS n5006 win 36.8% -0.094R/tr | OOS n2494 win 37.8% -0.067R/tr R -167.4 | saal -117.7 -123.9 -67 -160.6 -53 -114.4
+LinReg 20 slope          SL 3×ATR TP 1.5R ignore | IS n5523 win 36.8% -0.101R/tr | OOS n2900 win 36.7% -0.103R/tr R -298.2 | saal -111.8 -189.7 -117.8 -136.8 -124.8 -173.4
+UT a1 c1                 SL 3×ATR TP 1.5R ignore | IS n5579 win 36.5% -0.105R/tr | OOS n2870 win 35.6% -0.118R/tr R -338 | saal -139.8 -191.9 -133.5 -119.8 -149.8 -188.1
+UT a2 c1 + LinReg        SL 3×ATR TP 1.5R ignore | IS n4576 win 36.4% -0.106R/tr | OOS n2313 win 39% -0.034R/tr R -77.5 | saal -133.5 -117.9 -87.1 -144.3 -38.6 -38.9
+UT a2 c1 + LinReg        SL 3×ATR TP 1R ignore | IS n5783 win 44.6% -0.107R/tr | OOS n2921 win 47.8% -0.045R/tr R -132.5 | saal -155.6 -147.4 -162.9 -151.9 -66.7 -65.8
+UT a2 c1                 SL 3×ATR TP 1R ignore | IS n6518 win 44.4% -0.109R/tr | OOS n3279 win 47.1% -0.057R/tr R -187.1 | saal -189.9 -187.2 -132.7 -200.6 -117.5 -69.6
+UT a1 c10                SL 3×ATR TP 1.5R ignore | IS n5960 win 36.1% -0.115R/tr | OOS n3052 win 35.4% -0.125R/tr R -381.7 | saal -153.6 -224.2 -164.1 -141.7 -226.2 -155.5
+UT a2 c1                 SL 3×ATR TP 0.5R ignore | IS n9736 win 58.6% -0.117R/tr | OOS n4858 win 62.6% -0.058R/tr R -280.1 | saal -303.3 -302.2 -318.5 -211.8 -225.1 -55
+LinReg 20 slope          SL 3×ATR TP 1R ignore | IS n7377 win 44.2% -0.118R/tr | OOS n3877 win 45.6% -0.094R/tr R -362.8 | saal -188.6 -260.3 -229.6 -194.4 -206 -156.8
+UT a2 c1 + LinReg        SL 3×ATR TP 0.5R ignore | IS n8194 win 58.4% -0.119R/tr | OOS n4130 win 63% -0.052R/tr R -213.9 | saal -232.4 -272.3 -298.3 -172.4 -185.6 -28.2
+UT a1 c1                 SL 3×ATR TP 2R ignore | IS n4632 win 30.8% -0.12R/tr | OOS n2321 win 30.2% -0.134R/tr R -311.2 | saal -140.2 -176.2 -115.4 -123.9 -161.6 -149.6
+UT a3 c10                SL 3×ATR TP 1R ignore | IS n5935 win 43.8% -0.121R/tr | OOS n2857 win 44.9% -0.102R/tr R -290.2 | saal -211.1 -192.7 -231.7 -81.3 -204.3 -86
+UT a2 c10 + LinReg       SL 3×ATR TP 1.5R ignore | IS n4846 win 35.6% -0.121R/tr | OOS n2426 win 37.5% -0.076R/tr R -184.7 | saal -141.6 -160.1 -127.6 -156.6 -123.3 -61.4
+EMA 9x21 + EMA200        SL 3×ATR TP 2R rev    | IS n4844 win 27.2% -0.122R/tr | OOS n2367 win 29% -0.037R/tr R -87.2 | saal -140.5 -134.8 -209.9 -106.1 -105.7 18.6
+LinReg 20 slope          SL 3×ATR TP 2R ignore | IS n4601 win 31.3% -0.122R/tr | OOS n2364 win 31.2% -0.114R/tr R -269.8 | saal -160.3 -165.7 -122.4 -111.7 -123.6 -146.2
+
+Har niyam ka sabse achha IS combo (OOS ke saath):
+UT a1 c10                SL 3 TP 1.5R ignore | IS -0.115R/tr (n5960) | OOS -0.125R/tr (n3052, win 35.4%)
+UT a2 c10                SL 3 TP 1.5R ignore | IS -0.137R/tr (n5397) | OOS -0.083R/tr (n2679, win 37.2%)
+UT a3 c10                SL 3 TP 1R ignore | IS -0.121R/tr (n5935) | OOS -0.102R/tr (n2857, win 44.9%)
+UT a2 c1                 SL 3 TP 1.5R ignore | IS -0.094R/tr (n5006) | OOS -0.067R/tr (n2494, win 37.8%)
+UT a1 c1                 SL 3 TP 1.5R ignore | IS -0.105R/tr (n5579) | OOS -0.118R/tr (n2870, win 35.6%)
+UT a1 c10 + LinReg       SL 3 TP 1R ignore | IS -0.123R/tr (n6137) | OOS -0.088R/tr (n3173, win 45.9%)
+UT a2 c10 + LinReg       SL 3 TP 1.5R ignore | IS -0.121R/tr (n4846) | OOS -0.076R/tr (n2426, win 37.5%)
+UT a2 c1 + LinReg        SL 3 TP 1.5R ignore | IS -0.106R/tr (n4576) | OOS -0.034R/tr (n2313, win 39%)
+Supertrend 10/3          SL 3 TP 2R ignore | IS -0.13R/tr (n4309) | OOS -0.073R/tr (n2037, win 32%)
+Supertrend 10/2          SL 3 TP 1R ignore | IS -0.136R/tr (n6748) | OOS -0.079R/tr (n3316, win 46.2%)
+Supertrend 14/4          SL 3 TP 1R ignore | IS -0.132R/tr (n4758) | OOS -0.093R/tr (n2263, win 45.1%)
+EMA 9x21 + EMA200        SL 3 TP 2R rev    | IS -0.122R/tr (n4844) | OOS -0.037R/tr (n2367, win 29%)
+LinReg 20 slope          SL 3 TP 1.5R ignore | IS -0.101R/tr (n5523) | OOS -0.103R/tr (n2900, win 36.7%)
+LinReg 50 slope          SL 3 TP 0.5R ignore | IS -0.164R/tr (n9351) | OOS -0.113R/tr (n4719, win 59%)
+Hull 55                  SL 3 TP 0.5R ignore | IS -0.156R/tr (n8442) | OOS -0.108R/tr (n4305, win 60.1%)
+RANDOM (tulna)           SL 3 TP 0.5R ignore | IS -0.235R/tr (n8726) | OOS -0.168R/tr (n4316, win 55.5%)

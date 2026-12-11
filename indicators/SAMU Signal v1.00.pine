@@ -1,0 +1,128 @@
+// This Pine Script® code is subject to the terms of the Mozilla Public License 2.0
+// SAMU Signal v1.00 — Ankush ke liye (11 Dec 2026). SAMU Backtest Lab: research/signal-lab
+// Niyam: UT Bot Alerts (ATR trailing stop) BUY/SELL + Linear Regression candle filter (YouTube wala combo).
+// Trade: signal candle ke close par Entry, SL = ATR(14) × 8, sirf ek TP1 = SL doori × 1.5. Ek samay ek trade.
+// Chart par score table: har signal ka TP1 / SL nateeja khud ginta hai (kuch din forward test ke liye).
+// ⚠ Lab backtest (gold M5, 2021–2026, spread sahit): 2,704 trade, jeet 44%, kul −6.8R (lagbhag barabar). Edge pakka nahi.
+//@version=6
+indicator("SAMU Signal v1.00", overlay = true, max_labels_count = 500, max_lines_count = 500)
+
+// ───────── Inputs ─────────
+gUT   = "UT Bot"
+keyA  = input.float(1.0, "Sensitivity (Key)", minval = 0.1, step = 0.1, group = gUT)
+atrC  = input.int(10, "ATR period", minval = 1, group = gUT)
+gLR   = "Linear Regression filter"
+useLR = input.bool(true, "LinReg filter chalu", group = gLR)
+lrLen = input.int(11, "LinReg length", minval = 2, group = gLR)
+sgLen = input.int(7, "Signal line (SMA)", minval = 1, group = gLR)
+gRM   = "Risk"
+slAtrLen = input.int(14, "SL ATR period", minval = 1, group = gRM)
+slMult   = input.float(8.0, "SL = ATR ×", minval = 0.1, step = 0.5, group = gRM)
+tpMult   = input.float(1.5, "TP1 = SL doori ×", minval = 0.1, step = 0.1, group = gRM)
+oneTrade = input.bool(true, "Trade chalte naya signal chhodo", group = gRM)
+gV    = "Dikhawat"
+tz        = input.string("Asia/Kolkata", "Timezone", group = gV)
+showLines = input.bool(true, "Entry / SL / TP1 line", group = gV)
+showTable = input.bool(true, "Score table", group = gV)
+
+// ───────── UT Bot (QuantNomad) ─────────
+src   = close
+nLoss = keyA * ta.atr(atrC)
+var float trail = na
+prevT = nz(trail[1], src)
+trail := src > prevT and src[1] > prevT ? math.max(prevT, src - nLoss) : src < prevT and src[1] < prevT ? math.min(prevT, src + nLoss) : src > prevT ? src - nLoss : src + nLoss
+utBuy  = src[1] < prevT and src > trail
+utSell = src[1] > prevT and src < trail
+
+// ───────── Linear Regression candle filter ─────────
+lrClose = ta.linreg(close, lrLen, 0)
+lrSig   = ta.sma(lrClose, sgLen)
+buySig  = utBuy and (not useLR or lrClose > lrSig) and barstate.isconfirmed
+sellSig = utSell and (not useLR or lrClose < lrSig) and barstate.isconfirmed
+
+// ───────── Virtual trade + score ─────────
+slAtr = ta.atr(slAtrLen)
+var int   pos   = 0
+var float entry = na
+var float sl    = na
+var float tp    = na
+var line  lnE   = na
+var line  lnS   = na
+var line  lnT   = na
+var int   nTr   = 0
+var int   nWin  = 0
+var int   nLoss2 = 0
+var float netR  = 0.0
+
+closeLines() =>
+    if showLines
+        line.set_x2(lnE, bar_index)
+        line.set_x2(lnS, bar_index)
+        line.set_x2(lnT, bar_index)
+        line.set_extend(lnE, extend.none)
+        line.set_extend(lnS, extend.none)
+        line.set_extend(lnT, extend.none)
+
+// pehle chalu trade jaancho (SL pehle, phir TP1)
+if pos != 0 and barstate.isconfirmed
+    hitSL = pos > 0 ? low <= sl : high >= sl
+    hitTP = pos > 0 ? high >= tp : low <= tp
+    if hitSL or hitTP
+        nTr += 1
+        if hitSL
+            nLoss2 += 1
+            netR -= 1.0
+            label.new(bar_index, pos > 0 ? low : high, "SL ✗", style = pos > 0 ? label.style_label_up : label.style_label_down, color = color.new(color.red, 20), textcolor = color.white, size = size.tiny)
+        else
+            nWin += 1
+            netR += tpMult
+            label.new(bar_index, pos > 0 ? high : low, "TP1 ✓", style = pos > 0 ? label.style_label_down : label.style_label_up, color = color.new(color.green, 20), textcolor = color.white, size = size.tiny)
+        closeLines()
+        pos := 0
+
+newSide = buySig ? 1 : sellSig ? -1 : 0
+if newSide != 0 and (pos == 0 or (not oneTrade and newSide != pos))
+    if pos != 0
+        // ulta signal: purana trade close par band
+        r = pos * (close - entry) / math.abs(entry - sl)
+        nTr += 1
+        netR += r
+        if r > 0
+            nWin += 1
+        else
+            nLoss2 += 1
+        closeLines()
+    pos   := newSide
+    entry := close
+    d      = slAtr * slMult
+    sl    := entry - pos * d
+    tp    := entry + pos * d * tpMult
+    dt     = str.format_time(time, "dd MMM HH:mm", tz)
+    txt    = (pos > 0 ? "BUY " : "SELL ") + dt + "\nEntry " + str.tostring(entry, format.mintick) + "\nSL  " + str.tostring(sl, format.mintick) + "\nTP1 " + str.tostring(tp, format.mintick)
+    label.new(bar_index, pos > 0 ? low : high, txt, style = pos > 0 ? label.style_label_up : label.style_label_down, color = pos > 0 ? color.new(#1E88E5, 0) : color.new(#E53935, 0), textcolor = color.white, size = size.small)
+    if showLines
+        lnE := line.new(bar_index, entry, bar_index + 1, entry, color = color.new(#1E88E5, 0), width = 1, extend = extend.right)
+        lnS := line.new(bar_index, sl, bar_index + 1, sl, color = color.new(#E53935, 0), width = 1, extend = extend.right)
+        lnT := line.new(bar_index, tp, bar_index + 1, tp, color = color.new(#43A047, 0), width = 1, extend = extend.right)
+    alert('{"signal":"' + (pos > 0 ? "BUY" : "SELL") + '","symbol":"' + syminfo.ticker + '","entry":' + str.tostring(entry) + ',"sl":' + str.tostring(sl) + ',"tp1":' + str.tostring(tp) + '}', alert.freq_once_per_bar_close)
+
+plot(trail, "UT trailing stop", color = color.new(color.gray, 60), linewidth = 1)
+alertcondition(buySig, "SAMU BUY", "SAMU Signal: BUY")
+alertcondition(sellSig, "SAMU SELL", "SAMU Signal: SELL")
+
+// ───────── Score table ─────────
+var table tb = table.new(position.top_right, 2, 6, bgcolor = color.new(color.black, 15), border_width = 1)
+if showTable and barstate.islast
+    winPct = nTr > 0 ? 100.0 * nWin / nTr : 0.0
+    table.cell(tb, 0, 0, "SAMU Signal v1.00", text_color = color.yellow)
+    table.cell(tb, 1, 0, "TP1 " + str.tostring(tpMult) + "R / SL " + str.tostring(slMult) + "×ATR", text_color = color.yellow)
+    table.cell(tb, 0, 1, "Trade", text_color = color.white)
+    table.cell(tb, 1, 1, str.tostring(nTr), text_color = color.white)
+    table.cell(tb, 0, 2, "TP1 ✓", text_color = color.green)
+    table.cell(tb, 1, 2, str.tostring(nWin), text_color = color.green)
+    table.cell(tb, 0, 3, "SL ✗", text_color = color.red)
+    table.cell(tb, 1, 3, str.tostring(nLoss2), text_color = color.red)
+    table.cell(tb, 0, 4, "Jeet %", text_color = color.white)
+    table.cell(tb, 1, 4, str.tostring(winPct, "#.0") + "%", text_color = color.white)
+    table.cell(tb, 0, 5, "Kul R", text_color = color.white)
+    table.cell(tb, 1, 5, str.tostring(netR, "#.0") + " R  (chalu: " + (pos > 0 ? "BUY" : pos < 0 ? "SELL" : "—") + ")", text_color = netR >= 0 ? color.green : color.red)
