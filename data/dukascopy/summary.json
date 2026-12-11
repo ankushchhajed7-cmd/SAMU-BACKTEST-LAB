@@ -67,16 +67,16 @@
   "askBelowBid": 0
  },
  "2026": {
-  "bid": 407620,
-  "ask": 407621,
-  "joined": 407619,
+  "bid": 415768,
+  "ask": 415773,
+  "joined": 415768,
   "weekdaysNoData": [
    "2026-04-03"
   ],
   "weekdaysUnder600min": [],
   "from": "2026-01-01T00:00:00.000Z",
-  "to": "2026-12-04T21:59:00.000Z",
-  "avgSpread": 0.959,
+  "to": "2026-12-11T15:50:00.000Z",
+  "avgSpread": 0.952,
   "askBelowBid": 0
  }
 }
