@@ -1,4 +1,5 @@
 # SAMU Backtest Lab — Dukascopy XAUUSD M1 (bid + ask) download (gold TREND_PULLBACK ka lamba backtest)
+# 11 Dec 2026: 2026 data 11 Dec tak (MILLIONAIRE NEXUS signal jaanch)
 # Branch data-dukascopy-xau par push -> har saal ka bid + ask M1 -> data/dukascopy/XAUUSD_M1_<saal>.csv.gz
 name: Dukascopy XAU data
 on:
@@ -28,7 +29,7 @@ jobs:
       - name: Download
         run: |
           Y=${{ matrix.year }}
-          TO="$((Y+1))-01-01"; if [ "$Y" = "2026" ]; then TO="2026-12-05"; fi
+          TO="$((Y+1))-01-01"; if [ "$Y" = "2026" ]; then TO="2026-12-12"; fi
           for i in 1 2 3; do
             npx -y dukascopy-node@1.52.0 -i xauusd -from "$Y-01-01" -to "$TO" -t m1 -p ${{ matrix.price }} -f csv -dir out -fn "xau-$Y-${{ matrix.price }}" -r 10 -rp 2000 -bs 8 -bp 1500 && break
             echo "retry $i"; sleep 30
