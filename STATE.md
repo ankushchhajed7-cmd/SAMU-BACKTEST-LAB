@@ -1,7 +1,7 @@
 # STATE — SAMU Backtest Lab
 
 ## Current version
-**v0.9.25** (branch `feature-v0.9.25`), 11 Dec 2026 — GOLD KILLER Shield test 6: B58 BSADF explosive gate — 6 saal apne spread par +$3.7k behtar par $0.26 spread par −$1.7k bura, 101 din par asar nahi → FAIL (⭐⭐⭐ nahi)
+**v0.9.29** (branch `feature-v0.9.29`), 11 Dec 2026 — Liquidity Sweep (QUANT PILOT) 6 saal Dukascopy backtest: REAL $0.24 spread 6 me 5 saal minus, lagaatar 6 saal −$3,558 (−35.6%), DD 50.7% → **FAIL, EA nahi**
 
 **Gold M1 2021–2026 (Lab):** `data/dukascopy/XAUUSD_M1_<saal>.csv.gz` (Dukascopy bid + ask, UTC, 26 lakh minute). Naya chahiye to Actions → "Dukascopy XAU data" (workflow_dispatch) ya `data-dukascopy-xau` branch par push.
 
@@ -21,6 +21,7 @@
 ## Version history
 | Version | Date | Kya aaya |
 |---|---|---|
+| v0.9.29 | 11 Dec 2026 | **Liquidity Sweep (QUANT PILOT) 6 saal** (Ankush ne repo dobara bheja, "iska backtest"): naya `research/liquidity-sweep/bt6y.js` (index.html engine `runSweep`, default settings, koi tuning nahi). Milaan: Exness 101 din dobara **−$400 / 28 trade (19 Nov jaisa)**, tick volume hata ke −$307, Dukascopy same khidki −$245. **Har saal ($10k naya, REAL, $0.24 fixed):** 2021 −$200 · 2022 **+$3,049** · 2023 **−$2,494** · 2024 −$544 · 2025 −$1,480 · 2026 −$1,704 (jod −$3,373, 1/6 saal plus). **Lagaatar 6 saal:** 682 trade −$3,558 (−35.6%), PF 0.90, DD 50.7%, BUY −$2,156 / SELL −$1,403. QP preset (spread 0, M5 close fill) jod +$2,231 → edge spread + fill me khatam. Dukascopy ka apna spread (2025–26 avg $0.8–0.96) par Guardian $0.35 limit se 0 trade. 2021–23 (unki depth setting ka price) me bhi 2/3 saal minus → depth scale wala idea bhi kamzor. **FAIL, EA nahi.** Report `research/liquidity-sweep/REPORT.md`. App code same |
 | v0.9.25 | 11 Dec 2026 | **GOLD KILLER Shield test 6 — B58 BSADF explosive gate** (Idea Bank 17:13 run): naya `research/gold-killer/bsadf.mjs` (ln D1 close, ADF const + 1 lag, rolling 120 / min 20 din, cv95 Monte Carlo = 0.646, zone = 2 din lagaatar, disha = 20 din) + `b58.mjs` driver; `shield.mjs` me `ex` (zone me ulti / dono side nayi basket nahi), `loadDk` export, scorecard `exDays`. Exness 101 din (10 Aug → 19 Nov 2026, sirf 3 zone din): v1.13 $5,659 / DD $3,772 · B58a $5,653 / $3,772 · B58b $5,453 · placebo $5,407. **6 saal Dukascopy:** B58a kul −$27,155 vs −$30,876 (2024 −$3,228 vs −$7,080), placebo −$31,783; **$0.26 spread: −$10,160 vs −$8,448** (2026 blown +1) → **FAIL (⭐⭐⭐ nahi)**. Hard stop 16 me sirf 2 zone din me; 2025 ke 9 hard me 5 BUY (tez girawat) → khatra ghanton ki chaal, D1 bubble nahi. Report `research/gold-killer/SHIELD.md` (Test 6), raw `shield-result-b58.txt`. App code same |
 | v0.9.24 | 10 Dec 2026 | **$1 CYCLE Part 2 — neeche se upar close** (Ankush 20:05): `bt.mjs` me `mode: 'bottomUp'` (sabse neeche wali SELL se upar jodte jao, jod ≥ $1 tak sab band), `revUp` (F1 = trough se $1 palat par hi), `mode: 'none'` (F3), `--bu`. **Exness 101 din: F1 727 cycle +$769 ($8.8/din, 42 din $15), floating −$218** (A: +$593 / −$746) · F2 +$558 / −$637 · F3 +$707 / −$235. **Dukascopy har saal naya F1:** +$84 / +$151 / +$39 / +$69 / +$1 / +$436, har saal end par atka cycle −$213 se −$1,709; 2025 bura −$7,735 → −$1,942. Lagataar 6 saal F1: +$127, DD −$3,992. Seekh: SELL jama hone se cycle girte-girte hi band; asli problem upar ki 1–2 atki SELL. Report Part 2 `research/one-dollar-cycle/REPORT.md`. App code same |
 | v0.9.23 | 10 Dec 2026 | **$1 CYCLE backtest** (Ankush ka naya idea, 10 Dec): BUY 0.01 → +$1 cycle TP; 98 tak dekhna, phir 97/96/95… $1 gap SELL 0.01; SELLs akeli/jodi/tikdi jo bhi milkar ≥ +$1 saath band; cycle net ≥ +$1 sab band; daily TP $15 (00:00 IST); SL nahi. `research/one-dollar-cycle/bt.mjs` (+ `--selftest`, `--fresh`). **Exness 101 din: 565 cycle +$593 ($6.8/din, 29 din $15 hit), floating −$746.** Dukascopy same khidki +$204 / −$1,483. **6 saal (har saal naya):** +$106 / +$165 / +$45 / +$94 / **$0 (2025: 1 Jan ka cycle saal bhar atka, −$6,806)** / +$481, har saal end par atka cycle minus. Lagataar 6 saal: 147 cycle +$147, DD −$3,990. Jodi rule $1 gap = $1 TP ki wajah se lagbhag kabhi nahi lagta (2 baar). → **FAIL**, agla: cycle SL / max SELL rule Ankush decide kare. Report `research/one-dollar-cycle/REPORT.md`. App code same |
@@ -94,6 +95,7 @@
 | `tests/pyramid.test.js` | Trend Pyramid tests (`node tests/pyramid.test.js`) |
 | `research/trend-pyramid/` | Trend Pyramid backtest script + REPORT.md |
 | `tests/sweep.test.js` | Sweep engine tests (`node tests/sweep.test.js`) |
+| `research/liquidity-sweep/` | Liquidity Sweep 6 saal backtest (`bt6y.js`, `REPORT.md`, `result.txt`, `results.json`) |
 | `tests/quad.test.js` | QUAD engine tests (`node tests/quad.test.js`) |
 | `CLAUDE.md` | Kaam ke rules (agle sessions ke liye) |
 | `docs/ENGINE-RULES.md` | Engine ke exact rules (EA parity ke liye) |
@@ -167,6 +169,7 @@
 - Spread 0: −3.6% → spread wajah nahi. Session off (Asia bhi): 40 trades −4.1%. Confidence ≥ 6: 34 trades −4.0%, DD 13.1%
 - QUANT PILOT ka RR veto bug: rounded prices se RR 1.99 nikalta hai → 18 achhe setups unke backtester mein reject (REAL mein theek kiya, isliye 28 trades)
 - Depth 10–25 pips ($1.0–$2.5) unke tests mein gold $2,650 pe socha gaya; abhi gold $3,700–4,600 → sweep window bahut chhota. Agla idea (Ankush ka faisla baaki): depth ko ATR/price ke hisaab se scale karke test
+- **11 Dec 2026 — 6 saal Dukascopy (v0.9.29):** REAL $0.24: 2021 −2% · 2022 +30% · 2023 −25% · 2024 −5% · 2025 −15% · 2026 −17%; lagaatar −35.6%, DD 50.7%. 2021–23 (gold $1.6–2.1k, unki depth setting ka price) me bhi 2/3 saal minus → **FAIL, EA nahi**. `research/liquidity-sweep/REPORT.md`
 
 ## Trend Pyramid (19 Nov 2026)
 - Ankush ne grid EA ke 4 plan mein se Plan 1 (trend grid) + Plan 4 (pyramid) mila ke chuna; shart: EA on hote hi trend ki side turant trade, koi wait nahi. Pure vs combo ka faisla data se
@@ -186,7 +189,7 @@
 - [ ] **Trend Pyramid Grid v1.00: VPS pe compile + PAPER dashboard screenshot**, phir 2–4 hafte PAPER forward test; MT5 Strategy Tester (real ticks) vs Lab compare
 - **SAMU AI PRO:** AI AUTO demo par 3–4 hafte record (≥ 200 trade, ek kharab hafta milakar); AI-rejected signals ka paper (AI ki asli keemat); tab EA faisla. Real / lot nahi badhana.
 - INVESTOR-ID: M1 Data button 2 baar dispatch hota hai (do run, pehla cancel, ~5 min barbaad) — theek karna.
-- [ ] Liquidity Sweep: Ankush decide kare — chhod do, ya depth scale (ATR) / TP badal ke naya test; achha nikle tabhi MQL5 EA
+- [x] Liquidity Sweep: 6 saal test (v0.9.29) FAIL → EA nahi. Depth scale (ATR) test sirf Ankush maange to
 - [ ] Universal EA: `filters.friday_stop` support (Step $10 ko VPS pe PAPER chalane ke liye)
 - [x] v0.6.1 "GitHub se Data" (INVESTOR-ID v1.13 M1 export) — INVESTOR-ID PR #28 merge + pehla asli run baaki
 - [x] QUAD ka pehla asli backtest (19 Nov 2026): Exness-MT5Trial17 XAUUSDm M1, 100,000 bars = 10 Aug → 19 Nov 2026 (101 din; MT5 maxbars 100k pe ruka), $10,000, CSV spread (median 240 pts):
