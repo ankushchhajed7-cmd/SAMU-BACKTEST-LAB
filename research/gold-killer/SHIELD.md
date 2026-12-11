@@ -200,3 +200,45 @@ Variants: **(a) poori linear (mukhya)**, (b) L1–6 1.3× + L7+ linear, (c) (a) 
 - **Base rate:** gold M15 pakka swing par palat ~54–59%, aam bar ~51–59% → structure ka edge ~1–3 point. Ye Signal AI ke "swing par LIMIT" ke bharose ke liye bhi number hai: swing akela bahut kam batata hai.
 - **Control ki note (idea nahi, test se pehle tay variant nahi):** deep bounce lot **0.10** — 6 saal kul −$19,171 vs −$30,876 (hard 19 → 14, blown 3 → 2; $0.26 par −$7,328 vs −$8,448), par 101 din net −12% ($4,972) aur 2022 me bura (−$3,770 vs +$1,039). README shart (net kam nahi) poori nahi — agla test isko apna idea bana ke (lot 0.10 / 0.15, 6 saal + WF) kar sakte hain. Deep OFF: kabhi bahut achha, par 2023 / 2025 me 8 baar account khatam (max L22) — rasta nahi.
 - Dhyan: M1 OHLC path (tick nahi), news filter nahi, har saal $10k se alag shuru, Dukascopy ≠ Exness feed.
+
+---
+
+# Test 6 — B58 BSADF "explosive daur" gate (11 Dec 2026, Lab v0.9.25)
+
+**Data:** (1) Exness — INVESTOR-ID `data/m1/XAUUSDm_M1.csv.gz` 11 Dec 17:13 ko dobara li, md5 same (`47b75359…`) → **10 Aug 2026 20:26 → 19 Nov 2026 14:24**, 100,000 bar (naya data nahi). (2) Dukascopy XAUUSD M1 2021-01-03 → 2026-12-04; D1 gauge bhi isi se (1,843 UTC din). Raw: `shield-result-b58.txt` (`node b58.mjs`).
+**Niyam (`bsadf.mjs`, test se pehle tay — IDEAS B58, Phillips-Shi-Yu BSADF):** y = ln(D1 close); ADF (constant + 1 lag); BSADF = sabse bada ADF stat, window [s, t] (rolling 120 din, sabse chhoti 20 din); cv = random walk ka 95% (Monte Carlo 2000) = **0.646**. Zone = 2 din lagaatar BSADF > cv, BSADF < cv par khatam; disha = 20 din ka badlaav. Gate **agle din** se (lookahead nahi); pehle 120 din (2021 ke ~6 mahine) gate nahi.
+- **B58a (mukhya):** zone me trend ki **ulti side ki nayi basket nahi** (upar explosive = SELL START nahi); khuli basket waisi hi chalti.
+- **B58b:** zone me dono side nayi basket nahi.
+- **Placebo:** B58a, par zone ka kram 250 trading din khiska ke (113 zone din dono me).
+
+**Zone din (gate lagu):** 2021: 3 · 2022: 8 · 2023: 8 · **2024: 31** (Mar–Apr 2024 ki rally) · **2025: 51** (Feb, Sep–Oct 2025) · 2026: 12. Exness 101-din khidki me sirf **3**.
+
+## Exness 101 din, $10k
+| Variant | Net $ | Max DD $ | WF-1 net / DD | WF-2 net / DD |
+|---|---|---|---|---|
+| **v1.13** | **5,659** | 3,772 | 3,566 / 3,772 | 2,092 / 2,781 |
+| B58a | 5,653 | 3,772 | 3,560 / 3,772 | 2,092 / 2,781 |
+| B58b | 5,453 | 3,772 | 3,361 / 3,772 | 2,092 / 2,781 |
+| Placebo | 5,407 | 3,772 | 3,463 / 3,772 | 1,944 / 2,781 |
+- Sirf 3 zone din → 101 din par lagbhag koi asar nahi (B58a −$6). Yahan se faisla nahi ho sakta.
+
+## 6 saal (Dukascopy, $10k har saal alag) — net $ (max DD %, hard / blown)
+| Saal | v1.13 | B58a | B58b | Placebo |
+|---|---|---|---|---|
+| 2021 | −3,985 (72.8%, 2/0) | −3,985 | −3,985 | −3,950 |
+| 2022 | +1,039 (38.9%, 1/0) | +1,007 | +721 | +1,055 |
+| 2023 | −9,419 (100.4%, 3/1) | −9,464 | −9,460 | −9,389 |
+| 2024 | −7,080 (91.1%, 3/0) | **−3,228 (61.7%, 2/0)** | −3,745 (64.3%, 2/0) | −7,124 |
+| 2025 | −22,331 (100.5%, 8/2) | −22,154 (100.4%, 7/2) | −19,749 (100.9%, 6/2) | −22,617 |
+| 2026 (→4 Dec) | +10,900 (63.7%, 2/0) | +10,669 | +10,245 | +10,242 |
+| **Kul** | **−30,876** (hard 19, blown 3) | **−27,155** (17 / 3) | −25,973 (16 / 3) | −31,783 (19 / 3) |
+| Kul, spread $0.26 | **−8,448** (14 / 1) | **−10,160** (13 / 2) | −8,423 (11 / 2) | −9,278 (14 / 1) |
+- $0.26 par saal: B58a 2024 **+1,549** (v1.13 −2,200) par 2025 −13,834 (−12,592) aur 2026 **+1,225 (blown 1)** vs +5,360.
+
+## Hard stop kab lage? (v1.13, Dukascopy, 2023–25)
+16 hard / blown basket me sirf **2** zone ke din: 2024-04-12 SELL (zone UP — B58a ne yahi bachaya) aur 2025-10-26 BUY (zone UP ke baad girawat — ulti side nahi). **2025 ke 9 hard me 5 BUY** (Apr / May / Oct / Nov ki tez girawat, kai basket 200–600 min me hard) → bull saal me bhi nuksaan **tez palat** se, D1 bubble se nahi.
+
+## Faisla
+- **B58 ⭐⭐⭐ NAHI (FAIL):** apne spread par 6 saal kul **+$3,721 behtar** (2024 ka ek SELL hard bacha) aur placebo kul bura (−$31,783) → zone me asli jaankari hai; **par** $0.26 spread par kul **−$1,712 bura** (2026 me ek blown zyada), max DD bure saalon me ~100% hi, 101 din par asar nahi. README shart (DD kam + net kam nahi, dono spread / WF) poori nahi. B58b bhi: $0.26 par barabar (−$8,423) par blown 1 → 2, 101 din net −3.6%.
+- **Seekh:** GK ke hard stop zyaadatar **ghanton ki tez chaal** (dono disha) se — D1 explosive gauge sirf 2 / 16 pakadta. Agla test: intraday / ghante ka gate (B50 jump flag, B63 conformal band, B47 ghante ki chaal) ya deep bounce lot chhota (0.10 / 0.15) ko pehle se tay idea bana ke.
+- Dhyan: 2021 ke pehle 120 din gate nahi; M1 OHLC path, news filter nahi; Dukascopy ≠ Exness feed.
