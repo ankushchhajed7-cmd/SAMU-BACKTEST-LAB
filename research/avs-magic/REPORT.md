@@ -1,5 +1,7 @@
 # AVS MAGIC (RSI Divergence) — clone backtest (v0.9.26)
 
+> ⚠ **Sudhaar (Part 2 dekho):** video ke asli trades se milaan me pata chala ki mera clone asli AVS jaise signal **nahi** deta (entry = signal candle ka close hai, breakout STOP nahi; signal ka niyam bhi alag). Isliye Part 1 ka "EA nahi" faisla **sirf mere clone** par hai, asli AVS par nahi.
+
 **Owner (11 Dec 2026):** video + 9 screenshot bheje ("AVS Magic Option - BOT" / "AVS Volume + RSI Divergence 14 5 5 20"), poochha "kya pehle iska backtest kar sakte hain?"
 Script: `research/avs-magic/bt.mjs` (`--selftest`) · Results: `results.json`
 
@@ -51,9 +53,56 @@ Spread hata ke (ask = bid), M5 STOP:
 2. Ankush ke screenshots **NIFTY / CRUDE / SILVER option premium** ke hain. Option premium ka data Lab me nahi hai — wahan alag result ho sakta hai (premium chart par move bade, spread alag). Yeh report sirf **XAUUSD** ka hai.
 3. Clone ke entry/SL niyam screenshots se andaaze hain (R-multiple targets pakke hain). Asli AVS code me thoda farq ho sakta hai.
 
-## Faisla
-XAUUSD par AVS-jaisa RSI divergence **EA ke laayak nahi** — 6 saal, har TF, har exit minus; edge spread se chhota.
+## Faisla (sirf mere clone ka)
+XAUUSD par mera RSI-divergence clone **EA ke laayak nahi** — 6 saal, har TF, har exit minus; edge spread se chhota.
 Aage agar karna ho:
 - Bada TF (H1) ya bada SL (ATR based) taaki spread ka hissa chhota ho
 - Option premium (NIFTY) ka data mile to wahan alag test
 - Trend filter (sirf trend ki side divergence)
+
+---
+
+# Part 2 — video ke ASLI trades, asli gold data par (v0.9.26)
+
+**Owner (11 Dec 2026):** "video gold ka hai, ek-ek second dekho, galat diagnosis se achhi cheez haath se na nikle."
+Script: `research/avs-magic/video-trades.mjs`
+
+## Kaise
+- Video (244 sec, TradingView Replay, OANDA XAUUSD M5, 18–19 Nov 2026) ka har 3 second frame padha → 11 setup (A–K) ke SELL/BUY, ENTRY, SL.
+- Chart time = **IST** (A: 16:30 IST candle ka Dukascopy close 3767.42 = ENTRY 3767.435).
+- **ENTRY = signal candle ka close** (A, B, C, F, H, J me 0.01–0.4 ka farq) — mere clone ka STOP entry galat tha.
+- Har trade: Dukascopy M1 par dekha ki SL se pehle kitna R gaya (T_k = ENTRY ± k·R). OANDA ≈ bid + 0.2; offset 0 / 0.5 par bhi same nateeja.
+- K ka nateeja video me nahi (video khatam), isliye 10 trade gine.
+
+## 10 trade
+| # | Side | Signal (IST) | ENTRY | SL | R | SL se pehle max | Nateeja |
+|---|---|---|---|---|---|---|---|
+| A | SELL | 18 Nov 16:30 | 3767.435 | 3774.770 | 7.34 | 3.37R | T3, phir SL |
+| B | SELL | 18 Nov 18:05 | 3756.530 | 3767.430 | 10.90 | 1.26R | T1, phir SL |
+| C | BUY | 18 Nov 19:00 | 3778.745 | 3769.830 | 8.91 | 1.32R | T1, phir SL |
+| D | SELL | 18 Nov 20:30 | 3761.595 | 3770.310 | 8.72 | 5.14R | **T5** |
+| E | SELL | 18 Nov 23:15 | 3736.320 | 3743.640 | 7.32 | 2.25R | T2, phir SL |
+| F | BUY | 19 Nov 04:45 | 3735.830 | 3730.205 | 5.63 | 4.05R | T4, phir SL |
+| G | SELL | 19 Nov 07:00 | 3740.515 | 3750.785 | 10.27 | 0.26R | **SL** |
+| H | SELL | 19 Nov 08:00 | 3742.900 | 3749.345 | 6.44 | 5.40R | **T5** |
+| I | BUY | 19 Nov 10:35 | 3733.155 | 3720.545 | 12.61 | 0.89R | **SL** |
+| J | SELL | 19 Nov 12:15 | 3731.530 | 3734.380 | 2.85 | 1.18R | T1, phir SL |
+
+**T1 chhua: 8 / 10** (seller ka "8 me 7" isi tarah gina hoga). Net R (spread se pehle):
+| Exit plan | Net R | Ausat / trade |
+|---|---|---|
+| Poora T1 par | **+6.0 R** | +0.60 R |
+| Poora T2 par | +5.0 R | +0.50 R |
+| Poora T3 par | +6.0 R | +0.60 R |
+| ⅓ T1 + ⅓ T2 + ⅓ T3, T1 ke baad SL = entry | **+8.0 R** | +0.80 R |
+
+Spread ~$0.3 / R ~$8 ≈ 0.04 R / trade — asar chhota.
+
+## Iska matlab
+1. **Video ke din asli AVS ne sach me achha kiya** — har exit plan plus. Meri pehli report ka "kaam nahi karta" asli AVS par lagu nahi.
+2. Mera clone in 2 din me in me se ek bhi signal nahi deta → mera 6 saal ka test **galat indicator** ka tha.
+3. Par 10 trade, 1.5 din, gold ~$60 gira (7/10 SELL) — trend wale din signal-indicator achhe dikhte hain. Pakka faisla ke liye **100+ asli AVS signal** alag-alag mahino (sideways bhi) chahiye.
+
+## Agla kadam
+- Ankush Replay me 2–3 mahine (gold M5) chalaye, har signal ka ENTRY / SL / samay likhe (ya screen record) → `video-trades.mjs` ki list me daal ke yahi jaanch apne aap.
+- Zyada signal milne par asli niyam (signal + SL) nikaal ke naya clone → tab 6 saal backtest.
