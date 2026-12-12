@@ -242,3 +242,55 @@ Variants: **(a) poori linear (mukhya)**, (b) L1–6 1.3× + L7+ linear, (c) (a) 
 - **B58 ⭐⭐⭐ NAHI (FAIL):** apne spread par 6 saal kul **+$3,721 behtar** (2024 ka ek SELL hard bacha) aur placebo kul bura (−$31,783) → zone me asli jaankari hai; **par** $0.26 spread par kul **−$1,712 bura** (2026 me ek blown zyada), max DD bure saalon me ~100% hi, 101 din par asar nahi. README shart (DD kam + net kam nahi, dono spread / WF) poori nahi. B58b bhi: $0.26 par barabar (−$8,423) par blown 1 → 2, 101 din net −3.6%.
 - **Seekh:** GK ke hard stop zyaadatar **ghanton ki tez chaal** (dono disha) se — D1 explosive gauge sirf 2 / 16 pakadta. Agla test: intraday / ghante ka gate (B50 jump flag, B63 conformal band, B47 ghante ki chaal) ya deep bounce lot chhota (0.10 / 0.15) ko pehle se tay idea bana ke.
 - Dhyan: 2021 ke pehle 120 din gate nahi; M1 OHLC path, news filter nahi; Dukascopy ≠ Exness feed.
+
+---
+
+# Test 7 — B50 Lee-Mykland jump flag freeze (12 Dec 2026, Lab v0.9.30)
+
+**Data:** (1) Exness — INVESTOR-ID `data/m1/XAUUSDm_M1.csv.gz` 12 Dec 17:13 ko dobara li, md5 same (`47b75359…`) → **10 Aug 2026 20:26 → 19 Nov 2026 14:24**, 100,000 bar (naya data nahi). (2) Dukascopy XAUUSD M1 2021-01-03 → 2026-12-04 (jump flag poore 6 saal lagaatar, GK har saal $10k se alag). Raw: `shield-result-b50.txt` (`node b50.mjs`).
+**Niyam (`jump.mjs`, test se pehle tay — IDEAS B50, Lee-Mykland RFS 2008):** M15 log return; 15-min slot ka factor (pichhle 20 din) se deseasonalize; bipower σ pichhle K = 150 bar (bar khud shamil nahi); L = r / σ; had n = 96, α 1% → **|L| > 5.14**. Event bar band hone par (lookahead nahi).
+- **B50a (mukhya):** jump ke khilaaf wali side (neeche jump = BUY) **180 min koi naya order nahi** (level, deep bounce, nayi basket); freeze me doosra jump → 360 min. TP / hard / NET chalu.
+- **B50b:** B50a + dono side ki nayi basket 180 min nahi.
+- **Placebo:** B50a, har event 7 din aage (same din / ghanta, utne hi event).
+
+**Jump ginti:** Exness 101 din 31 (15 upar / 16 neeche); Dukascopy 1,591 (≈ 250–300 / saal, ~1 / din).
+
+## Clustering hai? (jump ke baad agle 3 ghante ki range ÷ pichhle 24 ghante ka ausat M15 range; placebo = 7 din pehle same slot)
+| Data | Jump n | Range 3h median (jump / placebo) | Jump ki disha me 3h chaal: ausat / % plus (jump vs placebo) |
+|---|---|---|---|
+| Exness 101 din | 31 | 5.14 / 3.27 | −0.29 / 41.9% vs +0.21 / 46.7% |
+| 2021 | 251 | 6.90 / 5.03 | −1.73 / 45.4% vs +0.98 / 49.6% |
+| 2022 | 254 | 6.97 / 5.19 | +0.05 / 48.8% vs +0.56 / 48.8% |
+| 2023 | 236 | 8.08 / 5.49 | −2.54 / 51.3% vs +0.37 / 48.1% |
+| 2024 | 281 | 7.38 / 4.31 | +0.37 / 45.6% vs +0.56 / 48.7% |
+| 2025 | 296 | 5.94 / 4.50 | −0.08 / 48.6% vs −0.19 / 47.8% |
+| 2026 | 273 | 6.12 / 4.35 | −1.12 / 45.4% vs +0.81 / 46.4% |
+- **Haan, volatility clustering saaf hai** (jump ke baad 3h range median ~35–70% zyada, har saal). **Par jump ki disha me aage chaal NAHI** — % plus 42–51% (50% se neeche ya barabar), ausat zyaadatar minus = halka palat. Yaani jump ke baad bazaar hilta zyada hai, par "aur usi taraf" nahi jaata → khilaaf wali side rokna = GK ki recovery chhodna.
+
+## Exness 101 din, $10k
+| Variant | Net $ | Max DD $ | WF-1 net / DD | WF-2 net / DD |
+|---|---|---|---|---|
+| **v1.13** | **5,659** | 3,772 | 3,566 / 3,772 | 2,092 / 2,781 |
+| B50a | 5,567 | 3,772 | 3,561 / 3,772 | 2,007 / 2,781 |
+| B50b | 5,454 | 3,772 | 3,517 / 3,772 | 1,937 / 2,781 |
+| Placebo | 5,641 | 3,772 | 3,544 / 3,772 | 2,097 / 2,781 |
+- 31 jump me sirf 1 order roka; DD bilkul same, net −$92.
+
+## 6 saal (Dukascopy, $10k har saal alag) — net $ (max DD %, hard / blown)
+| Saal | v1.13 | B50a | B50b | Placebo |
+|---|---|---|---|---|
+| 2021 | −3,985 (72.8%, 2/0) | **−8,474 (100%, 3/1)** | −8,607 | −4,098 |
+| 2022 | +1,039 (38.9%, 1/0) | +605 (37.0%) | +374 | +812 |
+| 2023 | −9,419 (100.4%, 3/1) | −9,409 | −9,450 | −9,329 |
+| 2024 | −7,080 (91.1%, 3/0) | −7,189 | −7,525 | −7,099 |
+| 2025 | −22,331 (100.5%, 8/2) | **−16,141 (100.6%, 6/1)** | −16,678 | −22,150 |
+| 2026 (→4 Dec) | +10,900 (63.7%, 2/0) | +9,918 (66.4%) | +9,165 | +9,944 |
+| **Kul** | **−30,876** (hard 19, blown 3) | **−30,690** (18 / 3) | −32,721 (18 / 3) | −31,920 (18 / 3) |
+| Kul, spread $0.26 | **−8,448** (14 / 1) | **−13,756** (14 / 2) | −15,874 (14 / 2) | −10,248 (13 / 2) |
+- $0.26 par saal: B50a 2021 −4,230 (v1.13 −65), 2023 −9,412 (−4,363, blown +1), 2025 −11,328 (−12,592), 2026 +8,744 (+5,360).
+- **Hard / blown basket ke jeevan me khilaaf jump tha?** (v1.13, apna spread) 2021 2/2 · 2022 1/1 · 2023 3/5 · 2024 2/3 · 2025 4/11 · 2026 2/2 → 24 me 14 me jump dikha (13 me hard se ≥ 1 ghanta pehle) — par freeze ne naye level roke, basket ko nahi bachaya (wo pehle hi gehri thi), aur rasta badalne se kai saal me naya hard ban gaya (2021).
+
+## Faisla
+- **B50 ⭐⭐⭐ NAHI (FAIL):** apne spread par kul −$30,690 vs −$30,876 (sirf +$186, 2025 bacha par 2021 me ek naya blown), **$0.26 par −$13,756 vs −$8,448 (−$5,308 bura)**, Exness 101 din net −$92 DD same. Placebo se bhi kul behtar nahi ($0.26 par placebo −$10,248). B50b aur bura.
+- **Seekh:** gold M15 jump ke baad **volatility** clustering hai (range ~1.4–1.7×) par **disha** clustering nahi (aage chaal ≤ 50%) → "jump ke khilaaf side roko" galat dawa; GK ka loss jhatke ki **gehraai** se hai, jhatke ki ginti se nahi. Jump flag ka sahi istemaal (agar kabhi): disha-freeze nahi, balki **gap / lot ko volatility se** (B73 vol target / B47 ghante-wise gap) — wo agla test. Signal AI ke liye bhi: "⚡ jump" = SL door / lot chhota, "LIMIT mat lo" nahi.
+- Dhyan: M1 OHLC path, news filter nahi, Dukascopy ≠ Exness feed, had (5.14) aur freeze (180 / 360) paper / IDEAS se pehle se tay — koi optimize nahi.
