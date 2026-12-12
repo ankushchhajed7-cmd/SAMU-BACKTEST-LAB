@@ -105,17 +105,17 @@ Agar fir bhi dekhna ho: M5 · 0.4 · SL ATR×2 · TP 2R ko sirf **PAPER** me 3�
 - **"Achha" ki shart (sab ek saath):** ≥ 20 din forward · C1 ≥ 60 trade · net > 0 · PF ≥ 1.2 · max DD ≤ net · BUY aur SELL dono me se koi bhi net ke 25% se zyada minus nahi · N1 aur N2 minus nahi. Tab hi Ankush ko message → FINAL → PAPER EA.
 
 <!-- FWD:START -->
-_Auto (forward.mjs) · data 2026-11-19 14:25 → 2026-12-04 13:55 UTC · **12 din** · spread fixed 250 pts · SL/TP M5 par_
+_Auto (forward.mjs) · data 2026-11-19 14:25 → 2026-12-04 21:55 UTC · **14 din** · spread fixed 250 pts · SL/TP M5 par_
 
 | ID | Setting | Trades | Net | Max DD | PF | Win | BUY / SELL $ |
 |---|---|---|---|---|---|---|---|
-| C1 | M5·0.4·SL ATR×2·TP 2R (Part 2 best) | 41 | −$162 | $162 | 0.54 | 22% | -61 / -101 |
-| C2 | M15·0.6·session 12:30–22:30 IST | 7 | +$130 | $72 | 2.12 | 42.9% | 40 / 90 |
-| C3 | M5·0.4 bina filter (baseline) | 41 | −$27 | $189 | 0.94 | 22% | -26 / -1 |
-| N1 | C1 ka padosi: M5·0.6·SL×2·TP 2R | 25 | −$123 | $123 | 0.56 | 24% | 28 / -151 |
-| N2 | C1 ka padosi: M5·1.0·SL×2·TP 2R | 21 | +$8 | $80 | 1.05 | 33.3% | 19 / -11 |
+| C1 | M5·0.4·SL ATR×2·TP 2R (Part 2 best) | 58 | −$30 | $128 | 0.92 | 29.3% | -2 / -29 |
+| C2 | M15·0.6·session 12:30–22:30 IST | 9 | +$339 | $75 | 3.97 | 55.6% | 162 / 177 |
+| C3 | M5·0.4 bina filter (baseline) | 58 | +$200 | $189 | 1.37 | 27.6% | 59 / 141 |
+| N1 | C1 ka padosi: M5·0.6·SL×2·TP 2R | 40 | −$44 | $85 | 0.85 | 27.5% | 64 / -108 |
+| N2 | C1 ka padosi: M5·1.0·SL×2·TP 2R | 24 | +$13 | $84 | 1.08 | 33.3% | 41 / -28 |
 
-Poora grid (sirf jaankari): 500 setting me se plus 188, plus + PF ≥ 1.2: 163
+Poora grid (sirf jaankari): 505 setting me se plus 317, plus + PF ≥ 1.2: 278
 
 **FINAL shart (C1):** din ≥ 20 ❌ · trades ≥ 60 ❌ · net > 0 ❌ · PF ≥ 1.2 ❌ · DD ≤ net ❌ · BUY aur SELL dono theek ❌ · padosi N1/N2 minus nahi ❌ → **⏳ abhi nahi**
 <!-- FWD:END -->
