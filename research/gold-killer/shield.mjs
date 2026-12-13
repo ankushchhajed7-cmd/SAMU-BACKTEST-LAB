@@ -27,6 +27,8 @@
 //  - B58 BSADF explosive gate (11 Dec 2026): ex = { map, mode } (bsadf.mjs gate()) -> zone ke din ulti side (counter) / dono (both) nayi basket nahi. Driver: b58.mjs.
 //  - B50 jump freeze (12 Dec 2026): jf = { ev: [{t, d}], f1, f2, start } (jump.mjs jumps()) -> jump ke khilaaf wali side f1 min (freeze me doosra jump: f2 min)
 //    koi naya order nahi (level / deep / nayi basket); start = true -> dono side ki nayi basket bhi f1 min nahi. Driver: b50.mjs.
+//  - B73 vol targeting (13 Dec 2026): vt = { map: Map(UTC din -> s), min: 0.5 } (vt.mjs scalarMap()) -> s < min us din nayi basket nahi;
+//    basket ka lot = max(0.01, round2(lot x s)), deep lot = round2(0.20 x s), s basket shuru par lock. Driver: b73.mjs.
 //  --dk : Dukascopy XAUUSD M1 2021-2026 (Lab data/dukascopy, bid + ask, UTC) par lamba check — baseline vs B38 mukhya, saal-dar-saal; --dk --b53 = baseline vs B53 a/b/c.
 // Usage: node shield.mjs [XAUUSDm_M1.csv.gz]       (default: ./data/XAUUSDm_M1.csv.gz = Exness XAUUSDm M1, INVESTOR-ID data/m1 ki copy, 4 Dec 2026)
 //        node shield.mjs --selftest                 (synthetic data par sirf code check — score ke liye NAHI)
@@ -38,7 +40,7 @@ export const BASE = {
   D: 0.80, gap: 0.80, step: 0.05, lot0: 0.01, mult: 1.3, tp: 30, maxLv: 22, balance: 10000, path: 'auto',
   starts: [540, 1350], win: 60, maxTP: 2, safe5: 8, safe15: 12, safeLv: 6, netClose: 5,
   deep: { fromLv: 8, lot: 0.2, D: 2, gap: 2, max: 2, tp: 15, hard: 4000 },
-  ae: null, bstop: 0, rf: null, lin: null, sw: null, ex: null, jf: null, restart: true
+  ae: null, bstop: 0, rf: null, lin: null, sw: null, ex: null, jf: null, vt: null, restart: true
 };
 
 // B55 (10 Dec 2026): M15 fractal swing (n-n). Har M1 bar i par: sabse naya PAKKA swing Low / High (n M15 bar baad band hone par pakka)
@@ -159,9 +161,12 @@ export function runShield(M, cfg, from = 0, to = M.n) {
   const countTP = () => { if (!armed) return; armTP++; if (armTP >= C.maxTP) armed = false; };
   let exBlock = 0, exDays = new Set();
   const jfz = { '1': 0, '-1': 0 }; let jfStart = 0, jfP = 0, jfN = 0, jfBlock = 0;
+  let vtBlock = 0; const vtOff = new Set();
   for (let i = from; i < to; i++) {
     const t = M.t[i], sp = M.s[i] || 0.2, o = M.o[i], h = M.h[i], l = M.l[i], c = M.c[i], m = ist(t);
     const exDir = C.ex ? (C.ex.map.get(Math.floor(t / 86400)) || 0) : 0; if (exDir) exDays.add(Math.floor(t / 86400));
+    const vs = C.vt ? (C.vt.map.has(Math.floor(t / 86400)) ? C.vt.map.get(Math.floor(t / 86400)) : 1) : 1;
+    if (C.vt && vs < C.vt.min && C.starts.includes(m)) vtOff.add(Math.floor(t / 86400));
     const exStop = d => exDir !== 0 && (C.ex.mode === 'both' || d === -exDir);
     if (C.jf) while (jfP < C.jf.ev.length && C.jf.ev[jfP].t <= t) { const e = C.jf.ev[jfP++]; if (e.t + C.jf.f2 * 60 < t) continue;
       const k = String(-e.d); jfz[k] = e.t + (jfz[k] > e.t ? C.jf.f2 : C.jf.f1) * 60; if (C.jf.start) jfStart = Math.max(jfStart, e.t + C.jf.f1 * 60); if (e.t >= M.t[from]) jfN++; }
@@ -188,10 +193,12 @@ export function runShield(M, cfg, from = 0, to = M.n) {
         if (C.jf && (t < jfz[S.d] || (n === 0 && t < jfStart))) { if (S.pend) jfBlock++; S.pend = null; continue; }
         if (n && C.rf && t < frz[S.d]) { if (S.pend) rfBlock++; S.pend = null; continue; }
         if ((C.maxLv && n >= C.maxLv) || (n === 0 && !armed) || (deep && S.nb >= C.deep.max)) { S.pend = null; continue; }
+        if (n === 0 && C.vt && vs < C.vt.min) { if (S.pend) vtBlock++; S.pend = null; continue; }
         if (n === 0 && C.ex && exStop(S.d)) { if (S.pend) exBlock++; S.pend = null; continue; }
         if (deep && SW) { if (!swOk(S, b, i)) { if (S.pend) swBlock++; S.pend = null; continue; } swAllow++; }
         const k = n + 1;
-        const dist = deep ? C.deep.D : C.D, gap = deep ? C.deep.gap : gapAt(k), lot = deep ? C.deep.lot : lotAt(k);
+        const dist = deep ? C.deep.D : C.D, gap = deep ? C.deep.gap : gapAt(k), lot0 = deep ? C.deep.lot : lotAt(k);
+        const sc = C.vt ? (n ? S.vs : vs) : 1, lot = C.vt ? Math.max(0.01, r2(lot0 * sc)) : lot0;
         const want = S.d > 0 ? a + dist : b - dist;
         const ext = n ? (S.d > 0 ? Math.min(...S.pos.map(p => p.e)) : Math.max(...S.pos.map(p => p.e))) : null;
         const gapOk = w => ext === null || (S.d > 0 ? w <= ext - gap + 1e-9 : w >= ext + gap - 1e-9);
@@ -200,7 +207,7 @@ export function runShield(M, cfg, from = 0, to = M.n) {
         else if ((S.d > 0 ? want <= S.pend.px - C.step + 1e-9 : want >= S.pend.px + C.step - 1e-9) && gapOk(want)) S.pend.px = want;
         if (S.pend && (S.d > 0 ? a >= S.pend.px : b <= S.pend.px)) {
           const e = S.d > 0 ? Math.max(a, S.pend.px) : Math.min(b, S.pend.px);
-          if (!n) S.t0 = t;
+          if (!n) { S.t0 = t; S.vs = sc; }
           S.pos.push({ s: S.d, e, lot }); S.pend = null; if (deep) S.nb++; else S.lv = k;
         }
       }
@@ -228,7 +235,7 @@ export function runShield(M, cfg, from = 0, to = M.n) {
   pnl += bal - C.balance;
   const net = pnl + openPL;
   const ui = Math.sqrt(R.reduce((x, y) => x + y * y, 0) / Math.max(1, R.length));
-  return { net, openPL, maxDD, maxDDpct, balDD, worstFloat, blows, baskets, starts, safeN, ui, rfN, rfBlock, swBlock, exBlock, exDays: exDays.size, jfN, jfBlock, martin: ui > 0 ? (net / C.balance * 100) / ui : null,
+  return { net, openPL, maxDD, maxDDpct, balDD, worstFloat, blows, baskets, starts, safeN, ui, rfN, rfBlock, swBlock, exBlock, exDays: exDays.size, jfN, jfBlock, vtBlock, vtOffDays: vtOff.size, martin: ui > 0 ? (net / C.balance * 100) / ui : null,
     maxLv: Math.max(0, ...baskets.map(x => x.lv), ...side.map(S => S.lv)), worstBasket: Math.min(0, ...baskets.map(x => x.pl)), days: (M.t[L] - M.t[from]) / 86400 };
 }
 
@@ -248,7 +255,7 @@ export function fmt(r) {
     tp: r.baskets.filter(x => x.why === 'TP' || x.why === 'DEEP_TP').length, worstMAE: Math.round(Math.min(0, ...r.baskets.map(x => x.mae))),
     balDD: Math.round(r.balDD), ddRatio: r.balDD > 0 ? +(r.maxDD / r.balDD).toFixed(1) : null,
     ageP95: q(r.baskets.map(x => x.min), .95), worstBasketLv: (r.baskets.find(x => x.pl === r.worstBasket) || {}).lv ?? null,
-    deepBounce: r.baskets.reduce((x, y) => x + (y.deep || 0), 0), ...(r.swBlock ? { swCancel: r.swBlock } : {}), ...(r.exDays ? { exDays: r.exDays } : {}), ...(r.jfN ? { jumps: r.jfN, jfCancel: r.jfBlock } : {}),
+    deepBounce: r.baskets.reduce((x, y) => x + (y.deep || 0), 0), ...(r.swBlock ? { swCancel: r.swBlock } : {}), ...(r.exDays ? { exDays: r.exDays } : {}), ...(r.jfN ? { jumps: r.jfN, jfCancel: r.jfBlock } : {}), ...(r.vtOffDays ? { vtOffDays: r.vtOffDays } : {}),
     starts: r.starts, safeExit: r.safeN, ...(r.rfN ? { rfCross: r.rfN } : {}), UI: +r.ui.toFixed(2), martin: r.martin === null ? null : +r.martin.toFixed(2) };
 }
 
