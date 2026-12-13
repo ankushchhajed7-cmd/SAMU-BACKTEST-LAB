@@ -294,3 +294,45 @@ Variants: **(a) poori linear (mukhya)**, (b) L1–6 1.3× + L7+ linear, (c) (a) 
 - **B50 ⭐⭐⭐ NAHI (FAIL):** apne spread par kul −$30,690 vs −$30,876 (sirf +$186, 2025 bacha par 2021 me ek naya blown), **$0.26 par −$13,756 vs −$8,448 (−$5,308 bura)**, Exness 101 din net −$92 DD same. Placebo se bhi kul behtar nahi ($0.26 par placebo −$10,248). B50b aur bura.
 - **Seekh:** gold M15 jump ke baad **volatility** clustering hai (range ~1.4–1.7×) par **disha** clustering nahi (aage chaal ≤ 50%) → "jump ke khilaaf side roko" galat dawa; GK ka loss jhatke ki **gehraai** se hai, jhatke ki ginti se nahi. Jump flag ka sahi istemaal (agar kabhi): disha-freeze nahi, balki **gap / lot ko volatility se** (B73 vol target / B47 ghante-wise gap) — wo agla test. Signal AI ke liye bhi: "⚡ jump" = SL door / lot chhota, "LIMIT mat lo" nahi.
 - Dhyan: M1 OHLC path, news filter nahi, Dukascopy ≠ Exness feed, had (5.14) aur freeze (180 / 360) paper / IDEAS se pehle se tay — koi optimize nahi.
+
+---
+
+# Test 8 — B73 volatility targeting (13 Dec 2026, Lab v0.9.31)
+
+**Data:** (1) Exness — INVESTOR-ID `data/m1/XAUUSDm_M1.csv.gz` 13 Dec 17:13 ko dobara li, md5 same (`47b75359…`) → **10 Aug 2026 20:26 → 19 Nov 2026 14:24**, 100,000 bar (naya data nahi). (2) Dukascopy XAUUSD M1 2021-01-03 → 2026-12-04 (σ poore 6 saal lagaatar; GK har saal $10k se alag). Raw: `shield-result-b73.txt` (`node b73.mjs`).
+**Niyam (`vt.mjs`, test se pehle tay — IDEAS B73, Harvey et al. JPM 2018 / Cederburg et al. JFE 2020; koi optimize nahi):** M5 close-to-close chaal, EWMA variance half-life 20 din (20 × 276 M5 bar); kal ke σ se aaj ka scalar s = min(1, σ_ref ÷ σ_kal), σ_ref = 6 saal ke din-wise σ ka median. **s < 0.5 → us din nayi basket (START) nahi**; warna har level lot = max(0.01, round2(lot × s)), deep bounce lot = 0.20 × s, s basket shuru par lock.
+- **B73a (mukhya):** σ $ me (GK grid $ me hai). σ_ref $1.037 / M5.
+- **B73b:** σ log-return (% chaal, Harvey jaisa). σ_ref 4.93e-4.
+- **Placebo:** B73a ke din-wise s har saal ke andar shuffle (seed 73) — same saalana average lot / utne hi START-mana din, galat din.
+
+**Scalar (hafte ke din):** B73a avg s — 2021 1.00 · 2022 0.98 · 2023 1.00 · 2024 0.90 · 2025 0.59 (102 din START mana) · 2026 0.27 (241 / 241 din START mana) · Exness 101 din 0.33 (73 / 73 mana). B73b — 0.98 / 0.94 / 0.99 / 0.97 / 0.85 / 0.56 (72 din mana) · Exness 0.67 (0 mana).
+→ **$ σ asal me "gold ki keemat ka level" ban gaya** (gold $1,800 → $4,000+: $ chaal do guna) — 2026 me GK poora band.
+
+## Exness 101 din, $10k
+| Variant | Net $ | Max DD $ | Ulcer | WF-1 net / DD | WF-2 net / DD |
+|---|---|---|---|---|---|
+| **v1.13** | **5,659** | 3,772 (34.2%) | 2.58 | 3,566 / 3,772 | 2,092 / 2,781 |
+| B73a ($ σ) | 0 (koi trade nahi) | 0 | 0 | 0 / 0 | 0 / 0 |
+| B73b (log σ) | 3,991 | **2,469 (22.6%)** | 1.48 | 2,741 / 2,469 | 1,250 / 495 |
+| Placebo | 0 | 0 | 0 | 0 / 0 | 0 / 0 |
+- B73b: DD −35% par net −29% (WF-1 net −23%, WF-2 net −40%) → "net kam na ho" shart toot-ti.
+
+## 6 saal (Dukascopy, $10k har saal alag) — net $ (max DD %, hard / blown)
+| Saal | v1.13 | B73a | B73b | Placebo |
+|---|---|---|---|---|
+| 2021 | −3,985 (72.8%, 2/0) | −3,985 (same) | −4,054 | −3,985 |
+| 2022 | +1,039 (38.9%, 1/0) | +965 | +1,100 | +1,036 |
+| 2023 | −9,419 (100.4%, 3/1) | −9,429 | −9,383 | −9,419 |
+| 2024 | −7,080 (91.1%, 3/0) | −6,989 | −7,113 | −7,051 |
+| 2025 | −22,331 (100.5%, 8/2) | **−9,564 (100%, 3/1)** | −12,431 (5/1) | −12,890 (4/1) |
+| 2026 (→4 Dec) | **+10,900** (63.7%, 2/0) | **0 (band)** | **−3,062** (68.4%, 3/0) | 0 (band) |
+| **Kul** | **−30,876** | −29,002 | −34,943 | −32,309 |
+| Kul, spread $0.26 | **−8,448** | −11,248 | −11,315 | −10,625 |
+- $0.26 par saal: v1.13 −65 / +5,412 / −4,363 / −2,200 / −12,592 / +5,360; B73a −65 / +5,341 / −4,349 / −2,530 / −9,645 / 0; B73b −115 / +5,345 / −4,344 / −2,391 / −10,310 / +500; placebo −65 / +5,390 / −4,363 / −2,457 / −9,130 / 0.
+- **Sabse buri basket har jagah ≈ −$4,000–4,240** (lot chhota hone par bhi) — wajah: hard stop **$4,000 fixed $** hai; lot chhota = basket ko $4,000 tak pahunchne ke liye bas zyada price chaal chahiye, aur gold ke tez trend me wo bhi mil jaati.
+
+## Faisla
+- **B73 ⭐⭐⭐ NAHI (FAIL):** B73a ($ σ) 2026 + Exness me GK poora band (net 0 vs $5,659), $0.26 par kul −$11,248 vs −$8,448. B73b (log σ) Exness DD −35% par net −29%; 6 saal −$34,943 vs −$30,876 ($0.26: −$11,315 vs −$8,448), 2026 +$10,900 → −$3,062. 2025 me teeno variant behtar (B73a −$9,564 vs −$22,331) par placebo bhi lagbhag utna (−$12,890; $0.26 par placebo B73a se behtar) → zyaadatar fayda "lot / din kam" se, sahi din chunne se nahi.
+- **Seekh 1 (Harvey se mel):** gold par vol-target se tail thoda kam ho sakta hai par net nahi badhta — GK me net aur bhi gira kyunki GK ka profit tez-vol din me hi zyada (2026).
+- **Seekh 2 (naya, aage ke liye):** GK ki sabse buri basket ka size **hard stop $4,000 tay karta hai, lot nahi** → lot / gap / freeze wala koi bhi idea worst-basket nahi badal sakta jab tak hard stop bhi saath scale na ho. Agla size-wala test pehle se tay karke: hard = $4,000 × s (ya balance ka %), varna sirf ginti badlegi.
+- Dhyan: σ_ref poore 6 saal ka median (level lookahead, IDEAS niyam); EWMA half-life aur 0.5 had pehle se tay — koi optimize nahi; M1 OHLC path, news filter nahi; Dukascopy ≠ Exness feed.
