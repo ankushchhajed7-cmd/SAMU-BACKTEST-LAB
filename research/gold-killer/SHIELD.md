@@ -336,3 +336,49 @@ Variants: **(a) poori linear (mukhya)**, (b) L1–6 1.3× + L7+ linear, (c) (a) 
 - **Seekh 1 (Harvey se mel):** gold par vol-target se tail thoda kam ho sakta hai par net nahi badhta — GK me net aur bhi gira kyunki GK ka profit tez-vol din me hi zyada (2026).
 - **Seekh 2 (naya, aage ke liye):** GK ki sabse buri basket ka size **hard stop $4,000 tay karta hai, lot nahi** → lot / gap / freeze wala koi bhi idea worst-basket nahi badal sakta jab tak hard stop bhi saath scale na ho. Agla size-wala test pehle se tay karke: hard = $4,000 × s (ya balance ka %), varna sirf ginti badlegi.
 - Dhyan: σ_ref poore 6 saal ka median (level lookahead, IDEAS niyam); EWMA half-life aur 0.5 had pehle se tay — koi optimize nahi; M1 OHLC path, news filter nahi; Dukascopy ≠ Exness feed.
+
+---
+
+# Test 9 — B47 ghante-wise gap (intraday volatility "mausam") (14 Dec 2026, Lab v0.9.32)
+
+**Data:** (1) Exness — INVESTOR-ID `data/m1/XAUUSDm_M1.csv.gz` 14 Dec 17:13 ko dobara li, md5 same (`47b75359…`) → **10 Aug 2026 20:26 → 19 Nov 2026 14:24**, 100,000 bar (naya data nahi). (2) Dukascopy XAUUSD M1 2021-01-03 → 2026-12-04 (GK har saal $10k se alag). Raw: `shield-result-b47.txt` (`node b47.mjs`).
+**Niyam (`diurnal.mjs`, test se pehle tay — IDEAS B47, Cai-Cheung-Wong JFM 2001 / Batten-Lucey 2007; koi optimize nahi):** M15 bar range (High − Low) har UTC 15-min slot (96 slot). Har din, har slot: pichhle 20 din (sirf pehle ke din) ka median → ÷ saare slot ke median ka median = f, clamp 0.7–1.5 (< 10 din data → f = 1). Ratio hai, isliye gold ki keemat ka level (Test 8 wali galti) asar nahi karta.
+- **B47a (mukhya):** L2+ ka gap = $0.80 × f (order rakhte samay us bar ka f). Pehla STOP ($0.80), deep bounce, TP, hard same.
+- **B47b:** B47a + pehle STOP ki doori bhi × f.
+- **Placebo:** B47a, par har din f ke 96 maan slot me shuffle (seed 47) — same f, galat samay.
+- **Control:** gap = $0.80 × (us data ka average f ≈ 1.04–1.05) har samay — sirf "average gap thoda bada" ka asar.
+
+## Sthirta (B89 calendar niyam) — pattern asli hai
+- Saal-wise slot table Spearman (pichhle saal se): 2021→22 **0.952** · 22→23 0.959 · 23→24 0.981 · 24→25 0.898 · 25→26 0.924; 2021–23 vs 2024–26 **0.937**; Exness 101 din vs Dukascopy 2024–26 **0.866**.
+- Sabse tez slot (UTC): 13:30 (2.25–2.60× median), 13:45, 14:00, 14:30 (US data / NY khulna); sabse shaant 21:00–21:45 (rollover, ~0) aur 22:45 (0.31–0.37×). Exness me 01:00 UTC bhi tez (2.05×).
+→ Ghante ka mausam gold me pakka aur saalon sthir hai — sawaal sirf ye ki GK ko isse fayda hai ya nahi.
+
+## Exness 101 din, $10k
+| Variant | Net $ | Max DD $ | Ulcer | WF-1 net / DD | WF-2 net / DD |
+|---|---|---|---|---|---|
+| **v1.13** | **5,659** | 3,772 (34.2%) | 2.58 | 3,566 / 3,772 | 2,092 / 2,781 |
+| B47a gap × f | 6,273 | 3,772 (34.2%) | 2.45 | 4,027 / 3,772 | 2,247 / **733** |
+| B47b gap + D × f | 6,530 | 3,754 (33.9%) | 2.45 | 4,378 / 3,754 | 2,152 / 1,482 |
+| Placebo | 5,689 | 3,772 | 2.45 | 3,839 / 3,772 | 1,850 / 1,506 |
+| Control | 5,496 | 3,772 | 2.60 | 3,512 / 3,772 | 1,983 / 2,781 |
+- Exness par B47a net +11%, WF dono hisse net upar — **par poore 101 din ka max DD bilkul same $3,772** (wahi ek din ki gehri basket). WF-2 DD me placebo bhi kam hua → wahan farak kismat bhi.
+
+## 6 saal (Dukascopy, $10k har saal alag) — net $ (max DD %)
+| Saal | v1.13 | B47a | B47b | Placebo | Control |
+|---|---|---|---|---|---|
+| 2021 | −3,985 (72.8%) | −3,913 (77.5%) | −4,262 | −16,526 (blown 1) | −3,897 |
+| 2022 | +1,039 (38.9%) | +1,201 | +1,011 | +1,065 | **+5,227** (12.3%) |
+| 2023 | −9,419 (100.4%) | −9,387 | −4,313 | −4,087 | −9,402 |
+| 2024 | −7,080 (91.1%) | −6,583 | −8,844 (blown 1) | −6,929 | −6,948 |
+| 2025 | −22,331 (100.5%, blown 2) | **−32,149 (blown 3)** | −27,792 | −23,376 | −21,944 |
+| 2026 (→4 Dec) | +10,900 (63.7%) | +11,335 (61.9%) | +10,468 | +6,044 | +6,334 |
+| **Kul** | **−30,876** (hard 19, blown 3) | **−39,496** (19 / 4) | −33,732 (19 / 3) | −43,809 (21 / 3) | −30,630 (19 / 3) |
+| Kul, spread $0.26 | **−8,448** (hard 14) | −4,527 (13) | −13,009 (15) | −20,613 (16) | −9,011 (14) |
+- $0.26 par saal: v1.13 −65 / +5,412 / −4,363 / −2,200 / −12,592 / +5,360; B47a +77 / +5,176 / −4,462 / −2,333 / −13,321 / **+10,336** — B47a ka poora $0.26 fayda sirf 2026 ke ek hard stop ke kam hone se (14 → 13), baaki 4 / 6 saal thoda bura.
+- Sabse buri basket har variant me −$4,060 se −$4,270 (hard stop $4,000 fixed) — gap badalne se nahi badli. 6 saal ka max DD: B47a $11,720 vs v1.13 $11,286.
+
+## Faisla
+- **B47 ⭐⭐⭐ NAHI (FAIL):** max DD kahin kam nahi hua (Exness same $3,772, 6 saal $11,720 vs $11,286). Net: Exness +11% par 6 saal apne spread −$39,496 vs −$30,876 (2025 me ek aur blown), $0.26 par −$4,527 vs −$8,448 — **dono spread me ulta sign** = asli edge nahi, raaste ki kismat.
+- **Seekh 1 (shor ki had — naya, aage ke har test ke liye):** placebo aur control (jo sirf gap ko thoda hilate hain) 6 saal kul me v1.13 se **−$12,900 tak** door gaye aur saal-wise ±$4,000–12,500 (2021 placebo −$16,526, 2022 control +$5,227). Yaani GK me koi bhi chhota badlaav sirf ye tay karta hai ki kaunsi 2–3 basket hard stop ($4,000) tak jaati hai → **6 saal kul me ~$10k se chhota farak = shor**. Kisi idea ko ⭐⭐⭐ tabhi jab farak is shor se bada ho AUR placebo se saaf alag.
+- **Seekh 2:** ghante ka mausam gold me pakka (rank corr 0.90–0.98) — par GK ka nuksaan ghante ke shor se nahi, kuch din ke ek-taraf trend se (hard stop). Gap "ghante ke barabar" karne se wo trend nahi rukta. Agla test hard-stop wali basket ki **shuruaat** par (kab / kis haal me START hua) ya hard stop ke niyam par hona chahiye, gap / lot par nahi.
+- Dhyan: f pichhle 20 din se (lookahead nahi), clamp 0.7–1.5 aur 20 din IDEAS se pehle se tay — koi optimize nahi; har saal ke pehle ~10 din f = 1 (warmup); M1 OHLC path, news filter nahi; Dukascopy ≠ Exness feed.

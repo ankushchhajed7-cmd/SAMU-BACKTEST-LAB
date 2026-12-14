@@ -29,6 +29,9 @@
 //    koi naya order nahi (level / deep / nayi basket); start = true -> dono side ki nayi basket bhi f1 min nahi. Driver: b50.mjs.
 //  - B73 vol targeting (13 Dec 2026): vt = { map: Map(UTC din -> s), min: 0.5 } (vt.mjs scalarMap()) -> s < min us din nayi basket nahi;
 //    basket ka lot = max(0.01, round2(lot x s)), deep lot = round2(0.20 x s), s basket shuru par lock. Driver: b73.mjs.
+//  - B47 ghante-wise gap (14 Dec 2026): dg = { F: Float64Array (diurnal.mjs diurnalF(), M1 bar ka slot factor 0.7-1.5), d: false }
+//    -> normal level (L2+) ka gap = gap x F[i] (order rakhte samay us bar ka factor); d = true -> pehle STOP ki doori D bhi x F[i].
+//    Deep bounce / hard / TP same. Gap badla to pending order hat ke naye gap se. Driver: b47.mjs.
 //  --dk : Dukascopy XAUUSD M1 2021-2026 (Lab data/dukascopy, bid + ask, UTC) par lamba check — baseline vs B38 mukhya, saal-dar-saal; --dk --b53 = baseline vs B53 a/b/c.
 // Usage: node shield.mjs [XAUUSDm_M1.csv.gz]       (default: ./data/XAUUSDm_M1.csv.gz = Exness XAUUSDm M1, INVESTOR-ID data/m1 ki copy, 4 Dec 2026)
 //        node shield.mjs --selftest                 (synthetic data par sirf code check — score ke liye NAHI)
@@ -40,7 +43,7 @@ export const BASE = {
   D: 0.80, gap: 0.80, step: 0.05, lot0: 0.01, mult: 1.3, tp: 30, maxLv: 22, balance: 10000, path: 'auto',
   starts: [540, 1350], win: 60, maxTP: 2, safe5: 8, safe15: 12, safeLv: 6, netClose: 5,
   deep: { fromLv: 8, lot: 0.2, D: 2, gap: 2, max: 2, tp: 15, hard: 4000 },
-  ae: null, bstop: 0, rf: null, lin: null, sw: null, ex: null, jf: null, vt: null, restart: true
+  ae: null, bstop: 0, rf: null, lin: null, sw: null, ex: null, jf: null, vt: null, dg: null, restart: true
 };
 
 // B55 (10 Dec 2026): M15 fractal swing (n-n). Har M1 bar i par: sabse naya PAKKA swing Low / High (n M15 bar baad band hone par pakka)
@@ -141,7 +144,7 @@ export function runShield(M, cfg, from = 0, to = M.n) {
     if (C.ae && k >= C.ae.from1) { const base = lotRaw(C.ae.from1 - 1); return Math.max(0.01, r2(base * (k >= C.ae.from2 ? C.ae.l2 : C.ae.l1))); }
     return lotRaw(k);
   };
-  const gapAt = k => C.ae ? C.gap * (k >= C.ae.from2 ? C.ae.g2 : k >= C.ae.from1 ? C.ae.g1 : 1) : C.gap;
+  const gapAt = (k, i) => (C.dg ? C.dg.F[i] : 1) * (C.ae ? C.gap * (k >= C.ae.from2 ? C.ae.g2 : k >= C.ae.from1 ? C.ae.g1 : 1) : C.gap);
   const val = (p, b, a) => p.s > 0 ? (b - p.e) * p.lot * 100 : (p.e - a) * p.lot * 100;
   const prof = (S, b, a) => S.pos.reduce((x, p) => x + val(p, b, a), 0);
   const side = [1, -1].map(d => ({ d, pos: [], pend: null, nb: 0, mae: 0, t0: 0, lv: 0 }));
@@ -197,13 +200,13 @@ export function runShield(M, cfg, from = 0, to = M.n) {
         if (n === 0 && C.ex && exStop(S.d)) { if (S.pend) exBlock++; S.pend = null; continue; }
         if (deep && SW) { if (!swOk(S, b, i)) { if (S.pend) swBlock++; S.pend = null; continue; } swAllow++; }
         const k = n + 1;
-        const dist = deep ? C.deep.D : C.D, gap = deep ? C.deep.gap : gapAt(k), lot0 = deep ? C.deep.lot : lotAt(k);
+        const dist = deep ? C.deep.D : C.D * (C.dg && C.dg.d ? C.dg.F[i] : 1), gap = deep ? C.deep.gap : gapAt(k, i), lot0 = deep ? C.deep.lot : lotAt(k);
         const sc = C.vt ? (n ? S.vs : vs) : 1, lot = C.vt ? Math.max(0.01, r2(lot0 * sc)) : lot0;
         const want = S.d > 0 ? a + dist : b - dist;
         const ext = n ? (S.d > 0 ? Math.min(...S.pos.map(p => p.e)) : Math.max(...S.pos.map(p => p.e))) : null;
         const gapOk = w => ext === null || (S.d > 0 ? w <= ext - gap + 1e-9 : w >= ext + gap - 1e-9);
-        if (S.pend && (S.pend.k !== k || S.pend.lot !== lot)) S.pend = null;
-        if (!S.pend) { if (gapOk(want)) S.pend = { px: want, k, lot }; }
+        if (S.pend && (S.pend.k !== k || S.pend.lot !== lot || (C.dg && S.pend.g !== gap + dist))) S.pend = null;
+        if (!S.pend) { if (gapOk(want)) S.pend = { px: want, k, lot, g: gap + dist }; }
         else if ((S.d > 0 ? want <= S.pend.px - C.step + 1e-9 : want >= S.pend.px + C.step - 1e-9) && gapOk(want)) S.pend.px = want;
         if (S.pend && (S.d > 0 ? a >= S.pend.px : b <= S.pend.px)) {
           const e = S.d > 0 ? Math.max(a, S.pend.px) : Math.min(b, S.pend.px);
