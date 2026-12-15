@@ -1,0 +1,102 @@
+
+===== RSI_TR LIM CASH (asli: 0.05 lot) =====
+-- lot padosi (TP $1 / SL $2) --
+0.01 lot TP 100.0 / SL 200.0 pt  BE 67.1%  n=  92 jeet  53.3%  net $   8.72  IS $ -2.06  OOS $ 10.78  DD $10.23
+0.02 lot TP  50.0 / SL 100.0 pt  BE 67.5%  n= 155 jeet  66.5%  net $  13.29  IS $  0.38  OOS $ 12.91  DD $12.00
+0.03 lot TP  33.3 / SL  66.7 pt  BE 67.9%  n= 184 jeet  69.0%  net $  16.93  IS $  9.11  OOS $  7.82  DD $9.00
+0.04 lot TP  25.0 / SL  50.0 pt  BE 68.3%  n= 207 jeet  67.6%  net $   8.01  IS $  6.01  OOS $  2.00  DD $14.00
+0.05 lot TP  20.0 / SL  40.0 pt  BE 68.7%  n= 221 jeet  69.7%  net $  20.00  IS $  4.00  OOS $ 16.00  DD $18.00
+0.06 lot TP  16.7 / SL  33.3 pt  BE 69.1%  n= 227 jeet  68.3%  net $  11.00  IS $  7.00  OOS $  4.00  DD $19.00
+0.08 lot TP  12.5 / SL  25.0 pt  BE 69.9%  n= 242 jeet  58.7%  net $ -58.00  IS $-42.00  OOS $-16.00  DD $70.00
+0.1  lot TP  10.0 / SL  20.0 pt  BE 70.7%  n= 253 jeet  59.3%  net $ -56.00  IS $-25.00  OOS $-31.00  DD $76.00
+-- limit doori (TP ka hissa) --
+off 0.1  n= 229 jeet  65.9%  net $  -3.21  IS $ -2.21  OOS $ -1.00  DD $16.00
+off 0.2  n= 222 jeet  67.1%  net $   3.00  IS $ -1.00  OOS $  4.00  DD $15.00
+off 0.3  n= 221 jeet  69.7%  net $  20.00  IS $  4.00  OOS $ 16.00  DD $18.00
+off 0.4  n= 215 jeet  70.2%  net $  23.00  IS $ 19.00  OOS $  4.00  DD $13.00
+off 0.5  n= 210 jeet  68.1%  net $  11.19  IS $ 12.19  OOS $ -1.00  DD $17.00
+-- extra kharcha (slip point) --
++0 pt  n= 221 jeet  69.7%  net $  20.00  IS $  4.00  OOS $ 16.00  DD $18.00
++0.5 pt  n= 221 jeet  69.7%  net $  14.47  IS $  0.60  OOS $ 13.87  DD $19.20
++1 pt  n= 221 jeet  69.7%  net $   8.95  IS $ -2.80  OOS $ 11.75  DD $20.40
++2 pt  n= 221 jeet  69.7%  net $  -2.10  IS $ -9.60  OOS $  7.50  DD $22.80
+-- mahina-wise (asli setting) --
+2026-08  n=50  net $5.00
+2026-09  n=74  net $-1.00
+2026-10  n=71  net $8.00
+2026-11  n=26  net $8.00
+
+===== NY5 LIM CASH (asli: 0.05 lot) =====
+-- lot padosi (TP $1 / SL $2) --
+0.01 lot TP 100.0 / SL 200.0 pt  BE 67.1%  n=  54 jeet  68.5%  net $  10.82  IS $  7.32  OOS $  3.50  DD $5.59
+0.02 lot TP  50.0 / SL 100.0 pt  BE 67.5%  n=  64 jeet  82.8%  net $  31.00  IS $ 18.00  OOS $ 13.00  DD $3.00
+0.03 lot TP  33.3 / SL  66.7 pt  BE 67.9%  n=  68 jeet  83.8%  net $  35.00  IS $ 21.00  OOS $ 14.00  DD $3.00
+0.04 lot TP  25.0 / SL  50.0 pt  BE 68.3%  n=  69 jeet  84.1%  net $  36.00  IS $ 25.00  OOS $ 11.00  DD $6.00
+0.05 lot TP  20.0 / SL  40.0 pt  BE 68.7%  n=  69 jeet  73.9%  net $  15.00  IS $ 10.00  OOS $  5.00  DD $6.00
+0.06 lot TP  16.7 / SL  33.3 pt  BE 69.1%  n=  70 jeet  68.6%  net $   4.00  IS $  7.00  OOS $ -3.00  DD $11.00
+0.08 lot TP  12.5 / SL  25.0 pt  BE 69.9%  n=  71 jeet  54.9%  net $ -25.00  IS $-11.00  OOS $-14.00  DD $32.00
+0.1  lot TP  10.0 / SL  20.0 pt  BE 70.7%  n=  72 jeet  40.3%  net $ -57.00  IS $-32.00  OOS $-25.00  DD $59.00
+-- limit doori (TP ka hissa) --
+off 0.1  n=  73 jeet  75.3%  net $  19.00  IS $ 17.00  OOS $  2.00  DD $9.00
+off 0.2  n=  71 jeet  76.1%  net $  20.00  IS $ 16.00  OOS $  4.00  DD $8.00
+off 0.3  n=  69 jeet  73.9%  net $  15.00  IS $ 10.00  OOS $  5.00  DD $6.00
+off 0.4  n=  69 jeet  78.3%  net $  24.00  IS $ 22.00  OOS $  2.00  DD $9.00
+off 0.5  n=  68 jeet  77.9%  net $  23.00  IS $ 21.00  OOS $  2.00  DD $9.00
+-- extra kharcha (slip point) --
++0 pt  n=  69 jeet  73.9%  net $  15.00  IS $ 10.00  OOS $  5.00  DD $6.00
++0.5 pt  n=  69 jeet  73.9%  net $  13.27  IS $  8.92  OOS $  4.35  DD $6.38
++1 pt  n=  69 jeet  73.9%  net $  11.55  IS $  7.85  OOS $  3.70  DD $6.75
++2 pt  n=  69 jeet  73.9%  net $   8.10  IS $  5.70  OOS $  2.40  DD $7.50
+-- mahina-wise (asli setting) --
+2026-08  n=15  net $3.00
+2026-09  n=21  net $3.00
+2026-10  n=20  net $5.00
+2026-11  n=13  net $4.00
+
+===== BRK MKT CASH (asli: 0.01 lot) =====
+-- lot padosi (TP $1 / SL $2) --
+0.01 lot TP 100.0 / SL 200.0 pt  BE 67.1%  n= 298 jeet  58.4%  net $  39.12  IS $  8.43  OOS $ 30.69  DD $13.79
+0.02 lot TP  50.0 / SL 100.0 pt  BE 67.5%  n= 509 jeet  66.0%  net $  30.96  IS $ -2.06  OOS $ 33.01  DD $27.34
+0.03 lot TP  33.3 / SL  66.7 pt  BE 67.9%  n= 653 jeet  65.8%  net $  -1.50  IS $-32.55  OOS $ 31.05  DD $67.06
+0.04 lot TP  25.0 / SL  50.0 pt  BE 68.3%  n= 744 jeet  65.7%  net $ -19.18  IS $-29.18  OOS $ 10.00  DD $63.18
+0.05 lot TP  20.0 / SL  40.0 pt  BE 68.7%  n= 791 jeet  65.5%  net $ -26.22  IS $-11.22  OOS $-15.00  DD $48.22
+0.06 lot TP  16.7 / SL  33.3 pt  BE 69.1%  n= 828 jeet  63.0%  net $ -88.26  IS $-60.26  OOS $-28.00  DD $96.26
+0.08 lot TP  12.5 / SL  25.0 pt  BE 69.9%  n= 863 jeet  58.4%  net $-212.35  IS $-169.35  OOS $-43.00  DD $216.35
+0.1  lot TP  10.0 / SL  20.0 pt  BE 70.7%  n= 880 jeet  55.7%  net $-290.00  IS $-198.00  OOS $-92.00  DD $294.00
+-- extra kharcha (slip point) --
++0 pt  n= 298 jeet  58.4%  net $  39.12  IS $  8.43  OOS $ 30.69  DD $13.79
++0.5 pt  n= 298 jeet  58.4%  net $  37.63  IS $  7.67  OOS $ 29.96  DD $14.21
++1 pt  n= 298 jeet  58.4%  net $  36.14  IS $  6.91  OOS $ 29.23  DD $14.64
++2 pt  n= 298 jeet  58.4%  net $  33.16  IS $  5.39  OOS $ 27.77  DD $15.49
+-- mahina-wise (asli setting) --
+2026-08  n=41  net $-7.94
+2026-09  n=82  net $3.50
+2026-10  n=94  net $19.09
+2026-11  n=81  net $24.47
+
+===== NY5 MKT CASH (asli: 0.01 lot) =====
+-- lot padosi (TP $1 / SL $2) --
+0.01 lot TP 100.0 / SL 200.0 pt  BE 67.1%  n=  73 jeet  67.1%  net $  10.08  IS $  5.21  OOS $  4.87  DD $8.79
+0.02 lot TP  50.0 / SL 100.0 pt  BE 67.5%  n=  73 jeet  80.8%  net $  31.00  IS $ 20.00  OOS $ 11.00  DD $3.00
+0.03 lot TP  33.3 / SL  66.7 pt  BE 67.9%  n=  73 jeet  76.7%  net $  22.00  IS $ 17.00  OOS $  5.00  DD $5.00
+0.04 lot TP  25.0 / SL  50.0 pt  BE 68.3%  n=  73 jeet  76.7%  net $  22.00  IS $ 23.00  OOS $ -1.00  DD $8.00
+0.05 lot TP  20.0 / SL  40.0 pt  BE 68.7%  n=  73 jeet  71.2%  net $  10.00  IS $ 14.00  OOS $ -4.00  DD $13.00
+0.06 lot TP  16.7 / SL  33.3 pt  BE 69.1%  n=  73 jeet  69.9%  net $   7.00  IS $ 14.00  OOS $ -7.00  DD $16.00
+0.08 lot TP  12.5 / SL  25.0 pt  BE 69.9%  n=  73 jeet  45.2%  net $ -47.00  IS $-25.00  OOS $-22.00  DD $49.00
+0.1  lot TP  10.0 / SL  20.0 pt  BE 70.7%  n=  73 jeet  32.9%  net $ -74.00  IS $-46.00  OOS $-28.00  DD $75.00
+-- extra kharcha (slip point) --
++0 pt  n=  73 jeet  67.1%  net $  10.08  IS $  5.21  OOS $  4.87  DD $8.79
++0.5 pt  n=  73 jeet  67.1%  net $   9.71  IS $  4.99  OOS $  4.73  DD $8.82
++1 pt  n=  73 jeet  67.1%  net $   9.35  IS $  4.77  OOS $  4.58  DD $8.85
++2 pt  n=  73 jeet  67.1%  net $   8.62  IS $  4.33  OOS $  4.29  DD $8.91
+-- mahina-wise (asli setting) --
+2026-08  n=15  net $0.21
+2026-09  n=22  net $4.00
+2026-10  n=22  net $0.87
+2026-11  n=14  net $5.00
+
+===== RND 30 seed, 0.05 lot LIM CASH =====
+best n= 738 jeet  65.2%  net $ -33.00  IS $ -5.00  OOS $-28.00  DD $51.00
+median n= 727 jeet  63.1%  net $ -77.00  IS $ -6.00  OOS $-71.00  DD $80.00
+worst n= 749 jeet  59.1%  net $-169.00  IS $-81.00  OOS $-88.00  DD $173.00
+IS+OOS dono plus: 0/30

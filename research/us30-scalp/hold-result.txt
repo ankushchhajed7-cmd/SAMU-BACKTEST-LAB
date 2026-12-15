@@ -1,0 +1,4 @@
+0.02 lot MKT: 73 trade, band hone ka samay median 5 min, 90% 18 min | BUY 31 trade $13.00 · SELL 42 trade $18.00
+0.02 lot LIM: 64 trade, band hone ka samay median 3 min, 90% 17 min | BUY 26 trade $11.00 · SELL 38 trade $20.00
+0.03 lot MKT: 73 trade, band hone ka samay median 2 min, 90% 6 min | BUY 31 trade $13.00 · SELL 42 trade $9.00
+0.03 lot LIM: 68 trade, band hone ka samay median 2 min, 90% 7 min | BUY 29 trade $17.00 · SELL 39 trade $18.00

@@ -1,0 +1,69 @@
+US30 M1 100000 bar, 2026-08-10 22:55 → 2026-11-19 16:10, avg spread 1.21 pt, IS/OOS split 2026-10-10
+scale A: 0.01 lot, TP 100 pt = $1, SL 200 pt = $2, break-even jeet 67.1%
+scale B: 0.05 lot, TP 20 pt = $1, SL 40 pt = $2, break-even jeet 68.7%
+scale C: 0.1 lot, TP 10 pt = $1, SL 20 pt = $2, break-even jeet 70.7%
+
+Kul 216 setting. Plus (net > 0): 30. IS + OOS dono plus (50+ trade): 12
+
+— TOP 25 net —
+BRK       A MKT CASH n= 298 jeet  58.4%  net $  39.12  IS $   8.44 (152)  OOS $  30.69 (146)  DD $13.79  time 73
+BRK       A MKT ALL  n= 652 jeet  50.2%  net $  29.08  IS $   4.98 (352)  OOS $  24.09 (300)  DD $26.80  time 214
+BRK       A LIM CASH n= 195 jeet  55.4%  net $  21.09  IS $   6.64 (104)  OOS $  14.46 (91)  DD $14.17  time 48
+RSI_TR    B LIM CASH n= 221 jeet  69.7%  net $  20.00  IS $   4.00 (136)  OOS $  16.00 (85)  DD $18.00  time 0
+NY5       B LIM ALL  n=  69 jeet  73.9%  net $  15.00  IS $  10.00 (43)  OOS $   5.00 (26)  DD $6.00  time 0
+NY5       B LIM CASH n=  69 jeet  73.9%  net $  15.00  IS $  10.00 (43)  OOS $   5.00 (26)  DD $6.00  time 0
+LAST      A MKT ALL  n= 777 jeet  48.6%  net $  13.40  IS $  -0.29 (401)  OOS $  13.69 (376)  DD $26.43  time 256
+RSI_TR    A MKT CASH n= 125 jeet  53.6%  net $  11.31  IS $   1.80 (77)  OOS $   9.52 (48)  DD $9.79  time 35
+RSI_TR    B MKT CASH n= 245 jeet  68.2%  net $  11.00  IS $  12.00 (153)  OOS $  -1.00 (92)  DD $17.00  time 0
+EMA_PB    A MKT EU   n= 140 jeet  54.3%  net $  10.82  IS $   8.44 (79)  OOS $   2.38 (61)  DD $8.00  time 36
+NY5       A LIM ALL  n=  54 jeet  68.5%  net $  10.82  IS $   7.32 (31)  OOS $   3.50 (23)  DD $5.59  time 6
+NY5       A LIM CASH n=  54 jeet  68.5%  net $  10.82  IS $   7.32 (31)  OOS $   3.50 (23)  DD $5.59  time 6
+NY5       A MKT ALL  n=  73 jeet  67.1%  net $  10.08  IS $   5.21 (44)  OOS $   4.87 (29)  DD $8.79  time 6
+NY5       A MKT CASH n=  73 jeet  67.1%  net $  10.08  IS $   5.21 (44)  OOS $   4.87 (29)  DD $8.79  time 6
+NY5       B MKT ALL  n=  73 jeet  71.2%  net $  10.00  IS $  14.00 (44)  OOS $  -4.00 (29)  DD $13.00  time 0
+NY5       B MKT CASH n=  73 jeet  71.2%  net $  10.00  IS $  14.00 (44)  OOS $  -4.00 (29)  DD $13.00  time 0
+RSI_TR    A LIM CASH n=  92 jeet  53.3%  net $   8.72  IS $  -2.06 (55)  OOS $  10.79 (37)  DD $10.23  time 26
+LAST      A MKT EU   n= 229 jeet  55.5%  net $   8.46  IS $  17.48 (132)  OOS $  -9.03 (97)  DD $22.91  time 54
+BB_MR     A LIM EU   n= 109 jeet  62.4%  net $   8.16  IS $  -2.93 (64)  OOS $  11.09 (45)  DD $11.78  time 14
+NY5_REV   A LIM ALL  n=  67 jeet  64.2%  net $   8.12  IS $  16.12 (42)  OOS $  -8.00 (25)  DD $10.00  time 7
+NY5_REV   A LIM CASH n=  67 jeet  64.2%  net $   8.12  IS $  16.12 (42)  OOS $  -8.00 (25)  DD $10.00  time 7
+H1_PB     A LIM CASH n= 111 jeet  50.5%  net $   7.67  IS $  -2.31 (65)  OOS $   9.98 (46)  DD $9.23  time 35
+H1_PB     A MKT CASH n= 143 jeet  49.0%  net $   5.73  IS $  -1.74 (81)  OOS $   7.46 (62)  DD $9.40  time 49
+RND       A LIM EU   n= 126 jeet  57.1%  net $   4.68  IS $  -6.12 (71)  OOS $  10.81 (55)  DD $14.19  time 29
+BRK       A MKT EU   n= 201 jeet  56.7%  net $   3.70  IS $  -4.49 (116)  OOS $   8.19 (85)  DD $18.23  time 40
+
+— IS + OOS dono plus —
+BRK       A MKT CASH n= 298 jeet  58.4%  net $  39.12  IS $   8.44 (152)  OOS $  30.69 (146)  DD $13.79  time 73
+BRK       A MKT ALL  n= 652 jeet  50.2%  net $  29.08  IS $   4.98 (352)  OOS $  24.09 (300)  DD $26.80  time 214
+BRK       A LIM CASH n= 195 jeet  55.4%  net $  21.09  IS $   6.64 (104)  OOS $  14.46 (91)  DD $14.17  time 48
+RSI_TR    B LIM CASH n= 221 jeet  69.7%  net $  20.00  IS $   4.00 (136)  OOS $  16.00 (85)  DD $18.00  time 0
+NY5       B LIM ALL  n=  69 jeet  73.9%  net $  15.00  IS $  10.00 (43)  OOS $   5.00 (26)  DD $6.00  time 0
+NY5       B LIM CASH n=  69 jeet  73.9%  net $  15.00  IS $  10.00 (43)  OOS $   5.00 (26)  DD $6.00  time 0
+RSI_TR    A MKT CASH n= 125 jeet  53.6%  net $  11.31  IS $   1.80 (77)  OOS $   9.52 (48)  DD $9.79  time 35
+EMA_PB    A MKT EU   n= 140 jeet  54.3%  net $  10.82  IS $   8.44 (79)  OOS $   2.38 (61)  DD $8.00  time 36
+NY5       A LIM ALL  n=  54 jeet  68.5%  net $  10.82  IS $   7.32 (31)  OOS $   3.50 (23)  DD $5.59  time 6
+NY5       A LIM CASH n=  54 jeet  68.5%  net $  10.82  IS $   7.32 (31)  OOS $   3.50 (23)  DD $5.59  time 6
+NY5       A MKT ALL  n=  73 jeet  67.1%  net $  10.08  IS $   5.21 (44)  OOS $   4.87 (29)  DD $8.79  time 6
+NY5       A MKT CASH n=  73 jeet  67.1%  net $  10.08  IS $   5.21 (44)  OOS $   4.87 (29)  DD $8.79  time 6
+
+— RND (sikka) control —
+RND       A MKT ALL  n= 635 jeet  43.8%  net $ -47.87  IS $ -23.09 (347)  OOS $ -24.78 (288)  DD $66.81  time 229
+RND       A LIM ALL  n= 435 jeet  46.4%  net $ -50.83  IS $ -16.98 (223)  OOS $ -33.85 (212)  DD $54.16  time 132
+RND       B MKT ALL  n=2543 jeet  63.2%  net $-248.69  IS $-134.13 (1387)  OOS $-114.56 (1156)  DD $266.08  time 11
+RND       B LIM ALL  n=2033 jeet  63.0%  net $-220.62  IS $ -58.62 (1103)  OOS $-162.00 (930)  DD $234.62  time 3
+RND       C MKT ALL  n=3140 jeet  59.8%  net $-646.00  IS $-328.00 (1841)  OOS $-318.00 (1299)  DD $652.00  time 0
+RND       C LIM ALL  n=2701 jeet  58.8%  net $-638.00  IS $-330.00 (1578)  OOS $-308.00 (1123)  DD $642.00  time 0
+
+— rule-wise ausat net (sab setting) —
+RND       ausat $-166.33  plus 2/18  ausat jeet 57.7%
+LAST      ausat $-627.94  plus 2/18  ausat jeet 57.3%
+LAST_REV  ausat $-650.03  plus 0/18  ausat jeet 57.2%
+EMA_PB    ausat $-127.29  plus 2/18  ausat jeet 56.6%
+H1_PB     ausat $ -53.80  plus 2/18  ausat jeet 56.4%
+RSI_MR    ausat $-195.07  plus 0/18  ausat jeet 53.1%
+RSI_TR    ausat $ -47.68  plus 5/18  ausat jeet 56.9%
+BB_MR     ausat $-161.94  plus 2/18  ausat jeet 55.3%
+BRK       ausat $-138.39  plus 4/18  ausat jeet 58.3%
+BRK_REV   ausat $-220.50  plus 1/18  ausat jeet 55.2%
+NY5       ausat $  -9.46  plus 8/18  ausat jeet 39.3%
+NY5_REV   ausat $ -24.33  plus 2/18  ausat jeet 31.9%
