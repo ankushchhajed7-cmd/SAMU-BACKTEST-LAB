@@ -1,0 +1,12 @@
+EXNESS 101 din  A hadd 1500: net 5925 | /START 2.49 | hadd lagi 5 | DD 3588
+EXNESS 101 din  A hadd 1000: net 5437 | /START 2.27 | hadd lagi 8 | DD 3121
+EXNESS 101 din  A hadd 500: net 4437 | /START 1.83 | hadd lagi 18 | DD 1969
+DUKASCOPY 2021 $0.26  A hadd 1500: 1961 (hadd 5, DD 2948) | A hadd 1000: 3489 (hadd 6, DD 1929) | A hadd 500: 2606 (hadd 14, DD 1304)
+DUKASCOPY 2022 $0.26  A hadd 1500: 6352 (hadd 3, DD 2033) | A hadd 1000: 5918 (hadd 5, DD 2352) | A hadd 500: -443 (hadd 23, DD 2539)
+DUKASCOPY 2023 $0.26  A hadd 1500: -4598 (hadd 9, DD 6962) | A hadd 1000: -2057 (hadd 11, DD 4421) | A hadd 500: -1948 (hadd 22, DD 2998)
+DUKASCOPY 2024 $0.26  A hadd 1500: -10507 (hadd 17, DD 12421) | A hadd 1000: -8907 (hadd 24, DD 9712) | A hadd 500: -2651 (hadd 36, DD 3195)
+DUKASCOPY 2025 $0.26  A hadd 1500: 5824 (hadd 17, DD 5000) | A hadd 1000: 7274 (hadd 24, DD 4036) | A hadd 500: 3151 (hadd 57, DD 3571)
+DUKASCOPY 2026 $0.26  A hadd 1500: 30830 (hadd 10, DD 4267) | A hadd 1000: 27851 (hadd 18, DD 3158) | A hadd 500: 23833 (hadd 44, DD 2195)
+6 saal $0.26  A hadd 1500: START 21056 | net 29862 | hadd lagi 61 | sabse bura saal DD 12421
+6 saal $0.26  A hadd 1000: START 21214 | net 33568 | hadd lagi 88 | sabse bura saal DD 9712
+6 saal $0.26  A hadd 500: START 21645 | net 24548 | hadd lagi 196 | sabse bura saal DD 3571

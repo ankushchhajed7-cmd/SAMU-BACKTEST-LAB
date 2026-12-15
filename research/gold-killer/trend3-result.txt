@@ -1,0 +1,118 @@
+
+== EXNESS 10 Aug → 19 Nov 2026 (apna spread) · 100000 bar · 2026-08-10T20:26 → 2026-11-19T14:24
+A v1.20            START   2382 | jeet  99.8% | net     5925 | /START   2.49 | −1500   5 | ≤−1000   8 | ≤−500  18 | bura session  -1503 | bura float  -1507 | DD   3588 | maxLv 17 | min p50/p90 14/47 | TREND din 570 · RANGE din 3654 · beech 1702
+B trend ke saath   START   3135 | jeet    67% | net     1004 | /START   0.32 | −1500   0 | ≤−1000   0 | ≤−500   0 | bura session    -29 | bura float     -3 | DD    449 | maxLv  4 | min p50/p90 3/14 | TREND din 551 · RANGE din 109 · beech 344
+C trend rok k1.5   START   2276 | jeet  99.8% | net     5191 | /START   2.28 | −1500   5 | ≤−1000   8 | ≤−500  16 | bura session  -1509 | bura float  -1509 | DD   3563 | maxLv 19 | min p50/p90 15/50 | TREND din -1212 · RANGE din 1874 · beech 4529
+B lot badhta       START   3135 | jeet    66% | net      330 | /START   0.11 | −1500   0 | ≤−1000   0 | ≤−500   0 | bura session    -35 | bura float     -4 | DD    702 | maxLv  4 | min p50/p90 3/12 | TREND din 355 · RANGE din -59 · beech 34
+C k1.0             START   2063 | jeet  99.7% | net     2526 | /START   1.22 | −1500   6 | ≤−1000  10 | ≤−500  16 | bura session  -1506 | bura float  -1507 | DD   5304 | maxLv 19 | min p50/p90 17/60 | TREND din -1486 · RANGE din 2863 · beech 1150
+C k2.0             START   2325 | jeet  99.8% | net     5565 | /START   2.39 | −1500   5 | ≤−1000   8 | ≤−500  18 | bura session  -1505 | bura float  -1506 | DD   2748 | maxLv 18 | min p50/p90 15/49 | TREND din 453 · RANGE din 2008 · beech 3103
+
+== DUKASCOPY 2021 (apna spread) · 437923 bar · 2021-01-03T00:00 → 2021-12-31T21:59
+A v1.20            START   1466 | jeet  99.5% | net    -1556 | /START  -1.06 | −1500   7 | ≤−1000   9 | ≤−500  19 | bura session  -1503 | bura float  -1508 | DD   4110 | maxLv 21 | min p50/p90 123/649 | TREND din -7031 · RANGE din 3406 · beech 2069
+B trend ke saath   START   6437 | jeet  37.2% | net   -10905 | /START  -1.69 | −1500   0 | ≤−1000   0 | ≤−500   0 | bura session    -29 | bura float     -3 | DD  10905 | maxLv  5 | min p50/p90 27/70 | TREND din -2432 · RANGE din -4332 · beech -4141
+C trend rok k1.5   START   1262 | jeet  99.4% | net    -2956 | /START  -2.34 | −1500   7 | ≤−1000   8 | ≤−500  19 | bura session  -1504 | bura float  -1508 | DD   7928 | maxLv 20 | min p50/p90 152/696 | TREND din -7445 · RANGE din 1446 · beech 3043
+B lot badhta       START   6530 | jeet  37.8% | net   -14495 | /START  -2.22 | −1500   0 | ≤−1000   0 | ≤−500   0 | bura session    -36 | bura float     -5 | DD  14496 | maxLv  5 | min p50/p90 26/68 | TREND din -3251 · RANGE din -5774 · beech -5470
+C k1.0             START   1114 | jeet  99.5% | net    -1128 | /START  -1.01 | −1500   5 | ≤−1000   5 | ≤−500  17 | bura session  -1504 | bura float  -1508 | DD   3521 | maxLv 20 | min p50/p90 166/855 | TREND din -3444 · RANGE din 1093 · beech 1223
+C k2.0             START   1347 | jeet  99.6% | net      682 | /START   0.51 | −1500   5 | ≤−1000   7 | ≤−500  19 | bura session  -1508 | bura float  -1509 | DD   5867 | maxLv 20 | min p50/p90 136/708 | TREND din -4250 · RANGE din 3161 · beech 1771
+
+== DUKASCOPY 2021 (spread $0.26) · 437923 bar · 2021-01-03T00:00 → 2021-12-31T21:59
+A v1.20            START   1574 | jeet  99.6% | net     1961 | /START   1.25 | −1500   5 | ≤−1000   6 | ≤−500  14 | bura session  -1504 | bura float  -1506 | DD   2948 | maxLv 20 | min p50/p90 113/570 | TREND din -3912 · RANGE din 3548 · beech 2325
+B trend ke saath   START   6246 | jeet  43.7% | net    -6598 | /START  -1.06 | −1500   0 | ≤−1000   0 | ≤−500   0 | bura session    -29 | bura float     -3 | DD   6608 | maxLv  4 | min p50/p90 28/74 | TREND din -1459 · RANGE din -2611 · beech -2528
+C trend rok k1.5   START   1358 | jeet  99.5% | net     -952 | /START   -0.7 | −1500   6 | ≤−1000   7 | ≤−500  16 | bura session  -1504 | bura float  -1505 | DD   7436 | maxLv 20 | min p50/p90 139/661 | TREND din -7269 · RANGE din 3046 · beech 3271
+B lot badhta       START   6353 | jeet  44.6% | net    -8708 | /START  -1.37 | −1500   0 | ≤−1000   0 | ≤−500   0 | bura session    -36 | bura float     -4 | DD   8728 | maxLv  4 | min p50/p90 27/72 | TREND din -2022 · RANGE din -3430 · beech -3256
+C k1.0             START   1194 | jeet  99.3% | net    -3517 | /START  -2.95 | −1500   7 | ≤−1000   8 | ≤−500  17 | bura session  -1503 | bura float  -1509 | DD   6858 | maxLv 19 | min p50/p90 155/774 | TREND din -4603 · RANGE din 1283 · beech -197
+C k2.0             START   1446 | jeet  99.7% | net     2637 | /START   1.82 | −1500   4 | ≤−1000   8 | ≤−500  17 | bura session  -1505 | bura float  -1511 | DD   2826 | maxLv 20 | min p50/p90 123/647 | TREND din -2690 · RANGE din 3333 · beech 1994
+
+== DUKASCOPY 2022 (apna spread) · 437921 bar · 2022-01-02T00:00 → 2022-12-30T21:58
+A v1.20            START   1637 | jeet  99.7% | net     4190 | /START   2.56 | −1500   4 | ≤−1000   7 | ≤−500  23 | bura session  -1509 | bura float  -1509 | DD   2632 | maxLv 20 | min p50/p90 106/579 | TREND din -823 · RANGE din 3826 · beech 1187
+B trend ke saath   START   7036 | jeet  37.4% | net   -12448 | /START  -1.77 | −1500   0 | ≤−1000   0 | ≤−500   0 | bura session    -24 | bura float     -3 | DD  12451 | maxLv  5 | min p50/p90 25/61 | TREND din -3008 · RANGE din -4533 · beech -4907
+C trend rok k1.5   START   1480 | jeet  99.7% | net     2967 | /START      2 | −1500   4 | ≤−1000   6 | ≤−500  25 | bura session  -1505 | bura float  -1505 | DD   3223 | maxLv 19 | min p50/p90 125/641 | TREND din -4085 · RANGE din 3467 · beech 3584
+B lot badhta       START   7144 | jeet  38.6% | net   -15810 | /START  -2.21 | −1500   0 | ≤−1000   0 | ≤−500   0 | bura session    -28 | bura float     -5 | DD  15811 | maxLv  5 | min p50/p90 24/60 | TREND din -3754 · RANGE din -5728 · beech -6328
+C k1.0             START   1392 | jeet  99.6% | net     2263 | /START   1.63 | −1500   4 | ≤−1000   5 | ≤−500  17 | bura session  -1505 | bura float  -1506 | DD   3554 | maxLv 18 | min p50/p90 136/658 | TREND din -2575 · RANGE din 3170 · beech 1667
+C k2.0             START   1551 | jeet  99.5% | net      482 | /START   0.31 | −1500   6 | ≤−1000   9 | ≤−500  25 | bura session  -1506 | bura float  -1506 | DD   3085 | maxLv 21 | min p50/p90 117/602 | TREND din -4056 · RANGE din 3630 · beech 908
+
+== DUKASCOPY 2022 (spread $0.26) · 437921 bar · 2022-01-02T00:00 → 2022-12-30T21:58
+A v1.20            START   1784 | jeet  99.8% | net     6352 | /START   3.56 | −1500   3 | ≤−1000   5 | ≤−500  22 | bura session  -1508 | bura float  -1508 | DD   2033 | maxLv 19 | min p50/p90 96/465 | TREND din -717 · RANGE din 4105 · beech 2965
+B trend ke saath   START   6805 | jeet  44.5% | net    -7391 | /START  -1.09 | −1500   0 | ≤−1000   0 | ≤−500   0 | bura session    -18 | bura float     -3 | DD   7423 | maxLv  5 | min p50/p90 26/64 | TREND din -1725 · RANGE din -2595 · beech -3070
+C trend rok k1.5   START   1577 | jeet  99.7% | net     1937 | /START   1.23 | −1500   5 | ≤−1000   8 | ≤−500  19 | bura session  -1506 | bura float  -1506 | DD   3172 | maxLv 18 | min p50/p90 117/570 | TREND din -3938 · RANGE din 3623 · beech 2252
+B lot badhta       START   6933 | jeet  45.6% | net    -9522 | /START  -1.37 | −1500   0 | ≤−1000   0 | ≤−500   0 | bura session    -24 | bura float     -4 | DD   9553 | maxLv  4 | min p50/p90 25/63 | TREND din -2113 · RANGE din -3526 · beech -3883
+C k1.0             START   1443 | jeet  99.7% | net     2497 | /START   1.73 | −1500   4 | ≤−1000   5 | ≤−500  17 | bura session  -1505 | bura float  -1508 | DD   3780 | maxLv 19 | min p50/p90 131/614 | TREND din -4109 · RANGE din 3209 · beech 3398
+C k2.0             START   1672 | jeet  99.6% | net     1040 | /START   0.62 | −1500   6 | ≤−1000   9 | ≤−500  22 | bura session  -1506 | bura float  -1507 | DD   3036 | maxLv 20 | min p50/p90 109/523 | TREND din -3965 · RANGE din 3891 · beech 1114
+
+== DUKASCOPY 2023 (apna spread) · 436420 bar · 2023-01-02T00:00 → 2023-12-29T21:58
+A v1.20            START   1411 | jeet  99.4% | net    -4891 | /START  -3.47 | −1500   9 | ≤−1000  12 | ≤−500  18 | bura session  -1508 | bura float  -1508 | DD   7175 | maxLv 21 | min p50/p90 132/652 | TREND din -11533 · RANGE din 3544 · beech 3098
+B trend ke saath   START   6086 | jeet  37.6% | net    -9360 | /START  -1.54 | −1500   0 | ≤−1000   0 | ≤−500   0 | bura session    -29 | bura float     -3 | DD   9361 | maxLv  5 | min p50/p90 29/76 | TREND din -2233 · RANGE din -3736 · beech -3391
+C trend rok k1.5   START   1159 | jeet  99.4% | net    -3435 | /START  -2.96 | −1500   7 | ≤−1000  11 | ≤−500  20 | bura session  -1505 | bura float  -1506 | DD   7022 | maxLv 21 | min p50/p90 166/762 | TREND din -5882 · RANGE din 2980 · beech -533
+B lot badhta       START   6199 | jeet  38.7% | net   -11995 | /START  -1.94 | −1500   0 | ≤−1000   0 | ≤−500   0 | bura session    -33 | bura float     -4 | DD  12003 | maxLv  4 | min p50/p90 28/74 | TREND din -2895 · RANGE din -4699 · beech -4401
+C k1.0             START   1058 | jeet  99.4% | net    -2752 | /START   -2.6 | −1500   6 | ≤−1000   8 | ≤−500  18 | bura session  -1506 | bura float  -1510 | DD   5137 | maxLv 20 | min p50/p90 159/875 | TREND din -4658 · RANGE din 2631 · beech -725
+C k2.0             START   1196 | jeet  99.2% | net    -6102 | /START   -5.1 | −1500   9 | ≤−1000  13 | ≤−500  20 | bura session  -1510 | bura float  -1510 | DD   8977 | maxLv 22 | min p50/p90 150/755 | TREND din -10354 · RANGE din 3075 · beech 1177
+
+== DUKASCOPY 2023 (spread $0.26) · 436420 bar · 2023-01-02T00:00 → 2023-12-29T21:58
+A v1.20            START   1465 | jeet  99.4% | net    -4598 | /START  -3.14 | −1500   9 | ≤−1000  11 | ≤−500  20 | bura session  -1507 | bura float  -1507 | DD   6962 | maxLv 21 | min p50/p90 123/607 | TREND din -11385 · RANGE din 3632 · beech 3155
+B trend ke saath   START   5964 | jeet  42.1% | net    -6436 | /START  -1.08 | −1500   0 | ≤−1000   0 | ≤−500   0 | bura session    -25 | bura float     -3 | DD   6476 | maxLv  4 | min p50/p90 29/79 | TREND din -1430 · RANGE din -2682 · beech -2324
+C trend rok k1.5   START   1235 | jeet  99.7% | net     1491 | /START   1.21 | −1500   4 | ≤−1000   8 | ≤−500  14 | bura session  -1504 | bura float  -1505 | DD   3907 | maxLv 21 | min p50/p90 158/696 | TREND din -1175 · RANGE din 3136 · beech -471
+B lot badhta       START   6072 | jeet  43.1% | net    -8413 | /START  -1.39 | −1500   0 | ≤−1000   0 | ≤−500   0 | bura session    -27 | bura float     -4 | DD   8448 | maxLv  4 | min p50/p90 29/76 | TREND din -1805 · RANGE din -3568 · beech -3041
+C k1.0             START   1109 | jeet  99.3% | net    -5511 | /START  -4.97 | −1500   8 | ≤−1000   9 | ≤−500  17 | bura session  -1506 | bura float  -1507 | DD   6732 | maxLv 21 | min p50/p90 164/829 | TREND din -6136 · RANGE din 1172 · beech -547
+C k2.0             START   1313 | jeet  99.5% | net    -2530 | /START  -1.93 | −1500   7 | ≤−1000  12 | ≤−500  16 | bura session  -1508 | bura float  -1508 | DD   6339 | maxLv 22 | min p50/p90 138/665 | TREND din -7056 · RANGE din 3278 · beech 1248
+
+== DUKASCOPY 2024 (apna spread) · 441810 bar · 2024-01-01T00:00 → 2024-12-31T21:58
+A v1.20            START   2279 | jeet  99.2% | net   -11496 | /START  -5.04 | −1500  17 | ≤−1000  25 | ≤−500  41 | bura session  -1507 | bura float  -1509 | DD  14953 | maxLv 21 | min p50/p90 73/359 | TREND din -17333 · RANGE din 3777 · beech 2059
+B trend ke saath   START   8220 | jeet  41.4% | net   -16179 | /START  -1.97 | −1500   0 | ≤−1000   0 | ≤−500   0 | bura session    -67 | bura float     -3 | DD  16190 | maxLv  5 | min p50/p90 20/45 | TREND din -4481 · RANGE din -5982 · beech -5716
+C trend rok k1.5   START   1963 | jeet  99.1% | net   -12110 | /START  -6.17 | −1500  16 | ≤−1000  18 | ≤−500  37 | bura session  -1505 | bura float  -1507 | DD  14163 | maxLv 20 | min p50/p90 90/442 | TREND din -13442 · RANGE din 1636 · beech -304
+B lot badhta       START   8326 | jeet    41% | net   -20917 | /START  -2.51 | −1500   0 | ≤−1000   0 | ≤−500   0 | bura session    -67 | bura float     -5 | DD  20919 | maxLv  5 | min p50/p90 19/45 | TREND din -5776 · RANGE din -7886 · beech -7256
+C k1.0             START   1823 | jeet  99.1% | net   -13272 | /START  -7.28 | −1500  16 | ≤−1000  21 | ≤−500  32 | bura session  -1507 | bura float  -1510 | DD  17339 | maxLv 21 | min p50/p90 96/504 | TREND din -12311 · RANGE din 1268 · beech -2229
+C k2.0             START   2124 | jeet  99.1% | net   -13980 | /START  -6.58 | −1500  18 | ≤−1000  25 | ≤−500  37 | bura session  -1508 | bura float  -1511 | DD  16526 | maxLv 20 | min p50/p90 80/396 | TREND din -14684 · RANGE din 498 · beech 206
+
+== DUKASCOPY 2024 (spread $0.26) · 441810 bar · 2024-01-01T00:00 → 2024-12-31T21:58
+A v1.20            START   2496 | jeet  99.3% | net   -10507 | /START  -4.21 | −1500  17 | ≤−1000  24 | ≤−500  36 | bura session  -1508 | bura float  -1508 | DD  12421 | maxLv 20 | min p50/p90 67/326 | TREND din -14016 · RANGE din 2595 · beech 914
+B trend ke saath   START   8043 | jeet  49.2% | net    -7882 | /START  -0.98 | −1500   0 | ≤−1000   0 | ≤−500   0 | bura session    -23 | bura float     -3 | DD   7907 | maxLv  5 | min p50/p90 20/49 | TREND din -2183 · RANGE din -3003 · beech -2695
+C trend rok k1.5   START   2155 | jeet  99.3% | net   -11118 | /START  -5.16 | −1500  16 | ≤−1000  22 | ≤−500  31 | bura session  -1506 | bura float  -1513 | DD  13338 | maxLv 20 | min p50/p90 83/392 | TREND din -13239 · RANGE din 1958 · beech 162
+B lot badhta       START   8146 | jeet  48.7% | net   -11013 | /START  -1.35 | −1500   0 | ≤−1000   0 | ≤−500   0 | bura session    -31 | bura float     -4 | DD  11037 | maxLv  4 | min p50/p90 19/47 | TREND din -2925 · RANGE din -4360 · beech -3728
+C k1.0             START   1930 | jeet  99.2% | net   -11148 | /START  -5.78 | −1500  15 | ≤−1000  18 | ≤−500  30 | bura session  -1507 | bura float  -1510 | DD  15583 | maxLv 21 | min p50/p90 88/455 | TREND din -12171 · RANGE din 2999 · beech -1976
+C k2.0             START   2301 | jeet  99.2% | net   -13141 | /START  -5.71 | −1500  18 | ≤−1000  24 | ≤−500  35 | bura session  -1508 | bura float  -1509 | DD  14826 | maxLv 20 | min p50/p90 73/362 | TREND din -14457 · RANGE din 2225 · beech -910
+
+== DUKASCOPY 2025 (apna spread) · 440185 bar · 2025-01-01T00:00 → 2025-12-31T21:58
+A v1.20            START   4696 | jeet  99.5% | net    -6405 | /START  -1.36 | −1500  23 | ≤−1000  38 | ≤−500  76 | bura session  -1508 | bura float  -1509 | DD  13826 | maxLv 21 | min p50/p90 30/128 | TREND din -16711 · RANGE din 4239 · beech 6067
+B trend ke saath   START  10436 | jeet    40% | net   -38742 | /START  -3.71 | −1500   0 | ≤−1000   0 | ≤−500   0 | bura session   -483 | bura float     -4 | DD  38757 | maxLv  6 | min p50/p90 12/25 | TREND din -10275 · RANGE din -13727 · beech -14740
+C trend rok k1.5   START   4184 | jeet  99.3% | net   -18765 | /START  -4.48 | −1500  29 | ≤−1000  43 | ≤−500  74 | bura session  -1506 | bura float  -1511 | DD  21847 | maxLv 19 | min p50/p90 33/151 | TREND din -15822 · RANGE din -1538 · beech -1405
+B lot badhta       START  10474 | jeet  38.6% | net   -49014 | /START  -4.68 | −1500   0 | ≤−1000   0 | ≤−500   0 | bura session   -483 | bura float     -5 | DD  49031 | maxLv  6 | min p50/p90 10/25 | TREND din -12612 · RANGE din -17405 · beech -18997
+C k1.0             START   3867 | jeet  99.4% | net   -14871 | /START  -3.85 | −1500  25 | ≤−1000  33 | ≤−500  62 | bura session  -1505 | bura float  -1507 | DD  17299 | maxLv 19 | min p50/p90 36/171 | TREND din -16203 · RANGE din 2127 · beech -795
+C k2.0             START   4446 | jeet  99.4% | net   -12892 | /START   -2.9 | −1500  26 | ≤−1000  37 | ≤−500  72 | bura session  -1814 | bura float  -1819 | DD  17435 | maxLv 20 | min p50/p90 30/136 | TREND din -19017 · RANGE din 3747 · beech 2378
+
+== DUKASCOPY 2025 (spread $0.26) · 440185 bar · 2025-01-01T00:00 → 2025-12-31T21:58
+A v1.20            START   5433 | jeet  99.7% | net     5824 | /START   1.07 | −1500  17 | ≤−1000  24 | ≤−500  57 | bura session  -1506 | bura float  -1509 | DD   5000 | maxLv 21 | min p50/p90 24/104 | TREND din -14424 · RANGE din 10021 · beech 10227
+B trend ke saath   START  10249 | jeet  58.7% | net    -3856 | /START  -0.38 | −1500   0 | ≤−1000   0 | ≤−500   0 | bura session    -29 | bura float     -3 | DD   5820 | maxLv  4 | min p50/p90 8/27 | TREND din -1233 · RANGE din -1075 · beech -1548
+C trend rok k1.5   START   4910 | jeet  99.6% | net     -339 | /START  -0.07 | −1500  19 | ≤−1000  29 | ≤−500  51 | bura session  -1507 | bura float  -1508 | DD   9050 | maxLv 19 | min p50/p90 27/119 | TREND din -12048 · RANGE din 8816 · beech 2893
+B lot badhta       START  10300 | jeet  57.5% | net    -7466 | /START  -0.72 | −1500   0 | ≤−1000   0 | ≤−500   0 | bura session    -46 | bura float     -4 | DD   8782 | maxLv  4 | min p50/p90 7/26 | TREND din -2246 · RANGE din -2289 · beech -2931
+C k1.0             START   4468 | jeet  99.7% | net     2955 | /START   0.66 | −1500  15 | ≤−1000  21 | ≤−500  46 | bura session  -1506 | bura float  -1506 | DD   6383 | maxLv 18 | min p50/p90 29/135 | TREND din -9584 · RANGE din 7679 · beech 4860
+C k2.0             START   5165 | jeet  99.6% | net    -1823 | /START  -0.35 | −1500  21 | ≤−1000  30 | ≤−500  57 | bura session  -1506 | bura float  -1508 | DD   9644 | maxLv 20 | min p50/p90 25/108 | TREND din -17916 · RANGE din 7973 · beech 8119
+
+== DUKASCOPY 2026 (apna spread) · 407619 bar · 2026-01-01T00:00 → 2026-12-04T21:59
+A v1.20            START   7554 | jeet  99.7% | net     8444 | /START   1.12 | −1500  23 | ≤−1000  34 | ≤−500  82 | bura session  -1505 | bura float  -1507 | DD   8076 | maxLv 19 | min p50/p90 14/50 | TREND din -6042 · RANGE din 2769 · beech 11717
+B trend ke saath   START  10330 | jeet  58.5% | net   -39218 | /START   -3.8 | −1500   0 | ≤−1000   0 | ≤−500   0 | bura session  -1085 | bura float     -4 | DD  39706 | maxLv  6 | min p50/p90 3/15 | TREND din -12655 · RANGE din -19201 · beech -7363
+C trend rok k1.5   START   7045 | jeet  99.6% | net    -2328 | /START  -0.33 | −1500  28 | ≤−1000  40 | ≤−500  78 | bura session  -1504 | bura float  -1507 | DD  11512 | maxLv 19 | min p50/p90 15/58 | TREND din -8372 · RANGE din 3056 · beech 2988
+B lot badhta       START  10330 | jeet  56.5% | net   -46976 | /START  -4.55 | −1500   0 | ≤−1000   0 | ≤−500   0 | bura session  -1085 | bura float     -5 | DD  47273 | maxLv  6 | min p50/p90 3/15 | TREND din -14650 · RANGE din -22367 · beech -9959
+C k1.0             START   6578 | jeet  99.7% | net     1667 | /START   0.25 | −1500  23 | ≤−1000  42 | ≤−500  74 | bura session  -3109 | bura float  -3110 | DD   4902 | maxLv 19 | min p50/p90 16/67 | TREND din -10563 · RANGE din 5822 · beech 6408
+C k2.0             START   7338 | jeet  99.6% | net     2389 | /START   0.33 | −1500  26 | ≤−1000  35 | ≤−500  76 | bura session  -1774 | bura float  -1775 | DD   6582 | maxLv 18 | min p50/p90 14/53 | TREND din -9439 · RANGE din 5301 · beech 6528
+
+== DUKASCOPY 2026 (spread $0.26) · 407619 bar · 2026-01-01T00:00 → 2026-12-04T21:59
+A v1.20            START   8304 | jeet  99.9% | net    30830 | /START   3.71 | −1500  10 | ≤−1000  18 | ≤−500  44 | bura session  -1505 | bura float  -1508 | DD   4267 | maxLv 19 | min p50/p90 11/39 | TREND din 821 · RANGE din 14302 · beech 15706
+B trend ke saath   START  10323 | jeet  75.2% | net    13240 | /START   1.28 | −1500   0 | ≤−1000   0 | ≤−500   0 | bura session    -30 | bura float     -3 | DD    177 | maxLv  4 | min p50/p90 2/11 | TREND din 3112 · RANGE din 4960 · beech 5168
+C trend rok k1.5   START   7849 | jeet  99.8% | net    17707 | /START   2.26 | −1500  17 | ≤−1000  24 | ≤−500  51 | bura session  -1504 | bura float  -1506 | DD   3289 | maxLv 20 | min p50/p90 12/45 | TREND din -6030 · RANGE din 13266 · beech 10470
+B lot badhta       START  10327 | jeet  73.7% | net    10994 | /START   1.06 | −1500   0 | ≤−1000   0 | ≤−500   0 | bura session    -37 | bura float     -4 | DD    479 | maxLv  4 | min p50/p90 2/10 | TREND din 2626 · RANGE din 4046 · beech 4322
+C k1.0             START   7328 | jeet  99.8% | net    16714 | /START   2.28 | −1500  15 | ≤−1000  25 | ≤−500  47 | bura session  -2408 | bura float  -2411 | DD   3591 | maxLv 19 | min p50/p90 12/54 | TREND din -5973 · RANGE din 10455 · beech 12232
+C k2.0             START   8107 | jeet  99.9% | net    28201 | /START   3.48 | −1500  11 | ≤−1000  19 | ≤−500  41 | bura session  -1505 | bura float  -1508 | DD   3356 | maxLv 18 | min p50/p90 11/41 | TREND din 450 · RANGE din 13797 · beech 13954
+
+== DUKASCOPY 6 saal KUL (har saal alag, DD = sabse bura saal)
+A v1.20 apna             START 19043 | jeet 99.6% | net -11714 | /START -0.62 | −1500 83 | ≤−1000 125 | ≤−500 259 | bura float -1509 | DD 14953 | TREND din -59473 · RANGE din 21561 · beech 26197
+B trend ke saath apna    START 48545 | jeet 43.1% | net -126852 | /START -2.61 | −1500 0 | ≤−1000 0 | ≤−500 0 | bura float -4 | DD 39706 | TREND din -35084 · RANGE din -51511 · beech -40258
+C trend rok k1.5 apna    START 17093 | jeet 99.5% | net -36627 | /START -2.14 | −1500 91 | ≤−1000 126 | ≤−500 253 | bura float -1511 | DD 21847 | TREND din -55048 · RANGE din 11047 · beech 7373
+B lot badhta apna        START 49003 | jeet 42.7% | net -159207 | /START -3.25 | −1500 0 | ≤−1000 0 | ≤−500 0 | bura float -5 | DD 49031 | TREND din -42938 · RANGE din -63859 · beech -52411
+C k1.0 apna              START 15832 | jeet 99.5% | net -28093 | /START -1.77 | −1500 79 | ≤−1000 114 | ≤−500 220 | bura float -3110 | DD 17339 | TREND din -49754 · RANGE din 16111 · beech 5549
+C k2.0 apna              START 18002 | jeet 99.5% | net -29421 | /START -1.63 | −1500 90 | ≤−1000 126 | ≤−500 249 | bura float -1819 | DD 17435 | TREND din -61800 · RANGE din 19412 · beech 12968
+A v1.20 $0.26            START 21056 | jeet 99.7% | net 29862 | /START 1.42 | −1500 61 | ≤−1000 88 | ≤−500 193 | bura float -1509 | DD 12421 | TREND din -43633 · RANGE din 38203 · beech 35292
+B trend ke saath $0.26   START 47630 | jeet 54.6% | net -18923 | /START -0.40 | −1500 0 | ≤−1000 0 | ≤−500 0 | bura float -3 | DD 7907 | TREND din -4918 · RANGE din -7006 · beech -6997
+C trend rok k1.5 $0.26   START 19084 | jeet 99.6% | net 8726 | /START 0.46 | −1500 67 | ≤−1000 98 | ≤−500 182 | bura float -1513 | DD 13338 | TREND din -43699 · RANGE din 33845 · beech 18577
+B lot badhta $0.26       START 48131 | jeet 54.3% | net -34128 | /START -0.71 | −1500 0 | ≤−1000 0 | ≤−500 0 | bura float -4 | DD 11037 | TREND din -8485 · RANGE din -13127 · beech -12517
+C k1.0 $0.26             START 17472 | jeet 99.6% | net 1990 | /START 0.11 | −1500 64 | ≤−1000 86 | ≤−500 174 | bura float -2411 | DD 15583 | TREND din -42576 · RANGE din 26797 · beech 17770
+C k2.0 $0.26             START 20004 | jeet 99.7% | net 14384 | /START 0.72 | −1500 67 | ≤−1000 102 | ≤−500 188 | bura float -1511 | DD 14826 | TREND din -45634 · RANGE din 34497 · beech 25519
