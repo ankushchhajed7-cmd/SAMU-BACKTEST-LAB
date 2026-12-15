@@ -1,0 +1,18 @@
+spread Dukascopy | 432 setting | net plus 0 | IS + OOS dono plus 0 | 6/6 saal plus 0
+TOP 15 (net):
+{"maxHours":120,"dist":20,"mults":"2/3/4","maxL":3,"chop":0,"eqStop":0.1,"net":-45,"dd":1233,"is":-1045,"oos":1000,"worstYear":-556,"plusYears":2,"legs":1346,"blown":0}
+{"maxHours":120,"dist":20,"mults":"2/3/4","maxL":3,"chop":0,"eqStop":0.25,"net":-45,"dd":1233,"is":-1045,"oos":1000,"worstYear":-556,"plusYears":2,"legs":1346,"blown":0}
+{"maxHours":24,"dist":20,"mults":"2/3/4","maxL":3,"chop":20,"eqStop":0.1,"net":-315,"dd":1236,"is":-648,"oos":333,"worstYear":-356,"plusYears":1,"legs":2766,"blown":0}
+{"maxHours":24,"dist":20,"mults":"2/3/4","maxL":3,"chop":20,"eqStop":0.25,"net":-315,"dd":1236,"is":-648,"oos":333,"worstYear":-356,"plusYears":1,"legs":2766,"blown":0}
+{"maxHours":24,"dist":20,"mults":"2/3/4","maxL":3,"chop":0,"eqStop":0.1,"net":-371,"dd":1104,"is":-709,"oos":338,"worstYear":-315,"plusYears":2,"legs":2823,"blown":0}
+{"maxHours":24,"dist":20,"mults":"2/3/4","maxL":3,"chop":0,"eqStop":0.25,"net":-371,"dd":1104,"is":-709,"oos":338,"worstYear":-315,"plusYears":2,"legs":2823,"blown":0}
+{"maxHours":120,"dist":20,"mults":"2/3/4","maxL":3,"chop":20,"eqStop":0.1,"net":-490,"dd":1492,"is":-1300,"oos":810,"worstYear":-621,"plusYears":2,"legs":1324,"blown":0}
+{"maxHours":120,"dist":20,"mults":"2/3/4","maxL":3,"chop":20,"eqStop":0.25,"net":-490,"dd":1492,"is":-1300,"oos":810,"worstYear":-621,"plusYears":2,"legs":1324,"blown":0}
+{"maxHours":24,"dist":20,"mults":"2/3/4","maxL":4,"chop":0,"eqStop":0.1,"net":-538,"dd":1332,"is":-809,"oos":272,"worstYear":-391,"plusYears":2,"legs":2914,"blown":0}
+{"maxHours":24,"dist":20,"mults":"2/3/4","maxL":4,"chop":0,"eqStop":0.25,"net":-538,"dd":1332,"is":-809,"oos":272,"worstYear":-391,"plusYears":2,"legs":2914,"blown":0}
+{"maxHours":120,"dist":10,"mults":"2/3/4","maxL":3,"chop":0,"eqStop":0.1,"net":-564,"dd":1394,"is":-957,"oos":394,"worstYear":-604,"plusYears":2,"legs":1861,"blown":0}
+{"maxHours":120,"dist":10,"mults":"2/3/4","maxL":3,"chop":0,"eqStop":0.25,"net":-564,"dd":1394,"is":-957,"oos":394,"worstYear":-604,"plusYears":2,"legs":1861,"blown":0}
+{"maxHours":24,"dist":20,"mults":"2/3/4","maxL":4,"chop":20,"eqStop":0.1,"net":-572,"dd":1484,"is":-759,"oos":187,"worstYear":-436,"plusYears":1,"legs":2843,"blown":0}
+{"maxHours":24,"dist":20,"mults":"2/3/4","maxL":4,"chop":20,"eqStop":0.25,"net":-572,"dd":1484,"is":-759,"oos":187,"worstYear":-436,"plusYears":1,"legs":2843,"blown":0}
+{"maxHours":24,"dist":20,"mults":"1.5/2/2.5","maxL":3,"chop":20,"eqStop":0.1,"net":-684,"dd":1060,"is":-568,"oos":-117,"worstYear":-315,"plusYears":1,"legs":3061,"blown":0}
+IS + OOS dono plus:

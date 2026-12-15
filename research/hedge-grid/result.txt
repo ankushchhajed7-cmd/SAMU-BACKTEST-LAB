@@ -1,0 +1,77 @@
+HEDGE GRID backtest — Dukascopy XAUUSD M1 2021-01-03 -> 2026-12-04, khata $5,000 (har blown par $5,000 naya), swap $0.3 / 0.01 / raat
+
+=== Dukascopy asli spread (2025–26 avg ~$0.8–0.96) ===
+A  plain: fixed $5 gap, lot 1.5x, avgTP $5, max 12, DD $1000
+   net -324,442 | maxDD 9,816 | bura saal -268,765 | IS -17,913 / OOS -304,442 | legs 28246 chains 9137 | TP 8750 stop 330 time 35 pair 0 | swap 21,885 | blown 64
+   21:-3,233 22:-7,835 23:-6,846 24:-11,984 25:-25,779 26:-268,765
+B  GRIDHEDGEEA v3.1: gap 5+2/level, lot 1.5x, DD $1000
+   net -30,990 | maxDD 6,487 | bura saal -18,117 | IS -5,054 / OOS -25,995 | legs 15897 chains 6548 | TP 6395 stop 74 time 73 pair 0 | swap 8,087 | blown 6
+   21:-1,768 22:-1,730 23:-1,557 24:-55 25:-7,764 26:-18,117
+C  A + ATR(14 H1) gap x1 / x1.5 / x2
+   net -24,697 | maxDD 6,405 | bura saal -7,662 | IS -13,878 / OOS -12,282 | legs 7717 chains 3988 | TP 3891 stop 31 time 62 pair 0 | swap 9,796 | blown 5
+   21:-5,727 22:-2,089 23:-6,062 24:-1,633 25:-1,525 26:-7,662
+C2 A + ATR(14 M15) gap x1 / x1.5 / x2
+   net -56,032 | maxDD 10,206 | bura saal -15,781 | IS -33,447 / OOS -23,482 | legs 12035 chains 4951 | TP 4842 stop 61 time 41 pair 0 | swap 24,531 | blown 11
+   21:-9,969 22:-7,696 23:-15,781 24:-7,681 25:-5,301 26:-9,604
+D  A + ADX<20 par naya hedge nahi
+   net -319,425 | maxDD 9,816 | bura saal -268,630 | IS -16,943 / OOS -301,958 | legs 27796 chains 9048 | TP 8658 stop 320 time 44 pair 0 | swap 20,622 | blown 63
+   21:-2,235 22:-9,868 23:-4,840 24:-7,984 25:-25,868 26:-268,630
+E  A + 1:1 lock (sab 0.01) + pair close
+   net -10,358 | maxDD 5,034 | bura saal -3,780 | IS -1,992 / OOS -6,679 | legs 11029 chains 1219 | TP 967 stop 6 time 243 pair 1930 | swap 2,137 | blown 2
+   21:-826 22:-606 23:-548 24:-821 25:-3,777 26:-3,780
+F  A + max 4 level + equity stop 25%
+   net -18,531 | maxDD 5,446 | bura saal -8,112 | IS -4,745 / OOS -15,111 | legs 6787 chains 3041 | TP 2872 stop 4 time 161 pair 0 | swap 5,278 | blown 3
+   21:-1,236 22:-1,482 23:-2,027 24:-821 25:-4,853 26:-8,112
+F2 A + max 4 level + equity stop 30%
+   net -18,729 | maxDD 5,438 | bura saal -8,310 | IS -4,745 / OOS -14,004 | legs 6482 chains 2891 | TP 2723 stop 2 time 162 pair 0 | swap 5,275 | blown 3
+   21:-1,236 22:-1,482 23:-2,027 24:-821 25:-4,853 26:-8,310
+G  SAB: ATR H1 + ADX 20 + 1:1 lock + max 4 + eq 25%
+   net -2,622 | maxDD 2,746 | bura saal -721 | IS -1,178 / OOS -1,443 | legs 3515 chains 1302 | TP 1042 stop 0 time 260 pair 358 | swap 1,645 | blown 0
+   21:-358 22:-385 23:-422 24:-524 25:-213 26:-721
+G2 SAB par lot 1.5x (lock nahi)
+   net -13,229 | maxDD 5,132 | bura saal -6,155 | IS -9,860 / OOS -8,730 | legs 5505 chains 3121 | TP 2965 stop 1 time 153 pair 0 | swap 4,757 | blown 2
+   21:-1,291 22:-1,533 23:-1,827 24:-1,003 25:-1,421 26:-6,155
+G3 SAB bina ADX filter
+   net -3,000 | maxDD 3,105 | bura saal -776 | IS -1,513 / OOS -1,486 | legs 3648 chains 1299 | TP 1030 stop 0 time 269 pair 401 | swap 1,692 | blown 0
+   21:-403 22:-571 23:-526 24:-776 25:-255 26:-468
+B+ GRIDHEDGEEA + max 4 + eq 25%
+   net -15,991 | maxDD 5,165 | bura saal -7,094 | IS -4,688 / OOS -10,969 | legs 6554 chains 3076 | TP 2914 stop 3 time 156 pair 0 | swap 4,838 | blown 3
+   21:-1,396 22:-1,606 23:-1,686 24:-1,017 25:-3,191 26:-7,094
+
+=== fixed spread $0.26 ===
+A  plain: fixed $5 gap, lot 1.5x, avgTP $5, max 12, DD $1000
+   net -23,037 | maxDD 14,427 | bura saal -6,392 | IS -15,021 / OOS -11,673 | legs 27729 chains 10504 | TP 10331 stop 136 time 32 pair 0 | swap 19,976 | blown 5
+   21:-2,709 22:-4,239 23:-4,605 24:-5,797 25:705 26:-6,392
+B  GRIDHEDGEEA v3.1: gap 5+2/level, lot 1.5x, DD $1000
+   net -8,034 | maxDD 7,595 | bura saal -5,307 | IS -2,999 / OOS -4,992 | legs 17547 chains 7947 | TP 7814 stop 63 time 68 pair 0 | swap 7,561 | blown 2
+   21:-828 22:-902 23:-1,269 24:-478 25:750 26:-5,307
+C  A + ATR(14 H1) gap x1 / x1.5 / x2
+   net -16,872 | maxDD 5,723 | bura saal -4,979 | IS -8,392 / OOS -7,192 | legs 8141 chains 4383 | TP 4291 stop 25 time 64 pair 0 | swap 9,755 | blown 3
+   21:-1,356 22:-2,056 23:-4,979 24:-2,506 25:-1,494 26:-4,480
+C2 A + ATR(14 M15) gap x1 / x1.5 / x2
+   net -18,930 | maxDD 6,353 | bura saal -8,728 | IS -20,845 / OOS 2,028 | legs 12473 chains 5516 | TP 5436 stop 40 time 35 pair 0 | swap 22,948 | blown 5
+   21:-5,567 22:-6,549 23:-8,728 24:-2,228 25:-657 26:4,800
+D  A + ADX<20 par naya hedge nahi
+   net -18,618 | maxDD 14,178 | bura saal -6,576 | IS -13,220 / OOS -8,603 | legs 27237 chains 10394 | TP 10221 stop 129 time 40 pair 0 | swap 17,819 | blown 4
+   21:-1,958 22:-3,558 23:-4,230 24:-1,842 25:-453 26:-6,576
+E  A + 1:1 lock (sab 0.01) + pair close
+   net -2,190 | maxDD 4,036 | bura saal -732 | IS -1,821 / OOS -368 | legs 10210 chains 1452 | TP 1208 stop 3 time 241 pair 1747 | swap 1,929 | blown 0
+   21:-732 22:-679 23:-398 24:-466 25:-678 26:763
+F  A + max 4 level + equity stop 25%
+   net -14,312 | maxDD 5,450 | bura saal -4,752 | IS -7,606 / OOS -10,677 | legs 7618 chains 3636 | TP 3467 stop 4 time 162 pair 0 | swap 5,160 | blown 2
+   21:-1,343 22:-1,115 23:-1,681 24:-1,112 25:-4,752 26:-4,310
+F2 A + max 4 level + equity stop 30%
+   net -15,148 | maxDD 5,450 | bura saal -5,146 | IS -7,606 / OOS -10,885 | legs 7250 chains 3449 | TP 3281 stop 2 time 162 pair 0 | swap 5,153 | blown 3
+   21:-1,343 22:-1,115 23:-1,681 24:-1,112 25:-4,752 26:-5,146
+G  SAB: ATR H1 + ADX 20 + 1:1 lock + max 4 + eq 25%
+   net -2,211 | maxDD 2,329 | bura saal -479 | IS -1,014 / OOS -1,197 | legs 3551 chains 1374 | TP 1112 stop 0 time 262 pair 353 | swap 1,647 | blown 0
+   21:-318 22:-273 23:-411 24:-479 25:-343 26:-388
+G2 SAB par lot 1.5x (lock nahi)
+   net -10,251 | maxDD 5,586 | bura saal -3,480 | IS -9,204 / OOS -6,561 | legs 5949 chains 3551 | TP 3396 stop 1 time 152 pair 0 | swap 4,643 | blown 2
+   21:-1,305 22:-1,101 23:-1,587 24:-1,358 25:-1,419 26:-3,480
+G3 SAB bina ADX filter
+   net -1,850 | maxDD 2,113 | bura saal -545 | IS -1,212 / OOS -637 | legs 3753 chains 1425 | TP 1158 stop 0 time 267 pair 389 | swap 1,670 | blown 0
+   21:-351 22:-408 23:-441 24:-545 25:-290 26:185
+B+ GRIDHEDGEEA + max 4 + eq 25%
+   net -7,779 | maxDD 5,462 | bura saal -2,818 | IS -3,384 / OOS -4,387 | legs 8063 chains 4025 | TP 3876 stop 3 time 144 pair 0 | swap 4,727 | blown 2
+   21:-1,079 22:-900 23:-1,405 24:-1,319 25:-2,818 26:-259
