@@ -1,0 +1,185 @@
+DATA M1 2601878 bar, H1 43368, H4 11047, D1 1843; IS = 2021–2023, OOS = 2024 -> 4 Dec 2026; spread asli + slip $0.30/trade, swap $0.5/din, $2,000, 0.01 lot
+MILAAN weekly TR + FLIP TP $100 (Part 1): net $2037, worst float $-1453, min equity 2k $1357, trade 72
+
+==== GRID ====
+D1 rsi TP$100 BE$0 SL$0 FLIP | trade 74 (1.0/mah) TP 58 BE 0 SL 0 flip 16 | net $1917 IS $-235 OOS $2156 | DD $1289 minEq $1609 float $-1209 | loss 16 ($-3035, bura $-628) swap $926 din med 13.9 max 132
+D1 rsi TP$100 BE$0 SL$0 | trade 2 (0.0/mah) TP 2 BE 0 SL 0 flip 0 | net $-2963 IS $-54 OOS $-2145 | DD $4662 minEq $-2610 float $-3948 | loss 1 ($-106, bura $-106) swap $1017 din med 410.4 max 410
+D1 rsi TP$100 BE$0 SL$300 FLIP | trade 84 (1.2/mah) TP 63 BE 0 SL 6 flip 15 | net $1969 IS $-235 OOS $2209 | DD $1256 minEq $1609 float $-299 | loss 21 ($-3477, bura $-319) swap $917 din med 10.7 max 132
+D1 rsi TP$100 BE$0 SL$300 | trade 61 (0.9/mah) TP 50 BE 0 SL 11 flip 0 | net $515 IS $-1169 OOS $1688 | DD $1643 minEq $557 float $-300 | loss 12 ($-3694, bura $-428) swap $946 din med 6.9 max 256
+D1 rsi TP$100 BE$0 SL$500 FLIP | trade 80 (1.1/mah) TP 61 BE 0 SL 4 flip 15 | net $1709 IS $-235 OOS $1949 | DD $1316 minEq $1609 float $-500 | loss 19 ($-3542, bura $-525) swap $920 din med 12.6 max 132
+D1 rsi TP$100 BE$0 SL$500 | trade 55 (0.8/mah) TP 50 BE 0 SL 5 flip 0 | net $1312 IS $-54 OOS $1370 | DD $1167 minEq $1166 float $-500 | loss 6 ($-2931, bura $-762) swap $950 din med 6.5 max 525
+D1 rsi TP$100 BE$20 SL$0 FLIP | trade 188 (2.6/mah) TP 40 BE 132 SL 0 flip 16 | net $528 IS $-219 OOS $748 | DD $1355 minEq $1624 float $-1079 | loss 119 ($-3085, bura $-633) swap $844 din med 3.7 max 87
+D1 rsi TP$100 BE$20 SL$0 | trade 12 (0.2/mah) TP 2 BE 10 SL 0 flip 0 | net $-2938 IS $-69 OOS $-2125 | DD $4638 minEq $-2585 float $-3927 | loss 10 ($-243, bura $-168) swap $1015 din med 20.2 max 336
+D1 rsi TP$100 BE$20 SL$300 FLIP | trade 208 (2.9/mah) TP 42 BE 147 SL 4 flip 15 | net $965 IS $-219 OOS $1186 | DD $1050 minEq $1624 float $-299 | loss 130 ($-2848, bura $-309) swap $829 din med 3.0 max 87
+D1 rsi TP$100 BE$20 SL$300 | trade 174 (2.4/mah) TP 36 BE 132 SL 6 flip 0 | net $791 IS $-1059 OOS $1852 | DD $1358 minEq $695 float $-300 | loss 101 ($-2462, bura $-405) swap $855 din med 2.1 max 209
+D1 rsi TP$100 BE$20 SL$500 FLIP | trade 199 (2.8/mah) TP 41 BE 140 SL 3 flip 15 | net $557 IS $-219 OOS $777 | DD $1326 minEq $1624 float $-500 | loss 125 ($-3156, bura $-517) swap $837 din med 3.1 max 87
+D1 rsi TP$100 BE$20 SL$500 | trade 148 (2.1/mah) TP 32 BE 112 SL 4 flip 0 | net $173 IS $-69 OOS $243 | DD $1210 minEq $1170 float $-500 | loss 83 ($-2699, bura $-744) swap $871 din med 1.7 max 488
+D1 rsi TP$100 BE$25 SL$0 FLIP | trade 155 (2.2/mah) TP 45 BE 94 SL 0 flip 16 | net $914 IS $-221 OOS $1140 | DD $1259 minEq $1622 float $-1079 | loss 91 ($-3072, bura $-633) swap $878 din med 5.0 max 87
+D1 rsi TP$100 BE$25 SL$0 | trade 10 (0.1/mah) TP 1 BE 9 SL 0 flip 0 | net $-3037 IS $-168 OOS $-2125 | DD $4703 minEq $-2684 float $-3927 | loss 9 ($-258, bura $-168) swap $1014 din med 22.5 max 336
+D1 rsi TP$100 BE$25 SL$300 FLIP | trade 171 (2.4/mah) TP 48 BE 104 SL 4 flip 15 | net $1445 IS $-221 OOS $1670 | DD $1036 minEq $1622 float $-299 | loss 100 ($-2840, bura $-312) swap $868 din med 4.4 max 87
+D1 rsi TP$100 BE$25 SL$300 | trade 139 (2.0/mah) TP 40 BE 93 SL 6 flip 0 | net $1072 IS $-1160 OOS $2236 | DD $1424 minEq $595 float $-300 | loss 75 ($-2466, bura $-405) swap $891 din med 3.5 max 209
+D1 rsi TP$100 BE$25 SL$500 FLIP | trade 165 (2.3/mah) TP 47 BE 100 SL 3 flip 15 | net $1042 IS $-221 OOS $1268 | DD $1238 minEq $1622 float $-500 | loss 96 ($-3144, bura $-517) swap $871 din med 4.4 max 87
+D1 rsi TP$100 BE$25 SL$500 | trade 122 (1.7/mah) TP 35 BE 83 SL 4 flip 0 | net $360 IS $-168 OOS $532 | DD $1251 minEq $1071 float $-500 | loss 65 ($-2730, bura $-744) swap $904 din med 2.7 max 488
+D1 rsi TP$50 BE$0 SL$0 FLIP | trade 118 (1.7/mah) TP 102 BE 0 SL 0 flip 16 | net $1371 IS $-282 OOS $1657 | DD $1309 minEq $1523 float $-1079 | loss 17 ($-2986, bura $-633) swap $856 din med 5.6 max 129
+D1 rsi TP$50 BE$0 SL$0 | trade 4 (0.1/mah) TP 4 BE 0 SL 0 flip 0 | net $-2961 IS $-52 OOS $-2145 | DD $4624 minEq $-2608 float $-3948 | loss 1 ($-122, bura $-122) swap $1015 din med 96.7 max 344
+D1 rsi TP$50 BE$0 SL$300 FLIP | trade 128 (1.8/mah) TP 109 BE 0 SL 4 flip 15 | net $1749 IS $-282 OOS $2035 | DD $1237 minEq $1523 float $-299 | loss 20 ($-2953, bura $-312) swap $846 din med 5.1 max 129
+D1 rsi TP$50 BE$0 SL$300 | trade 104 (1.5/mah) TP 96 BE 0 SL 8 flip 0 | net $1325 IS $-973 OOS $2302 | DD $1257 minEq $759 float $-300 | loss 10 ($-2740, bura $-405) swap $877 din med 4.1 max 209
+D1 rsi TP$50 BE$0 SL$500 FLIP | trade 126 (1.8/mah) TP 108 BE 0 SL 3 flip 15 | net $1539 IS $-282 OOS $1825 | DD $1248 minEq $1523 float $-500 | loss 19 ($-3114, bura $-517) swap $849 din med 5.0 max 129
+D1 rsi TP$50 BE$0 SL$500 | trade 90 (1.3/mah) TP 86 BE 0 SL 4 flip 0 | net $1214 IS $-52 OOS $1270 | DD $1217 minEq $1168 float $-500 | loss 6 ($-2447, bura $-762) swap $892 din med 3.5 max 525
+D1 rsi TP$50 BE$20 SL$0 FLIP | trade 203 (2.9/mah) TP 77 BE 110 SL 0 flip 16 | net $256 IS $-206 OOS $462 | DD $1379 minEq $1600 float $-1079 | loss 96 ($-3129, bura $-633) swap $794 din med 2.8 max 87
+D1 rsi TP$50 BE$20 SL$0 | trade 13 (0.2/mah) TP 4 BE 9 SL 0 flip 0 | net $-2935 IS $-67 OOS $-2125 | DD $4599 minEq $-2583 float $-3927 | loss 9 ($-237, bura $-168) swap $1012 din med 12.9 max 336
+D1 rsi TP$50 BE$20 SL$300 FLIP | trade 223 (3.1/mah) TP 83 BE 121 SL 4 flip 15 | net $792 IS $-206 OOS $999 | DD $1100 minEq $1600 float $-299 | loss 104 ($-2889, bura $-309) swap $778 din med 2.4 max 87
+D1 rsi TP$50 BE$20 SL$300 | trade 179 (2.5/mah) TP 67 BE 106 SL 6 flip 0 | net $574 IS $-1015 OOS $1590 | DD $1303 minEq $713 float $-300 | loss 79 ($-2359, bura $-405) swap $814 din med 1.7 max 209
+D1 rsi TP$50 BE$20 SL$500 FLIP | trade 215 (3.0/mah) TP 82 BE 115 SL 3 flip 15 | net $434 IS $-206 OOS $640 | DD $1258 minEq $1600 float $-500 | loss 100 ($-3199, bura $-517) swap $785 din med 2.5 max 87
+D1 rsi TP$50 BE$20 SL$500 | trade 159 (2.2/mah) TP 60 BE 95 SL 4 flip 0 | net $5 IS $-67 OOS $73 | DD $1242 minEq $1172 float $-500 | loss 69 ($-2686, bura $-744) swap $833 din med 1.6 max 488
+D1 rsi TP$50 BE$25 SL$0 FLIP | trade 178 (2.5/mah) TP 91 BE 71 SL 0 flip 16 | net $846 IS $-162 OOS $1012 | DD $1331 minEq $1643 float $-1079 | loss 69 ($-3092, bura $-633) swap $816 din med 3.7 max 87
+D1 rsi TP$50 BE$25 SL$0 | trade 11 (0.2/mah) TP 5 BE 6 SL 0 flip 0 | net $-2885 IS $-16 OOS $-2125 | DD $4586 minEq $-2532 float $-3927 | loss 6 ($-211, bura $-168) swap $1010 din med 17.0 max 336
+D1 rsi TP$50 BE$25 SL$300 FLIP | trade 195 (2.7/mah) TP 98 BE 78 SL 4 flip 15 | net $1426 IS $-162 OOS $1592 | DD $1058 minEq $1643 float $-299 | loss 76 ($-2857, bura $-312) swap $804 din med 3.4 max 87
+D1 rsi TP$50 BE$25 SL$300 | trade 156 (2.2/mah) TP 82 BE 68 SL 6 flip 0 | net $1215 IS $-965 OOS $2184 | DD $1290 minEq $763 float $-300 | loss 55 ($-2320, bura $-405) swap $837 din med 2.3 max 209
+D1 rsi TP$50 BE$25 SL$500 FLIP | trade 189 (2.7/mah) TP 96 BE 75 SL 3 flip 15 | net $1023 IS $-162 OOS $1189 | DD $1260 minEq $1643 float $-500 | loss 73 ($-3163, bura $-517) swap $808 din med 3.4 max 87
+D1 rsi TP$50 BE$25 SL$500 | trade 135 (1.9/mah) TP 73 BE 58 SL 4 flip 0 | net $547 IS $-16 OOS $567 | DD $1299 minEq $1223 float $-500 | loss 44 ($-2650, bura $-744) swap $856 din med 2.1 max 488
+D1 ema TP$100 BE$0 SL$0 FLIP | trade 68 (1.0/mah) TP 52 BE 0 SL 0 flip 16 | net $1152 IS $-284 OOS $1441 | DD $1375 minEq $1553 float $-1341 | loss 16 ($-3182, bura $-694) swap $974 din med 15.4 max 134
+D1 ema TP$100 BE$0 SL$0 | trade 1 (0.0/mah) TP 1 BE 0 SL 0 flip 0 | net $-3046 IS $-152 OOS $-2126 | DD $4726 minEq $-2693 float $-3928 | loss 1 ($-152, bura $-152) swap $1020 din med 503.3 max 503
+D1 ema TP$100 BE$0 SL$300 FLIP | trade 90 (1.3/mah) TP 65 BE 0 SL 10 flip 15 | net $928 IS $-284 OOS $1216 | DD $1330 minEq $1553 float $-300 | loss 25 ($-4705, bura $-321) swap $959 din med 11.2 max 115
+D1 ema TP$100 BE$0 SL$300 | trade 68 (1.0/mah) TP 53 BE 0 SL 15 flip 0 | net $-436 IS $-1273 OOS $841 | DD $1588 minEq $445 float $-300 | loss 16 ($-4965, bura $-456) swap $974 din med 7.1 max 312
+D1 ema TP$100 BE$0 SL$500 FLIP | trade 79 (1.1/mah) TP 59 BE 0 SL 5 flip 15 | net $952 IS $-284 OOS $1241 | DD $1423 minEq $1553 float $-499 | loss 20 ($-4067, bura $-527) swap $965 din med 11.4 max 134
+D1 ema TP$100 BE$0 SL$500 | trade 55 (0.8/mah) TP 49 BE 0 SL 6 flip 0 | net $666 IS $-152 OOS $822 | DD $1173 minEq $1040 float $-500 | loss 7 ($-3482, bura $-768) swap $976 din med 6.5 max 536
+D1 ema TP$100 BE$20 SL$0 FLIP | trade 164 (2.3/mah) TP 47 BE 101 SL 0 flip 16 | net $784 IS $-258 OOS $1046 | DD $1616 minEq $1583 float $-1341 | loss 101 ($-3334, bura $-694) swap $918 din med 3.8 max 134
+D1 ema TP$100 BE$20 SL$0 | trade 8 (0.1/mah) TP 1 BE 7 SL 0 flip 0 | net $-3083 IS $-164 OOS $-2167 | DD $4764 minEq $-2731 float $-3969 | loss 7 ($-249, bura $-147) swap $1018 din med 28.8 max 294
+D1 ema TP$100 BE$20 SL$300 FLIP | trade 223 (3.1/mah) TP 55 BE 145 SL 10 flip 13 | net $485 IS $-258 OOS $746 | DD $1725 minEq $1583 float $-300 | loss 123 ($-4473, bura $-312) swap $887 din med 2.8 max 79
+D1 ema TP$100 BE$20 SL$300 | trade 193 (2.7/mah) TP 48 BE 132 SL 13 flip 0 | net $-213 IS $-1062 OOS $854 | DD $1725 minEq $667 float $-300 | loss 100 ($-4482, bura $-376) swap $908 din med 2.0 max 205
+D1 ema TP$100 BE$20 SL$500 FLIP | trade 193 (2.7/mah) TP 50 BE 125 SL 4 flip 14 | net $812 IS $-258 OOS $1074 | DD $1588 minEq $1583 float $-498 | loss 109 ($-3631, bura $-517) swap $902 din med 3.4 max 134
+D1 ema TP$100 BE$20 SL$500 | trade 141 (2.0/mah) TP 40 BE 96 SL 5 flip 0 | net $356 IS $-873 OOS $1233 | DD $1536 minEq $1058 float $-498 | loss 71 ($-3212, bura $-705) swap $937 din med 2.5 max 409
+D1 ema TP$100 BE$25 SL$0 FLIP | trade 138 (1.9/mah) TP 48 BE 74 SL 0 flip 16 | net $877 IS $-249 OOS $1130 | DD $1615 minEq $1588 float $-1341 | loss 81 ($-3317, bura $-694) swap $936 din med 6.0 max 134
+D1 ema TP$100 BE$25 SL$0 | trade 6 (0.1/mah) TP 1 BE 5 SL 0 flip 0 | net $-3076 IS $-153 OOS $-2158 | DD $4756 minEq $-2723 float $-3960 | loss 5 ($-238, bura $-147) swap $1019 din med 36.5 max 294
+D1 ema TP$100 BE$25 SL$300 FLIP | trade 190 (2.7/mah) TP 56 BE 111 SL 10 flip 13 | net $572 IS $-249 OOS $825 | DD $1629 minEq $1588 float $-300 | loss 103 ($-4469, bura $-312) swap $905 din med 3.8 max 79
+D1 ema TP$100 BE$25 SL$300 | trade 161 (2.3/mah) TP 47 BE 101 SL 13 flip 0 | net $-336 IS $-1262 OOS $930 | DD $1629 minEq $463 float $-300 | loss 84 ($-4512, bura $-376) swap $925 din med 3.0 max 205
+D1 ema TP$100 BE$25 SL$500 FLIP | trade 165 (2.3/mah) TP 52 BE 95 SL 4 flip 14 | net $999 IS $-249 OOS $1252 | DD $1493 minEq $1588 float $-498 | loss 89 ($-3619, bura $-517) swap $921 din med 4.3 max 134
+D1 ema TP$100 BE$25 SL$500 | trade 119 (1.7/mah) TP 42 BE 72 SL 5 flip 0 | net $535 IS $-870 OOS $1409 | DD $1441 minEq $1032 float $-498 | loss 55 ($-3203, bura $-717) swap $952 din med 3.6 max 434
+D1 ema TP$50 BE$0 SL$0 FLIP | trade 111 (1.6/mah) TP 95 BE 0 SL 0 flip 16 | net $555 IS $-229 OOS $788 | DD $1375 minEq $1617 float $-1341 | loss 17 ($-3352, bura $-694) swap $934 din med 5.9 max 133
+D1 ema TP$50 BE$0 SL$0 | trade 4 (0.1/mah) TP 4 BE 0 SL 0 flip 0 | net $-2982 IS $-53 OOS $-2164 | DD $4653 minEq $-2630 float $-3967 | loss 2 ($-123, bura $-123) swap $1017 din med 100.6 max 345
+D1 ema TP$50 BE$0 SL$300 FLIP | trade 146 (2.1/mah) TP 121 BE 0 SL 10 flip 15 | net $364 IS $-229 OOS $597 | DD $1358 minEq $1617 float $-300 | loss 25 ($-4823, bura $-319) swap $910 din med 4.5 max 92
+D1 ema TP$50 BE$0 SL$300 | trade 118 (1.7/mah) TP 104 BE 0 SL 14 flip 0 | net $-206 IS $-1030 OOS $828 | DD $1342 minEq $681 float $-300 | loss 16 ($-4556, bura $-406) swap $929 din med 4.0 max 234
+D1 ema TP$50 BE$0 SL$500 FLIP | trade 128 (1.8/mah) TP 108 BE 0 SL 5 flip 15 | net $335 IS $-229 OOS $568 | DD $1485 minEq $1617 float $-499 | loss 21 ($-4205, bura $-525) swap $922 din med 4.5 max 133
+D1 ema TP$50 BE$0 SL$500 | trade 92 (1.3/mah) TP 86 BE 0 SL 6 flip 0 | net $84 IS $-730 OOS $819 | DD $1386 minEq $1151 float $-499 | loss 9 ($-3416, bura $-716) swap $947 din med 4.0 max 433
+D1 ema TP$50 BE$20 SL$0 FLIP | trade 184 (2.6/mah) TP 84 BE 84 SL 0 flip 16 | net $140 IS $-211 OOS $355 | DD $1567 minEq $1634 float $-1341 | loss 85 ($-3473, bura $-694) swap $901 din med 2.9 max 133
+D1 ema TP$50 BE$20 SL$0 | trade 9 (0.1/mah) TP 4 BE 5 SL 0 flip 0 | net $-2979 IS $-50 OOS $-2164 | DD $4650 minEq $-2626 float $-3967 | loss 7 ($-142, bura $-91) swap $1014 din med 8.1 max 282
+D1 ema TP$50 BE$20 SL$300 FLIP | trade 246 (3.5/mah) TP 103 BE 120 SL 10 flip 13 | net $-39 IS $-211 OOS $176 | DD $1655 minEq $1634 float $-300 | loss 101 ($-4581, bura $-312) swap $866 din med 1.9 max 78
+D1 ema TP$50 BE$20 SL$300 | trade 206 (2.9/mah) TP 88 BE 105 SL 13 flip 0 | net $-638 IS $-964 OOS $330 | DD $1655 minEq $769 float $-300 | loss 79 ($-4419, bura $-378) swap $887 din med 1.5 max 203
+D1 ema TP$50 BE$20 SL$500 FLIP | trade 214 (3.0/mah) TP 92 BE 104 SL 4 flip 14 | net $237 IS $-211 OOS $452 | DD $1469 minEq $1634 float $-498 | loss 93 ($-3770, bura $-517) swap $884 din med 2.1 max 133
+D1 ema TP$50 BE$20 SL$500 | trade 150 (2.1/mah) TP 72 BE 73 SL 5 flip 0 | net $-71 IS $-725 OOS $658 | DD $1417 minEq $1156 float $-498 | loss 56 ($-3086, bura $-716) swap $921 din med 1.6 max 433
+D1 ema TP$50 BE$25 SL$0 FLIP | trade 160 (2.3/mah) TP 86 BE 58 SL 0 flip 16 | net $207 IS $-191 OOS $402 | DD $1612 minEq $1656 float $-1341 | loss 66 ($-3488, bura $-694) swap $909 din med 3.9 max 133
+D1 ema TP$50 BE$25 SL$0 | trade 8 (0.1/mah) TP 4 BE 4 SL 0 flip 0 | net $-2979 IS $-50 OOS $-2164 | DD $4650 minEq $-2627 float $-3967 | loss 6 ($-142, bura $-91) swap $1015 din med 43.0 max 282
+D1 ema TP$50 BE$25 SL$300 FLIP | trade 212 (3.0/mah) TP 106 BE 83 SL 10 flip 13 | net $67 IS $-191 OOS $262 | DD $1557 minEq $1656 float $-300 | loss 80 ($-4600, bura $-312) swap $878 din med 2.6 max 78
+D1 ema TP$50 BE$25 SL$300 | trade 175 (2.5/mah) TP 90 BE 72 SL 13 flip 0 | net $-559 IS $-971 OOS $416 | DD $1557 minEq $741 float $-300 | loss 61 ($-4408, bura $-378) swap $901 din med 1.6 max 214
+D1 ema TP$50 BE$25 SL$500 FLIP | trade 188 (2.6/mah) TP 97 BE 73 SL 4 flip 14 | net $448 IS $-191 OOS $643 | DD $1371 minEq $1656 float $-498 | loss 73 ($-3790, bura $-517) swap $893 din med 3.0 max 133
+D1 ema TP$50 BE$25 SL$500 | trade 134 (1.9/mah) TP 75 BE 54 SL 5 flip 0 | net $68 IS $-728 OOS $799 | DD $1369 minEq $1153 float $-498 | loss 44 ($-3074, bura $-716) swap $928 din med 2.1 max 433
+H4 rsi TP$100 BE$0 SL$0 FLIP | trade 120 (1.7/mah) TP 65 BE 0 SL 0 flip 55 | net $1981 IS $-151 OOS $2136 | DD $821 minEq $1617 float $-437 | loss 55 ($-3850, bura $-435) swap $909 din med 11.9 max 57
+H4 rsi TP$100 BE$0 SL$0 | trade 2 (0.0/mah) TP 2 BE 0 SL 0 flip 0 | net $-3003 IS $-94 OOS $-2145 | DD $4807 minEq $-2650 float $-3948 | loss 1 ($-186, bura $-186) swap $1057 din med 571.0 max 571
+H4 rsi TP$100 BE$0 SL$300 FLIP | trade 126 (1.8/mah) TP 68 BE 0 SL 4 flip 54 | net $1909 IS $-151 OOS $2064 | DD $901 minEq $1617 float $-299 | loss 58 ($-4217, bura $-304) swap $905 din med 10.3 max 57
+H4 rsi TP$100 BE$0 SL$300 | trade 62 (0.9/mah) TP 53 BE 0 SL 9 flip 0 | net $1379 IS $-1211 OOS $2593 | DD $1642 minEq $515 float $-300 | loss 10 ($-3145, bura $-486) swap $982 din med 6.9 max 372
+H4 rsi TP$100 BE$0 SL$500 FLIP | trade 120 (1.7/mah) TP 65 BE 0 SL 0 flip 55 | net $1981 IS $-151 OOS $2136 | DD $821 minEq $1617 float $-437 | loss 55 ($-3850, bura $-435) swap $909 din med 11.9 max 57
+H4 rsi TP$100 BE$0 SL$500 | trade 48 (0.7/mah) TP 44 BE 0 SL 4 flip 0 | net $1172 IS $-94 OOS $1270 | DD $1163 minEq $1126 float $-500 | loss 5 ($-2499, bura $-762) swap $993 din med 9.3 max 571
+H4 rsi TP$100 BE$20 SL$0 FLIP | trade 256 (3.6/mah) TP 48 BE 154 SL 0 flip 54 | net $1079 IS $-262 OOS $1342 | DD $618 minEq $1546 float $-343 | loss 172 ($-3328, bura $-300) swap $816 din med 3.6 max 57
+H4 rsi TP$100 BE$20 SL$0 | trade 13 (0.2/mah) TP 2 BE 11 SL 0 flip 0 | net $-2977 IS $-109 OOS $-2125 | DD $4782 minEq $-2625 float $-3927 | loss 11 ($-290, bura $-168) swap $1055 din med 16.4 max 336
+H4 rsi TP$100 BE$20 SL$300 FLIP | trade 261 (3.7/mah) TP 49 BE 158 SL 2 flip 52 | net $1169 IS $-262 OOS $1432 | DD $618 minEq $1546 float $-299 | loss 175 ($-3337, bura $-304) swap $812 din med 3.5 max 57
+H4 rsi TP$100 BE$20 SL$300 | trade 174 (2.4/mah) TP 37 BE 131 SL 6 flip 0 | net $859 IS $-1099 OOS $1959 | DD $1502 minEq $655 float $-300 | loss 102 ($-2503, bura $-405) swap $897 din med 2.4 max 209
+H4 rsi TP$100 BE$20 SL$500 FLIP | trade 256 (3.6/mah) TP 48 BE 154 SL 0 flip 54 | net $1079 IS $-262 OOS $1342 | DD $618 minEq $1546 float $-343 | loss 172 ($-3328, bura $-300) swap $816 din med 3.6 max 57
+H4 rsi TP$100 BE$20 SL$500 | trade 144 (2.0/mah) TP 31 BE 109 SL 4 flip 0 | net $36 IS $-109 OOS $146 | DD $1401 minEq $1130 float $-500 | loss 84 ($-2745, bura $-744) swap $918 din med 2.3 max 488
+H4 rsi TP$100 BE$25 SL$0 FLIP | trade 213 (3.0/mah) TP 53 BE 105 SL 0 flip 55 | net $1169 IS $-216 OOS $1389 | DD $697 minEq $1592 float $-343 | loss 137 ($-3614, bura $-300) swap $861 din med 5.2 max 57
+H4 rsi TP$100 BE$25 SL$0 | trade 12 (0.2/mah) TP 2 BE 10 SL 0 flip 0 | net $-2978 IS $-109 OOS $-2125 | DD $4782 minEq $-2625 float $-3927 | loss 10 ($-291, bura $-168) swap $1055 din med 19.2 max 336
+H4 rsi TP$100 BE$25 SL$300 FLIP | trade 215 (3.0/mah) TP 54 BE 105 SL 3 flip 53 | net $1057 IS $-216 OOS $1277 | DD $802 minEq $1592 float $-299 | loss 138 ($-3825, bura $-309) swap $859 din med 5.2 max 57
+H4 rsi TP$100 BE$25 SL$300 | trade 134 (1.9/mah) TP 39 BE 86 SL 9 flip 0 | net $22 IS $-1101 OOS $1128 | DD $1504 minEq $654 float $-300 | loss 73 ($-3413, bura $-405) swap $939 din med 4.1 max 209
+H4 rsi TP$100 BE$25 SL$500 FLIP | trade 213 (3.0/mah) TP 53 BE 105 SL 0 flip 55 | net $1169 IS $-216 OOS $1389 | DD $697 minEq $1592 float $-343 | loss 137 ($-3614, bura $-300) swap $861 din med 5.2 max 57
+H4 rsi TP$100 BE$25 SL$500 | trade 123 (1.7/mah) TP 35 BE 84 SL 4 flip 0 | net $314 IS $-109 OOS $427 | DD $1236 minEq $1130 float $-500 | loss 68 ($-2768, bura $-744) swap $950 din med 3.5 max 488
+H4 rsi TP$50 BE$0 SL$0 FLIP | trade 182 (2.6/mah) TP 127 BE 0 SL 0 flip 55 | net $1606 IS $-42 OOS $1653 | DD $597 minEq $1627 float $-369 | loss 55 ($-4052, bura $-311) swap $820 din med 6.5 max 51
+H4 rsi TP$50 BE$0 SL$0 | trade 5 (0.1/mah) TP 5 BE 0 SL 0 flip 0 | net $-2950 IS $-41 OOS $-2145 | DD $4767 minEq $-2598 float $-3948 | loss 1 ($-229, bura $-229) swap $1054 din med 6.9 max 557
+H4 rsi TP$50 BE$0 SL$300 FLIP | trade 187 (2.6/mah) TP 130 BE 0 SL 3 flip 54 | net $1602 IS $-42 OOS $1648 | DD $560 minEq $1627 float $-299 | loss 57 ($-4252, bura $-304) swap $817 din med 6.4 max 51
+H4 rsi TP$50 BE$0 SL$300 | trade 104 (1.5/mah) TP 96 BE 0 SL 8 flip 0 | net $1289 IS $-912 OOS $2204 | DD $1349 minEq $820 float $-300 | loss 10 ($-2815, bura $-483) swap $913 din med 4.6 max 365
+H4 rsi TP$50 BE$0 SL$500 FLIP | trade 182 (2.6/mah) TP 127 BE 0 SL 0 flip 55 | net $1606 IS $-42 OOS $1653 | DD $597 minEq $1627 float $-369 | loss 55 ($-4052, bura $-311) swap $820 din med 6.5 max 51
+H4 rsi TP$50 BE$0 SL$500 | trade 84 (1.2/mah) TP 80 BE 0 SL 4 flip 0 | net $824 IS $-41 OOS $870 | DD $1123 minEq $1179 float $-500 | loss 6 ($-2543, bura $-762) swap $935 din med 4.1 max 557
+H4 rsi TP$50 BE$20 SL$0 FLIP | trade 292 (4.1/mah) TP 100 BE 138 SL 0 flip 54 | net $838 IS $-65 OOS $904 | DD $541 minEq $1670 float $-343 | loss 157 ($-3745, bura $-300) swap $742 din med 3.2 max 49
+H4 rsi TP$50 BE$20 SL$0 | trade 16 (0.2/mah) TP 6 BE 10 SL 0 flip 0 | net $-2870 IS $-1 OOS $-2125 | DD $4686 minEq $-2517 float $-3927 | loss 10 ($-279, bura $-168) swap $1046 din med 6.9 max 336
+H4 rsi TP$50 BE$20 SL$300 FLIP | trade 297 (4.2/mah) TP 101 BE 142 SL 2 flip 52 | net $879 IS $-65 OOS $945 | DD $536 minEq $1670 float $-299 | loss 160 ($-3754, bura $-304) swap $738 din med 3.1 max 49
+H4 rsi TP$50 BE$20 SL$300 | trade 185 (2.6/mah) TP 73 BE 106 SL 6 flip 0 | net $851 IS $-950 OOS $1802 | DD $1390 minEq $779 float $-300 | loss 79 ($-2392, bura $-405) swap $845 din med 1.7 max 209
+H4 rsi TP$50 BE$20 SL$500 FLIP | trade 292 (4.1/mah) TP 100 BE 138 SL 0 flip 54 | net $838 IS $-65 OOS $904 | DD $541 minEq $1670 float $-343 | loss 157 ($-3745, bura $-300) swap $742 din med 3.2 max 49
+H4 rsi TP$50 BE$20 SL$500 | trade 161 (2.3/mah) TP 64 BE 93 SL 4 flip 0 | net $175 IS $-1 OOS $178 | DD $1141 minEq $1238 float $-500 | loss 69 ($-2723, bura $-744) swap $872 din med 1.7 max 488
+H4 rsi TP$50 BE$25 SL$0 FLIP | trade 245 (3.4/mah) TP 110 BE 80 SL 0 flip 55 | net $952 IS $-74 OOS $1030 | DD $585 minEq $1649 float $-343 | loss 115 ($-3980, bura $-300) swap $779 din med 4.2 max 49
+H4 rsi TP$50 BE$25 SL$0 | trade 13 (0.2/mah) TP 6 BE 7 SL 0 flip 0 | net $-2870 IS $-2 OOS $-2125 | DD $4687 minEq $-2518 float $-3927 | loss 7 ($-257, bura $-168) swap $1046 din med 7.7 max 336
+H4 rsi TP$50 BE$25 SL$300 FLIP | trade 247 (3.5/mah) TP 111 BE 80 SL 3 flip 53 | net $791 IS $-74 OOS $869 | DD $718 minEq $1649 float $-299 | loss 116 ($-4191, bura $-309) swap $777 din med 4.2 max 49
+H4 rsi TP$50 BE$25 SL$300 | trade 150 (2.1/mah) TP 78 BE 63 SL 9 flip 0 | net $72 IS $-951 OOS $1027 | DD $1391 minEq $778 float $-300 | loss 54 ($-3282, bura $-405) swap $879 din med 2.3 max 209
+H4 rsi TP$50 BE$25 SL$500 FLIP | trade 245 (3.4/mah) TP 110 BE 80 SL 0 flip 55 | net $952 IS $-74 OOS $1030 | DD $585 minEq $1649 float $-343 | loss 115 ($-3980, bura $-300) swap $779 din med 4.2 max 49
+H4 rsi TP$50 BE$25 SL$500 | trade 136 (1.9/mah) TP 73 BE 59 SL 4 flip 0 | net $507 IS $-2 OOS $513 | DD $1146 minEq $1237 float $-500 | loss 46 ($-2685, bura $-744) swap $896 din med 2.3 max 488
+H4 ema TP$100 BE$0 SL$0 FLIP | trade 120 (1.7/mah) TP 63 BE 0 SL 0 flip 57 | net $971 IS $-261 OOS $1236 | DD $1048 minEq $1530 float $-1038 | loss 57 ($-4625, bura $-582) swap $986 din med 11.8 max 63
+H4 ema TP$100 BE$0 SL$0 | trade 2 (0.0/mah) TP 2 BE 0 SL 0 flip 0 | net $-3017 IS $-94 OOS $-2158 | DD $4818 minEq $-2664 float $-3960 | loss 1 ($-186, bura $-186) swap $1059 din med 571.0 max 571
+H4 ema TP$100 BE$0 SL$300 FLIP | trade 136 (1.9/mah) TP 72 BE 0 SL 8 flip 56 | net $748 IS $-261 OOS $1013 | DD $1076 minEq $1506 float $-300 | loss 63 ($-5771, bura $-312) swap $977 din med 9.5 max 60
+H4 ema TP$100 BE$0 SL$300 | trade 70 (1.0/mah) TP 57 BE 0 SL 13 flip 0 | net $532 IS $-1211 OOS $1747 | DD $1647 minEq $507 float $-300 | loss 14 ($-4366, bura $-486) swap $1006 din med 8.1 max 372
+H4 ema TP$100 BE$0 SL$500 FLIP | trade 126 (1.8/mah) TP 67 BE 0 SL 2 flip 57 | net $916 IS $-261 OOS $1181 | DD $1091 minEq $1530 float $-498 | loss 58 ($-5110, bura $-512) swap $980 din med 11.3 max 63
+H4 ema TP$100 BE$0 SL$500 | trade 50 (0.7/mah) TP 43 BE 0 SL 7 flip 0 | net $-473 IS $-811 OOS $342 | DD $2404 minEq $1113 float $-500 | loss 8 ($-3992, bura $-717) swap $1016 din med 10.9 max 571
+H4 ema TP$100 BE$20 SL$0 FLIP | trade 248 (3.5/mah) TP 58 BE 137 SL 0 flip 53 | net $1027 IS $-286 OOS $1317 | DD $1069 minEq $1527 float $-1038 | loss 165 ($-4236, bura $-582) swap $915 din med 3.7 max 58
+H4 ema TP$100 BE$20 SL$0 | trade 11 (0.2/mah) TP 2 BE 9 SL 0 flip 0 | net $-3020 IS $-100 OOS $-2167 | DD $4821 minEq $-2667 float $-3969 | loss 9 ($-277, bura $-149) swap $1055 din med 21.4 max 298
+H4 ema TP$100 BE$20 SL$300 FLIP | trade 285 (4.0/mah) TP 63 BE 163 SL 9 flip 50 | net $283 IS $-286 OOS $573 | DD $1582 minEq $1527 float $-300 | loss 178 ($-5493, bura $-312) swap $896 din med 3.0 max 57
+H4 ema TP$100 BE$20 SL$300 | trade 184 (2.6/mah) TP 50 BE 120 SL 14 flip 0 | net $-361 IS $-999 OOS $642 | DD $1582 minEq $731 float $-300 | loss 95 ($-4835, bura $-378) swap $953 din med 1.9 max 205
+H4 ema TP$100 BE$20 SL$500 FLIP | trade 263 (3.7/mah) TP 60 BE 149 SL 1 flip 53 | net $835 IS $-286 OOS $1125 | DD $1260 minEq $1527 float $-498 | loss 168 ($-4651, bura $-500) swap $908 din med 3.2 max 58
+H4 ema TP$100 BE$20 SL$500 | trade 123 (1.7/mah) TP 37 BE 80 SL 6 flip 0 | net $-499 IS $-809 OOS $314 | DD $1561 minEq $767 float $-500 | loss 62 ($-3795, bura $-705) swap $989 din med 1.9 max 409
+H4 ema TP$100 BE$25 SL$0 FLIP | trade 217 (3.1/mah) TP 60 BE 102 SL 0 flip 55 | net $1096 IS $-216 OOS $1316 | DD $1069 minEq $1594 float $-1038 | loss 141 ($-4351, bura $-582) swap $931 din med 4.5 max 58
+H4 ema TP$100 BE$25 SL$0 | trade 9 (0.1/mah) TP 2 BE 7 SL 0 flip 0 | net $-3012 IS $-89 OOS $-2158 | DD $4813 minEq $-2660 float $-3960 | loss 7 ($-266, bura $-149) swap $1055 din med 26.5 max 298
+H4 ema TP$100 BE$25 SL$300 FLIP | trade 251 (3.5/mah) TP 64 BE 126 SL 9 flip 52 | net $246 IS $-216 OOS $466 | DD $1582 minEq $1594 float $-300 | loss 156 ($-5622, bura $-312) swap $914 din med 3.9 max 57
+H4 ema TP$100 BE$25 SL$300 | trade 157 (2.2/mah) TP 49 BE 94 SL 14 flip 0 | net $-481 IS $-593 OOS $116 | DD $1582 minEq $1067 float $-300 | loss 83 ($-4866, bura $-378) swap $968 din med 2.8 max 205
+H4 ema TP$100 BE$25 SL$500 FLIP | trade 231 (3.3/mah) TP 62 BE 113 SL 1 flip 55 | net $905 IS $-216 OOS $1124 | DD $1261 minEq $1594 float $-498 | loss 144 ($-4765, bura $-500) swap $924 din med 4.4 max 58
+H4 ema TP$100 BE$25 SL$500 | trade 108 (1.5/mah) TP 38 BE 64 SL 6 flip 0 | net $-411 IS $-806 OOS $399 | DD $1563 minEq $760 float $-500 | loss 51 ($-3790, bura $-717) swap $998 din med 2.5 max 434
+H4 ema TP$50 BE$0 SL$0 FLIP | trade 184 (2.6/mah) TP 127 BE 0 SL 0 flip 57 | net $753 IS $-145 OOS $902 | DD $1048 minEq $1609 float $-1038 | loss 57 ($-4846, bura $-582) swap $928 din med 5.8 max 62
+H4 ema TP$50 BE$0 SL$0 | trade 4 (0.1/mah) TP 4 BE 0 SL 0 flip 0 | net $-3016 IS $-93 OOS $-2158 | DD $4818 minEq $-2664 float $-3960 | loss 1 ($-234, bura $-234) swap $1057 din med 8.3 max 567
+H4 ema TP$50 BE$0 SL$300 FLIP | trade 209 (2.9/mah) TP 145 BE 0 SL 8 flip 56 | net $453 IS $-145 OOS $601 | DD $1170 minEq $1609 float $-300 | loss 64 ($-6031, bura $-312) swap $913 din med 5.2 max 51
+H4 ema TP$50 BE$0 SL$300 | trade 120 (1.7/mah) TP 107 BE 0 SL 13 flip 0 | net $207 IS $-918 OOS $1129 | DD $1361 minEq $794 float $-300 | loss 14 ($-4328, bura $-484) swap $965 din med 4.0 max 366
+H4 ema TP$50 BE$0 SL$500 FLIP | trade 192 (2.7/mah) TP 134 BE 0 SL 2 flip 56 | net $590 IS $-145 OOS $738 | DD $1100 minEq $1609 float $-499 | loss 58 ($-5348, bura $-512) swap $920 din med 5.5 max 62
+H4 ema TP$50 BE$0 SL$500 | trade 81 (1.1/mah) TP 74 BE 0 SL 7 flip 0 | net $-1055 IS $-771 OOS $-281 | DD $2486 minEq $794 float $-500 | loss 9 ($-4055, bura $-717) swap $990 din med 4.2 max 567
+H4 ema TP$50 BE$20 SL$0 FLIP | trade 290 (4.1/mah) TP 110 BE 125 SL 0 flip 55 | net $171 IS $-193 OOS $369 | DD $1069 minEq $1616 float $-1038 | loss 158 ($-4793, bura $-582) swap $883 din med 3.1 max 58
+H4 ema TP$50 BE$20 SL$0 | trade 8 (0.1/mah) TP 4 BE 4 SL 0 flip 0 | net $-3021 IS $-101 OOS $-2167 | DD $4826 minEq $-2668 float $-3969 | loss 5 ($-246, bura $-234) swap $1054 din med 3.3 max 567
+H4 ema TP$50 BE$20 SL$300 FLIP | trade 333 (4.7/mah) TP 123 BE 149 SL 9 flip 52 | net $-452 IS $-193 OOS $-254 | DD $1561 minEq $1197 float $-300 | loss 169 ($-6040, bura $-312) swap $862 din med 2.5 max 47
+H4 ema TP$50 BE$20 SL$300 | trade 211 (3.0/mah) TP 92 BE 106 SL 13 flip 0 | net $-476 IS $-852 OOS $379 | DD $1561 minEq $881 float $-300 | loss 81 ($-4500, bura $-484) swap $925 din med 1.3 max 366
+H4 ema TP$50 BE$20 SL$500 FLIP | trade 306 (4.3/mah) TP 115 BE 135 SL 1 flip 55 | net $1 IS $-193 OOS $198 | DD $1239 minEq $1523 float $-498 | loss 161 ($-5208, bura $-500) swap $875 din med 2.9 max 58
+H4 ema TP$50 BE$20 SL$500 | trade 147 (2.1/mah) TP 69 BE 73 SL 5 flip 0 | net $-263 IS $-765 OOS $507 | DD $1569 minEq $1116 float $-498 | loss 57 ($-3195, bura $-705) swap $964 din med 1.5 max 567
+H4 ema TP$50 BE$25 SL$0 FLIP | trade 252 (3.5/mah) TP 110 BE 86 SL 0 flip 56 | net $95 IS $-196 OOS $295 | DD $1069 minEq $1612 float $-1038 | loss 129 ($-4808, bura $-582) swap $902 din med 4.0 max 58
+H4 ema TP$50 BE$25 SL$0 | trade 4 (0.1/mah) TP 4 BE 0 SL 0 flip 0 | net $-3016 IS $-93 OOS $-2158 | DD $4818 minEq $-2664 float $-3960 | loss 1 ($-234, bura $-234) swap $1057 din med 8.3 max 567
+H4 ema TP$50 BE$25 SL$300 FLIP | trade 287 (4.0/mah) TP 122 BE 103 SL 9 flip 53 | net $-587 IS $-196 OOS $-387 | DD $1511 minEq $1117 float $-300 | loss 139 ($-6057, bura $-312) swap $884 din med 3.5 max 49
+H4 ema TP$50 BE$25 SL$300 | trade 171 (2.4/mah) TP 88 BE 69 SL 14 flip 0 | net $-1004 IS $-862 OOS $-138 | DD $1558 minEq $844 float $-300 | loss 60 ($-4838, bura $-484) swap $946 din med 1.6 max 366
+H4 ema TP$50 BE$25 SL$500 FLIP | trade 267 (3.8/mah) TP 116 BE 94 SL 1 flip 56 | net $-26 IS $-196 OOS $174 | DD $1190 minEq $1548 float $-498 | loss 132 ($-5223, bura $-500) swap $894 din med 3.7 max 58
+H4 ema TP$50 BE$25 SL$500 | trade 127 (1.8/mah) TP 73 BE 49 SL 5 flip 0 | net $-78 IS $-771 OOS $697 | DD $1471 minEq $1110 float $-498 | loss 39 ($-3153, bura $-717) swap $973 din med 1.6 max 567
+
+==== CONTROL: random disha (wahi RSI timing, wahi exits) ====
+seed 1 RND rsi TP$100 BE$0 SL$500 | trade 42 (0.6/mah) TP 26 BE 0 SL 16 flip 0 | net $-6755 IS $-36 OOS $-6714 | DD $6788 minEq $-4755 float $-500 | loss 19 ($-8705, bura $-624) swap $1060 din med 6.6 max 428
+seed 2 RND rsi TP$100 BE$0 SL$500 | trade 47 (0.7/mah) TP 33 BE 0 SL 14 flip 0 | net $-4924 IS $-1 OOS $-4919 | DD $5125 minEq $-3092 float $-500 | loss 16 ($-7639, bura $-650) swap $1057 din med 6.6 max 428
+seed 3 RND rsi TP$100 BE$0 SL$500 | trade 56 (0.8/mah) TP 49 BE 0 SL 7 flip 0 | net $394 IS $-36 OOS $431 | DD $1430 minEq $603 float $-500 | loss 10 ($-4041, bura $-624) swap $1055 din med 6.3 max 428
+seed 1 RND rsi TP$100 BE$20 SL$500 | trade 194 (2.7/mah) TP 41 BE 143 SL 10 flip 0 | net $-1884 IS $192 OOS $-2068 | DD $2614 minEq $-246 float $-500 | loss 97 ($-5821, bura $-620) swap $1008 din med 1.1 max 339
+seed 2 RND rsi TP$100 BE$20 SL$500 | trade 124 (1.7/mah) TP 32 BE 84 SL 8 flip 0 | net $-1855 IS $-413 OOS $-1442 | DD $3093 minEq $-1073 float $-500 | loss 69 ($-4882, bura $-591) swap $1041 din med 2.0 max 414
+seed 3 RND rsi TP$100 BE$20 SL$500 | trade 173 (2.4/mah) TP 40 BE 127 SL 6 flip 0 | net $-129 IS $-191 OOS $72 | DD $2140 minEq $-18 float $-499 | loss 96 ($-3876, bura $-697) swap $1024 din med 1.4 max 394
+seed 1 RND rsi TP$50 BE$0 SL$500 | trade 93 (1.3/mah) TP 81 BE 0 SL 12 flip 0 | net $-3305 IS $-4 OOS $-3297 | DD $4062 minEq $-2042 float $-500 | loss 16 ($-6695, bura $-642) swap $1045 din med 2.3 max 426
+seed 2 RND rsi TP$50 BE$0 SL$500 | trade 120 (1.7/mah) TP 110 BE 0 SL 10 flip 0 | net $-715 IS $500 OOS $-1215 | DD $2300 minEq $213 float $-500 | loss 12 ($-5592, bura $-650) swap $1038 din med 1.9 max 426
+seed 3 RND rsi TP$50 BE$0 SL$500 | trade 74 (1.0/mah) TP 64 BE 0 SL 10 flip 0 | net $-2867 IS $-85 OOS $-2783 | DD $3242 minEq $-1221 float $-500 | loss 13 ($-5748, bura $-624) swap $1051 din med 2.6 max 426
+seed 1 RND rsi TP$50 BE$20 SL$500 | trade 187 (2.6/mah) TP 65 BE 111 SL 11 flip 0 | net $-3261 IS $-96 OOS $-3157 | DD $3739 minEq $-1623 float $-500 | loss 72 ($-6402, bura $-741) swap $1013 din med 0.5 max 481
+seed 2 RND rsi TP$50 BE$20 SL$500 | trade 161 (2.3/mah) TP 78 BE 74 SL 9 flip 0 | net $-1656 IS $-38 OOS $-1619 | DD $2542 minEq $-485 float $-500 | loss 59 ($-5140, bura $-593) swap $1026 din med 0.9 max 413
+seed 3 RND rsi TP$50 BE$20 SL$500 | trade 162 (2.3/mah) TP 58 BE 97 SL 7 flip 0 | net $-1733 IS $34 OOS $-1756 | DD $2317 minEq $-204 float $-500 | loss 69 ($-4234, bura $-637) swap $1018 din med 1.4 max 374
+
+==== IS (2021–23) par top 10 -> OOS (2024–26) ====
+{"dir":"H4","entry":"rsi","tp":50,"be":20,"sl":500,"flip":false,"IS":-1,"OOS":178,"net":175,"DD":1141,"minEq":1238,"trades":161}
+{"dir":"H4","entry":"rsi","tp":50,"be":25,"sl":500,"flip":false,"IS":-2,"OOS":513,"net":507,"DD":1146,"minEq":1237,"trades":136}
+{"dir":"D1","entry":"rsi","tp":50,"be":25,"sl":500,"flip":false,"IS":-16,"OOS":567,"net":547,"DD":1299,"minEq":1223,"trades":135}
+{"dir":"H4","entry":"rsi","tp":50,"be":0,"sl":500,"flip":false,"IS":-41,"OOS":870,"net":824,"DD":1123,"minEq":1179,"trades":84}
+{"dir":"H4","entry":"rsi","tp":50,"be":0,"sl":0,"flip":true,"IS":-42,"OOS":1653,"net":1606,"DD":597,"minEq":1627,"trades":182}
+{"dir":"H4","entry":"rsi","tp":50,"be":0,"sl":300,"flip":true,"IS":-42,"OOS":1648,"net":1602,"DD":560,"minEq":1627,"trades":187}
+{"dir":"H4","entry":"rsi","tp":50,"be":0,"sl":500,"flip":true,"IS":-42,"OOS":1653,"net":1606,"DD":597,"minEq":1627,"trades":182}
+{"dir":"D1","entry":"rsi","tp":50,"be":0,"sl":500,"flip":false,"IS":-52,"OOS":1270,"net":1214,"DD":1217,"minEq":1168,"trades":90}
+{"dir":"D1","entry":"rsi","tp":100,"be":0,"sl":500,"flip":false,"IS":-54,"OOS":1370,"net":1312,"DD":1167,"minEq":1166,"trades":55}
+{"dir":"H4","entry":"rsi","tp":50,"be":20,"sl":0,"flip":true,"IS":-65,"OOS":904,"net":838,"DD":541,"minEq":1670,"trades":292}
+
+IS aur OOS dono plus: 0 / 144
+
+==== chuni setting: slip / swap / news ====
+{"slip":0} H4 rsi TP$50 BE$20 SL$500 | trade 161 (2.3/mah) TP 64 BE 93 SL 4 flip 0 | net $224 IS $4 OOS $221 | DD $1137 minEq $1243 float $-500 | loss 49 ($-2702, bura $-744) swap $872 din med 1.7 max 488
+{"slip":1} H4 rsi TP$50 BE$20 SL$500 | trade 161 (2.3/mah) TP 64 BE 93 SL 4 flip 0 | net $63 IS $-13 OOS $76 | DD $1151 minEq $1226 float $-500 | loss 97 ($-2785, bura $-745) swap $872 din med 1.7 max 488
+{"swap":0} H4 rsi TP$50 BE$20 SL$500 | trade 161 (2.3/mah) TP 64 BE 93 SL 4 flip 0 | net $1047 IS $300 OOS $747 | DD $1104 minEq $1785 float $-500 | loss 4 ($-2001, bura $-500) swap $0 din med 1.7 max 488
+{"swap":1} H4 rsi TP$50 BE$20 SL$500 | trade 161 (2.3/mah) TP 64 BE 93 SL 4 flip 0 | net $-696 IS $-303 OOS $-391 | DD $1471 minEq $690 float $-500 | loss 70 ($-3466, bura $-987) swap $1743 din med 1.7 max 488
+{"news":10} H4 rsi TP$50 BE$20 SL$500 NEWS | trade 161 (2.3/mah) TP 59 BE 90 SL 4 flip 0 | net $87 IS $9 OOS $80 | DD $1141 minEq $1248 float $-500 | loss 66 ($-2721, bura $-744) swap $869 din med 1.7 max 488
+{"beLock":2} H4 rsi TP$50 BE$20 SL$500 | trade 161 (2.3/mah) TP 58 BE 99 SL 4 flip 0 | net $32 IS $14 OOS $19 | DD $1132 minEq $1253 float $-500 | loss 30 ($-2660, bura $-744) swap $867 din med 1.7 max 488
+saal-wise {"2021":69,"2022":-70,"2024":-182,"2025":907,"2026":-391}

@@ -99,3 +99,48 @@ Is hafte (14 Dec close $3,664, SMA20 $3,675 < SMA100 $4,117) niyam **SELL side**
 - News tareekhein approx (NFP = pehla Friday, FOMC yaad se).
 - 6 saal me 2024–2026 ki badi tezi/mandi hi zyada kamai laayi; aage aisi chaal na mile to kamai kam.
 - Swap ka asli number Exness MT5 se lena baaki.
+
+
+---
+
+# Part 2 — H4/D1 trend + H1 entry + breakeven (15 Dec 2026, Ankush ka call)
+
+**Ek line me:** H4 trend + H1 entry + trend palte to band + door ka SL $500 + TP $100 = 6 saal **+$1,981**, sabse bada DD **$821** (weekly plan: +$2,037, floating −$1,453). **$20–25 par breakeven nuksan karta hai** (+$1,981 → +$1,079 / +$1,169). Par 2021–23 me 144 me se ek bhi setting plus nahi; kamai sirf 2024–26 ki badi chaal se.
+
+## Niyam (`h1.mjs`)
+- Disha: **D1** = SMA20 > SMA100 (band din) · **H4** = EMA50 > EMA200 (band H4).
+- Entry H1 band par, agle minute me: **rsi** = uptrend me RSI14 40 ke neeche se upar → BUY, downtrend me 60 ke upar se neeche → SELL · **ema** = close EMA20 ke paar.
+- Ek waqt ek trade, 0.01 lot, $2,000.
+- Exit: TP $100 / $50 · breakeven $20 / $25 (aur $40 / $50 / $60) = SL entry + $0.50 · hard SL $0 / $300 / $500 · **FLIP** = bada trend ulta → band · NEWS (NFP / FOMC se pehle +$10 → band).
+- Kharcha: Dukascopy asli bid/ask spread + $0.30 slip per trade + swap $0.5/din.
+- Out-of-sample: **IS = 2021–2023**, **OOS = 2024 → 4 Dec 2026**. Control: random disha (wahi RSI timing, wahi exits).
+
+## Nateeja (144 setting, `h1-result.txt`, `h1-results.json`)
+| Setting | Trade | Net | 2021–23 | 2024–26 | Bada DD | Sabse kam equity ($2k) | Loss | Sabse lamba |
+|---|---|---|---|---|---|---|---|---|
+| Weekly TR + FLIP TP $100 (Part 1) | 72 | +$2,037 | −$482 | +$2,519 | floating −$1,453 | $1,357 | 14 | 133 din |
+| **H4 rsi TP $100 SL $500 FLIP** ⭐ | 120 (1.7/mahina) | **+$1,981** | −$151 | +$2,136 | **$821** | **$1,617** | 55 (sabse bura −$435) | 57 din |
+| H4 rsi TP $100 BE $20 | 256 | +$1,079 | −$262 | +$1,342 | $618 | $1,546 | 172 | 57 din |
+| H4 rsi TP $100 BE $25 | 213 | +$1,169 | −$216 | +$1,389 | $697 | $1,592 | 137 | 57 din |
+| H4 rsi TP $100 BE $50 | 161 | +$1,829 | −$237 | +$2,070 | $696 | $1,571 | 94 | 57 din |
+| H4 rsi TP $100 BE $60 | 150 | +$2,140 | −$224 | +$2,368 | $597 | $1,584 | 82 | 57 din |
+| H4 rsi TP $50 SL $500 FLIP | 182 | +$1,606 | −$42 | +$1,653 | $597 | $1,627 | 55 | 51 din |
+| D1 rsi TP $100 SL $500 FLIP | 80 | +$1,709 | −$235 | +$1,949 | $1,316 | $1,609 | 19 | 132 din |
+| D1 rsi TP $100 BE $20 | 199 | +$557 | −$219 | +$777 | $1,326 | $1,624 | 125 | 87 din |
+
+Saal-wise (H4 rsi TP $100 SL $500 FLIP): 2021 −$309 · 2022 +$35 · 2023 +$120 · 2024 +$100 · 2025 +$1,161 · 2026 +$1,100.
+
+**Ausat (144 setting):** BE $0 +$293 · BE $20 −$184 · BE $25 −$90 · FLIP +$848 vs bina FLIP −$835 · SL nahi −$1,049 · SL $300 +$517 · SL $500 +$551 · rsi +$339 vs ema −$326 · D1 +$40 vs H4 −$27 (par H4 ka DD kam).
+**IS aur OOS dono plus: 0 / 144.** Random disha control: 12 me se 10 minus (−$6,755 se +$394).
+
+## Kya seekha
+1. **Breakeven $20–25 gold me bahut paas hai.** H1 par gold aksar +$20 jaakar wapas entry aata hai; trade $0 par band ho jaata hai aur badi jeet kat jaati hai. $50–60 par BE nuksan nahi karta (BE $60 +$2,140, par yeh number dekh kar chuna gaya; padosi $50 +$1,829, $40 +$1,491).
+2. **Trend palte to band (FLIP)** sabse zaroori niyam: iske bina ausat minus.
+3. **Door ka SL $300–500** bina SL se behtar (bina SL ausat −$1,049).
+4. **H4 trend + H1 entry** weekly plan jitna kamata hai, par DD aadha ($821 vs $1,453) aur trade 57 din se zyada nahi khula.
+5. **Sach:** 2021–2023 me har setting minus ya 0 ke paas. Kamai 2025–26 ki badi chaal se aayi. Shant saal me halka minus maan ke chalo.
+6. H1 entry hafte me ek baar dekh kar nahi ho sakti: iske liye VPS par EA ya har ghante ka alert chahiye.
+7. News se pehle profit me band: +$175 → +$87 (fayda nahi). Slip $1 par +$63, swap $0 par +$1,047 (H4 TP $50 BE $20 SL $500 bina FLIP, jo 2021–23 par sabse achhi thi).
+
+## Sujhaav (Part 2)
+**H4 EMA50/200 trend · H1 RSI14 40/60 pullback entry · TP $100 · SL $500 · H4 trend palte to band · breakeven nahi (ya $50+).** Pehle PAPER, phir 0.01 real.
