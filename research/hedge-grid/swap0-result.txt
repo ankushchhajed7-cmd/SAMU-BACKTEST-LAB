@@ -1,0 +1,36 @@
+B GRIDHEDGEEA | spread DK | swap 0.3
+   net -30,990 | maxDD 6,487 | bura saal -18,117 | IS -5,054 / OOS -25,995 | legs 15897 chains 6548 | TP 6395 stop 74 time 73 pair 0 | swap 8,087 | blown 6
+   21:-1,768 22:-1,730 23:-1,557 24:-55 25:-7,764 26:-18,117
+B GRIDHEDGEEA | spread DK | swap 0
+   net -24,104 | maxDD 6,730 | bura saal -17,964 | IS -1,544 / OOS -19,820 | legs 15869 chains 6531 | TP 6377 stop 76 time 74 pair 0 | swap 0 | blown 4
+   21:-627 22:-461 23:-455 24:1,345 25:-5,942 26:-17,964
+G sab | spread DK | swap 0.3
+   net -2,622 | maxDD 2,746 | bura saal -721 | IS -1,178 / OOS -1,443 | legs 3515 chains 1302 | TP 1042 stop 0 time 260 pair 358 | swap 1,645 | blown 0
+   21:-358 22:-385 23:-422 24:-524 25:-213 26:-721
+G sab | spread DK | swap 0
+   net -976 | maxDD 1,123 | bura saal -468 | IS -352 / OOS -625 | legs 3515 chains 1302 | TP 1042 stop 0 time 260 pair 358 | swap 0 | blown 0
+   21:-87 22:-95 23:-157 24:-232 25:63 26:-468
+BEST grid | spread DK | swap 0.3
+   net -45 | maxDD 1,233 | bura saal -556 | IS -1,053 / OOS 1,010 | legs 1346 chains 679 | TP 414 stop 0 time 264 pair 0 | swap 1,553 | blown 0
+   21:-419 22:-556 23:-70 24:-35 25:590 26:444
+BEST grid | spread DK | swap 0
+   net 1,508 | maxDD 765 | bura saal -281 | IS -250 / OOS 1,759 | legs 1346 chains 679 | TP 414 stop 0 time 264 pair 0 | swap 0 | blown 0
+   21:-146 22:-281 23:186 24:221 25:844 26:683
+B GRIDHEDGEEA | spread 0.26 | swap 0.3
+   net -8,034 | maxDD 7,595 | bura saal -5,307 | IS -2,999 / OOS -4,992 | legs 17547 chains 7947 | TP 7814 stop 63 time 68 pair 0 | swap 7,561 | blown 2
+   21:-828 22:-902 23:-1,269 24:-478 25:750 26:-5,307
+B GRIDHEDGEEA | spread 0.26 | swap 0
+   net 124 | maxDD 7,593 | bura saal -3,495 | IS 187 / OOS -62 | legs 17533 chains 7940 | TP 7808 stop 63 time 69 pair 0 | swap 0 | blown 0
+   21:165 22:236 23:-214 24:1,043 25:2,389 26:-3,495
+G sab | spread 0.26 | swap 0.3
+   net -2,211 | maxDD 2,329 | bura saal -479 | IS -1,014 / OOS -1,197 | legs 3551 chains 1374 | TP 1112 stop 0 time 262 pair 353 | swap 1,647 | blown 0
+   21:-318 22:-273 23:-411 24:-479 25:-343 26:-388
+G sab | spread 0.26 | swap 0
+   net -564 | maxDD 871 | bura saal -199 | IS -179 / OOS -386 | legs 3551 chains 1374 | TP 1112 stop 0 time 262 pair 353 | swap 0 | blown 0
+   21:-46 22:12 23:-133 24:-199 25:-62 26:-137
+BEST grid | spread 0.26 | swap 0.3
+   net 574 | maxDD 951 | bura saal -405 | IS -796 / OOS 1,364 | legs 1356 chains 691 | TP 426 stop 0 time 264 pair 0 | swap 1,543 | blown 0
+   21:-405 22:-353 23:-30 24:92 25:694 26:576
+BEST grid | spread 0.26 | swap 0
+   net 2,117 | maxDD 723 | bura saal -131 | IS -2 / OOS 2,113 | legs 1356 chains 691 | TP 426 stop 0 time 264 pair 0 | swap 0 | blown 0
+   21:-131 22:-82 23:220 24:348 25:949 26:813
