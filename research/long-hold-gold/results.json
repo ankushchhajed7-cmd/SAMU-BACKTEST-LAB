@@ -1,0 +1,6756 @@
+{
+ "m1": [
+  {
+   "mode": "MR",
+   "k": 1,
+   "a": 0,
+   "tp": 100,
+   "swap": 0,
+   "trades": 13,
+   "tp_hits": 10,
+   "rec": 0,
+   "perMonth": 0.14,
+   "net": -2896,
+   "realized": 1000,
+   "endFloat": -3896,
+   "swapPaid": 0,
+   "medDays": 81.6,
+   "maxDays": 1139,
+   "worstFloat": -11321,
+   "minEq2k": -8521,
+   "minEq5k": -5521,
+   "blown2k": true,
+   "blown5k": true,
+   "hit25": 0.769,
+   "hit50": 0.615,
+   "mae300": 0.308,
+   "mae500": 0.308,
+   "maeMax": 3633,
+   "weeksAll4": 63,
+   "weeks": 310,
+   "byYear": {
+    "2021": 100,
+    "2022": 200,
+    "2023": 500,
+    "2026": 200
+   },
+   "endOpen": [
+    {
+     "side": -1,
+     "e": 1967.11,
+     "from": "2023-10-22",
+     "float": -1830
+    },
+    {
+     "side": -1,
+     "e": 2508.3,
+     "from": "2024-08-18",
+     "float": -1289
+    },
+    {
+     "side": -1,
+     "e": 3020.16,
+     "from": "2025-03-23",
+     "float": -777
+    }
+   ]
+  },
+  {
+   "mode": "MR",
+   "k": 1,
+   "a": 0.5,
+   "tp": 100,
+   "swap": 0,
+   "trades": 25,
+   "tp_hits": 22,
+   "rec": 0,
+   "perMonth": 0.31,
+   "net": -1228,
+   "realized": 2200,
+   "endFloat": -3428,
+   "swapPaid": 0,
+   "medDays": 22.2,
+   "maxDays": 1139,
+   "worstFloat": -10172,
+   "minEq2k": -6672,
+   "minEq5k": -3672,
+   "blown2k": true,
+   "blown5k": true,
+   "hit25": 0.88,
+   "hit50": 0.76,
+   "mae300": 0.24,
+   "mae500": 0.16,
+   "maeMax": 3622,
+   "weeksAll4": 31,
+   "weeks": 310,
+   "byYear": {
+    "2021": 200,
+    "2022": 200,
+    "2023": 600,
+    "2025": 500,
+    "2026": 700
+   },
+   "endOpen": [
+    {
+     "side": -1,
+     "e": 1978.03,
+     "from": "2023-10-22",
+     "float": -1819
+    },
+    {
+     "side": -1,
+     "e": 2525.52,
+     "from": "2024-08-20",
+     "float": -1272
+    },
+    {
+     "side": -1,
+     "e": 3460.32,
+     "from": "2025-09-01",
+     "float": -337
+    }
+   ]
+  },
+  {
+   "mode": "MR",
+   "k": 1,
+   "a": 1,
+   "tp": 100,
+   "swap": 0,
+   "trades": 11,
+   "tp_hits": 8,
+   "rec": 0,
+   "perMonth": 0.11,
+   "net": -3320,
+   "realized": 800,
+   "endFloat": -4120,
+   "swapPaid": 0,
+   "medDays": 134.1,
+   "maxDays": 1432,
+   "worstFloat": -11511,
+   "minEq2k": -8911,
+   "minEq5k": -5911,
+   "blown2k": true,
+   "blown5k": true,
+   "hit25": 0.727,
+   "hit50": 0.636,
+   "mae300": 0.364,
+   "mae500": 0.364,
+   "maeMax": 3754,
+   "weeksAll4": 62,
+   "weeks": 310,
+   "byYear": {
+    "2021": 100,
+    "2022": 300,
+    "2024": 200,
+    "2026": 200
+   },
+   "endOpen": [
+    {
+     "side": -1,
+     "e": 1845.91,
+     "from": "2023-01-03",
+     "float": -1951
+    },
+    {
+     "side": -1,
+     "e": 2407.96,
+     "from": "2024-07-11",
+     "float": -1389
+    },
+    {
+     "side": -1,
+     "e": 3018.03,
+     "from": "2025-03-18",
+     "float": -779
+    }
+   ]
+  },
+  {
+   "mode": "MR",
+   "k": 1.5,
+   "a": 0,
+   "tp": 100,
+   "swap": 0,
+   "trades": 13,
+   "tp_hits": 10,
+   "rec": 0,
+   "perMonth": 0.14,
+   "net": -2896,
+   "realized": 1000,
+   "endFloat": -3896,
+   "swapPaid": 0,
+   "medDays": 81.6,
+   "maxDays": 1139,
+   "worstFloat": -11321,
+   "minEq2k": -8521,
+   "minEq5k": -5521,
+   "blown2k": true,
+   "blown5k": true,
+   "hit25": 0.769,
+   "hit50": 0.615,
+   "mae300": 0.308,
+   "mae500": 0.308,
+   "maeMax": 3633,
+   "weeksAll4": 63,
+   "weeks": 310,
+   "byYear": {
+    "2021": 100,
+    "2022": 200,
+    "2023": 500,
+    "2026": 200
+   },
+   "endOpen": [
+    {
+     "side": -1,
+     "e": 1967.11,
+     "from": "2023-10-22",
+     "float": -1830
+    },
+    {
+     "side": -1,
+     "e": 2508.3,
+     "from": "2024-08-18",
+     "float": -1289
+    },
+    {
+     "side": -1,
+     "e": 3020.16,
+     "from": "2025-03-23",
+     "float": -777
+    }
+   ]
+  },
+  {
+   "mode": "MR",
+   "k": 1.5,
+   "a": 0.5,
+   "tp": 100,
+   "swap": 0,
+   "trades": 22,
+   "tp_hits": 19,
+   "rec": 0,
+   "perMonth": 0.27,
+   "net": -1528,
+   "realized": 1900,
+   "endFloat": -3428,
+   "swapPaid": 0,
+   "medDays": 29.1,
+   "maxDays": 1139,
+   "worstFloat": -10172,
+   "minEq2k": -6772,
+   "minEq5k": -3772,
+   "blown2k": true,
+   "blown5k": true,
+   "hit25": 0.864,
+   "hit50": 0.727,
+   "mae300": 0.273,
+   "mae500": 0.182,
+   "maeMax": 3622,
+   "weeksAll4": 30,
+   "weeks": 310,
+   "byYear": {
+    "2021": 200,
+    "2022": 200,
+    "2023": 600,
+    "2025": 400,
+    "2026": 500
+   },
+   "endOpen": [
+    {
+     "side": -1,
+     "e": 1978.03,
+     "from": "2023-10-22",
+     "float": -1819
+    },
+    {
+     "side": -1,
+     "e": 2525.52,
+     "from": "2024-08-20",
+     "float": -1272
+    },
+    {
+     "side": -1,
+     "e": 3460.32,
+     "from": "2025-09-01",
+     "float": -337
+    }
+   ]
+  },
+  {
+   "mode": "MR",
+   "k": 1.5,
+   "a": 1,
+   "tp": 100,
+   "swap": 0,
+   "trades": 10,
+   "tp_hits": 7,
+   "rec": 0,
+   "perMonth": 0.1,
+   "net": -3349,
+   "realized": 700,
+   "endFloat": -4049,
+   "swapPaid": 0,
+   "medDays": 134.1,
+   "maxDays": 1422,
+   "worstFloat": -11441,
+   "minEq2k": -8941,
+   "minEq5k": -5941,
+   "blown2k": true,
+   "blown5k": true,
+   "hit25": 0.8,
+   "hit50": 0.7,
+   "mae300": 0.4,
+   "mae500": 0.4,
+   "maeMax": 3712,
+   "weeksAll4": 62,
+   "weeks": 310,
+   "byYear": {
+    "2021": 100,
+    "2022": 300,
+    "2024": 100,
+    "2026": 200
+   },
+   "endOpen": [
+    {
+     "side": -1,
+     "e": 1887.74,
+     "from": "2023-01-12",
+     "float": -1909
+    },
+    {
+     "side": -1,
+     "e": 2436.75,
+     "from": "2024-07-15",
+     "float": -1360
+    },
+    {
+     "side": -1,
+     "e": 3018.03,
+     "from": "2025-03-18",
+     "float": -779
+    }
+   ]
+  },
+  {
+   "mode": "MR",
+   "k": 2,
+   "a": 0,
+   "tp": 100,
+   "swap": 0,
+   "trades": 10,
+   "tp_hits": 7,
+   "rec": 0,
+   "perMonth": 0.1,
+   "net": -3414,
+   "realized": 700,
+   "endFloat": -4114,
+   "swapPaid": 0,
+   "medDays": 81.6,
+   "maxDays": 1363,
+   "worstFloat": -11539,
+   "minEq2k": -8939,
+   "minEq5k": -5939,
+   "blown2k": true,
+   "blown5k": true,
+   "hit25": 0.6,
+   "hit50": 0.5,
+   "mae300": 0.4,
+   "mae500": 0.4,
+   "maeMax": 3727,
+   "weeksAll4": 63,
+   "weeks": 310,
+   "byYear": {
+    "2021": 100,
+    "2022": 200,
+    "2023": 200,
+    "2024": 100,
+    "2026": 100
+   },
+   "endOpen": [
+    {
+     "side": -1,
+     "e": 1872.4,
+     "from": "2023-03-12",
+     "float": -1925
+    },
+    {
+     "side": -1,
+     "e": 2385.5,
+     "from": "2024-07-07",
+     "float": -1412
+    },
+    {
+     "side": -1,
+     "e": 3020.16,
+     "from": "2025-03-23",
+     "float": -777
+    }
+   ]
+  },
+  {
+   "mode": "MR",
+   "k": 2,
+   "a": 0.5,
+   "tp": 100,
+   "swap": 0,
+   "trades": 11,
+   "tp_hits": 8,
+   "rec": 0,
+   "perMonth": 0.11,
+   "net": -3278,
+   "realized": 800,
+   "endFloat": -4078,
+   "swapPaid": 0,
+   "medDays": 80.6,
+   "maxDays": 1363,
+   "worstFloat": -11487,
+   "minEq2k": -8787,
+   "minEq5k": -5787,
+   "blown2k": true,
+   "blown5k": true,
+   "hit25": 0.727,
+   "hit50": 0.545,
+   "mae300": 0.364,
+   "mae500": 0.364,
+   "maeMax": 3719,
+   "weeksAll4": 63,
+   "weeks": 310,
+   "byYear": {
+    "2021": 200,
+    "2022": 200,
+    "2023": 200,
+    "2024": 100,
+    "2026": 100
+   },
+   "endOpen": [
+    {
+     "side": -1,
+     "e": 1881.06,
+     "from": "2023-03-12",
+     "float": -1916
+    },
+    {
+     "side": -1,
+     "e": 2396.73,
+     "from": "2024-07-11",
+     "float": -1400
+    },
+    {
+     "side": -1,
+     "e": 3035.57,
+     "from": "2025-03-25",
+     "float": -762
+    }
+   ]
+  },
+  {
+   "mode": "MR",
+   "k": 2,
+   "a": 1,
+   "tp": 100,
+   "swap": 0,
+   "trades": 10,
+   "tp_hits": 7,
+   "rec": 0,
+   "perMonth": 0.1,
+   "net": -3316,
+   "realized": 700,
+   "endFloat": -4016,
+   "swapPaid": 0,
+   "medDays": 134.1,
+   "maxDays": 1422,
+   "worstFloat": -11408,
+   "minEq2k": -8908,
+   "minEq5k": -5908,
+   "blown2k": true,
+   "blown5k": true,
+   "hit25": 0.8,
+   "hit50": 0.7,
+   "mae300": 0.4,
+   "mae500": 0.4,
+   "maeMax": 3712,
+   "weeksAll4": 62,
+   "weeks": 310,
+   "byYear": {
+    "2021": 100,
+    "2022": 300,
+    "2024": 100,
+    "2026": 200
+   },
+   "endOpen": [
+    {
+     "side": -1,
+     "e": 1887.74,
+     "from": "2023-01-12",
+     "float": -1909
+    },
+    {
+     "side": -1,
+     "e": 2436.75,
+     "from": "2024-07-15",
+     "float": -1360
+    },
+    {
+     "side": -1,
+     "e": 3050.98,
+     "from": "2025-03-27",
+     "float": -746
+    }
+   ]
+  },
+  {
+   "mode": "MRT",
+   "k": 1,
+   "a": 0,
+   "tp": 100,
+   "swap": 0,
+   "trades": 14,
+   "tp_hits": 12,
+   "rec": 0,
+   "perMonth": 0.17,
+   "net": -357,
+   "realized": 1200,
+   "endFloat": -1557,
+   "swapPaid": 0,
+   "medDays": 37.9,
+   "maxDays": 322,
+   "worstFloat": -2290,
+   "minEq2k": 910,
+   "minEq5k": 3910,
+   "blown2k": false,
+   "blown5k": false,
+   "hit25": 0.786,
+   "hit50": 0.643,
+   "mae300": 0.286,
+   "mae500": 0.143,
+   "maeMax": 1577,
+   "weeksAll4": 0,
+   "weeks": 310,
+   "byYear": {
+    "2022": 100,
+    "2023": 200,
+    "2024": 100,
+    "2025": 500,
+    "2026": 300
+   },
+   "endOpen": [
+    {
+     "side": 1,
+     "e": 5003,
+     "from": "2026-03-15",
+     "float": -1210
+    },
+    {
+     "side": 1,
+     "e": 4139.95,
+     "from": "2026-10-04",
+     "float": -347
+    }
+   ]
+  },
+  {
+   "mode": "MRT",
+   "k": 1,
+   "a": 0.5,
+   "tp": 100,
+   "swap": 0,
+   "trades": 12,
+   "tp_hits": 11,
+   "rec": 0,
+   "perMonth": 0.15,
+   "net": -52,
+   "realized": 1100,
+   "endFloat": -1152,
+   "swapPaid": 0,
+   "medDays": 34.6,
+   "maxDays": 320,
+   "worstFloat": -1518,
+   "minEq2k": 1582,
+   "minEq5k": 4582,
+   "blown2k": false,
+   "blown5k": false,
+   "hit25": 0.667,
+   "hit50": 0.667,
+   "mae300": 0.167,
+   "mae500": 0.083,
+   "maeMax": 1518,
+   "weeksAll4": 0,
+   "weeks": 310,
+   "byYear": {
+    "2021": 100,
+    "2022": 100,
+    "2023": 200,
+    "2024": 100,
+    "2025": 400,
+    "2026": 200
+   },
+   "endOpen": [
+    {
+     "side": 1,
+     "e": 4944.89,
+     "from": "2026-03-18",
+     "float": -1152
+    }
+   ]
+  },
+  {
+   "mode": "MRT",
+   "k": 1,
+   "a": 1,
+   "tp": 100,
+   "swap": 0,
+   "trades": 12,
+   "tp_hits": 11,
+   "rec": 0,
+   "perMonth": 0.15,
+   "net": 6,
+   "realized": 1100,
+   "endFloat": -1094,
+   "swapPaid": 0,
+   "medDays": 33.7,
+   "maxDays": 319,
+   "worstFloat": -1460,
+   "minEq2k": 1640,
+   "minEq5k": 4640,
+   "blown2k": false,
+   "blown5k": false,
+   "hit25": 0.75,
+   "hit50": 0.583,
+   "mae300": 0.083,
+   "mae500": 0.083,
+   "maeMax": 1460,
+   "weeksAll4": 0,
+   "weeks": 310,
+   "byYear": {
+    "2021": 100,
+    "2022": 100,
+    "2023": 199.99999999999977,
+    "2024": 100,
+    "2025": 200,
+    "2026": 399.99999999999955
+   },
+   "endOpen": [
+    {
+     "side": 1,
+     "e": 4886.79,
+     "from": "2026-03-18",
+     "float": -1094
+    }
+   ]
+  },
+  {
+   "mode": "MRT",
+   "k": 1.5,
+   "a": 0,
+   "tp": 100,
+   "swap": 0,
+   "trades": 11,
+   "tp_hits": 9,
+   "rec": 0,
+   "perMonth": 0.13,
+   "net": -556,
+   "realized": 900,
+   "endFloat": -1456,
+   "swapPaid": 0,
+   "medDays": 31.6,
+   "maxDays": 691,
+   "worstFloat": -2911,
+   "minEq2k": -311,
+   "minEq5k": 2689,
+   "blown2k": true,
+   "blown5k": false,
+   "hit25": 0.909,
+   "hit50": 0.636,
+   "mae300": 0.364,
+   "mae500": 0.182,
+   "maeMax": 2911,
+   "weeksAll4": 0,
+   "weeks": 310,
+   "byYear": {
+    "2022": 100,
+    "2023": 200,
+    "2024": 200,
+    "2025": 100,
+    "2026": 300
+   },
+   "endOpen": [
+    {
+     "side": -1,
+     "e": 2688.26,
+     "from": "2025-01-12",
+     "float": -1109
+    },
+    {
+     "side": 1,
+     "e": 4139.95,
+     "from": "2026-10-04",
+     "float": -347
+    }
+   ]
+  },
+  {
+   "mode": "MRT",
+   "k": 1.5,
+   "a": 0.5,
+   "tp": 100,
+   "swap": 0,
+   "trades": 10,
+   "tp_hits": 8,
+   "rec": 0,
+   "perMonth": 0.11,
+   "net": -2158,
+   "realized": 800,
+   "endFloat": -2958,
+   "swapPaid": 0,
+   "medDays": 72.3,
+   "maxDays": 1144,
+   "worstFloat": -6563,
+   "minEq2k": -4063,
+   "minEq5k": -1063,
+   "blown2k": true,
+   "blown5k": true,
+   "hit25": 0.7,
+   "hit50": 0.7,
+   "mae300": 0.4,
+   "mae500": 0.2,
+   "maeMax": 3662,
+   "weeksAll4": 0,
+   "weeks": 310,
+   "byYear": {
+    "2021": 100,
+    "2022": 100,
+    "2023": 200,
+    "2025": 100,
+    "2026": 300
+   },
+   "endOpen": [
+    {
+     "side": -1,
+     "e": 1937.5,
+     "from": "2023-10-18",
+     "float": -1860
+    },
+    {
+     "side": -1,
+     "e": 2698.49,
+     "from": "2025-01-16",
+     "float": -1099
+    }
+   ]
+  },
+  {
+   "mode": "MRT",
+   "k": 1.5,
+   "a": 1,
+   "tp": 100,
+   "swap": 0,
+   "trades": 10,
+   "tp_hits": 8,
+   "rec": 0,
+   "perMonth": 0.11,
+   "net": -2139,
+   "realized": 800,
+   "endFloat": -2939,
+   "swapPaid": 0,
+   "medDays": 71.2,
+   "maxDays": 1143,
+   "worstFloat": -6544,
+   "minEq2k": -4144,
+   "minEq5k": -1144,
+   "blown2k": true,
+   "blown5k": true,
+   "hit25": 0.7,
+   "hit50": 0.6,
+   "mae300": 0.2,
+   "mae500": 0.2,
+   "maeMax": 3653,
+   "weeksAll4": 0,
+   "weeks": 310,
+   "byYear": {
+    "2021": 100,
+    "2022": 100,
+    "2023": 200,
+    "2026": 399.99999999999955
+   },
+   "endOpen": [
+    {
+     "side": -1,
+     "e": 1947,
+     "from": "2023-10-18",
+     "float": -1850
+    },
+    {
+     "side": -1,
+     "e": 2708.73,
+     "from": "2025-01-16",
+     "float": -1088
+    }
+   ]
+  },
+  {
+   "mode": "MRT",
+   "k": 2,
+   "a": 0,
+   "tp": 100,
+   "swap": 0,
+   "trades": 8,
+   "tp_hits": 7,
+   "rec": 0,
+   "perMonth": 0.1,
+   "net": -409,
+   "realized": 700,
+   "endFloat": -1109,
+   "swapPaid": 0,
+   "medDays": 37.9,
+   "maxDays": 691,
+   "worstFloat": -2911,
+   "minEq2k": -511,
+   "minEq5k": 2489,
+   "blown2k": true,
+   "blown5k": false,
+   "hit25": 0.875,
+   "hit50": 0.5,
+   "mae300": 0.375,
+   "mae500": 0.125,
+   "maeMax": 2911,
+   "weeksAll4": 0,
+   "weeks": 310,
+   "byYear": {
+    "2022": 100,
+    "2023": 200,
+    "2024": 100,
+    "2026": 300
+   },
+   "endOpen": [
+    {
+     "side": -1,
+     "e": 2688.26,
+     "from": "2025-01-12",
+     "float": -1109
+    }
+   ]
+  },
+  {
+   "mode": "MRT",
+   "k": 2,
+   "a": 0.5,
+   "tp": 100,
+   "swap": 0,
+   "trades": 8,
+   "tp_hits": 6,
+   "rec": 0,
+   "perMonth": 0.08,
+   "net": -2358,
+   "realized": 600,
+   "endFloat": -2958,
+   "swapPaid": 0,
+   "medDays": 76.4,
+   "maxDays": 1144,
+   "worstFloat": -6563,
+   "minEq2k": -4163,
+   "minEq5k": -1163,
+   "blown2k": true,
+   "blown5k": true,
+   "hit25": 0.625,
+   "hit50": 0.625,
+   "mae300": 0.5,
+   "mae500": 0.25,
+   "maeMax": 3662,
+   "weeksAll4": 0,
+   "weeks": 310,
+   "byYear": {
+    "2021": 100,
+    "2022": 100,
+    "2023": 200,
+    "2026": 200
+   },
+   "endOpen": [
+    {
+     "side": -1,
+     "e": 1937.5,
+     "from": "2023-10-18",
+     "float": -1860
+    },
+    {
+     "side": -1,
+     "e": 2698.49,
+     "from": "2025-01-16",
+     "float": -1099
+    }
+   ]
+  },
+  {
+   "mode": "MRT",
+   "k": 2,
+   "a": 1,
+   "tp": 100,
+   "swap": 0,
+   "trades": 8,
+   "tp_hits": 6,
+   "rec": 0,
+   "perMonth": 0.08,
+   "net": -2339,
+   "realized": 600,
+   "endFloat": -2939,
+   "swapPaid": 0,
+   "medDays": 71.2,
+   "maxDays": 1143,
+   "worstFloat": -6544,
+   "minEq2k": -4244,
+   "minEq5k": -1244,
+   "blown2k": true,
+   "blown5k": true,
+   "hit25": 0.625,
+   "hit50": 0.5,
+   "mae300": 0.25,
+   "mae500": 0.25,
+   "maeMax": 3653,
+   "weeksAll4": 0,
+   "weeks": 310,
+   "byYear": {
+    "2021": 100,
+    "2022": 100,
+    "2023": 100,
+    "2026": 300
+   },
+   "endOpen": [
+    {
+     "side": -1,
+     "e": 1947,
+     "from": "2023-10-18",
+     "float": -1850
+    },
+    {
+     "side": -1,
+     "e": 2708.73,
+     "from": "2025-01-16",
+     "float": -1088
+    }
+   ]
+  },
+  {
+   "mode": "TR",
+   "a": 0,
+   "tp": 100,
+   "swap": 0,
+   "trades": 51,
+   "tp_hits": 48,
+   "rec": 1,
+   "perMonth": 0.68,
+   "net": 2832,
+   "realized": 3804,
+   "endFloat": -971,
+   "swapPaid": 0,
+   "medDays": 7.8,
+   "maxDays": 630,
+   "worstFloat": -1453,
+   "minEq2k": 1730,
+   "minEq5k": 4730,
+   "blown2k": false,
+   "blown5k": false,
+   "hit25": 0.765,
+   "hit50": 0.725,
+   "mae300": 0.118,
+   "mae500": 0.059,
+   "maeMax": 1237,
+   "weeksAll4": 0,
+   "weeks": 310,
+   "byYear": {
+    "2022": 100,
+    "2023": 100.00000000000023,
+    "2024": 699.9999999999998,
+    "2025": 1799.999999999999,
+    "2026": 1103.58
+   },
+   "endOpen": [
+    {
+     "side": 1,
+     "e": 4617.27,
+     "from": "2026-08-23",
+     "float": -824
+    },
+    {
+     "side": -1,
+     "e": 3650.14,
+     "from": "2026-11-29",
+     "float": -147
+    }
+   ]
+  },
+  {
+   "mode": "TR",
+   "a": 0.5,
+   "tp": 100,
+   "swap": 0,
+   "trades": 39,
+   "tp_hits": 37,
+   "rec": 1,
+   "perMonth": 0.52,
+   "net": 2275,
+   "realized": 3056,
+   "endFloat": -781,
+   "swapPaid": 0,
+   "medDays": 16,
+   "maxDays": 416,
+   "worstFloat": -1467,
+   "minEq2k": 1748,
+   "minEq5k": 4748,
+   "blown2k": false,
+   "blown5k": false,
+   "hit25": 0.769,
+   "hit50": 0.692,
+   "mae300": 0.154,
+   "mae500": 0.077,
+   "maeMax": 1319,
+   "weeksAll4": 0,
+   "weeks": 310,
+   "byYear": {
+    "2022": 100,
+    "2023": 200,
+    "2024": 800,
+    "2025": 1000,
+    "2026": 956.3535499999998
+   },
+   "endOpen": [
+    {
+     "side": 1,
+     "e": 4574.26,
+     "from": "2026-08-27",
+     "float": -781
+    }
+   ]
+  },
+  {
+   "mode": "TR",
+   "a": 1,
+   "tp": 100,
+   "swap": 0,
+   "trades": 37,
+   "tp_hits": 35,
+   "rec": 1,
+   "perMonth": 0.49,
+   "net": 2174,
+   "realized": 2913,
+   "endFloat": -738,
+   "swapPaid": 0,
+   "medDays": 14,
+   "maxDays": 395,
+   "worstFloat": -1263,
+   "minEq2k": 1767,
+   "minEq5k": 4767,
+   "blown2k": false,
+   "blown5k": false,
+   "hit25": 0.784,
+   "hit50": 0.757,
+   "mae300": 0.135,
+   "mae500": 0.108,
+   "maeMax": 1263,
+   "weeksAll4": 0,
+   "weeks": 310,
+   "byYear": {
+    "2022": 100,
+    "2023": 400.00000000000045,
+    "2024": 900,
+    "2025": 800,
+    "2026": 712.6700999999994
+   },
+   "endOpen": [
+    {
+     "side": 1,
+     "e": 4531.24,
+     "from": "2026-08-28",
+     "float": -738
+    }
+   ]
+  },
+  {
+   "mode": "RND",
+   "tp": 100,
+   "swap": 0,
+   "trades": 17,
+   "tp_hits": 14,
+   "rec": 0,
+   "perMonth": 0.2,
+   "net": -2338,
+   "realized": 1400,
+   "endFloat": -3738,
+   "swapPaid": 0,
+   "medDays": 32.4,
+   "maxDays": 1426,
+   "worstFloat": -10989,
+   "minEq2k": -7689,
+   "minEq5k": -4689,
+   "blown2k": true,
+   "blown5k": true,
+   "hit25": 0.588,
+   "hit50": 0.588,
+   "mae300": 0.235,
+   "mae500": 0.235,
+   "maeMax": 3732,
+   "weeksAll4": 59,
+   "weeks": 310,
+   "byYear": {
+    "2022": 400,
+    "2023": 100,
+    "2024": 400,
+    "2025": 400,
+    "2026": 100
+   },
+   "endOpen": [
+    {
+     "side": -1,
+     "e": 1867.65,
+     "from": "2023-01-08",
+     "float": -1930
+    },
+    {
+     "side": -1,
+     "e": 2567.68,
+     "from": "2024-11-17",
+     "float": -1230
+    },
+    {
+     "side": -1,
+     "e": 3218.45,
+     "from": "2025-05-18",
+     "float": -579
+    }
+   ]
+  },
+  {
+   "mode": "MR",
+   "k": 1,
+   "a": 0,
+   "tp": 50,
+   "swap": 0,
+   "trades": 16,
+   "tp_hits": 12,
+   "rec": 0,
+   "perMonth": 0.17,
+   "net": -4202,
+   "realized": 600,
+   "endFloat": -4802,
+   "swapPaid": 0,
+   "medDays": 18.7,
+   "maxDays": 1482,
+   "worstFloat": -12012,
+   "minEq2k": -9412,
+   "minEq5k": -6412,
+   "blown2k": true,
+   "blown5k": true,
+   "hit25": 0.813,
+   "hit50": 0.688,
+   "mae300": 0.25,
+   "mae500": 0.25,
+   "maeMax": 3837,
+   "weeksAll4": 65,
+   "weeks": 310,
+   "byYear": {
+    "2021": 250,
+    "2022": 200,
+    "2025": 150
+   },
+   "endOpen": [
+    {
+     "side": -1,
+     "e": 1762.35,
+     "from": "2022-11-13",
+     "float": -2035
+    },
+    {
+     "side": -1,
+     "e": 2323.13,
+     "from": "2024-04-07",
+     "float": -1474
+    },
+    {
+     "side": -1,
+     "e": 2855.7,
+     "from": "2025-02-09",
+     "float": -942
+    },
+    {
+     "side": -1,
+     "e": 3445.65,
+     "from": "2025-08-31",
+     "float": -352
+    }
+   ]
+  },
+  {
+   "mode": "MR",
+   "k": 1,
+   "a": 0.5,
+   "tp": 50,
+   "swap": 0,
+   "trades": 19,
+   "tp_hits": 16,
+   "rec": 0,
+   "perMonth": 0.23,
+   "net": -3389,
+   "realized": 800,
+   "endFloat": -4189,
+   "swapPaid": 0,
+   "medDays": 14.6,
+   "maxDays": 1461,
+   "worstFloat": -11597,
+   "minEq2k": -8947,
+   "minEq5k": -5947,
+   "blown2k": true,
+   "blown5k": true,
+   "hit25": 0.842,
+   "hit50": 0.684,
+   "mae300": 0.211,
+   "mae500": 0.211,
+   "maeMax": 3795,
+   "weeksAll4": 62,
+   "weeks": 310,
+   "byYear": {
+    "2021": 250,
+    "2022": 200,
+    "2024": 150,
+    "2025": 50,
+    "2026": 150
+   },
+   "endOpen": [
+    {
+     "side": -1,
+     "e": 1805.05,
+     "from": "2022-12-05",
+     "float": -1992
+    },
+    {
+     "side": -1,
+     "e": 2396.73,
+     "from": "2024-07-11",
+     "float": -1400
+    },
+    {
+     "side": -1,
+     "e": 3001.16,
+     "from": "2025-03-17",
+     "float": -796
+    }
+   ]
+  },
+  {
+   "mode": "MR",
+   "k": 1,
+   "a": 1,
+   "tp": 50,
+   "swap": 0,
+   "trades": 27,
+   "tp_hits": 23,
+   "rec": 0,
+   "perMonth": 0.32,
+   "net": -3338,
+   "realized": 1150,
+   "endFloat": -4488,
+   "swapPaid": 0,
+   "medDays": 14.1,
+   "maxDays": 1452,
+   "worstFloat": -9692,
+   "minEq2k": -6592,
+   "minEq5k": -3592,
+   "blown2k": true,
+   "blown5k": true,
+   "hit25": 0.704,
+   "hit50": 0.593,
+   "mae300": 0.222,
+   "mae500": 0.185,
+   "maeMax": 3786,
+   "weeksAll4": 42,
+   "weeks": 310,
+   "byYear": {
+    "2021": 350,
+    "2022": 250,
+    "2024": 250,
+    "2025": 200,
+    "2026": 100
+   },
+   "endOpen": [
+    {
+     "side": -1,
+     "e": 1814.17,
+     "from": "2022-12-13",
+     "float": -1983
+    },
+    {
+     "side": -1,
+     "e": 2708.73,
+     "from": "2025-01-16",
+     "float": -1088
+    },
+    {
+     "side": -1,
+     "e": 3474.99,
+     "from": "2025-09-01",
+     "float": -322
+    },
+    {
+     "side": 1,
+     "e": 4886.79,
+     "from": "2026-03-18",
+     "float": -1094
+    }
+   ]
+  },
+  {
+   "mode": "MR",
+   "k": 1.5,
+   "a": 0,
+   "tp": 50,
+   "swap": 0,
+   "trades": 15,
+   "tp_hits": 11,
+   "rec": 0,
+   "perMonth": 0.15,
+   "net": -4252,
+   "realized": 550,
+   "endFloat": -4802,
+   "swapPaid": 0,
+   "medDays": 21.2,
+   "maxDays": 1482,
+   "worstFloat": -12012,
+   "minEq2k": -9462,
+   "minEq5k": -6462,
+   "blown2k": true,
+   "blown5k": true,
+   "hit25": 0.8,
+   "hit50": 0.667,
+   "mae300": 0.267,
+   "mae500": 0.267,
+   "maeMax": 3837,
+   "weeksAll4": 65,
+   "weeks": 310,
+   "byYear": {
+    "2021": 300,
+    "2022": 200,
+    "2025": 50
+   },
+   "endOpen": [
+    {
+     "side": -1,
+     "e": 1762.35,
+     "from": "2022-11-13",
+     "float": -2035
+    },
+    {
+     "side": -1,
+     "e": 2323.13,
+     "from": "2024-04-07",
+     "float": -1474
+    },
+    {
+     "side": -1,
+     "e": 2855.7,
+     "from": "2025-02-09",
+     "float": -942
+    },
+    {
+     "side": -1,
+     "e": 3445.65,
+     "from": "2025-08-31",
+     "float": -352
+    }
+   ]
+  },
+  {
+   "mode": "MR",
+   "k": 1.5,
+   "a": 0.5,
+   "tp": 50,
+   "swap": 0,
+   "trades": 19,
+   "tp_hits": 16,
+   "rec": 0,
+   "perMonth": 0.23,
+   "net": -3389,
+   "realized": 800,
+   "endFloat": -4189,
+   "swapPaid": 0,
+   "medDays": 15.2,
+   "maxDays": 1461,
+   "worstFloat": -11597,
+   "minEq2k": -8947,
+   "minEq5k": -5947,
+   "blown2k": true,
+   "blown5k": true,
+   "hit25": 0.789,
+   "hit50": 0.684,
+   "mae300": 0.211,
+   "mae500": 0.211,
+   "maeMax": 3795,
+   "weeksAll4": 62,
+   "weeks": 310,
+   "byYear": {
+    "2021": 300,
+    "2022": 250,
+    "2024": 100,
+    "2026": 150
+   },
+   "endOpen": [
+    {
+     "side": -1,
+     "e": 1805.05,
+     "from": "2022-12-05",
+     "float": -1992
+    },
+    {
+     "side": -1,
+     "e": 2396.73,
+     "from": "2024-07-11",
+     "float": -1400
+    },
+    {
+     "side": -1,
+     "e": 3001.16,
+     "from": "2025-03-17",
+     "float": -796
+    }
+   ]
+  },
+  {
+   "mode": "MR",
+   "k": 1.5,
+   "a": 1,
+   "tp": 50,
+   "swap": 0,
+   "trades": 28,
+   "tp_hits": 25,
+   "rec": 0,
+   "perMonth": 0.35,
+   "net": -2144,
+   "realized": 1250,
+   "endFloat": -3394,
+   "swapPaid": 0,
+   "medDays": 12.9,
+   "maxDays": 1452,
+   "worstFloat": -9692,
+   "minEq2k": -6842,
+   "minEq5k": -3842,
+   "blown2k": true,
+   "blown5k": true,
+   "hit25": 0.714,
+   "hit50": 0.571,
+   "mae300": 0.179,
+   "mae500": 0.143,
+   "maeMax": 3786,
+   "weeksAll4": 9,
+   "weeks": 310,
+   "byYear": {
+    "2021": 250,
+    "2022": 200,
+    "2024": 200,
+    "2025": 200,
+    "2026": 399.99999999999955
+   },
+   "endOpen": [
+    {
+     "side": -1,
+     "e": 1814.17,
+     "from": "2022-12-13",
+     "float": -1983
+    },
+    {
+     "side": -1,
+     "e": 2708.73,
+     "from": "2025-01-16",
+     "float": -1088
+    },
+    {
+     "side": -1,
+     "e": 3474.99,
+     "from": "2025-09-01",
+     "float": -322
+    }
+   ]
+  },
+  {
+   "mode": "MR",
+   "k": 2,
+   "a": 0,
+   "tp": 50,
+   "swap": 0,
+   "trades": 17,
+   "tp_hits": 13,
+   "rec": 0,
+   "perMonth": 0.18,
+   "net": -4152,
+   "realized": 650,
+   "endFloat": -4802,
+   "swapPaid": 0,
+   "medDays": 17.3,
+   "maxDays": 1482,
+   "worstFloat": -12012,
+   "minEq2k": -9362,
+   "minEq5k": -6362,
+   "blown2k": true,
+   "blown5k": true,
+   "hit25": 0.765,
+   "hit50": 0.706,
+   "mae300": 0.235,
+   "mae500": 0.235,
+   "maeMax": 3837,
+   "weeksAll4": 65,
+   "weeks": 310,
+   "byYear": {
+    "2021": 300,
+    "2022": 300,
+    "2025": 50
+   },
+   "endOpen": [
+    {
+     "side": -1,
+     "e": 1762.35,
+     "from": "2022-11-13",
+     "float": -2035
+    },
+    {
+     "side": -1,
+     "e": 2323.13,
+     "from": "2024-04-07",
+     "float": -1474
+    },
+    {
+     "side": -1,
+     "e": 2855.7,
+     "from": "2025-02-09",
+     "float": -942
+    },
+    {
+     "side": -1,
+     "e": 3445.65,
+     "from": "2025-08-31",
+     "float": -352
+    }
+   ]
+  },
+  {
+   "mode": "MR",
+   "k": 2,
+   "a": 0.5,
+   "tp": 50,
+   "swap": 0,
+   "trades": 25,
+   "tp_hits": 22,
+   "rec": 0,
+   "perMonth": 0.31,
+   "net": -2655,
+   "realized": 1105,
+   "endFloat": -3760,
+   "swapPaid": 0,
+   "medDays": 14.1,
+   "maxDays": 1481,
+   "worstFloat": -10095,
+   "minEq2k": -7345,
+   "minEq5k": -4345,
+   "blown2k": true,
+   "blown5k": true,
+   "hit25": 0.76,
+   "hit50": 0.64,
+   "mae300": 0.2,
+   "mae500": 0.16,
+   "maeMax": 3825,
+   "weeksAll4": 5,
+   "weeks": 310,
+   "byYear": {
+    "2021": 300,
+    "2022": 200,
+    "2024": 100,
+    "2025": 150,
+    "2026": 354.6525500000007
+   },
+   "endOpen": [
+    {
+     "side": -1,
+     "e": 1774.87,
+     "from": "2022-11-14",
+     "float": -2022
+    },
+    {
+     "side": -1,
+     "e": 2396.73,
+     "from": "2024-07-11",
+     "float": -1400
+    },
+    {
+     "side": -1,
+     "e": 3460.32,
+     "from": "2025-09-01",
+     "float": -337
+    }
+   ]
+  },
+  {
+   "mode": "MR",
+   "k": 2,
+   "a": 1,
+   "tp": 50,
+   "swap": 0,
+   "trades": 19,
+   "tp_hits": 16,
+   "rec": 0,
+   "perMonth": 0.23,
+   "net": -2461,
+   "realized": 800,
+   "endFloat": -3261,
+   "swapPaid": 0,
+   "medDays": 15,
+   "maxDays": 1143,
+   "worstFloat": -9560,
+   "minEq2k": -7010,
+   "minEq5k": -4010,
+   "blown2k": true,
+   "blown5k": true,
+   "hit25": 0.579,
+   "hit50": 0.474,
+   "mae300": 0.263,
+   "mae500": 0.211,
+   "maeMax": 3653,
+   "weeksAll4": 7,
+   "weeks": 310,
+   "byYear": {
+    "2021": 150,
+    "2022": 150,
+    "2023": 100,
+    "2024": 50,
+    "2025": 100,
+    "2026": 250
+   },
+   "endOpen": [
+    {
+     "side": -1,
+     "e": 1947,
+     "from": "2023-10-18",
+     "float": -1850
+    },
+    {
+     "side": -1,
+     "e": 2708.73,
+     "from": "2025-01-16",
+     "float": -1088
+    },
+    {
+     "side": -1,
+     "e": 3474.99,
+     "from": "2025-09-01",
+     "float": -322
+    }
+   ]
+  },
+  {
+   "mode": "MRT",
+   "k": 1,
+   "a": 0,
+   "tp": 50,
+   "swap": 0,
+   "trades": 19,
+   "tp_hits": 17,
+   "rec": 0,
+   "perMonth": 0.24,
+   "net": -2481,
+   "realized": 850,
+   "endFloat": -3331,
+   "swapPaid": 0,
+   "medDays": 4.3,
+   "maxDays": 1489,
+   "worstFloat": -3924,
+   "minEq2k": -1324,
+   "minEq5k": 1676,
+   "blown2k": true,
+   "blown5k": false,
+   "hit25": 0.895,
+   "hit50": 0.737,
+   "mae300": 0.158,
+   "mae500": 0.105,
+   "maeMax": 3924,
+   "weeksAll4": 0,
+   "weeks": 310,
+   "byYear": {
+    "2021": 100,
+    "2022": 150,
+    "2024": 100,
+    "2025": 250,
+    "2026": 250
+   },
+   "endOpen": [
+    {
+     "side": -1,
+     "e": 1675.94,
+     "from": "2022-11-06",
+     "float": -2121
+    },
+    {
+     "side": 1,
+     "e": 5003,
+     "from": "2026-03-15",
+     "float": -1210
+    }
+   ]
+  },
+  {
+   "mode": "MRT",
+   "k": 1,
+   "a": 0.5,
+   "tp": 50,
+   "swap": 0,
+   "trades": 15,
+   "tp_hits": 12,
+   "rec": 0,
+   "perMonth": 0.17,
+   "net": -3761,
+   "realized": 600,
+   "endFloat": -4361,
+   "swapPaid": 0,
+   "medDays": 12.9,
+   "maxDays": 1487,
+   "worstFloat": -6814,
+   "minEq2k": -4414,
+   "minEq5k": -1414,
+   "blown2k": true,
+   "blown5k": true,
+   "hit25": 0.733,
+   "hit50": 0.667,
+   "mae300": 0.2,
+   "mae500": 0.2,
+   "maeMax": 3913,
+   "weeksAll4": 0,
+   "weeks": 310,
+   "byYear": {
+    "2021": 100,
+    "2022": 100,
+    "2024": 100,
+    "2025": 100,
+    "2026": 200
+   },
+   "endOpen": [
+    {
+     "side": -1,
+     "e": 1687.15,
+     "from": "2022-11-08",
+     "float": -2110
+    },
+    {
+     "side": -1,
+     "e": 2698.49,
+     "from": "2025-01-16",
+     "float": -1099
+    },
+    {
+     "side": 1,
+     "e": 4944.89,
+     "from": "2026-03-18",
+     "float": -1152
+    }
+   ]
+  },
+  {
+   "mode": "MRT",
+   "k": 1,
+   "a": 1,
+   "tp": 50,
+   "swap": 0,
+   "trades": 15,
+   "tp_hits": 13,
+   "rec": 0,
+   "perMonth": 0.18,
+   "net": -1532,
+   "realized": 650,
+   "endFloat": -2182,
+   "swapPaid": 0,
+   "medDays": 11.6,
+   "maxDays": 687,
+   "worstFloat": -2891,
+   "minEq2k": -441,
+   "minEq5k": 2559,
+   "blown2k": true,
+   "blown5k": false,
+   "hit25": 0.733,
+   "hit50": 0.6,
+   "mae300": 0.133,
+   "mae500": 0.133,
+   "maeMax": 2891,
+   "weeksAll4": 0,
+   "weeks": 310,
+   "byYear": {
+    "2021": 200,
+    "2023": 150,
+    "2024": 100,
+    "2026": 199.99999999999955
+   },
+   "endOpen": [
+    {
+     "side": -1,
+     "e": 2708.73,
+     "from": "2025-01-16",
+     "float": -1088
+    },
+    {
+     "side": 1,
+     "e": 4886.79,
+     "from": "2026-03-18",
+     "float": -1094
+    }
+   ]
+  },
+  {
+   "mode": "MRT",
+   "k": 1.5,
+   "a": 0,
+   "tp": 50,
+   "swap": 0,
+   "trades": 15,
+   "tp_hits": 13,
+   "rec": 0,
+   "perMonth": 0.18,
+   "net": -2289,
+   "realized": 650,
+   "endFloat": -2939,
+   "swapPaid": 0,
+   "medDays": 17.3,
+   "maxDays": 1139,
+   "worstFloat": -6544,
+   "minEq2k": -4094,
+   "minEq5k": -1094,
+   "blown2k": true,
+   "blown5k": true,
+   "hit25": 0.933,
+   "hit50": 0.667,
+   "mae300": 0.2,
+   "mae500": 0.133,
+   "maeMax": 3633,
+   "weeksAll4": 0,
+   "weeks": 310,
+   "byYear": {
+    "2021": 100,
+    "2022": 100,
+    "2023": 150,
+    "2024": 50,
+    "2025": 50,
+    "2026": 200
+   },
+   "endOpen": [
+    {
+     "side": -1,
+     "e": 1967.11,
+     "from": "2023-10-22",
+     "float": -1830
+    },
+    {
+     "side": -1,
+     "e": 2688.26,
+     "from": "2025-01-12",
+     "float": -1109
+    }
+   ]
+  },
+  {
+   "mode": "MRT",
+   "k": 1.5,
+   "a": 0.5,
+   "tp": 50,
+   "swap": 0,
+   "trades": 14,
+   "tp_hits": 12,
+   "rec": 0,
+   "perMonth": 0.17,
+   "net": -2358,
+   "realized": 600,
+   "endFloat": -2958,
+   "swapPaid": 0,
+   "medDays": 15.2,
+   "maxDays": 1144,
+   "worstFloat": -6563,
+   "minEq2k": -4163,
+   "minEq5k": -1163,
+   "blown2k": true,
+   "blown5k": true,
+   "hit25": 0.786,
+   "hit50": 0.786,
+   "mae300": 0.143,
+   "mae500": 0.143,
+   "maeMax": 3662,
+   "weeksAll4": 0,
+   "weeks": 310,
+   "byYear": {
+    "2021": 150,
+    "2023": 200,
+    "2025": 50,
+    "2026": 200
+   },
+   "endOpen": [
+    {
+     "side": -1,
+     "e": 1937.5,
+     "from": "2023-10-18",
+     "float": -1860
+    },
+    {
+     "side": -1,
+     "e": 2698.49,
+     "from": "2025-01-16",
+     "float": -1099
+    }
+   ]
+  },
+  {
+   "mode": "MRT",
+   "k": 1.5,
+   "a": 1,
+   "tp": 50,
+   "swap": 0,
+   "trades": 11,
+   "tp_hits": 9,
+   "rec": 0,
+   "perMonth": 0.13,
+   "net": -2489,
+   "realized": 450,
+   "endFloat": -2939,
+   "swapPaid": 0,
+   "medDays": 11.6,
+   "maxDays": 1143,
+   "worstFloat": -6544,
+   "minEq2k": -4294,
+   "minEq5k": -1294,
+   "blown2k": true,
+   "blown5k": true,
+   "hit25": 0.727,
+   "hit50": 0.636,
+   "mae300": 0.182,
+   "mae500": 0.182,
+   "maeMax": 3653,
+   "weeksAll4": 0,
+   "weeks": 310,
+   "byYear": {
+    "2021": 100,
+    "2023": 150,
+    "2026": 199.99999999999955
+   },
+   "endOpen": [
+    {
+     "side": -1,
+     "e": 1947,
+     "from": "2023-10-18",
+     "float": -1850
+    },
+    {
+     "side": -1,
+     "e": 2708.73,
+     "from": "2025-01-16",
+     "float": -1088
+    }
+   ]
+  },
+  {
+   "mode": "MRT",
+   "k": 2,
+   "a": 0,
+   "tp": 50,
+   "swap": 0,
+   "trades": 12,
+   "tp_hits": 10,
+   "rec": 0,
+   "perMonth": 0.14,
+   "net": -2439,
+   "realized": 500,
+   "endFloat": -2939,
+   "swapPaid": 0,
+   "medDays": 23.2,
+   "maxDays": 1139,
+   "worstFloat": -6544,
+   "minEq2k": -4194,
+   "minEq5k": -1194,
+   "blown2k": true,
+   "blown5k": true,
+   "hit25": 0.917,
+   "hit50": 0.583,
+   "mae300": 0.25,
+   "mae500": 0.167,
+   "maeMax": 3633,
+   "weeksAll4": 0,
+   "weeks": 310,
+   "byYear": {
+    "2021": 100,
+    "2022": 50,
+    "2023": 150,
+    "2024": 50,
+    "2026": 150
+   },
+   "endOpen": [
+    {
+     "side": -1,
+     "e": 1967.11,
+     "from": "2023-10-22",
+     "float": -1830
+    },
+    {
+     "side": -1,
+     "e": 2688.26,
+     "from": "2025-01-12",
+     "float": -1109
+    }
+   ]
+  },
+  {
+   "mode": "MRT",
+   "k": 2,
+   "a": 0.5,
+   "tp": 50,
+   "swap": 0,
+   "trades": 9,
+   "tp_hits": 7,
+   "rec": 0,
+   "perMonth": 0.1,
+   "net": -2608,
+   "realized": 350,
+   "endFloat": -2958,
+   "swapPaid": 0,
+   "medDays": 15.2,
+   "maxDays": 1144,
+   "worstFloat": -6563,
+   "minEq2k": -4363,
+   "minEq5k": -1363,
+   "blown2k": true,
+   "blown5k": true,
+   "hit25": 0.556,
+   "hit50": 0.556,
+   "mae300": 0.222,
+   "mae500": 0.222,
+   "maeMax": 3662,
+   "weeksAll4": 0,
+   "weeks": 310,
+   "byYear": {
+    "2021": 100,
+    "2023": 100,
+    "2026": 150
+   },
+   "endOpen": [
+    {
+     "side": -1,
+     "e": 1937.5,
+     "from": "2023-10-18",
+     "float": -1860
+    },
+    {
+     "side": -1,
+     "e": 2698.49,
+     "from": "2025-01-16",
+     "float": -1099
+    }
+   ]
+  },
+  {
+   "mode": "MRT",
+   "k": 2,
+   "a": 1,
+   "tp": 50,
+   "swap": 0,
+   "trades": 9,
+   "tp_hits": 7,
+   "rec": 0,
+   "perMonth": 0.1,
+   "net": -2589,
+   "realized": 350,
+   "endFloat": -2939,
+   "swapPaid": 0,
+   "medDays": 11.6,
+   "maxDays": 1143,
+   "worstFloat": -6544,
+   "minEq2k": -4344,
+   "minEq5k": -1344,
+   "blown2k": true,
+   "blown5k": true,
+   "hit25": 0.556,
+   "hit50": 0.444,
+   "mae300": 0.222,
+   "mae500": 0.222,
+   "maeMax": 3653,
+   "weeksAll4": 0,
+   "weeks": 310,
+   "byYear": {
+    "2021": 100,
+    "2023": 100,
+    "2026": 150
+   },
+   "endOpen": [
+    {
+     "side": -1,
+     "e": 1947,
+     "from": "2023-10-18",
+     "float": -1850
+    },
+    {
+     "side": -1,
+     "e": 2708.73,
+     "from": "2025-01-16",
+     "float": -1088
+    }
+   ]
+  },
+  {
+   "mode": "TR",
+   "a": 0,
+   "tp": 50,
+   "swap": 0,
+   "trades": 71,
+   "tp_hits": 69,
+   "rec": 2,
+   "perMonth": 0.97,
+   "net": 3063,
+   "realized": 3063,
+   "endFloat": 0,
+   "swapPaid": 0,
+   "medDays": 4.1,
+   "maxDays": 396,
+   "worstFloat": -1061,
+   "minEq2k": 1767,
+   "minEq5k": 4767,
+   "blown2k": false,
+   "blown5k": false,
+   "hit25": 0.775,
+   "hit50": 0.718,
+   "mae300": 0.042,
+   "mae500": 0.028,
+   "maeMax": 1061,
+   "weeksAll4": 0,
+   "weeks": 310,
+   "byYear": {
+    "2022": 150,
+    "2023": 250,
+    "2024": 800,
+    "2025": 1149.999999999999,
+    "2026": 713.2399999999989
+   },
+   "endOpen": []
+  },
+  {
+   "mode": "TR",
+   "a": 0.5,
+   "tp": 50,
+   "swap": 0,
+   "trades": 50,
+   "tp_hits": 49,
+   "rec": 0,
+   "perMonth": 0.69,
+   "net": 989,
+   "realized": 2457,
+   "endFloat": -1468,
+   "swapPaid": 0,
+   "medDays": 4.6,
+   "maxDays": 389,
+   "worstFloat": -1835,
+   "minEq2k": 1754,
+   "minEq5k": 4754,
+   "blown2k": false,
+   "blown5k": false,
+   "hit25": 0.78,
+   "hit50": 0.72,
+   "mae300": 0.08,
+   "mae500": 0.04,
+   "maeMax": 1835,
+   "weeksAll4": 0,
+   "weeks": 310,
+   "byYear": {
+    "2022": 100,
+    "2023": 150,
+    "2024": 550.05755,
+    "2025": 700,
+    "2026": 957.2011750000001
+   },
+   "endOpen": [
+    {
+     "side": 1,
+     "e": 5260.92,
+     "from": "2026-03-03",
+     "float": -1468
+    }
+   ]
+  },
+  {
+   "mode": "TR",
+   "a": 1,
+   "tp": 50,
+   "swap": 0,
+   "trades": 45,
+   "tp_hits": 44,
+   "rec": 0,
+   "perMonth": 0.62,
+   "net": 788,
+   "realized": 2200,
+   "endFloat": -1412,
+   "swapPaid": 0,
+   "medDays": 5.7,
+   "maxDays": 326,
+   "worstFloat": -1778,
+   "minEq2k": 1785,
+   "minEq5k": 4785,
+   "blown2k": false,
+   "blown5k": false,
+   "hit25": 0.756,
+   "hit50": 0.733,
+   "mae300": 0.067,
+   "mae500": 0.067,
+   "maeMax": 1778,
+   "weeksAll4": 0,
+   "weeks": 310,
+   "byYear": {
+    "2022": 150,
+    "2023": 200,
+    "2024": 500,
+    "2025": 600,
+    "2026": 750
+   },
+   "endOpen": [
+    {
+     "side": 1,
+     "e": 5204.6,
+     "from": "2026-03-03",
+     "float": -1412
+    }
+   ]
+  },
+  {
+   "mode": "RND",
+   "tp": 50,
+   "swap": 0,
+   "trades": 20,
+   "tp_hits": 16,
+   "rec": 0,
+   "perMonth": 0.23,
+   "net": -3948,
+   "realized": 800,
+   "endFloat": -4748,
+   "swapPaid": 0,
+   "medDays": 24.8,
+   "maxDays": 1377,
+   "worstFloat": -11957,
+   "minEq2k": -9157,
+   "minEq5k": -6157,
+   "blown2k": true,
+   "blown5k": true,
+   "hit25": 0.75,
+   "hit50": 0.7,
+   "mae300": 0.2,
+   "mae500": 0.2,
+   "maeMax": 3787,
+   "weeksAll4": 69,
+   "weeks": 310,
+   "byYear": {
+    "2022": 400,
+    "2023": 100,
+    "2025": 300
+   },
+   "endOpen": [
+    {
+     "side": -1,
+     "e": 1812.65,
+     "from": "2023-02-26",
+     "float": -1985
+    },
+    {
+     "side": -1,
+     "e": 2323.13,
+     "from": "2024-04-07",
+     "float": -1474
+    },
+    {
+     "side": -1,
+     "e": 2859.95,
+     "from": "2025-03-02",
+     "float": -937
+    },
+    {
+     "side": -1,
+     "e": 3445.65,
+     "from": "2025-08-31",
+     "float": -352
+    }
+   ]
+  },
+  {
+   "mode": "MR",
+   "k": 1,
+   "a": 0,
+   "tp": 100,
+   "swap": 0.5,
+   "trades": 13,
+   "tp_hits": 10,
+   "rec": 0,
+   "perMonth": 0.14,
+   "net": -4833,
+   "realized": -937,
+   "endFloat": -3896,
+   "swapPaid": 1937,
+   "medDays": 81.6,
+   "maxDays": 1139,
+   "worstFloat": -11321,
+   "minEq2k": -9843,
+   "minEq5k": -6843,
+   "blown2k": true,
+   "blown5k": true,
+   "hit25": 0.769,
+   "hit50": 0.615,
+   "mae300": 0.308,
+   "mae500": 0.308,
+   "maeMax": 3633,
+   "weeksAll4": 63,
+   "weeks": 310,
+   "byYear": {
+    "2021": 91.5,
+    "2022": 42.5,
+    "2023": 249.5,
+    "2026": -23
+   },
+   "endOpen": [
+    {
+     "side": -1,
+     "e": 1967.11,
+     "from": "2023-10-22",
+     "float": -1830
+    },
+    {
+     "side": -1,
+     "e": 2508.3,
+     "from": "2024-08-18",
+     "float": -1289
+    },
+    {
+     "side": -1,
+     "e": 3020.16,
+     "from": "2025-03-23",
+     "float": -777
+    }
+   ]
+  },
+  {
+   "mode": "MR",
+   "k": 1,
+   "a": 0.5,
+   "tp": 100,
+   "swap": 0.5,
+   "trades": 25,
+   "tp_hits": 22,
+   "rec": 0,
+   "perMonth": 0.31,
+   "net": -2972,
+   "realized": 456,
+   "endFloat": -3428,
+   "swapPaid": 1745,
+   "medDays": 22.2,
+   "maxDays": 1139,
+   "worstFloat": -10172,
+   "minEq2k": -7881,
+   "minEq5k": -4881,
+   "blown2k": true,
+   "blown5k": true,
+   "hit25": 0.88,
+   "hit50": 0.76,
+   "mae300": 0.24,
+   "mae500": 0.16,
+   "maeMax": 3622,
+   "weeksAll4": 31,
+   "weeks": 310,
+   "byYear": {
+    "2021": 123,
+    "2022": 121.5,
+    "2023": 358.5,
+    "2025": 471,
+    "2026": 598
+   },
+   "endOpen": [
+    {
+     "side": -1,
+     "e": 1978.03,
+     "from": "2023-10-22",
+     "float": -1819
+    },
+    {
+     "side": -1,
+     "e": 2525.52,
+     "from": "2024-08-20",
+     "float": -1272
+    },
+    {
+     "side": -1,
+     "e": 3460.32,
+     "from": "2025-09-01",
+     "float": -337
+    }
+   ]
+  },
+  {
+   "mode": "MR",
+   "k": 1,
+   "a": 1,
+   "tp": 100,
+   "swap": 0.5,
+   "trades": 11,
+   "tp_hits": 8,
+   "rec": 0,
+   "perMonth": 0.11,
+   "net": -5280,
+   "realized": -1160,
+   "endFloat": -4120,
+   "swapPaid": 1960,
+   "medDays": 134.1,
+   "maxDays": 1432,
+   "worstFloat": -11511,
+   "minEq2k": -10260,
+   "minEq5k": -7260,
+   "blown2k": true,
+   "blown5k": true,
+   "hit25": 0.727,
+   "hit50": 0.636,
+   "mae300": 0.364,
+   "mae500": 0.364,
+   "maeMax": 3754,
+   "weeksAll4": 62,
+   "weeks": 310,
+   "byYear": {
+    "2021": 33,
+    "2022": 110.5,
+    "2024": 182,
+    "2026": -19
+   },
+   "endOpen": [
+    {
+     "side": -1,
+     "e": 1845.91,
+     "from": "2023-01-03",
+     "float": -1951
+    },
+    {
+     "side": -1,
+     "e": 2407.96,
+     "from": "2024-07-11",
+     "float": -1389
+    },
+    {
+     "side": -1,
+     "e": 3018.03,
+     "from": "2025-03-18",
+     "float": -779
+    }
+   ]
+  },
+  {
+   "mode": "MR",
+   "k": 1.5,
+   "a": 0,
+   "tp": 100,
+   "swap": 0.5,
+   "trades": 13,
+   "tp_hits": 10,
+   "rec": 0,
+   "perMonth": 0.14,
+   "net": -4833,
+   "realized": -937,
+   "endFloat": -3896,
+   "swapPaid": 1937,
+   "medDays": 81.6,
+   "maxDays": 1139,
+   "worstFloat": -11321,
+   "minEq2k": -9843,
+   "minEq5k": -6843,
+   "blown2k": true,
+   "blown5k": true,
+   "hit25": 0.769,
+   "hit50": 0.615,
+   "mae300": 0.308,
+   "mae500": 0.308,
+   "maeMax": 3633,
+   "weeksAll4": 63,
+   "weeks": 310,
+   "byYear": {
+    "2021": 91.5,
+    "2022": 42.5,
+    "2023": 249.5,
+    "2026": -23
+   },
+   "endOpen": [
+    {
+     "side": -1,
+     "e": 1967.11,
+     "from": "2023-10-22",
+     "float": -1830
+    },
+    {
+     "side": -1,
+     "e": 2508.3,
+     "from": "2024-08-18",
+     "float": -1289
+    },
+    {
+     "side": -1,
+     "e": 3020.16,
+     "from": "2025-03-23",
+     "float": -777
+    }
+   ]
+  },
+  {
+   "mode": "MR",
+   "k": 1.5,
+   "a": 0.5,
+   "tp": 100,
+   "swap": 0.5,
+   "trades": 22,
+   "tp_hits": 19,
+   "rec": 0,
+   "perMonth": 0.27,
+   "net": -3267,
+   "realized": 161,
+   "endFloat": -3428,
+   "swapPaid": 1739,
+   "medDays": 29.1,
+   "maxDays": 1139,
+   "worstFloat": -10172,
+   "minEq2k": -7978,
+   "minEq5k": -4978,
+   "blown2k": true,
+   "blown5k": true,
+   "hit25": 0.864,
+   "hit50": 0.727,
+   "mae300": 0.273,
+   "mae500": 0.182,
+   "maeMax": 3622,
+   "weeksAll4": 30,
+   "weeks": 310,
+   "byYear": {
+    "2021": 123,
+    "2022": 121.5,
+    "2023": 358.5,
+    "2025": 374,
+    "2026": 400.5
+   },
+   "endOpen": [
+    {
+     "side": -1,
+     "e": 1978.03,
+     "from": "2023-10-22",
+     "float": -1819
+    },
+    {
+     "side": -1,
+     "e": 2525.52,
+     "from": "2024-08-20",
+     "float": -1272
+    },
+    {
+     "side": -1,
+     "e": 3460.32,
+     "from": "2025-09-01",
+     "float": -337
+    }
+   ]
+  },
+  {
+   "mode": "MR",
+   "k": 1.5,
+   "a": 1,
+   "tp": 100,
+   "swap": 0.5,
+   "trades": 10,
+   "tp_hits": 7,
+   "rec": 0,
+   "perMonth": 0.1,
+   "net": -5286,
+   "realized": -1237,
+   "endFloat": -4049,
+   "swapPaid": 1937,
+   "medDays": 134.1,
+   "maxDays": 1422,
+   "worstFloat": -11441,
+   "minEq2k": -10267,
+   "minEq5k": -7267,
+   "blown2k": true,
+   "blown5k": true,
+   "hit25": 0.8,
+   "hit50": 0.7,
+   "mae300": 0.4,
+   "mae500": 0.4,
+   "maeMax": 3712,
+   "weeksAll4": 62,
+   "weeks": 310,
+   "byYear": {
+    "2021": 33,
+    "2022": 110.5,
+    "2024": 98.5,
+    "2026": -19
+   },
+   "endOpen": [
+    {
+     "side": -1,
+     "e": 1887.74,
+     "from": "2023-01-12",
+     "float": -1909
+    },
+    {
+     "side": -1,
+     "e": 2436.75,
+     "from": "2024-07-15",
+     "float": -1360
+    },
+    {
+     "side": -1,
+     "e": 3018.03,
+     "from": "2025-03-18",
+     "float": -779
+    }
+   ]
+  },
+  {
+   "mode": "MR",
+   "k": 2,
+   "a": 0,
+   "tp": 100,
+   "swap": 0.5,
+   "trades": 10,
+   "tp_hits": 7,
+   "rec": 0,
+   "perMonth": 0.1,
+   "net": -5379,
+   "realized": -1265,
+   "endFloat": -4114,
+   "swapPaid": 1965,
+   "medDays": 81.6,
+   "maxDays": 1363,
+   "worstFloat": -11539,
+   "minEq2k": -10290,
+   "minEq5k": -7290,
+   "blown2k": true,
+   "blown5k": true,
+   "hit25": 0.6,
+   "hit50": 0.5,
+   "mae300": 0.4,
+   "mae500": 0.4,
+   "maeMax": 3727,
+   "weeksAll4": 63,
+   "weeks": 310,
+   "byYear": {
+    "2021": 91.5,
+    "2022": 42.5,
+    "2023": 60,
+    "2024": 93,
+    "2026": -121.5
+   },
+   "endOpen": [
+    {
+     "side": -1,
+     "e": 1872.4,
+     "from": "2023-03-12",
+     "float": -1925
+    },
+    {
+     "side": -1,
+     "e": 2385.5,
+     "from": "2024-07-07",
+     "float": -1412
+    },
+    {
+     "side": -1,
+     "e": 3020.16,
+     "from": "2025-03-23",
+     "float": -777
+    }
+   ]
+  },
+  {
+   "mode": "MR",
+   "k": 2,
+   "a": 0.5,
+   "tp": 100,
+   "swap": 0.5,
+   "trades": 11,
+   "tp_hits": 8,
+   "rec": 0,
+   "perMonth": 0.11,
+   "net": -5221,
+   "realized": -1143,
+   "endFloat": -4078,
+   "swapPaid": 1943,
+   "medDays": 80.6,
+   "maxDays": 1363,
+   "worstFloat": -11487,
+   "minEq2k": -10116,
+   "minEq5k": -7116,
+   "blown2k": true,
+   "blown5k": true,
+   "hit25": 0.727,
+   "hit50": 0.545,
+   "mae300": 0.364,
+   "mae500": 0.364,
+   "maeMax": 3719,
+   "weeksAll4": 63,
+   "weeks": 310,
+   "byYear": {
+    "2021": 123,
+    "2022": 121.5,
+    "2023": 64,
+    "2024": 98.5,
+    "2026": -121.5
+   },
+   "endOpen": [
+    {
+     "side": -1,
+     "e": 1881.06,
+     "from": "2023-03-12",
+     "float": -1916
+    },
+    {
+     "side": -1,
+     "e": 2396.73,
+     "from": "2024-07-11",
+     "float": -1400
+    },
+    {
+     "side": -1,
+     "e": 3035.57,
+     "from": "2025-03-25",
+     "float": -762
+    }
+   ]
+  },
+  {
+   "mode": "MR",
+   "k": 2,
+   "a": 1,
+   "tp": 100,
+   "swap": 0.5,
+   "trades": 10,
+   "tp_hits": 7,
+   "rec": 0,
+   "perMonth": 0.1,
+   "net": -5249,
+   "realized": -1232,
+   "endFloat": -4016,
+   "swapPaid": 1933,
+   "medDays": 134.1,
+   "maxDays": 1422,
+   "worstFloat": -11408,
+   "minEq2k": -10229,
+   "minEq5k": -7229,
+   "blown2k": true,
+   "blown5k": true,
+   "hit25": 0.8,
+   "hit50": 0.7,
+   "mae300": 0.4,
+   "mae500": 0.4,
+   "maeMax": 3712,
+   "weeksAll4": 62,
+   "weeks": 310,
+   "byYear": {
+    "2021": 33,
+    "2022": 110.5,
+    "2024": 98.5,
+    "2026": -19
+   },
+   "endOpen": [
+    {
+     "side": -1,
+     "e": 1887.74,
+     "from": "2023-01-12",
+     "float": -1909
+    },
+    {
+     "side": -1,
+     "e": 2436.75,
+     "from": "2024-07-15",
+     "float": -1360
+    },
+    {
+     "side": -1,
+     "e": 3050.98,
+     "from": "2025-03-27",
+     "float": -746
+    }
+   ]
+  },
+  {
+   "mode": "MRT",
+   "k": 1,
+   "a": 0,
+   "tp": 100,
+   "swap": 0.5,
+   "trades": 14,
+   "tp_hits": 12,
+   "rec": 0,
+   "perMonth": 0.17,
+   "net": -990,
+   "realized": 568,
+   "endFloat": -1557,
+   "swapPaid": 633,
+   "medDays": 37.9,
+   "maxDays": 322,
+   "worstFloat": -2290,
+   "minEq2k": 286,
+   "minEq5k": 3286,
+   "blown2k": false,
+   "blown5k": false,
+   "hit25": 0.786,
+   "hit50": 0.643,
+   "mae300": 0.286,
+   "mae500": 0.143,
+   "maeMax": 1577,
+   "weeksAll4": 0,
+   "weeks": 310,
+   "byYear": {
+    "2022": -17,
+    "2023": -59,
+    "2024": 79,
+    "2025": 446,
+    "2026": 280
+   },
+   "endOpen": [
+    {
+     "side": 1,
+     "e": 5003,
+     "from": "2026-03-15",
+     "float": -1210
+    },
+    {
+     "side": 1,
+     "e": 4139.95,
+     "from": "2026-10-04",
+     "float": -347
+    }
+   ]
+  },
+  {
+   "mode": "MRT",
+   "k": 1,
+   "a": 0.5,
+   "tp": 100,
+   "swap": 0.5,
+   "trades": 12,
+   "tp_hits": 11,
+   "rec": 0,
+   "perMonth": 0.15,
+   "net": -623,
+   "realized": 529,
+   "endFloat": -1152,
+   "swapPaid": 571,
+   "medDays": 34.6,
+   "maxDays": 320,
+   "worstFloat": -1518,
+   "minEq2k": 1015,
+   "minEq5k": 4015,
+   "blown2k": false,
+   "blown5k": false,
+   "hit25": 0.667,
+   "hit50": 0.667,
+   "mae300": 0.167,
+   "mae500": 0.083,
+   "maeMax": 1518,
+   "weeksAll4": 0,
+   "weeks": 310,
+   "byYear": {
+    "2021": 30.5,
+    "2022": 61.5,
+    "2023": -55.5,
+    "2024": 83,
+    "2025": 358.5,
+    "2026": 181.5
+   },
+   "endOpen": [
+    {
+     "side": 1,
+     "e": 4944.89,
+     "from": "2026-03-18",
+     "float": -1152
+    }
+   ]
+  },
+  {
+   "mode": "MRT",
+   "k": 1,
+   "a": 1,
+   "tp": 100,
+   "swap": 0.5,
+   "trades": 12,
+   "tp_hits": 11,
+   "rec": 0,
+   "perMonth": 0.15,
+   "net": -545,
+   "realized": 549,
+   "endFloat": -1094,
+   "swapPaid": 551,
+   "medDays": 33.7,
+   "maxDays": 319,
+   "worstFloat": -1460,
+   "minEq2k": 1093,
+   "minEq5k": 4093,
+   "blown2k": false,
+   "blown5k": false,
+   "hit25": 0.75,
+   "hit50": 0.583,
+   "mae300": 0.083,
+   "mae500": 0.083,
+   "maeMax": 1460,
+   "weeksAll4": 0,
+   "weeks": 310,
+   "byYear": {
+    "2021": 33,
+    "2022": 64.5,
+    "2023": -54.50000000000023,
+    "2024": 83,
+    "2025": 163,
+    "2026": 390.49999999999955
+   },
+   "endOpen": [
+    {
+     "side": 1,
+     "e": 4886.79,
+     "from": "2026-03-18",
+     "float": -1094
+    }
+   ]
+  },
+  {
+   "mode": "MRT",
+   "k": 1.5,
+   "a": 0,
+   "tp": 100,
+   "swap": 0.5,
+   "trades": 11,
+   "tp_hits": 9,
+   "rec": 0,
+   "perMonth": 0.13,
+   "net": -1344,
+   "realized": 112,
+   "endFloat": -1456,
+   "swapPaid": 789,
+   "medDays": 31.6,
+   "maxDays": 691,
+   "worstFloat": -2911,
+   "minEq2k": -895,
+   "minEq5k": 2105,
+   "blown2k": true,
+   "blown5k": false,
+   "hit25": 0.909,
+   "hit50": 0.636,
+   "mae300": 0.364,
+   "mae500": 0.182,
+   "maeMax": 2911,
+   "weeksAll4": 0,
+   "weeks": 310,
+   "byYear": {
+    "2022": -17,
+    "2023": -52.5,
+    "2024": 183,
+    "2025": 93,
+    "2026": 280
+   },
+   "endOpen": [
+    {
+     "side": -1,
+     "e": 2688.26,
+     "from": "2025-01-12",
+     "float": -1109
+    },
+    {
+     "side": 1,
+     "e": 4139.95,
+     "from": "2026-10-04",
+     "float": -347
+    }
+   ]
+  },
+  {
+   "mode": "MRT",
+   "k": 1.5,
+   "a": 0.5,
+   "tp": 100,
+   "swap": 0.5,
+   "trades": 10,
+   "tp_hits": 8,
+   "rec": 0,
+   "perMonth": 0.11,
+   "net": -3396,
+   "realized": -437,
+   "endFloat": -2958,
+   "swapPaid": 1238,
+   "medDays": 72.3,
+   "maxDays": 1144,
+   "worstFloat": -6563,
+   "minEq2k": -4973,
+   "minEq5k": -1973,
+   "blown2k": true,
+   "blown5k": true,
+   "hit25": 0.7,
+   "hit50": 0.7,
+   "mae300": 0.4,
+   "mae500": 0.2,
+   "maeMax": 3662,
+   "weeksAll4": 0,
+   "weeks": 310,
+   "byYear": {
+    "2021": 30.5,
+    "2022": 61.5,
+    "2023": 4.5,
+    "2025": 99.5,
+    "2026": 281.5
+   },
+   "endOpen": [
+    {
+     "side": -1,
+     "e": 1937.5,
+     "from": "2023-10-18",
+     "float": -1860
+    },
+    {
+     "side": -1,
+     "e": 2698.49,
+     "from": "2025-01-16",
+     "float": -1099
+    }
+   ]
+  },
+  {
+   "mode": "MRT",
+   "k": 1.5,
+   "a": 1,
+   "tp": 100,
+   "swap": 0.5,
+   "trades": 10,
+   "tp_hits": 8,
+   "rec": 0,
+   "perMonth": 0.11,
+   "net": -3361,
+   "realized": -422,
+   "endFloat": -2939,
+   "swapPaid": 1222,
+   "medDays": 71.2,
+   "maxDays": 1143,
+   "worstFloat": -6544,
+   "minEq2k": -5048,
+   "minEq5k": -2048,
+   "blown2k": true,
+   "blown5k": true,
+   "hit25": 0.7,
+   "hit50": 0.6,
+   "mae300": 0.2,
+   "mae500": 0.2,
+   "maeMax": 3653,
+   "weeksAll4": 0,
+   "weeks": 310,
+   "byYear": {
+    "2021": 33,
+    "2022": 64.5,
+    "2023": 4.5,
+    "2026": 390.99999999999955
+   },
+   "endOpen": [
+    {
+     "side": -1,
+     "e": 1947,
+     "from": "2023-10-18",
+     "float": -1850
+    },
+    {
+     "side": -1,
+     "e": 2708.73,
+     "from": "2025-01-16",
+     "float": -1088
+    }
+   ]
+  },
+  {
+   "mode": "MRT",
+   "k": 2,
+   "a": 0,
+   "tp": 100,
+   "swap": 0.5,
+   "trades": 8,
+   "tp_hits": 7,
+   "rec": 0,
+   "perMonth": 0.1,
+   "net": -1145,
+   "realized": -36,
+   "endFloat": -1109,
+   "swapPaid": 736,
+   "medDays": 37.9,
+   "maxDays": 691,
+   "worstFloat": -2911,
+   "minEq2k": -1073,
+   "minEq5k": 1927,
+   "blown2k": true,
+   "blown5k": false,
+   "hit25": 0.875,
+   "hit50": 0.5,
+   "mae300": 0.375,
+   "mae500": 0.125,
+   "maeMax": 2911,
+   "weeksAll4": 0,
+   "weeks": 310,
+   "byYear": {
+    "2022": -17,
+    "2023": -52.5,
+    "2024": 98.5,
+    "2026": 280
+   },
+   "endOpen": [
+    {
+     "side": -1,
+     "e": 2688.26,
+     "from": "2025-01-12",
+     "float": -1109
+    }
+   ]
+  },
+  {
+   "mode": "MRT",
+   "k": 2,
+   "a": 0.5,
+   "tp": 100,
+   "swap": 0.5,
+   "trades": 8,
+   "tp_hits": 6,
+   "rec": 0,
+   "perMonth": 0.08,
+   "net": -3572,
+   "realized": -614,
+   "endFloat": -2958,
+   "swapPaid": 1214,
+   "medDays": 76.4,
+   "maxDays": 1144,
+   "worstFloat": -6563,
+   "minEq2k": -5051,
+   "minEq5k": -2051,
+   "blown2k": true,
+   "blown5k": true,
+   "hit25": 0.625,
+   "hit50": 0.625,
+   "mae300": 0.5,
+   "mae500": 0.25,
+   "maeMax": 3662,
+   "weeksAll4": 0,
+   "weeks": 310,
+   "byYear": {
+    "2021": 30.5,
+    "2022": 61.5,
+    "2023": 26.5,
+    "2026": 182.5
+   },
+   "endOpen": [
+    {
+     "side": -1,
+     "e": 1937.5,
+     "from": "2023-10-18",
+     "float": -1860
+    },
+    {
+     "side": -1,
+     "e": 2698.49,
+     "from": "2025-01-16",
+     "float": -1099
+    }
+   ]
+  },
+  {
+   "mode": "MRT",
+   "k": 2,
+   "a": 1,
+   "tp": 100,
+   "swap": 0.5,
+   "trades": 8,
+   "tp_hits": 6,
+   "rec": 0,
+   "perMonth": 0.08,
+   "net": -3524,
+   "realized": -585,
+   "endFloat": -2939,
+   "swapPaid": 1185,
+   "medDays": 71.2,
+   "maxDays": 1143,
+   "worstFloat": -6544,
+   "minEq2k": -5112,
+   "minEq5k": -2112,
+   "blown2k": true,
+   "blown5k": true,
+   "hit25": 0.625,
+   "hit50": 0.5,
+   "mae300": 0.25,
+   "mae500": 0.25,
+   "maeMax": 3653,
+   "weeksAll4": 0,
+   "weeks": 310,
+   "byYear": {
+    "2021": 33,
+    "2022": 64.5,
+    "2023": -59.5,
+    "2026": 292
+   },
+   "endOpen": [
+    {
+     "side": -1,
+     "e": 1947,
+     "from": "2023-10-18",
+     "float": -1850
+    },
+    {
+     "side": -1,
+     "e": 2708.73,
+     "from": "2025-01-16",
+     "float": -1088
+    }
+   ]
+  },
+  {
+   "mode": "TR",
+   "a": 0,
+   "tp": 100,
+   "swap": 0.5,
+   "trades": 51,
+   "tp_hits": 48,
+   "rec": 1,
+   "perMonth": 0.68,
+   "net": 1863,
+   "realized": 2834,
+   "endFloat": -971,
+   "swapPaid": 970,
+   "medDays": 7.8,
+   "maxDays": 630,
+   "worstFloat": -1453,
+   "minEq2k": 1474,
+   "minEq5k": 4474,
+   "blown2k": false,
+   "blown5k": false,
+   "hit25": 0.765,
+   "hit50": 0.725,
+   "mae300": 0.118,
+   "mae500": 0.059,
+   "maeMax": 1237,
+   "weeksAll4": 0,
+   "weeks": 310,
+   "byYear": {
+    "2022": -40.5,
+    "2023": -214.99999999999977,
+    "2024": 557.9999999999998,
+    "2025": 1639.999999999999,
+    "2026": 944.5799999999999
+   },
+   "endOpen": [
+    {
+     "side": 1,
+     "e": 4617.27,
+     "from": "2026-08-23",
+     "float": -824
+    },
+    {
+     "side": -1,
+     "e": 3650.14,
+     "from": "2026-11-29",
+     "float": -147
+    }
+   ]
+  },
+  {
+   "mode": "TR",
+   "a": 0.5,
+   "tp": 100,
+   "swap": 0.5,
+   "trades": 39,
+   "tp_hits": 37,
+   "rec": 1,
+   "perMonth": 0.52,
+   "net": 1321,
+   "realized": 2102,
+   "endFloat": -781,
+   "swapPaid": 955,
+   "medDays": 16,
+   "maxDays": 416,
+   "worstFloat": -1467,
+   "minEq2k": 1494,
+   "minEq5k": 4494,
+   "blown2k": false,
+   "blown5k": false,
+   "hit25": 0.769,
+   "hit50": 0.692,
+   "mae300": 0.154,
+   "mae500": 0.077,
+   "maeMax": 1319,
+   "weeksAll4": 0,
+   "weeks": 310,
+   "byYear": {
+    "2022": -39.5,
+    "2023": -111,
+    "2024": 667.5,
+    "2025": 854.5,
+    "2026": 779.8535499999998
+   },
+   "endOpen": [
+    {
+     "side": 1,
+     "e": 4574.26,
+     "from": "2026-08-27",
+     "float": -781
+    }
+   ]
+  },
+  {
+   "mode": "TR",
+   "a": 1,
+   "tp": 100,
+   "swap": 0.5,
+   "trades": 37,
+   "tp_hits": 35,
+   "rec": 1,
+   "perMonth": 0.49,
+   "net": 1274,
+   "realized": 2012,
+   "endFloat": -738,
+   "swapPaid": 901,
+   "medDays": 14,
+   "maxDays": 395,
+   "worstFloat": -1263,
+   "minEq2k": 1513,
+   "minEq5k": 4513,
+   "blown2k": false,
+   "blown5k": false,
+   "hit25": 0.784,
+   "hit50": 0.757,
+   "mae300": 0.135,
+   "mae500": 0.108,
+   "maeMax": 1263,
+   "weeksAll4": 0,
+   "weeks": 310,
+   "byYear": {
+    "2022": -38.5,
+    "2023": 87.00000000000045,
+    "2024": 797.5,
+    "2025": 667,
+    "2026": 548.1700999999994
+   },
+   "endOpen": [
+    {
+     "side": 1,
+     "e": 4531.24,
+     "from": "2026-08-28",
+     "float": -738
+    }
+   ]
+  },
+  {
+   "mode": "RND",
+   "tp": 100,
+   "swap": 0.5,
+   "trades": 17,
+   "tp_hits": 14,
+   "rec": 0,
+   "perMonth": 0.2,
+   "net": -4304,
+   "realized": -566,
+   "endFloat": -3738,
+   "swapPaid": 1967,
+   "medDays": 32.4,
+   "maxDays": 1426,
+   "worstFloat": -10989,
+   "minEq2k": -9045,
+   "minEq5k": -6045,
+   "blown2k": true,
+   "blown5k": true,
+   "hit25": 0.588,
+   "hit50": 0.588,
+   "mae300": 0.235,
+   "mae500": 0.235,
+   "maeMax": 3732,
+   "weeksAll4": 59,
+   "weeks": 310,
+   "byYear": {
+    "2022": 208.5,
+    "2023": 12,
+    "2024": 303,
+    "2025": 385.5,
+    "2026": -108
+   },
+   "endOpen": [
+    {
+     "side": -1,
+     "e": 1867.65,
+     "from": "2023-01-08",
+     "float": -1930
+    },
+    {
+     "side": -1,
+     "e": 2567.68,
+     "from": "2024-11-17",
+     "float": -1230
+    },
+    {
+     "side": -1,
+     "e": 3218.45,
+     "from": "2025-05-18",
+     "float": -579
+    }
+   ]
+  },
+  {
+   "mode": "MR",
+   "k": 1,
+   "a": 0,
+   "tp": 50,
+   "swap": 0.5,
+   "trades": 16,
+   "tp_hits": 12,
+   "rec": 0,
+   "perMonth": 0.17,
+   "net": -6221,
+   "realized": -1418,
+   "endFloat": -4802,
+   "swapPaid": 2019,
+   "medDays": 18.7,
+   "maxDays": 1482,
+   "worstFloat": -12012,
+   "minEq2k": -10813,
+   "minEq5k": -7813,
+   "blown2k": true,
+   "blown5k": true,
+   "hit25": 0.813,
+   "hit50": 0.688,
+   "mae300": 0.25,
+   "mae500": 0.25,
+   "maeMax": 3837,
+   "weeksAll4": 65,
+   "weeks": 310,
+   "byYear": {
+    "2021": 201,
+    "2022": 17,
+    "2025": 149.5
+   },
+   "endOpen": [
+    {
+     "side": -1,
+     "e": 1762.35,
+     "from": "2022-11-13",
+     "float": -2035
+    },
+    {
+     "side": -1,
+     "e": 2323.13,
+     "from": "2024-04-07",
+     "float": -1474
+    },
+    {
+     "side": -1,
+     "e": 2855.7,
+     "from": "2025-02-09",
+     "float": -942
+    },
+    {
+     "side": -1,
+     "e": 3445.65,
+     "from": "2025-08-31",
+     "float": -352
+    }
+   ]
+  },
+  {
+   "mode": "MR",
+   "k": 1,
+   "a": 0.5,
+   "tp": 50,
+   "swap": 0.5,
+   "trades": 19,
+   "tp_hits": 16,
+   "rec": 0,
+   "perMonth": 0.23,
+   "net": -5329,
+   "realized": -1140,
+   "endFloat": -4189,
+   "swapPaid": 1941,
+   "medDays": 14.6,
+   "maxDays": 1461,
+   "worstFloat": -11597,
+   "minEq2k": -10277,
+   "minEq5k": -7277,
+   "blown2k": true,
+   "blown5k": true,
+   "hit25": 0.842,
+   "hit50": 0.684,
+   "mae300": 0.211,
+   "mae500": 0.211,
+   "maeMax": 3795,
+   "weeksAll4": 62,
+   "weeks": 310,
+   "byYear": {
+    "2021": 216,
+    "2022": 16,
+    "2024": 128.5,
+    "2025": 49.5,
+    "2026": -69
+   },
+   "endOpen": [
+    {
+     "side": -1,
+     "e": 1805.05,
+     "from": "2022-12-05",
+     "float": -1992
+    },
+    {
+     "side": -1,
+     "e": 2396.73,
+     "from": "2024-07-11",
+     "float": -1400
+    },
+    {
+     "side": -1,
+     "e": 3001.16,
+     "from": "2025-03-17",
+     "float": -796
+    }
+   ]
+  },
+  {
+   "mode": "MR",
+   "k": 1,
+   "a": 1,
+   "tp": 50,
+   "swap": 0.5,
+   "trades": 27,
+   "tp_hits": 23,
+   "rec": 0,
+   "perMonth": 0.32,
+   "net": -4996,
+   "realized": -508,
+   "endFloat": -4488,
+   "swapPaid": 1658,
+   "medDays": 14.1,
+   "maxDays": 1452,
+   "worstFloat": -9692,
+   "minEq2k": -7654,
+   "minEq5k": -4654,
+   "blown2k": true,
+   "blown5k": true,
+   "hit25": 0.704,
+   "hit50": 0.593,
+   "mae300": 0.222,
+   "mae500": 0.185,
+   "maeMax": 3786,
+   "weeksAll4": 42,
+   "weeks": 310,
+   "byYear": {
+    "2021": 296.5,
+    "2022": 153.5,
+    "2024": 198,
+    "2025": 182,
+    "2026": 91.5
+   },
+   "endOpen": [
+    {
+     "side": -1,
+     "e": 1814.17,
+     "from": "2022-12-13",
+     "float": -1983
+    },
+    {
+     "side": -1,
+     "e": 2708.73,
+     "from": "2025-01-16",
+     "float": -1088
+    },
+    {
+     "side": -1,
+     "e": 3474.99,
+     "from": "2025-09-01",
+     "float": -322
+    },
+    {
+     "side": 1,
+     "e": 4886.79,
+     "from": "2026-03-18",
+     "float": -1094
+    }
+   ]
+  },
+  {
+   "mode": "MR",
+   "k": 1.5,
+   "a": 0,
+   "tp": 50,
+   "swap": 0.5,
+   "trades": 15,
+   "tp_hits": 11,
+   "rec": 0,
+   "perMonth": 0.15,
+   "net": -6247,
+   "realized": -1444,
+   "endFloat": -4802,
+   "swapPaid": 1995,
+   "medDays": 21.2,
+   "maxDays": 1482,
+   "worstFloat": -12012,
+   "minEq2k": -10839,
+   "minEq5k": -7839,
+   "blown2k": true,
+   "blown5k": true,
+   "hit25": 0.8,
+   "hit50": 0.667,
+   "mae300": 0.267,
+   "mae500": 0.267,
+   "maeMax": 3837,
+   "weeksAll4": 65,
+   "weeks": 310,
+   "byYear": {
+    "2021": 239,
+    "2022": 52.5,
+    "2025": 50
+   },
+   "endOpen": [
+    {
+     "side": -1,
+     "e": 1762.35,
+     "from": "2022-11-13",
+     "float": -2035
+    },
+    {
+     "side": -1,
+     "e": 2323.13,
+     "from": "2024-04-07",
+     "float": -1474
+    },
+    {
+     "side": -1,
+     "e": 2855.7,
+     "from": "2025-02-09",
+     "float": -942
+    },
+    {
+     "side": -1,
+     "e": 3445.65,
+     "from": "2025-08-31",
+     "float": -352
+    }
+   ]
+  },
+  {
+   "mode": "MR",
+   "k": 1.5,
+   "a": 0.5,
+   "tp": 50,
+   "swap": 0.5,
+   "trades": 19,
+   "tp_hits": 16,
+   "rec": 0,
+   "perMonth": 0.23,
+   "net": -5248,
+   "realized": -1059,
+   "endFloat": -4189,
+   "swapPaid": 1860,
+   "medDays": 15.2,
+   "maxDays": 1461,
+   "worstFloat": -11597,
+   "minEq2k": -10196,
+   "minEq5k": -7196,
+   "blown2k": true,
+   "blown5k": true,
+   "hit25": 0.789,
+   "hit50": 0.684,
+   "mae300": 0.211,
+   "mae500": 0.211,
+   "maeMax": 3795,
+   "weeksAll4": 62,
+   "weeks": 310,
+   "byYear": {
+    "2021": 255.5,
+    "2022": 147.5,
+    "2024": 88,
+    "2026": -69
+   },
+   "endOpen": [
+    {
+     "side": -1,
+     "e": 1805.05,
+     "from": "2022-12-05",
+     "float": -1992
+    },
+    {
+     "side": -1,
+     "e": 2396.73,
+     "from": "2024-07-11",
+     "float": -1400
+    },
+    {
+     "side": -1,
+     "e": 3001.16,
+     "from": "2025-03-17",
+     "float": -796
+    }
+   ]
+  },
+  {
+   "mode": "MR",
+   "k": 1.5,
+   "a": 1,
+   "tp": 50,
+   "swap": 0.5,
+   "trades": 28,
+   "tp_hits": 25,
+   "rec": 0,
+   "perMonth": 0.35,
+   "net": -3656,
+   "realized": -262,
+   "endFloat": -3394,
+   "swapPaid": 1512,
+   "medDays": 12.9,
+   "maxDays": 1452,
+   "worstFloat": -9692,
+   "minEq2k": -7876,
+   "minEq5k": -4876,
+   "blown2k": true,
+   "blown5k": true,
+   "hit25": 0.714,
+   "hit50": 0.571,
+   "mae300": 0.179,
+   "mae500": 0.143,
+   "maeMax": 3786,
+   "weeksAll4": 9,
+   "weeks": 310,
+   "byYear": {
+    "2021": 212.5,
+    "2022": 104.5,
+    "2024": 157,
+    "2025": 182,
+    "2026": 380.99999999999955
+   },
+   "endOpen": [
+    {
+     "side": -1,
+     "e": 1814.17,
+     "from": "2022-12-13",
+     "float": -1983
+    },
+    {
+     "side": -1,
+     "e": 2708.73,
+     "from": "2025-01-16",
+     "float": -1088
+    },
+    {
+     "side": -1,
+     "e": 3474.99,
+     "from": "2025-09-01",
+     "float": -322
+    }
+   ]
+  },
+  {
+   "mode": "MR",
+   "k": 2,
+   "a": 0,
+   "tp": 50,
+   "swap": 0.5,
+   "trades": 17,
+   "tp_hits": 13,
+   "rec": 0,
+   "perMonth": 0.18,
+   "net": -6108,
+   "realized": -1305,
+   "endFloat": -4802,
+   "swapPaid": 1956,
+   "medDays": 17.3,
+   "maxDays": 1482,
+   "worstFloat": -12012,
+   "minEq2k": -10700,
+   "minEq5k": -7700,
+   "blown2k": true,
+   "blown5k": true,
+   "hit25": 0.765,
+   "hit50": 0.706,
+   "mae300": 0.235,
+   "mae500": 0.235,
+   "maeMax": 3837,
+   "weeksAll4": 65,
+   "weeks": 310,
+   "byYear": {
+    "2021": 251,
+    "2022": 179.5,
+    "2025": 50
+   },
+   "endOpen": [
+    {
+     "side": -1,
+     "e": 1762.35,
+     "from": "2022-11-13",
+     "float": -2035
+    },
+    {
+     "side": -1,
+     "e": 2323.13,
+     "from": "2024-04-07",
+     "float": -1474
+    },
+    {
+     "side": -1,
+     "e": 2855.7,
+     "from": "2025-02-09",
+     "float": -942
+    },
+    {
+     "side": -1,
+     "e": 3445.65,
+     "from": "2025-08-31",
+     "float": -352
+    }
+   ]
+  },
+  {
+   "mode": "MR",
+   "k": 2,
+   "a": 0.5,
+   "tp": 50,
+   "swap": 0.5,
+   "trades": 25,
+   "tp_hits": 22,
+   "rec": 0,
+   "perMonth": 0.31,
+   "net": -4244,
+   "realized": -484,
+   "endFloat": -3760,
+   "swapPaid": 1589,
+   "medDays": 14.1,
+   "maxDays": 1481,
+   "worstFloat": -10095,
+   "minEq2k": -8462,
+   "minEq5k": -5462,
+   "blown2k": true,
+   "blown5k": true,
+   "hit25": 0.76,
+   "hit50": 0.64,
+   "mae300": 0.2,
+   "mae500": 0.16,
+   "maeMax": 3825,
+   "weeksAll4": 5,
+   "weeks": 310,
+   "byYear": {
+    "2021": 254,
+    "2022": 111,
+    "2024": 88,
+    "2025": 129,
+    "2026": 342.1525500000007
+   },
+   "endOpen": [
+    {
+     "side": -1,
+     "e": 1774.87,
+     "from": "2022-11-14",
+     "float": -2022
+    },
+    {
+     "side": -1,
+     "e": 2396.73,
+     "from": "2024-07-11",
+     "float": -1400
+    },
+    {
+     "side": -1,
+     "e": 3460.32,
+     "from": "2025-09-01",
+     "float": -337
+    }
+   ]
+  },
+  {
+   "mode": "MR",
+   "k": 2,
+   "a": 1,
+   "tp": 50,
+   "swap": 0.5,
+   "trades": 19,
+   "tp_hits": 16,
+   "rec": 0,
+   "perMonth": 0.23,
+   "net": -3889,
+   "realized": -628,
+   "endFloat": -3261,
+   "swapPaid": 1429,
+   "medDays": 15,
+   "maxDays": 1143,
+   "worstFloat": -9560,
+   "minEq2k": -7964,
+   "minEq5k": -4964,
+   "blown2k": true,
+   "blown5k": true,
+   "hit25": 0.579,
+   "hit50": 0.474,
+   "mae300": 0.263,
+   "mae500": 0.211,
+   "maeMax": 3653,
+   "weeksAll4": 7,
+   "weeks": 310,
+   "byYear": {
+    "2021": 126.5,
+    "2022": 65,
+    "2023": -18.5,
+    "2024": 22.5,
+    "2025": 85.5,
+    "2026": 235
+   },
+   "endOpen": [
+    {
+     "side": -1,
+     "e": 1947,
+     "from": "2023-10-18",
+     "float": -1850
+    },
+    {
+     "side": -1,
+     "e": 2708.73,
+     "from": "2025-01-16",
+     "float": -1088
+    },
+    {
+     "side": -1,
+     "e": 3474.99,
+     "from": "2025-09-01",
+     "float": -322
+    }
+   ]
+  },
+  {
+   "mode": "MRT",
+   "k": 1,
+   "a": 0,
+   "tp": 50,
+   "swap": 0.5,
+   "trades": 19,
+   "tp_hits": 17,
+   "rec": 0,
+   "perMonth": 0.24,
+   "net": -3580,
+   "realized": -249,
+   "endFloat": -3331,
+   "swapPaid": 1099,
+   "medDays": 4.3,
+   "maxDays": 1489,
+   "worstFloat": -3924,
+   "minEq2k": -2121,
+   "minEq5k": 879,
+   "blown2k": true,
+   "blown5k": false,
+   "hit25": 0.895,
+   "hit50": 0.737,
+   "mae300": 0.158,
+   "mae500": 0.105,
+   "maeMax": 3924,
+   "weeksAll4": 0,
+   "weeks": 310,
+   "byYear": {
+    "2021": 83,
+    "2022": 6.5,
+    "2024": 93.5,
+    "2025": 209,
+    "2026": 234.5
+   },
+   "endOpen": [
+    {
+     "side": -1,
+     "e": 1675.94,
+     "from": "2022-11-06",
+     "float": -2121
+    },
+    {
+     "side": 1,
+     "e": 5003,
+     "from": "2026-03-15",
+     "float": -1210
+    }
+   ]
+  },
+  {
+   "mode": "MRT",
+   "k": 1,
+   "a": 0.5,
+   "tp": 50,
+   "swap": 0.5,
+   "trades": 15,
+   "tp_hits": 12,
+   "rec": 0,
+   "perMonth": 0.17,
+   "net": -5152,
+   "realized": -791,
+   "endFloat": -4361,
+   "swapPaid": 1391,
+   "medDays": 12.9,
+   "maxDays": 1487,
+   "worstFloat": -6814,
+   "minEq2k": -5361,
+   "minEq5k": -2361,
+   "blown2k": true,
+   "blown5k": true,
+   "hit25": 0.733,
+   "hit50": 0.667,
+   "mae300": 0.2,
+   "mae500": 0.2,
+   "maeMax": 3913,
+   "weeksAll4": 0,
+   "weeks": 310,
+   "byYear": {
+    "2021": 86,
+    "2022": -41,
+    "2024": 86.5,
+    "2025": 99.5,
+    "2026": 195.5
+   },
+   "endOpen": [
+    {
+     "side": -1,
+     "e": 1687.15,
+     "from": "2022-11-08",
+     "float": -2110
+    },
+    {
+     "side": -1,
+     "e": 2698.49,
+     "from": "2025-01-16",
+     "float": -1099
+    },
+    {
+     "side": 1,
+     "e": 4944.89,
+     "from": "2026-03-18",
+     "float": -1152
+    }
+   ]
+  },
+  {
+   "mode": "MRT",
+   "k": 1,
+   "a": 1,
+   "tp": 50,
+   "swap": 0.5,
+   "trades": 15,
+   "tp_hits": 13,
+   "rec": 0,
+   "perMonth": 0.18,
+   "net": -2277,
+   "realized": -95,
+   "endFloat": -2182,
+   "swapPaid": 745,
+   "medDays": 11.6,
+   "maxDays": 687,
+   "worstFloat": -2891,
+   "minEq2k": -894,
+   "minEq5k": 2106,
+   "blown2k": true,
+   "blown5k": false,
+   "hit25": 0.733,
+   "hit50": 0.6,
+   "mae300": 0.133,
+   "mae500": 0.133,
+   "maeMax": 2891,
+   "weeksAll4": 0,
+   "weeks": 310,
+   "byYear": {
+    "2021": 167.5,
+    "2023": -70,
+    "2024": 88,
+    "2026": 193.49999999999955
+   },
+   "endOpen": [
+    {
+     "side": -1,
+     "e": 2708.73,
+     "from": "2025-01-16",
+     "float": -1088
+    },
+    {
+     "side": 1,
+     "e": 4886.79,
+     "from": "2026-03-18",
+     "float": -1094
+    }
+   ]
+  },
+  {
+   "mode": "MRT",
+   "k": 1.5,
+   "a": 0,
+   "tp": 50,
+   "swap": 0.5,
+   "trades": 15,
+   "tp_hits": 13,
+   "rec": 0,
+   "perMonth": 0.18,
+   "net": -3489,
+   "realized": -549,
+   "endFloat": -2939,
+   "swapPaid": 1200,
+   "medDays": 17.3,
+   "maxDays": 1139,
+   "worstFloat": -6544,
+   "minEq2k": -4971,
+   "minEq5k": -1971,
+   "blown2k": true,
+   "blown5k": true,
+   "hit25": 0.933,
+   "hit50": 0.667,
+   "mae300": 0.2,
+   "mae500": 0.133,
+   "maeMax": 3633,
+   "weeksAll4": 0,
+   "weeks": 310,
+   "byYear": {
+    "2021": 83,
+    "2022": 69.5,
+    "2023": -73.5,
+    "2024": 49.5,
+    "2025": 49.5,
+    "2026": 186.5
+   },
+   "endOpen": [
+    {
+     "side": -1,
+     "e": 1967.11,
+     "from": "2023-10-22",
+     "float": -1830
+    },
+    {
+     "side": -1,
+     "e": 2688.26,
+     "from": "2025-01-12",
+     "float": -1109
+    }
+   ]
+  },
+  {
+   "mode": "MRT",
+   "k": 1.5,
+   "a": 0.5,
+   "tp": 50,
+   "swap": 0.5,
+   "trades": 14,
+   "tp_hits": 12,
+   "rec": 0,
+   "perMonth": 0.17,
+   "net": -3475,
+   "realized": -517,
+   "endFloat": -2958,
+   "swapPaid": 1117,
+   "medDays": 15.2,
+   "maxDays": 1144,
+   "worstFloat": -6563,
+   "minEq2k": -4968,
+   "minEq5k": -1968,
+   "blown2k": true,
+   "blown5k": true,
+   "hit25": 0.786,
+   "hit50": 0.786,
+   "mae300": 0.143,
+   "mae500": 0.143,
+   "maeMax": 3662,
+   "weeksAll4": 0,
+   "weeks": 310,
+   "byYear": {
+    "2021": 120.5,
+    "2023": 31,
+    "2025": 50,
+    "2026": 196.5
+   },
+   "endOpen": [
+    {
+     "side": -1,
+     "e": 1937.5,
+     "from": "2023-10-18",
+     "float": -1860
+    },
+    {
+     "side": -1,
+     "e": 2698.49,
+     "from": "2025-01-16",
+     "float": -1099
+    }
+   ]
+  },
+  {
+   "mode": "MRT",
+   "k": 1.5,
+   "a": 1,
+   "tp": 50,
+   "swap": 0.5,
+   "trades": 11,
+   "tp_hits": 9,
+   "rec": 0,
+   "perMonth": 0.13,
+   "net": -3580,
+   "realized": -641,
+   "endFloat": -2939,
+   "swapPaid": 1091,
+   "medDays": 11.6,
+   "maxDays": 1143,
+   "worstFloat": -6544,
+   "minEq2k": -5070,
+   "minEq5k": -2070,
+   "blown2k": true,
+   "blown5k": true,
+   "hit25": 0.727,
+   "hit50": 0.636,
+   "mae300": 0.182,
+   "mae500": 0.182,
+   "maeMax": 3653,
+   "weeksAll4": 0,
+   "weeks": 310,
+   "byYear": {
+    "2021": 83.5,
+    "2023": -3.5,
+    "2026": 193.99999999999955
+   },
+   "endOpen": [
+    {
+     "side": -1,
+     "e": 1947,
+     "from": "2023-10-18",
+     "float": -1850
+    },
+    {
+     "side": -1,
+     "e": 2708.73,
+     "from": "2025-01-16",
+     "float": -1088
+    }
+   ]
+  },
+  {
+   "mode": "MRT",
+   "k": 2,
+   "a": 0,
+   "tp": 50,
+   "swap": 0.5,
+   "trades": 12,
+   "tp_hits": 10,
+   "rec": 0,
+   "perMonth": 0.14,
+   "net": -3628,
+   "realized": -688,
+   "endFloat": -2939,
+   "swapPaid": 1189,
+   "medDays": 23.2,
+   "maxDays": 1139,
+   "worstFloat": -6544,
+   "minEq2k": -5062,
+   "minEq5k": -2062,
+   "blown2k": true,
+   "blown5k": true,
+   "hit25": 0.917,
+   "hit50": 0.583,
+   "mae300": 0.25,
+   "mae500": 0.167,
+   "maeMax": 3633,
+   "weeksAll4": 0,
+   "weeks": 310,
+   "byYear": {
+    "2021": 86.5,
+    "2022": 24.5,
+    "2023": -73.5,
+    "2024": 49.5,
+    "2026": 138.5
+   },
+   "endOpen": [
+    {
+     "side": -1,
+     "e": 1967.11,
+     "from": "2023-10-22",
+     "float": -1830
+    },
+    {
+     "side": -1,
+     "e": 2688.26,
+     "from": "2025-01-12",
+     "float": -1109
+    }
+   ]
+  },
+  {
+   "mode": "MRT",
+   "k": 2,
+   "a": 0.5,
+   "tp": 50,
+   "swap": 0.5,
+   "trades": 9,
+   "tp_hits": 7,
+   "rec": 0,
+   "perMonth": 0.1,
+   "net": -3782,
+   "realized": -823,
+   "endFloat": -2958,
+   "swapPaid": 1174,
+   "medDays": 15.2,
+   "maxDays": 1144,
+   "worstFloat": -6563,
+   "minEq2k": -5225,
+   "minEq5k": -2225,
+   "blown2k": true,
+   "blown5k": true,
+   "hit25": 0.556,
+   "hit50": 0.556,
+   "mae300": 0.222,
+   "mae500": 0.222,
+   "maeMax": 3662,
+   "weeksAll4": 0,
+   "weeks": 310,
+   "byYear": {
+    "2021": 77,
+    "2023": -133,
+    "2026": 147.5
+   },
+   "endOpen": [
+    {
+     "side": -1,
+     "e": 1937.5,
+     "from": "2023-10-18",
+     "float": -1860
+    },
+    {
+     "side": -1,
+     "e": 2698.49,
+     "from": "2025-01-16",
+     "float": -1099
+    }
+   ]
+  },
+  {
+   "mode": "MRT",
+   "k": 2,
+   "a": 1,
+   "tp": 50,
+   "swap": 0.5,
+   "trades": 9,
+   "tp_hits": 7,
+   "rec": 0,
+   "perMonth": 0.1,
+   "net": -3757,
+   "realized": -818,
+   "endFloat": -2939,
+   "swapPaid": 1169,
+   "medDays": 11.6,
+   "maxDays": 1143,
+   "worstFloat": -6544,
+   "minEq2k": -5197,
+   "minEq5k": -2197,
+   "blown2k": true,
+   "blown5k": true,
+   "hit25": 0.556,
+   "hit50": 0.444,
+   "mae300": 0.222,
+   "mae500": 0.222,
+   "maeMax": 3653,
+   "weeksAll4": 0,
+   "weeks": 310,
+   "byYear": {
+    "2021": 83.5,
+    "2023": -131,
+    "2026": 144
+   },
+   "endOpen": [
+    {
+     "side": -1,
+     "e": 1947,
+     "from": "2023-10-18",
+     "float": -1850
+    },
+    {
+     "side": -1,
+     "e": 2708.73,
+     "from": "2025-01-16",
+     "float": -1088
+    }
+   ]
+  },
+  {
+   "mode": "TR",
+   "a": 0,
+   "tp": 50,
+   "swap": 0.5,
+   "trades": 71,
+   "tp_hits": 69,
+   "rec": 2,
+   "perMonth": 0.97,
+   "net": 2212,
+   "realized": 2212,
+   "endFloat": 0,
+   "swapPaid": 852,
+   "medDays": 4.1,
+   "maxDays": 396,
+   "worstFloat": -1061,
+   "minEq2k": 1528,
+   "minEq5k": 4528,
+   "blown2k": false,
+   "blown5k": false,
+   "hit25": 0.775,
+   "hit50": 0.718,
+   "mae300": 0.042,
+   "mae500": 0.028,
+   "maeMax": 1061,
+   "weeksAll4": 0,
+   "weeks": 310,
+   "byYear": {
+    "2022": 13,
+    "2023": -65,
+    "2024": 683.5,
+    "2025": 1018.4999999999991,
+    "2026": 561.7399999999989
+   },
+   "endOpen": []
+  },
+  {
+   "mode": "TR",
+   "a": 0.5,
+   "tp": 50,
+   "swap": 0.5,
+   "trades": 50,
+   "tp_hits": 49,
+   "rec": 0,
+   "perMonth": 0.69,
+   "net": 91,
+   "realized": 1559,
+   "endFloat": -1468,
+   "swapPaid": 899,
+   "medDays": 4.6,
+   "maxDays": 389,
+   "worstFloat": -1835,
+   "minEq2k": 1501,
+   "minEq5k": 4501,
+   "blown2k": false,
+   "blown5k": false,
+   "hit25": 0.78,
+   "hit50": 0.72,
+   "mae300": 0.08,
+   "mae500": 0.04,
+   "maeMax": 1835,
+   "weeksAll4": 0,
+   "weeks": 310,
+   "byYear": {
+    "2022": -36,
+    "2023": -154,
+    "2024": 428.55755,
+    "2025": 581,
+    "2026": 877.2011750000001
+   },
+   "endOpen": [
+    {
+     "side": 1,
+     "e": 5260.92,
+     "from": "2026-03-03",
+     "float": -1468
+    }
+   ]
+  },
+  {
+   "mode": "TR",
+   "a": 1,
+   "tp": 50,
+   "swap": 0.5,
+   "trades": 45,
+   "tp_hits": 44,
+   "rec": 0,
+   "perMonth": 0.62,
+   "net": -41,
+   "realized": 1371,
+   "endFloat": -1412,
+   "swapPaid": 829,
+   "medDays": 5.7,
+   "maxDays": 326,
+   "worstFloat": -1778,
+   "minEq2k": 1548,
+   "minEq5k": 4548,
+   "blown2k": false,
+   "blown5k": false,
+   "hit25": 0.756,
+   "hit50": 0.733,
+   "mae300": 0.067,
+   "mae500": 0.067,
+   "maeMax": 1778,
+   "weeksAll4": 0,
+   "weeks": 310,
+   "byYear": {
+    "2022": -0.5,
+    "2023": -74.5,
+    "2024": 391.5,
+    "2025": 496.5,
+    "2026": 696
+   },
+   "endOpen": [
+    {
+     "side": 1,
+     "e": 5204.6,
+     "from": "2026-03-03",
+     "float": -1412
+    }
+   ]
+  },
+  {
+   "mode": "RND",
+   "tp": 50,
+   "swap": 0.5,
+   "trades": 20,
+   "tp_hits": 16,
+   "rec": 0,
+   "perMonth": 0.23,
+   "net": -5986,
+   "realized": -1238,
+   "endFloat": -4748,
+   "swapPaid": 2039,
+   "medDays": 24.8,
+   "maxDays": 1377,
+   "worstFloat": -11957,
+   "minEq2k": -10578,
+   "minEq5k": -7578,
+   "blown2k": true,
+   "blown5k": true,
+   "hit25": 0.75,
+   "hit50": 0.7,
+   "mae300": 0.2,
+   "mae500": 0.2,
+   "maeMax": 3787,
+   "weeksAll4": 69,
+   "weeks": 310,
+   "byYear": {
+    "2022": 137,
+    "2023": 69.5,
+    "2025": 278
+   },
+   "endOpen": [
+    {
+     "side": -1,
+     "e": 1812.65,
+     "from": "2023-02-26",
+     "float": -1985
+    },
+    {
+     "side": -1,
+     "e": 2323.13,
+     "from": "2024-04-07",
+     "float": -1474
+    },
+    {
+     "side": -1,
+     "e": 2859.95,
+     "from": "2025-03-02",
+     "float": -937
+    },
+    {
+     "side": -1,
+     "e": 3445.65,
+     "from": "2025-08-31",
+     "float": -352
+    }
+   ]
+  }
+ ],
+ "exits": [
+  {
+   "mode": "TR",
+   "a": 0,
+   "tp": 100,
+   "net": 1863,
+   "endFloat": -971,
+   "worstFloat": -1453,
+   "minEq2k": 1474,
+   "minEq5k": 4474,
+   "lossBooked": 1,
+   "lossSum": -996,
+   "trades": 51,
+   "perMonth": 0.68,
+   "maxDays": 630,
+   "byYear": {
+    "2022": -40.5,
+    "2023": -214.99999999999977,
+    "2024": 557.9999999999998,
+    "2025": 1639.999999999999,
+    "2026": 944.5799999999999
+   }
+  },
+  {
+   "mode": "TR",
+   "a": 0,
+   "newsClose": 10,
+   "tp": 100,
+   "net": 1615,
+   "endFloat": -971,
+   "worstFloat": -1453,
+   "minEq2k": 1425,
+   "minEq5k": 4425,
+   "lossBooked": 1,
+   "lossSum": -1090,
+   "trades": 57,
+   "perMonth": 0.58,
+   "maxDays": 423,
+   "byYear": {
+    "2022": -95.54099999999994,
+    "2023": -245.836,
+    "2024": 513.7480000000005,
+    "2025": 1677.273999999999,
+    "2026": 789.4499999999994
+   }
+  },
+  {
+   "mode": "TR",
+   "a": 0,
+   "flipExit": true,
+   "tp": 100,
+   "net": 2037,
+   "endFloat": -147,
+   "worstFloat": -1453,
+   "minEq2k": 1357,
+   "minEq5k": 4357,
+   "lossBooked": 14,
+   "lossSum": -2561,
+   "trades": 72,
+   "perMonth": 0.79,
+   "maxDays": 133,
+   "byYear": {
+    "2021": -165.73800000000006,
+    "2022": -140.78999999999996,
+    "2023": -174.56099999999947,
+    "2024": 422.2499999999998,
+    "2025": 1524.4029999999989,
+    "2026": 720.7200000000003
+   }
+  },
+  {
+   "mode": "TR",
+   "a": 0,
+   "sl": 500,
+   "tp": 100,
+   "net": 1691,
+   "endFloat": -147,
+   "worstFloat": -499,
+   "minEq2k": 1474,
+   "minEq5k": 4474,
+   "lossBooked": 4,
+   "lossSum": -2000,
+   "trades": 52,
+   "perMonth": 0.66,
+   "maxDays": 630,
+   "byYear": {
+    "2022": -40.5,
+    "2023": -214.99999999999977,
+    "2024": 557.9999999999998,
+    "2025": 1639.999999999999,
+    "2026": -102.5
+   }
+  },
+  {
+   "mode": "TR",
+   "a": 0,
+   "sl": 1000,
+   "tp": 100,
+   "net": 1841,
+   "endFloat": -147,
+   "worstFloat": -1288,
+   "minEq2k": 1474,
+   "minEq5k": 4474,
+   "lossBooked": 2,
+   "lossSum": -2000,
+   "trades": 52,
+   "perMonth": 0.69,
+   "maxDays": 630,
+   "byYear": {
+    "2022": -40.5,
+    "2023": -214.99999999999977,
+    "2024": 557.9999999999998,
+    "2025": 1639.999999999999,
+    "2026": 47.5
+   }
+  },
+  {
+   "mode": "TR",
+   "a": 0,
+   "newsClose": 10,
+   "flipExit": true,
+   "tp": 100,
+   "net": 2008,
+   "endFloat": -147,
+   "worstFloat": -1453,
+   "minEq2k": 1428,
+   "minEq5k": 4428,
+   "lossBooked": 14,
+   "lossSum": -2662,
+   "trades": 85,
+   "perMonth": 0.69,
+   "maxDays": 96,
+   "byYear": {
+    "2021": -144.3219999999999,
+    "2022": -134.55600000000027,
+    "2023": -168.3299999999997,
+    "2024": 369.9940000000006,
+    "2025": 1564.2859999999987,
+    "2026": 669.96
+   }
+  },
+  {
+   "mode": "TR",
+   "a": 0.5,
+   "tp": 100,
+   "net": 1321,
+   "endFloat": -781,
+   "worstFloat": -1467,
+   "minEq2k": 1494,
+   "minEq5k": 4494,
+   "lossBooked": 1,
+   "lossSum": -644,
+   "trades": 39,
+   "perMonth": 0.52,
+   "maxDays": 416,
+   "byYear": {
+    "2022": -39.5,
+    "2023": -111,
+    "2024": 667.5,
+    "2025": 854.5,
+    "2026": 779.8535499999998
+   }
+  },
+  {
+   "mode": "TR",
+   "a": 0.5,
+   "newsClose": 10,
+   "tp": 100,
+   "net": 1325,
+   "endFloat": -781,
+   "worstFloat": -1467,
+   "minEq2k": 1451,
+   "minEq5k": 4451,
+   "lossBooked": 1,
+   "lossSum": -644,
+   "trades": 47,
+   "perMonth": 0.46,
+   "maxDays": 418,
+   "byYear": {
+    "2022": -85.88237499999991,
+    "2023": -213.9293,
+    "2024": 816.7859500000009,
+    "2025": 738.5155999999997,
+    "2026": 899.8434749999997
+   }
+  },
+  {
+   "mode": "TR",
+   "a": 0.5,
+   "flipExit": true,
+   "tp": 100,
+   "net": 890,
+   "endFloat": 0,
+   "worstFloat": -1467,
+   "minEq2k": 1522,
+   "minEq5k": 4522,
+   "lossBooked": 15,
+   "lossSum": -2615,
+   "trades": 58,
+   "perMonth": 0.61,
+   "maxDays": 91,
+   "byYear": {
+    "2021": -181.25295000000006,
+    "2022": -44.65240000000017,
+    "2023": -101.19664999999986,
+    "2024": 536.2927749999999,
+    "2025": 746.7241249999997,
+    "2026": -65.47109999999975
+   }
+  },
+  {
+   "mode": "TR",
+   "a": 0.5,
+   "sl": 500,
+   "tp": 100,
+   "net": 1387,
+   "endFloat": 0,
+   "worstFloat": -500,
+   "minEq2k": 1494,
+   "minEq5k": 4494,
+   "lossBooked": 3,
+   "lossSum": -1500,
+   "trades": 40,
+   "perMonth": 0.52,
+   "maxDays": 416,
+   "byYear": {
+    "2022": -39.5,
+    "2023": -111,
+    "2024": 667.5,
+    "2025": 854.5,
+    "2026": 15
+   }
+  },
+  {
+   "mode": "TR",
+   "a": 0.5,
+   "sl": 1000,
+   "tp": 100,
+   "net": 830,
+   "endFloat": 0,
+   "worstFloat": -1130,
+   "minEq2k": 1494,
+   "minEq5k": 4494,
+   "lossBooked": 2,
+   "lossSum": -2000,
+   "trades": 39,
+   "perMonth": 0.52,
+   "maxDays": 416,
+   "byYear": {
+    "2022": -39.5,
+    "2023": -111,
+    "2024": 667.5,
+    "2025": 854.5,
+    "2026": -542
+   }
+  },
+  {
+   "mode": "TR",
+   "a": 0.5,
+   "newsClose": 10,
+   "flipExit": true,
+   "tp": 100,
+   "net": 766,
+   "endFloat": 0,
+   "worstFloat": -1467,
+   "minEq2k": 1335,
+   "minEq5k": 4335,
+   "lossBooked": 14,
+   "lossSum": -2517,
+   "trades": 70,
+   "perMonth": 0.48,
+   "maxDays": 94,
+   "byYear": {
+    "2021": -218.14142500000003,
+    "2022": -123.71852500000045,
+    "2023": -207.51262499999984,
+    "2024": 685.5787250000008,
+    "2025": 601.3499499999994,
+    "2026": 28.700275000000147
+   }
+  },
+  {
+   "mode": "MRT",
+   "k": 1,
+   "a": 0.5,
+   "tp": 100,
+   "net": -623,
+   "endFloat": -1152,
+   "worstFloat": -1518,
+   "minEq2k": 1015,
+   "minEq5k": 4015,
+   "lossBooked": 0,
+   "lossSum": 0,
+   "trades": 12,
+   "perMonth": 0.15,
+   "maxDays": 320,
+   "byYear": {
+    "2021": 30.5,
+    "2022": 61.5,
+    "2023": -55.5,
+    "2024": 83,
+    "2025": 358.5,
+    "2026": 181.5
+   }
+  },
+  {
+   "mode": "MRT",
+   "k": 1,
+   "a": 0.5,
+   "newsClose": 10,
+   "tp": 100,
+   "net": -3004,
+   "endFloat": -3012,
+   "worstFloat": -3662,
+   "minEq2k": -1551,
+   "minEq5k": 1449,
+   "lossBooked": 0,
+   "lossSum": 0,
+   "trades": 18,
+   "perMonth": 0.1,
+   "maxDays": 1144,
+   "byYear": {
+    "2021": 95.56157499999995,
+    "2022": -1.1304499999998825,
+    "2023": 101.68342499999972,
+    "2025": 331.90155000000004,
+    "2026": 181.5
+   }
+  },
+  {
+   "mode": "MRT",
+   "k": 1,
+   "a": 0.5,
+   "flipExit": true,
+   "tp": 100,
+   "net": -180,
+   "endFloat": 0,
+   "worstFloat": -847,
+   "minEq2k": 1323,
+   "minEq5k": 4323,
+   "lossBooked": 11,
+   "lossSum": -1010,
+   "trades": 24,
+   "perMonth": 0.14,
+   "maxDays": 72,
+   "byYear": {
+    "2021": 181.11657499999978,
+    "2022": -103.97585000000004,
+    "2023": -133.3204249999999,
+    "2024": 8.670450000000073,
+    "2025": 219.545525,
+    "2026": -351.5617749999992
+   }
+  },
+  {
+   "mode": "MRT",
+   "k": 1,
+   "a": 0.5,
+   "sl": 500,
+   "tp": 100,
+   "net": 157,
+   "endFloat": 0,
+   "worstFloat": -496,
+   "minEq2k": 1652,
+   "minEq5k": 4652,
+   "lossBooked": 1,
+   "lossSum": -500,
+   "trades": 12,
+   "perMonth": 0.15,
+   "maxDays": 320,
+   "byYear": {
+    "2021": 30.5,
+    "2022": 61.5,
+    "2023": -55.5,
+    "2024": 83,
+    "2025": 358.5,
+    "2026": -321
+   }
+  },
+  {
+   "mode": "MRT",
+   "k": 1,
+   "a": 0.5,
+   "sl": 1000,
+   "tp": 100,
+   "net": -392,
+   "endFloat": 0,
+   "worstFloat": -986,
+   "minEq2k": 1102,
+   "minEq5k": 4102,
+   "lossBooked": 1,
+   "lossSum": -1000,
+   "trades": 12,
+   "perMonth": 0.15,
+   "maxDays": 320,
+   "byYear": {
+    "2021": 30.5,
+    "2022": 61.5,
+    "2023": -55.5,
+    "2024": 83,
+    "2025": 358.5,
+    "2026": -870.5
+   }
+  },
+  {
+   "mode": "MRT",
+   "k": 1,
+   "a": 0.5,
+   "newsClose": 10,
+   "flipExit": true,
+   "tp": 100,
+   "net": -347,
+   "endFloat": 0,
+   "worstFloat": -847,
+   "minEq2k": 1197,
+   "minEq5k": 4197,
+   "lossBooked": 9,
+   "lossSum": -986,
+   "trades": 25,
+   "perMonth": 0.06,
+   "maxDays": 49,
+   "byYear": {
+    "2021": 95.50812500000006,
+    "2022": -129.35397500000022,
+    "2023": -60.66387500000019,
+    "2024": -52.6220000000003,
+    "2025": 192.94707500000004,
+    "2026": -393.30402499999946
+   }
+  },
+  {
+   "mode": "MRT",
+   "k": 1.5,
+   "a": 0,
+   "tp": 100,
+   "net": -1344,
+   "endFloat": -1456,
+   "worstFloat": -2911,
+   "minEq2k": -895,
+   "minEq5k": 2105,
+   "lossBooked": 0,
+   "lossSum": 0,
+   "trades": 11,
+   "perMonth": 0.13,
+   "maxDays": 691,
+   "byYear": {
+    "2022": -17,
+    "2023": -52.5,
+    "2024": 183,
+    "2025": 93,
+    "2026": 280
+   }
+  },
+  {
+   "mode": "MRT",
+   "k": 1.5,
+   "a": 0,
+   "newsClose": 10,
+   "tp": 100,
+   "net": -3658,
+   "endFloat": -3325,
+   "worstFloat": -6583,
+   "minEq2k": -4857,
+   "minEq5k": -1857,
+   "lossBooked": 0,
+   "lossSum": 0,
+   "trades": 17,
+   "perMonth": 0.08,
+   "maxDays": 1146,
+   "byYear": {
+    "2021": 34.506000000000085,
+    "2022": 36.0329999999999,
+    "2023": 105.45999999999981,
+    "2024": 98.5,
+    "2025": 60.3130000000001,
+    "2026": 280
+   }
+  },
+  {
+   "mode": "MRT",
+   "k": 1.5,
+   "a": 0,
+   "flipExit": true,
+   "tp": 100,
+   "net": 155,
+   "endFloat": 0,
+   "worstFloat": -372,
+   "minEq2k": 1818,
+   "minEq5k": 4818,
+   "lossBooked": 6,
+   "lossSum": -637,
+   "trades": 21,
+   "perMonth": 0.13,
+   "maxDays": 75,
+   "byYear": {
+    "2021": -25.838999999999942,
+    "2022": 74.30799999999977,
+    "2023": -46.56099999999992,
+    "2024": 183,
+    "2025": 5.309999999999945,
+    "2026": -35.67000000000007
+   }
+  },
+  {
+   "mode": "MRT",
+   "k": 1.5,
+   "a": 0,
+   "sl": 500,
+   "tp": 100,
+   "net": -580,
+   "endFloat": 0,
+   "worstFloat": -499,
+   "minEq2k": 1290,
+   "minEq5k": 4290,
+   "lossBooked": 2,
+   "lossSum": -1000,
+   "trades": 11,
+   "perMonth": 0.13,
+   "maxDays": 322,
+   "byYear": {
+    "2022": -17,
+    "2023": -52.5,
+    "2024": 183,
+    "2025": -451,
+    "2026": -242.5
+   }
+  },
+  {
+   "mode": "MRT",
+   "k": 1.5,
+   "a": 0,
+   "sl": 1000,
+   "tp": 100,
+   "net": -1013,
+   "endFloat": -347,
+   "worstFloat": -999,
+   "minEq2k": 624,
+   "minEq5k": 3624,
+   "lossBooked": 1,
+   "lossSum": -1000,
+   "trades": 11,
+   "perMonth": 0.13,
+   "maxDays": 322,
+   "byYear": {
+    "2022": -17,
+    "2023": -52.5,
+    "2024": 183,
+    "2025": -1030,
+    "2026": 280
+   }
+  },
+  {
+   "mode": "MRT",
+   "k": 1.5,
+   "a": 0,
+   "newsClose": 10,
+   "flipExit": true,
+   "tp": 100,
+   "net": 101,
+   "endFloat": 0,
+   "worstFloat": -372,
+   "minEq2k": 1764,
+   "minEq5k": 4764,
+   "lossBooked": 6,
+   "lossSum": -637,
+   "trades": 22,
+   "perMonth": 0.07,
+   "maxDays": 35,
+   "byYear": {
+    "2021": 37.26700000000005,
+    "2022": -33.18900000000053,
+    "2023": 18.94899999999984,
+    "2024": 140.64300000000003,
+    "2025": -27.376999999999953,
+    "2026": -35.67000000000007
+   }
+  },
+  {
+   "mode": "MR",
+   "k": 1.5,
+   "a": 0.5,
+   "tp": 100,
+   "net": -3267,
+   "endFloat": -3428,
+   "worstFloat": -10172,
+   "minEq2k": -7978,
+   "minEq5k": -4978,
+   "lossBooked": 0,
+   "lossSum": 0,
+   "trades": 22,
+   "perMonth": 0.27,
+   "maxDays": 1139,
+   "byYear": {
+    "2021": 123,
+    "2022": 121.5,
+    "2023": 358.5,
+    "2025": 374,
+    "2026": 400.5
+   }
+  },
+  {
+   "mode": "MR",
+   "k": 1.5,
+   "a": 0.5,
+   "newsClose": 10,
+   "tp": 100,
+   "net": -5243,
+   "endFloat": -4189,
+   "worstFloat": -11597,
+   "minEq2k": -10236,
+   "minEq5k": -7236,
+   "lossBooked": 0,
+   "lossSum": 0,
+   "trades": 17,
+   "perMonth": 0.04,
+   "maxDays": 1461,
+   "byYear": {
+    "2021": 186.55952500000012,
+    "2022": 143.99132500000042,
+    "2024": 119.56537499999968,
+    "2026": -22.5
+   }
+  },
+  {
+   "mode": "MR",
+   "k": 1.5,
+   "a": 0.5,
+   "flipExit": true,
+   "tp": 100,
+   "net": -1253,
+   "endFloat": 0,
+   "worstFloat": -553,
+   "minEq2k": 139,
+   "minEq5k": 3139,
+   "lossBooked": 43,
+   "lossSum": -2992,
+   "trades": 83,
+   "perMonth": 0.2,
+   "maxDays": 72,
+   "byYear": {
+    "2021": 140.0181500000001,
+    "2022": -36.902675000000045,
+    "2023": -134.6786750000001,
+    "2024": -99.18407500000262,
+    "2025": -833.5840000000017,
+    "2026": -288.80030000000124
+   }
+  },
+  {
+   "mode": "MR",
+   "k": 1.5,
+   "a": 0.5,
+   "sl": 500,
+   "tp": 100,
+   "net": -2162,
+   "endFloat": -48,
+   "worstFloat": -500,
+   "minEq2k": -866,
+   "minEq5k": 2134,
+   "lossBooked": 6,
+   "lossSum": -3000,
+   "trades": 24,
+   "perMonth": 0.24,
+   "maxDays": 268,
+   "byYear": {
+    "2021": 123,
+    "2022": 121.5,
+    "2023": 358.5,
+    "2024": -634,
+    "2025": -1603.5000000000005,
+    "2026": -470
+   }
+  },
+  {
+   "mode": "MR",
+   "k": 1.5,
+   "a": 0.5,
+   "sl": 1000,
+   "tp": 100,
+   "net": -2954,
+   "endFloat": -48,
+   "worstFloat": -1448,
+   "minEq2k": -2106,
+   "minEq5k": 894,
+   "lossBooked": 4,
+   "lossSum": -4000,
+   "trades": 26,
+   "perMonth": 0.3,
+   "maxDays": 508,
+   "byYear": {
+    "2021": 123,
+    "2022": 121.5,
+    "2023": 358.5,
+    "2025": -3125,
+    "2026": -374.5
+   }
+  },
+  {
+   "mode": "MR",
+   "k": 1.5,
+   "a": 0.5,
+   "newsClose": 10,
+   "flipExit": true,
+   "tp": 100,
+   "net": -1260,
+   "endFloat": 0,
+   "worstFloat": -553,
+   "minEq2k": 132,
+   "minEq5k": 3132,
+   "lossBooked": 44,
+   "lossSum": -3007,
+   "trades": 86,
+   "perMonth": 0.17,
+   "maxDays": 32,
+   "byYear": {
+    "2021": 110.3291250000002,
+    "2022": -52.82020000000011,
+    "2023": -79.61030000000028,
+    "2024": -92.04707500000245,
+    "2025": -857.1240000000016,
+    "2026": -288.80030000000124
+   }
+  },
+  {
+   "mode": "TR",
+   "a": 0,
+   "tp": 50,
+   "net": 2212,
+   "endFloat": 0,
+   "worstFloat": -1061,
+   "minEq2k": 1528,
+   "minEq5k": 4528,
+   "lossBooked": 2,
+   "lossSum": -387,
+   "trades": 71,
+   "perMonth": 0.97,
+   "maxDays": 396,
+   "byYear": {
+    "2022": 13,
+    "2023": -65,
+    "2024": 683.5,
+    "2025": 1018.4999999999991,
+    "2026": 561.7399999999989
+   }
+  },
+  {
+   "mode": "TR",
+   "a": 0,
+   "newsClose": 10,
+   "tp": 50,
+   "net": 2089,
+   "endFloat": 0,
+   "worstFloat": -1061,
+   "minEq2k": 1504,
+   "minEq5k": 4504,
+   "lossBooked": 2,
+   "lossSum": -387,
+   "trades": 71,
+   "perMonth": 0.89,
+   "maxDays": 396,
+   "byYear": {
+    "2022": -10.355000000000018,
+    "2023": -118.61600000000021,
+    "2024": 637.8570000000004,
+    "2025": 1018.4999999999991,
+    "2026": 561.7399999999989
+   }
+  },
+  {
+   "mode": "TR",
+   "a": 0,
+   "flipExit": true,
+   "tp": 50,
+   "net": 1404,
+   "endFloat": 0,
+   "worstFloat": -905,
+   "minEq2k": 1492,
+   "minEq5k": 4492,
+   "lossBooked": 15,
+   "lossSum": -2397,
+   "trades": 106,
+   "perMonth": 1.28,
+   "maxDays": 88,
+   "byYear": {
+    "2021": -175.84300000000007,
+    "2022": -27.829999999999927,
+    "2023": -95.87999999999988,
+    "2024": 539.7460000000001,
+    "2025": 845.4029999999989,
+    "2026": 318.8739999999998
+   }
+  },
+  {
+   "mode": "TR",
+   "a": 0,
+   "sl": 500,
+   "tp": 50,
+   "net": 1526,
+   "endFloat": 0,
+   "worstFloat": -498,
+   "minEq2k": 1528,
+   "minEq5k": 4528,
+   "lossBooked": 3,
+   "lossSum": -1500,
+   "trades": 79,
+   "perMonth": 1.07,
+   "maxDays": 396,
+   "byYear": {
+    "2022": 13,
+    "2023": -65,
+    "2024": 683.5,
+    "2025": 1018.4999999999991,
+    "2026": -124.19000000000051
+   }
+  },
+  {
+   "mode": "TR",
+   "a": 0,
+   "sl": 1000,
+   "tp": 50,
+   "net": 1628,
+   "endFloat": 0,
+   "worstFloat": -996,
+   "minEq2k": 1528,
+   "minEq5k": 4528,
+   "lossBooked": 2,
+   "lossSum": -1001,
+   "trades": 71,
+   "perMonth": 0.97,
+   "maxDays": 396,
+   "byYear": {
+    "2022": 13,
+    "2023": -65,
+    "2024": 683.5,
+    "2025": 1018.4999999999991,
+    "2026": -22.03400000000056
+   }
+  },
+  {
+   "mode": "TR",
+   "a": 0,
+   "newsClose": 10,
+   "flipExit": true,
+   "tp": 50,
+   "net": 1347,
+   "endFloat": 0,
+   "worstFloat": -905,
+   "minEq2k": 1498,
+   "minEq5k": 4498,
+   "lossBooked": 15,
+   "lossSum": -2399,
+   "trades": 111,
+   "perMonth": 1.17,
+   "maxDays": 88,
+   "byYear": {
+    "2021": -163.20299999999997,
+    "2022": -41.748000000000275,
+    "2023": -106.07300000000009,
+    "2024": 494.1030000000005,
+    "2025": 845.4029999999989,
+    "2026": 318.8739999999998
+   }
+  },
+  {
+   "mode": "TR",
+   "a": 0.5,
+   "tp": 50,
+   "net": 91,
+   "endFloat": -1468,
+   "worstFloat": -1835,
+   "minEq2k": 1501,
+   "minEq5k": 4501,
+   "lossBooked": 0,
+   "lossSum": 0,
+   "trades": 50,
+   "perMonth": 0.69,
+   "maxDays": 389,
+   "byYear": {
+    "2022": -36,
+    "2023": -154,
+    "2024": 428.55755,
+    "2025": 581,
+    "2026": 877.2011750000001
+   }
+  },
+  {
+   "mode": "TR",
+   "a": 0.5,
+   "newsClose": 10,
+   "tp": 50,
+   "net": 62,
+   "endFloat": -1468,
+   "worstFloat": -1835,
+   "minEq2k": 1488,
+   "minEq5k": 4488,
+   "lossBooked": 0,
+   "lossSum": 0,
+   "trades": 52,
+   "perMonth": 0.62,
+   "maxDays": 389,
+   "byYear": {
+    "2022": -48.60082500000021,
+    "2023": -182.1555249999999,
+    "2024": 413.8321500000011,
+    "2025": 581,
+    "2026": 903.6911
+   }
+  },
+  {
+   "mode": "TR",
+   "a": 0.5,
+   "flipExit": true,
+   "tp": 50,
+   "net": 41,
+   "endFloat": 0,
+   "worstFloat": -1163,
+   "minEq2k": 1457,
+   "minEq5k": 4457,
+   "lossBooked": 14,
+   "lossSum": -2333,
+   "trades": 76,
+   "perMonth": 0.86,
+   "maxDays": 91,
+   "byYear": {
+    "2021": -248.75037500000008,
+    "2022": 39.53679999999986,
+    "2023": -123.54309999999987,
+    "2024": 297.3503249999999,
+    "2025": 422.72412499999973,
+    "2026": -346.528624999999
+   }
+  },
+  {
+   "mode": "TR",
+   "a": 0.5,
+   "sl": 500,
+   "tp": 50,
+   "net": 196,
+   "endFloat": 0,
+   "worstFloat": -500,
+   "minEq2k": 1501,
+   "minEq5k": 4501,
+   "lossBooked": 3,
+   "lossSum": -1500,
+   "trades": 52,
+   "perMonth": 0.69,
+   "maxDays": 389,
+   "byYear": {
+    "2022": -36,
+    "2023": -154,
+    "2024": 428.55755,
+    "2025": 581,
+    "2026": -623.7988249999999
+   }
+  },
+  {
+   "mode": "TR",
+   "a": 0.5,
+   "sl": 1000,
+   "tp": 50,
+   "net": 687,
+   "endFloat": 0,
+   "worstFloat": -1026,
+   "minEq2k": 1501,
+   "minEq5k": 4501,
+   "lossBooked": 1,
+   "lossSum": -1000,
+   "trades": 50,
+   "perMonth": 0.69,
+   "maxDays": 389,
+   "byYear": {
+    "2022": -36,
+    "2023": -154,
+    "2024": 428.55755,
+    "2025": 581,
+    "2026": -132.79882499999985
+   }
+  },
+  {
+   "mode": "TR",
+   "a": 0.5,
+   "newsClose": 10,
+   "flipExit": true,
+   "tp": 50,
+   "net": 65,
+   "endFloat": 0,
+   "worstFloat": -1163,
+   "minEq2k": 1387,
+   "minEq5k": 4387,
+   "lossBooked": 14,
+   "lossSum": -2239,
+   "trades": 82,
+   "perMonth": 0.73,
+   "maxDays": 91,
+   "byYear": {
+    "2021": -218.14142500000003,
+    "2022": 34.5490999999995,
+    "2023": -204.36559999999986,
+    "2024": 282.624925000001,
+    "2025": 422.72412499999973,
+    "2026": -252.3572499999991
+   }
+  },
+  {
+   "mode": "MRT",
+   "k": 1,
+   "a": 0.5,
+   "tp": 50,
+   "net": -5152,
+   "endFloat": -4361,
+   "worstFloat": -6814,
+   "minEq2k": -5361,
+   "minEq5k": -2361,
+   "lossBooked": 0,
+   "lossSum": 0,
+   "trades": 15,
+   "perMonth": 0.17,
+   "maxDays": 1487,
+   "byYear": {
+    "2021": 86,
+    "2022": -41,
+    "2024": 86.5,
+    "2025": 99.5,
+    "2026": 195.5
+   }
+  },
+  {
+   "mode": "MRT",
+   "k": 1,
+   "a": 0.5,
+   "newsClose": 10,
+   "tp": 50,
+   "net": -4663,
+   "endFloat": -4110,
+   "worstFloat": -6563,
+   "minEq2k": -4872,
+   "minEq5k": -1872,
+   "lossBooked": 0,
+   "lossSum": 0,
+   "trades": 20,
+   "perMonth": 0.17,
+   "maxDays": 1144,
+   "byYear": {
+    "2021": 132.28014999999982,
+    "2023": 22.649299999999812,
+    "2024": 43,
+    "2025": 99.5,
+    "2026": 195.5
+   }
+  },
+  {
+   "mode": "MRT",
+   "k": 1,
+   "a": 0.5,
+   "flipExit": true,
+   "tp": 50,
+   "net": -125,
+   "endFloat": 0,
+   "worstFloat": -847,
+   "minEq2k": 1133,
+   "minEq5k": 4133,
+   "lossBooked": 9,
+   "lossSum": -722,
+   "trades": 26,
+   "perMonth": 0.2,
+   "maxDays": 28,
+   "byYear": {
+    "2021": 88.61657499999978,
+    "2022": -145.47585000000004,
+    "2023": -120.82042499999989,
+    "2024": 86.5,
+    "2025": 73.545525,
+    "2026": -107.24932499999977
+   }
+  },
+  {
+   "mode": "MRT",
+   "k": 1,
+   "a": 0.5,
+   "sl": 500,
+   "tp": 50,
+   "net": -1362,
+   "endFloat": 0,
+   "worstFloat": -499,
+   "minEq2k": 372,
+   "minEq5k": 3372,
+   "lossBooked": 3,
+   "lossSum": -1500,
+   "trades": 15,
+   "perMonth": 0.17,
+   "maxDays": 486,
+   "byYear": {
+    "2021": 86,
+    "2022": -41,
+    "2024": -656.5000000000002,
+    "2025": -443,
+    "2026": -307
+   }
+  },
+  {
+   "mode": "MRT",
+   "k": 1,
+   "a": 0.5,
+   "sl": 1000,
+   "tp": 50,
+   "net": -3101,
+   "endFloat": 0,
+   "worstFloat": -1000,
+   "minEq2k": -1368,
+   "minEq5k": 1632,
+   "lossBooked": 3,
+   "lossSum": -3000,
+   "trades": 15,
+   "perMonth": 0.17,
+   "maxDays": 709,
+   "byYear": {
+    "2021": 86,
+    "2022": -41,
+    "2024": -1268.0000000000002,
+    "2025": -1022,
+    "2026": -856.5
+   }
+  },
+  {
+   "mode": "MRT",
+   "k": 1,
+   "a": 0.5,
+   "newsClose": 10,
+   "flipExit": true,
+   "tp": 50,
+   "net": -125,
+   "endFloat": 0,
+   "worstFloat": -847,
+   "minEq2k": 1133,
+   "minEq5k": 4133,
+   "lossBooked": 7,
+   "lossSum": -697,
+   "trades": 26,
+   "perMonth": 0.15,
+   "maxDays": 28,
+   "byYear": {
+    "2021": 97.72669999999994,
+    "2022": -145.47585000000004,
+    "2023": -108.16387500000019,
+    "2024": 64.70754999999963,
+    "2025": 73.545525,
+    "2026": -107.24932499999977
+   }
+  },
+  {
+   "mode": "MRT",
+   "k": 1.5,
+   "a": 0,
+   "tp": 50,
+   "net": -3489,
+   "endFloat": -2939,
+   "worstFloat": -6544,
+   "minEq2k": -4971,
+   "minEq5k": -1971,
+   "lossBooked": 0,
+   "lossSum": 0,
+   "trades": 15,
+   "perMonth": 0.18,
+   "maxDays": 1139,
+   "byYear": {
+    "2021": 83,
+    "2022": 69.5,
+    "2023": -73.5,
+    "2024": 49.5,
+    "2025": 49.5,
+    "2026": 186.5
+   }
+  },
+  {
+   "mode": "MRT",
+   "k": 1.5,
+   "a": 0,
+   "newsClose": 10,
+   "tp": 50,
+   "net": -3450,
+   "endFloat": -2978,
+   "worstFloat": -6583,
+   "minEq2k": -4932,
+   "minEq5k": -1932,
+   "lossBooked": 0,
+   "lossSum": 0,
+   "trades": 17,
+   "perMonth": 0.17,
+   "maxDays": 1146,
+   "byYear": {
+    "2021": 83,
+    "2022": 43.22999999999979,
+    "2023": 34.12999999999988,
+    "2024": 49.5,
+    "2025": 49.5,
+    "2026": 186.5
+   }
+  },
+  {
+   "mode": "MRT",
+   "k": 1.5,
+   "a": 0,
+   "flipExit": true,
+   "tp": 50,
+   "net": -124,
+   "endFloat": 0,
+   "worstFloat": -290,
+   "minEq2k": 1753,
+   "minEq5k": 4753,
+   "lossBooked": 6,
+   "lossSum": -637,
+   "trades": 22,
+   "perMonth": 0.17,
+   "maxDays": 35,
+   "byYear": {
+    "2021": 50.240999999999985,
+    "2022": -14.692000000000235,
+    "2023": -79.56099999999992,
+    "2024": 94.5,
+    "2025": -38.190000000000055,
+    "2026": -136.02999999999975
+   }
+  },
+  {
+   "mode": "MRT",
+   "k": 1.5,
+   "a": 0,
+   "sl": 500,
+   "tp": 50,
+   "net": -813,
+   "endFloat": 0,
+   "worstFloat": -500,
+   "minEq2k": 738,
+   "minEq5k": 3738,
+   "lossBooked": 2,
+   "lossSum": -1000,
+   "trades": 15,
+   "perMonth": 0.18,
+   "maxDays": 269,
+   "byYear": {
+    "2021": 83,
+    "2022": 69.5,
+    "2023": -73.5,
+    "2024": -584,
+    "2025": -494.5,
+    "2026": 186.5
+   }
+  },
+  {
+   "mode": "MRT",
+   "k": 1.5,
+   "a": 0,
+   "sl": 1000,
+   "tp": 50,
+   "net": -2012,
+   "endFloat": 0,
+   "worstFloat": -1278,
+   "minEq2k": -461,
+   "minEq5k": 2539,
+   "lossBooked": 2,
+   "lossSum": -2000,
+   "trades": 15,
+   "perMonth": 0.18,
+   "maxDays": 508,
+   "byYear": {
+    "2021": 83,
+    "2022": 69.5,
+    "2023": -73.5,
+    "2024": 49.5,
+    "2025": -2327,
+    "2026": 186.5
+   }
+  },
+  {
+   "mode": "MRT",
+   "k": 1.5,
+   "a": 0,
+   "newsClose": 10,
+   "flipExit": true,
+   "tp": 50,
+   "net": -146,
+   "endFloat": 0,
+   "worstFloat": -290,
+   "minEq2k": 1730,
+   "minEq5k": 4730,
+   "lossBooked": 6,
+   "lossSum": -637,
+   "trades": 22,
+   "perMonth": 0.13,
+   "maxDays": 35,
+   "byYear": {
+    "2021": 50.240999999999985,
+    "2022": -40.962000000000444,
+    "2023": -73.05100000000016,
+    "2024": 91.64300000000003,
+    "2025": -38.190000000000055,
+    "2026": -136.02999999999975
+   }
+  },
+  {
+   "mode": "MR",
+   "k": 1.5,
+   "a": 0.5,
+   "tp": 50,
+   "net": -5248,
+   "endFloat": -4189,
+   "worstFloat": -11597,
+   "minEq2k": -10196,
+   "minEq5k": -7196,
+   "lossBooked": 0,
+   "lossSum": 0,
+   "trades": 19,
+   "perMonth": 0.23,
+   "maxDays": 1461,
+   "byYear": {
+    "2021": 255.5,
+    "2022": 147.5,
+    "2024": 88,
+    "2026": -69
+   }
+  },
+  {
+   "mode": "MR",
+   "k": 1.5,
+   "a": 0.5,
+   "newsClose": 10,
+   "tp": 50,
+   "net": -5272,
+   "endFloat": -4189,
+   "worstFloat": -11597,
+   "minEq2k": -10219,
+   "minEq5k": -7219,
+   "lossBooked": 0,
+   "lossSum": 0,
+   "trades": 20,
+   "perMonth": 0.2,
+   "maxDays": 1461,
+   "byYear": {
+    "2021": 231.7754,
+    "2022": 147.5,
+    "2024": 88,
+    "2026": -69
+   }
+  },
+  {
+   "mode": "MR",
+   "k": 1.5,
+   "a": 0.5,
+   "flipExit": true,
+   "tp": 50,
+   "net": -1350,
+   "endFloat": 0,
+   "worstFloat": -354,
+   "minEq2k": 406,
+   "minEq5k": 3406,
+   "lossBooked": 41,
+   "lossSum": -2752,
+   "trades": 89,
+   "perMonth": 0.37,
+   "maxDays": 28,
+   "byYear": {
+    "2021": 147.0877250000001,
+    "2022": -64.20637499999998,
+    "2023": -125.25857500000006,
+    "2024": -110.2833000000021,
+    "2025": -1034.6995250000018,
+    "2026": -162.43829999999934
+   }
+  },
+  {
+   "mode": "MR",
+   "k": 1.5,
+   "a": 0.5,
+   "sl": 500,
+   "tp": 50,
+   "net": -1895,
+   "endFloat": -48,
+   "worstFloat": -500,
+   "minEq2k": -401,
+   "minEq5k": 2599,
+   "lossBooked": 5,
+   "lossSum": -2500,
+   "trades": 32,
+   "perMonth": 0.37,
+   "maxDays": 486,
+   "byYear": {
+    "2021": 255.5,
+    "2022": 147.5,
+    "2024": -654.9999999999998,
+    "2025": -1565.5000000000005,
+    "2026": -20.347449999998844
+   }
+  },
+  {
+   "mode": "MR",
+   "k": 1.5,
+   "a": 0.5,
+   "sl": 1000,
+   "tp": 50,
+   "net": -4693,
+   "endFloat": -48,
+   "worstFloat": -1407,
+   "minEq2k": -3113,
+   "minEq5k": -113,
+   "lossBooked": 5,
+   "lossSum": -5000,
+   "trades": 31,
+   "perMonth": 0.35,
+   "maxDays": 788,
+   "byYear": {
+    "2021": 255.5,
+    "2022": 147.5,
+    "2024": 88,
+    "2025": -3539.5,
+    "2026": -1586.8474499999993
+   }
+  },
+  {
+   "mode": "MR",
+   "k": 1.5,
+   "a": 0.5,
+   "newsClose": 10,
+   "flipExit": true,
+   "tp": 50,
+   "net": -1354,
+   "endFloat": 0,
+   "worstFloat": -354,
+   "minEq2k": 401,
+   "minEq5k": 3401,
+   "lossBooked": 41,
+   "lossSum": -2752,
+   "trades": 89,
+   "perMonth": 0.35,
+   "maxDays": 28,
+   "byYear": {
+    "2021": 153.18772500000023,
+    "2022": -64.20637499999998,
+    "2023": -142.57902500000023,
+    "2024": -103.14630000000193,
+    "2025": -1034.6995250000018,
+    "2026": -162.43829999999934
+   }
+  }
+ ],
+ "stress": [
+  {
+   "mode": "MR",
+   "k": 1.5,
+   "a": 0,
+   "tp": 100,
+   "swap": 0,
+   "trades": 10,
+   "tp_hits": 6,
+   "net": -4696,
+   "maxDays": 2681,
+   "worstFloat": -12818,
+   "minEq2k": -10113,
+   "minEq5k": -7113,
+   "blown2k": true,
+   "blown5k": true,
+   "endOpen": [
+    {
+     "side": -1,
+     "e": 1512.08,
+     "from": "2019-08-12",
+     "float": -2152
+    },
+    {
+     "side": -1,
+     "e": 2014.6,
+     "from": "2023-11-27",
+     "float": -1649
+    },
+    {
+     "side": -1,
+     "e": 2516.24,
+     "from": "2024-08-26",
+     "float": -1148
+    },
+    {
+     "side": -1,
+     "e": 3211.46,
+     "from": "2025-04-14",
+     "float": -452
+    }
+   ]
+  },
+  {
+   "mode": "MR",
+   "k": 1.5,
+   "a": 0,
+   "tp": 100,
+   "swap": 0.3,
+   "trades": 10,
+   "tp_hits": 6,
+   "net": -7047,
+   "maxDays": 2681,
+   "worstFloat": -12818,
+   "minEq2k": -12080,
+   "minEq5k": -9080,
+   "blown2k": true,
+   "blown5k": true,
+   "endOpen": [
+    {
+     "side": -1,
+     "e": 1512.08,
+     "from": "2019-08-12",
+     "float": -2152
+    },
+    {
+     "side": -1,
+     "e": 2014.6,
+     "from": "2023-11-27",
+     "float": -1649
+    },
+    {
+     "side": -1,
+     "e": 2516.24,
+     "from": "2024-08-26",
+     "float": -1148
+    },
+    {
+     "side": -1,
+     "e": 3211.46,
+     "from": "2025-04-14",
+     "float": -452
+    }
+   ]
+  },
+  {
+   "mode": "MRT",
+   "k": 1.5,
+   "a": 0,
+   "tp": 100,
+   "swap": 0,
+   "trades": 20,
+   "tp_hits": 18,
+   "net": -804,
+   "maxDays": 4137,
+   "worstFloat": -4399,
+   "minEq2k": -844,
+   "minEq5k": 2156,
+   "blown2k": true,
+   "blown5k": false,
+   "endOpen": [
+    {
+     "side": -1,
+     "e": 1119.17,
+     "from": "2015-08-17",
+     "float": -2545
+    },
+    {
+     "side": 1,
+     "e": 4126.99,
+     "from": "2026-09-28",
+     "float": -463
+    }
+   ]
+  },
+  {
+   "mode": "MRT",
+   "k": 1.5,
+   "a": 0,
+   "tp": 100,
+   "swap": 0.3,
+   "trades": 20,
+   "tp_hits": 18,
+   "net": -2795,
+   "maxDays": 4137,
+   "worstFloat": -4399,
+   "minEq2k": -2704,
+   "minEq5k": 296,
+   "blown2k": true,
+   "blown5k": false,
+   "endOpen": [
+    {
+     "side": -1,
+     "e": 1119.17,
+     "from": "2015-08-17",
+     "float": -2545
+    },
+    {
+     "side": 1,
+     "e": 4126.99,
+     "from": "2026-09-28",
+     "float": -463
+    }
+   ]
+  },
+  {
+   "mode": "TR",
+   "a": 0,
+   "tp": 100,
+   "swap": 0,
+   "trades": 41,
+   "tp_hits": 36,
+   "net": -1,
+   "maxDays": 3920,
+   "worstFloat": -4421,
+   "minEq2k": 781,
+   "minEq5k": 3781,
+   "blown2k": false,
+   "blown5k": false,
+   "endOpen": [
+    {
+     "side": 1,
+     "e": 4126.99,
+     "from": "2026-09-28",
+     "float": -463
+    },
+    {
+     "side": -1,
+     "e": 3620,
+     "from": "2026-11-30",
+     "float": -44
+    }
+   ]
+  },
+  {
+   "mode": "TR",
+   "a": 0,
+   "tp": 100,
+   "swap": 0.3,
+   "trades": 41,
+   "tp_hits": 36,
+   "net": -2253,
+   "maxDays": 3920,
+   "worstFloat": -4421,
+   "minEq2k": -1321,
+   "minEq5k": 1679,
+   "blown2k": true,
+   "blown5k": false,
+   "endOpen": [
+    {
+     "side": 1,
+     "e": 4126.99,
+     "from": "2026-09-28",
+     "float": -463
+    },
+    {
+     "side": -1,
+     "e": 3620,
+     "from": "2026-11-30",
+     "float": -44
+    }
+   ]
+  },
+  {
+   "mode": "TR",
+   "a": 0,
+   "flipExit": true,
+   "tp": 100,
+   "swap": 0,
+   "trades": 99,
+   "tp_hits": 58,
+   "net": 4259,
+   "maxDays": 224,
+   "worstFloat": -940,
+   "minEq2k": 1773,
+   "minEq5k": 4773,
+   "blown2k": false,
+   "blown5k": false,
+   "endOpen": [
+    {
+     "side": -1,
+     "e": 3630.5,
+     "from": "2026-11-23",
+     "float": -33
+    }
+   ]
+  },
+  {
+   "mode": "TR",
+   "a": 0,
+   "flipExit": true,
+   "tp": 100,
+   "swap": 0.3,
+   "trades": 99,
+   "tp_hits": 58,
+   "net": 2756,
+   "maxDays": 224,
+   "worstFloat": -940,
+   "minEq2k": 1073,
+   "minEq5k": 4073,
+   "blown2k": false,
+   "blown5k": false,
+   "endOpen": [
+    {
+     "side": -1,
+     "e": 3630.5,
+     "from": "2026-11-23",
+     "float": -33
+    }
+   ]
+  },
+  {
+   "mode": "TR",
+   "a": 0,
+   "sl": 1000,
+   "tp": 100,
+   "swap": 0,
+   "trades": 41,
+   "tp_hits": 36,
+   "net": 2988,
+   "maxDays": 3150,
+   "worstFloat": -972,
+   "minEq2k": 1679,
+   "minEq5k": 4679,
+   "blown2k": false,
+   "blown5k": false,
+   "endOpen": [
+    {
+     "side": 1,
+     "e": 4126.99,
+     "from": "2026-09-28",
+     "float": -463
+    },
+    {
+     "side": -1,
+     "e": 3620,
+     "from": "2026-11-30",
+     "float": -44
+    }
+   ]
+  },
+  {
+   "mode": "TR",
+   "a": 0,
+   "sl": 1000,
+   "tp": 100,
+   "swap": 0.3,
+   "trades": 41,
+   "tp_hits": 36,
+   "net": 997,
+   "maxDays": 3150,
+   "worstFloat": -972,
+   "minEq2k": 6,
+   "minEq5k": 3006,
+   "blown2k": false,
+   "blown5k": false,
+   "endOpen": [
+    {
+     "side": 1,
+     "e": 4126.99,
+     "from": "2026-09-28",
+     "float": -463
+    },
+    {
+     "side": -1,
+     "e": 3620,
+     "from": "2026-11-30",
+     "float": -44
+    }
+   ]
+  },
+  {
+   "mode": "RND",
+   "tp": 100,
+   "swap": 0,
+   "trades": 17,
+   "tp_hits": 13,
+   "net": -3596,
+   "maxDays": 2674,
+   "worstFloat": -12473,
+   "minEq2k": -9013,
+   "minEq5k": -6013,
+   "blown2k": true,
+   "blown5k": true,
+   "endOpen": [
+    {
+     "side": -1,
+     "e": 1496.11,
+     "from": "2019-08-19",
+     "float": -2168
+    },
+    {
+     "side": -1,
+     "e": 2181.61,
+     "from": "2024-03-11",
+     "float": -1482
+    },
+    {
+     "side": -1,
+     "e": 2710.24,
+     "from": "2025-01-20",
+     "float": -954
+    },
+    {
+     "side": -1,
+     "e": 3211.46,
+     "from": "2025-04-14",
+     "float": -452
+    }
+   ]
+  },
+  {
+   "mode": "RND",
+   "tp": 100,
+   "swap": 0.3,
+   "trades": 17,
+   "tp_hits": 13,
+   "net": -5928,
+   "maxDays": 2674,
+   "worstFloat": -12473,
+   "minEq2k": -10961,
+   "minEq5k": -7961,
+   "blown2k": true,
+   "blown5k": true,
+   "endOpen": [
+    {
+     "side": -1,
+     "e": 1496.11,
+     "from": "2019-08-19",
+     "float": -2168
+    },
+    {
+     "side": -1,
+     "e": 2181.61,
+     "from": "2024-03-11",
+     "float": -1482
+    },
+    {
+     "side": -1,
+     "e": 2710.24,
+     "from": "2025-01-20",
+     "float": -954
+    },
+    {
+     "side": -1,
+     "e": 3211.46,
+     "from": "2025-04-14",
+     "float": -452
+    }
+   ]
+  },
+  {
+   "mode": "MR",
+   "k": 1.5,
+   "a": 0,
+   "tp": 50,
+   "swap": 0,
+   "trades": 17,
+   "tp_hits": 12,
+   "net": -4490,
+   "maxDays": 2541,
+   "worstFloat": -12567,
+   "minEq2k": -9907,
+   "minEq5k": -6907,
+   "blown2k": true,
+   "blown5k": true,
+   "endOpen": [
+    {
+     "side": -1,
+     "e": 1515.15,
+     "from": "2019-12-30",
+     "float": -2149
+    },
+    {
+     "side": -1,
+     "e": 2111.43,
+     "from": "2024-03-04",
+     "float": -1553
+    },
+    {
+     "side": -1,
+     "e": 2667.64,
+     "from": "2025-01-13",
+     "float": -996
+    },
+    {
+     "side": -1,
+     "e": 3211.46,
+     "from": "2025-04-14",
+     "float": -452
+    }
+   ]
+  },
+  {
+   "mode": "MR",
+   "k": 1.5,
+   "a": 0,
+   "tp": 50,
+   "swap": 0.3,
+   "trades": 17,
+   "tp_hits": 12,
+   "net": -6829,
+   "maxDays": 2541,
+   "worstFloat": -12567,
+   "minEq2k": -11862,
+   "minEq5k": -8862,
+   "blown2k": true,
+   "blown5k": true,
+   "endOpen": [
+    {
+     "side": -1,
+     "e": 1515.15,
+     "from": "2019-12-30",
+     "float": -2149
+    },
+    {
+     "side": -1,
+     "e": 2111.43,
+     "from": "2024-03-04",
+     "float": -1553
+    },
+    {
+     "side": -1,
+     "e": 2667.64,
+     "from": "2025-01-13",
+     "float": -996
+    },
+    {
+     "side": -1,
+     "e": 3211.46,
+     "from": "2025-04-14",
+     "float": -452
+    }
+   ]
+  },
+  {
+   "mode": "MRT",
+   "k": 1.5,
+   "a": 0,
+   "tp": 50,
+   "swap": 0,
+   "trades": 36,
+   "tp_hits": 34,
+   "net": -1295,
+   "maxDays": 3990,
+   "worstFloat": -7274,
+   "minEq2k": -3830,
+   "minEq5k": -830,
+   "blown2k": true,
+   "blown5k": true,
+   "endOpen": [
+    {
+     "side": -1,
+     "e": 1095.01,
+     "from": "2016-01-11",
+     "float": -2569
+    },
+    {
+     "side": -1,
+     "e": 2667.64,
+     "from": "2025-01-13",
+     "float": -996
+    }
+   ]
+  },
+  {
+   "mode": "MRT",
+   "k": 1.5,
+   "a": 0,
+   "tp": 50,
+   "swap": 0.3,
+   "trades": 36,
+   "tp_hits": 34,
+   "net": -3339,
+   "maxDays": 3990,
+   "worstFloat": -7274,
+   "minEq2k": -5674,
+   "minEq5k": -2674,
+   "blown2k": true,
+   "blown5k": true,
+   "endOpen": [
+    {
+     "side": -1,
+     "e": 1095.01,
+     "from": "2016-01-11",
+     "float": -2569
+    },
+    {
+     "side": -1,
+     "e": 2667.64,
+     "from": "2025-01-13",
+     "float": -996
+    }
+   ]
+  },
+  {
+   "mode": "TR",
+   "a": 0,
+   "tp": 50,
+   "swap": 0,
+   "trades": 53,
+   "tp_hits": 50,
+   "net": -320,
+   "maxDays": 3983,
+   "worstFloat": -4423,
+   "minEq2k": 158,
+   "minEq5k": 3158,
+   "blown2k": false,
+   "blown5k": false,
+   "endOpen": [
+    {
+     "side": 1,
+     "e": 5012.95,
+     "from": "2026-03-16",
+     "float": -1349
+    },
+    {
+     "side": -1,
+     "e": 3620,
+     "from": "2026-11-30",
+     "float": -44
+    }
+   ]
+  },
+  {
+   "mode": "TR",
+   "a": 0,
+   "tp": 50,
+   "swap": 0.3,
+   "trades": 53,
+   "tp_hits": 50,
+   "net": -2582,
+   "maxDays": 3983,
+   "worstFloat": -4423,
+   "minEq2k": -1925,
+   "minEq5k": 1075,
+   "blown2k": true,
+   "blown5k": false,
+   "endOpen": [
+    {
+     "side": 1,
+     "e": 5012.95,
+     "from": "2026-03-16",
+     "float": -1349
+    },
+    {
+     "side": -1,
+     "e": 3620,
+     "from": "2026-11-30",
+     "float": -44
+    }
+   ]
+  },
+  {
+   "mode": "TR",
+   "a": 0,
+   "flipExit": true,
+   "tp": 50,
+   "swap": 0,
+   "trades": 133,
+   "tp_hits": 92,
+   "net": 2778,
+   "maxDays": 133,
+   "worstFloat": -664,
+   "minEq2k": 1542,
+   "minEq5k": 4542,
+   "blown2k": false,
+   "blown5k": false,
+   "endOpen": [
+    {
+     "side": -1,
+     "e": 3620,
+     "from": "2026-11-30",
+     "float": -44
+    }
+   ]
+  },
+  {
+   "mode": "TR",
+   "a": 0,
+   "flipExit": true,
+   "tp": 50,
+   "swap": 0.3,
+   "trades": 133,
+   "tp_hits": 92,
+   "net": 1326,
+   "maxDays": 133,
+   "worstFloat": -664,
+   "minEq2k": 545,
+   "minEq5k": 3545,
+   "blown2k": false,
+   "blown5k": false,
+   "endOpen": [
+    {
+     "side": -1,
+     "e": 3620,
+     "from": "2026-11-30",
+     "float": -44
+    }
+   ]
+  },
+  {
+   "mode": "TR",
+   "a": 0,
+   "sl": 1000,
+   "tp": 50,
+   "swap": 0,
+   "trades": 57,
+   "tp_hits": 54,
+   "net": 3140,
+   "maxDays": 3143,
+   "worstFloat": -986,
+   "minEq2k": 1663,
+   "minEq5k": 4663,
+   "blown2k": false,
+   "blown5k": false,
+   "endOpen": [
+    {
+     "side": -1,
+     "e": 3620,
+     "from": "2026-11-30",
+     "float": -44
+    }
+   ]
+  },
+  {
+   "mode": "TR",
+   "a": 0,
+   "sl": 1000,
+   "tp": 50,
+   "swap": 0.3,
+   "trades": 57,
+   "tp_hits": 54,
+   "net": 1192,
+   "maxDays": 3143,
+   "worstFloat": -986,
+   "minEq2k": 2,
+   "minEq5k": 3002,
+   "blown2k": false,
+   "blown5k": false,
+   "endOpen": [
+    {
+     "side": -1,
+     "e": 3620,
+     "from": "2026-11-30",
+     "float": -44
+    }
+   ]
+  },
+  {
+   "mode": "RND",
+   "tp": 50,
+   "swap": 0,
+   "trades": 17,
+   "tp_hits": 13,
+   "net": -4199,
+   "maxDays": 2457,
+   "worstFloat": -12407,
+   "minEq2k": -9616,
+   "minEq5k": -6616,
+   "blown2k": true,
+   "blown5k": true,
+   "endOpen": [
+    {
+     "side": -1,
+     "e": 1562.52,
+     "from": "2020-03-23",
+     "float": -2101
+    },
+    {
+     "side": -1,
+     "e": 2181.61,
+     "from": "2024-03-11",
+     "float": -1482
+    },
+    {
+     "side": -1,
+     "e": 2710.24,
+     "from": "2025-01-20",
+     "float": -954
+    },
+    {
+     "side": -1,
+     "e": 3211.46,
+     "from": "2025-04-14",
+     "float": -452
+    }
+   ]
+  },
+  {
+   "mode": "RND",
+   "tp": 50,
+   "swap": 0.3,
+   "trades": 17,
+   "tp_hits": 13,
+   "net": -6475,
+   "maxDays": 2457,
+   "worstFloat": -12407,
+   "minEq2k": -11508,
+   "minEq5k": -8508,
+   "blown2k": true,
+   "blown5k": true,
+   "endOpen": [
+    {
+     "side": -1,
+     "e": 1562.52,
+     "from": "2020-03-23",
+     "float": -2101
+    },
+    {
+     "side": -1,
+     "e": 2181.61,
+     "from": "2024-03-11",
+     "float": -1482
+    },
+    {
+     "side": -1,
+     "e": 2710.24,
+     "from": "2025-01-20",
+     "float": -954
+    },
+    {
+     "side": -1,
+     "e": 3211.46,
+     "from": "2025-04-14",
+     "float": -452
+    }
+   ]
+  }
+ ]
+}
