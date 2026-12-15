@@ -1,0 +1,22 @@
+H4 rsi TP$100 BE$0 SL$500 FLIP | trade 120 (1.7/mah) TP 65 BE 0 SL 0 flip 55 | net $1981 IS $-151 OOS $2136 | DD $821 minEq $1617 float $-437 | loss 55 ($-3850, bura $-435) swap $909 din med 11.9 max 57
+H4 rsi TP$100 BE$20 SL$500 FLIP | trade 256 (3.6/mah) TP 48 BE 154 SL 0 flip 54 | net $1079 IS $-262 OOS $1342 | DD $618 minEq $1546 float $-343 | loss 172 ($-3328, bura $-300) swap $816 din med 3.6 max 57
+H4 rsi TP$100 BE$25 SL$500 FLIP | trade 213 (3.0/mah) TP 53 BE 105 SL 0 flip 55 | net $1169 IS $-216 OOS $1389 | DD $697 minEq $1592 float $-343 | loss 137 ($-3614, bura $-300) swap $861 din med 5.2 max 57
+H4 rsi TP$100 BE$40 SL$500 FLIP | trade 173 (2.4/mah) TP 58 BE 60 SL 0 flip 55 | net $1491 IS $-192 OOS $1687 | DD $696 minEq $1616 float $-369 | loss 107 ($-3771, bura $-311) swap $891 din med 6.8 max 57
+H4 rsi TP$100 BE$50 SL$500 FLIP | trade 161 (2.3/mah) TP 62 BE 44 SL 0 flip 55 | net $1829 IS $-237 OOS $2070 | DD $696 minEq $1571 float $-369 | loss 94 ($-3805, bura $-311) swap $898 din med 7.4 max 57
+H4 rsi TP$100 BE$60 SL$500 FLIP | trade 150 (2.1/mah) TP 64 BE 31 SL 0 flip 55 | net $2140 IS $-224 OOS $2368 | DD $597 minEq $1584 float $-369 | loss 82 ($-3695, bura $-311) swap $900 din med 8.5 max 57
+H4 rsi TP$50 BE$0 SL$500 FLIP | trade 182 (2.6/mah) TP 127 BE 0 SL 0 flip 55 | net $1606 IS $-42 OOS $1653 | DD $597 minEq $1627 float $-369 | loss 55 ($-4052, bura $-311) swap $820 din med 6.5 max 51
+H4 rsi TP$50 BE$20 SL$500 FLIP | trade 292 (4.1/mah) TP 100 BE 138 SL 0 flip 54 | net $838 IS $-65 OOS $904 | DD $541 minEq $1670 float $-343 | loss 157 ($-3745, bura $-300) swap $742 din med 3.2 max 49
+H4 rsi TP$50 BE$25 SL$500 FLIP | trade 245 (3.4/mah) TP 110 BE 80 SL 0 flip 55 | net $952 IS $-74 OOS $1030 | DD $585 minEq $1649 float $-343 | loss 115 ($-3980, bura $-300) swap $779 din med 4.2 max 49
+H4 rsi TP$50 BE$40 SL$500 FLIP | trade 196 (2.8/mah) TP 123 BE 18 SL 0 flip 55 | net $1441 IS $-20 OOS $1465 | DD $597 minEq $1645 float $-369 | loss 71 ($-4069, bura $-311) swap $813 din med 6.1 max 51
+D1 rsi TP$100 BE$0 SL$500 FLIP | trade 80 (1.1/mah) TP 61 BE 0 SL 4 flip 15 | net $1709 IS $-235 OOS $1949 | DD $1316 minEq $1609 float $-500 | loss 19 ($-3542, bura $-525) swap $920 din med 12.6 max 132
+D1 rsi TP$100 BE$20 SL$500 FLIP | trade 199 (2.8/mah) TP 41 BE 140 SL 3 flip 15 | net $557 IS $-219 OOS $777 | DD $1326 minEq $1624 float $-500 | loss 125 ($-3156, bura $-517) swap $837 din med 3.1 max 87
+D1 rsi TP$100 BE$25 SL$500 FLIP | trade 165 (2.3/mah) TP 47 BE 100 SL 3 flip 15 | net $1042 IS $-221 OOS $1268 | DD $1238 minEq $1622 float $-500 | loss 96 ($-3144, bura $-517) swap $871 din med 4.4 max 87
+D1 rsi TP$100 BE$40 SL$500 FLIP | trade 127 (1.8/mah) TP 54 BE 55 SL 3 flip 15 | net $1631 IS $-231 OOS $1866 | DD $1344 minEq $1613 float $-500 | loss 66 ($-3226, bura $-517) swap $897 din med 7.8 max 87
+D1 rsi TP$100 BE$50 SL$500 FLIP | trade 113 (1.6/mah) TP 59 BE 36 SL 3 flip 15 | net $2137 IS $-246 OOS $2387 | DD $1322 minEq $1598 float $-500 | loss 50 ($-3101, bura $-517) swap $909 din med 7.4 max 132
+D1 rsi TP$100 BE$60 SL$500 FLIP | trade 109 (1.5/mah) TP 61 BE 29 SL 4 flip 15 | net $1838 IS $-246 OOS $2088 | DD $1322 minEq $1598 float $-500 | loss 45 ($-3557, bura $-517) swap $913 din med 7.4 max 132
+D1 rsi TP$50 BE$0 SL$500 FLIP | trade 126 (1.8/mah) TP 108 BE 0 SL 3 flip 15 | net $1539 IS $-282 OOS $1825 | DD $1248 minEq $1523 float $-500 | loss 19 ($-3114, bura $-517) swap $849 din med 5.0 max 129
+D1 rsi TP$50 BE$20 SL$500 FLIP | trade 215 (3.0/mah) TP 82 BE 115 SL 3 flip 15 | net $434 IS $-206 OOS $640 | DD $1258 minEq $1600 float $-500 | loss 100 ($-3199, bura $-517) swap $785 din med 2.5 max 87
+D1 rsi TP$50 BE$25 SL$500 FLIP | trade 189 (2.7/mah) TP 96 BE 75 SL 3 flip 15 | net $1023 IS $-162 OOS $1189 | DD $1260 minEq $1643 float $-500 | loss 73 ($-3163, bura $-517) swap $808 din med 3.4 max 87
+D1 rsi TP$50 BE$40 SL$500 FLIP | trade 140 (2.0/mah) TP 102 BE 20 SL 3 flip 15 | net $1200 IS $-229 OOS $1432 | DD $1346 minEq $1577 float $-500 | loss 36 ($-3235, bura $-517) swap $840 din med 5.0 max 87
+H4 rsi TP100 SL500 FLIP saal-wise {"2021":-309,"2022":35,"2023":120,"2024":100,"2025":1161,"2026":1100}
+H4 rsi TP50 SL500 FLIP saal-wise {"2021":-300,"2022":161,"2023":95,"2024":67,"2025":792,"2026":1020}
