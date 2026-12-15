@@ -1,0 +1,44 @@
+
+=== Part 2 grid 72 combo, kharcha DK ===
+6 saal plus: 12 · IS plus: 18 · IS aur OOS dono plus: 3
+IS ke top 5 -> OOS:
+  H1|7-17UTC|R2|video|k2             IS 13.2R ($47, PF 1.13, n 156) -> OOS -5.4R ($-90, PF 0.89, n 129)
+  H1|7-17UTC|R3|video|k2             IS 6.3R ($55, PF 1.14, n 155) -> OOS -6.3R ($-104, PF 0.88, n 127)
+  M15|12-17UTC|R3|ULTA|k2            IS 5.4R ($37, PF 1.12, n 108) -> OOS -0.1R ($58, PF 1.1, n 91)
+  H1|7-17UTC|LIQ|video|k2            IS 5.3R ($25, PF 1.09, n 158) -> OOS -11R ($-130, PF 0.82, n 130)
+  M15|12-17UTC|R2|ULTA|k2            IS -0.5R ($13, PF 1.05, n 110) -> OOS -1.3R ($42, PF 1.07, n 91)
+  DONO PLUS: M15|allday|R2|ULTA|k2
+    6 saal n 855, net $533, PF 1.19, jeet 33.9%, avg 0.004R, kul 3R, DD $354
+    saal: 2021: +$16 (-26.7R, 187) | 2022: $-26 (-8.5R, 137) | 2023: +$48 (13.4R, 150) | 2024: +$212 (26.2R, 141) | 2025: $-19 (-12.2R, 121) | 2026: +$300 (10.9R, 119)
+  DONO PLUS: M15|12-17UTC|R2|ULTA|k2
+    6 saal n 201, net $55, PF 1.06, jeet 33.8%, avg -0.009R, kul -1.8R, DD $168
+    saal: 2021: +$78 (12.4R, 41) | 2022: $-64 (-10R, 25) | 2023: $-1 (-2.9R, 44) | 2024: +$106 (14.9R, 38) | 2025: $-77 (-10.5R, 30) | 2026: +$12 (-5.7R, 23)
+  DONO PLUS: M15|12-17UTC|R3|ULTA|k2
+    6 saal n 199, net $94, PF 1.1, jeet 27.6%, avg 0.027R, kul 5.3R, DD $157
+    saal: 2021: +$130 (24.3R, 39) | 2022: $-93 (-17R, 25) | 2023: $-1 (-1.9R, 44) | 2024: +$78 (15.1R, 38) | 2025: $-129 (-13.5R, 30) | 2026: +$109 (-1.7R, 23)
+video disha avg -0.093R/trade · ulta disha avg -0.105R/trade (36 combo har ek)
+
+=== Part 2 grid 72 combo, kharcha FX ===
+6 saal plus: 29 · IS plus: 21 · IS aur OOS dono plus: 5
+IS ke top 5 -> OOS:
+  H1|7-17UTC|R2|video|k2             IS 18.3R ($74, PF 1.21, n 157) -> OOS 3.3R ($-89, PF 0.89, n 132)
+  H1|7-17UTC|LIQ|video|k2            IS 13.8R ($61, PF 1.22, n 159) -> OOS -5.3R ($-133, PF 0.82, n 133)
+  H1|7-17UTC|R3|video|k2             IS 13.6R ($84, PF 1.21, n 156) -> OOS 3R ($-83, PF 0.91, n 130)
+  M15|12-17UTC|R3|ULTA|k2            IS 9.4R ($48, PF 1.16, n 108) -> OOS 9.9R ($264, PF 1.45, n 95)
+  M15|12-17UTC|R2|ULTA|k2            IS 2.5R ($20, PF 1.07, n 110) -> OOS 7.1R ($205, PF 1.37, n 95)
+  DONO PLUS: M15|allday|R2|ULTA|k2
+    6 saal n 880, net $526, PF 1.18, jeet 34.9%, avg 0.035R, kul 30.8R, DD $347
+    saal: 2021: +$46 (-9.7R, 185) | 2022: $-20 (-5.5R, 137) | 2023: +$50 (16.6R, 153) | 2024: +$233 (31.3R, 142) | 2025: $-18 (-6R, 131) | 2026: +$234 (4.1R, 132)
+  DONO PLUS: M15|allday|R3|ULTA|k2
+    6 saal n 854, net $570, PF 1.18, jeet 27.8%, avg 0.048R, kul 41.1R, DD $393
+    saal: 2021: +$94 (-0.8R, 181) | 2022: $-63 (-13.2R, 134) | 2023: +$32 (15.4R, 145) | 2024: +$201 (38.7R, 137) | 2025: +$73 (7.3R, 128) | 2026: +$234 (-6.3R, 129)
+  DONO PLUS: M15|allday|LIQ|ULTA|k2
+    6 saal n 901, net $437, PF 1.2, jeet 51.4%, avg 0.031R, kul 28.2R, DD $221
+    saal: 2021: +$27 (-7.6R, 191) | 2022: $-43 (-9.7R, 137) | 2023: +$44 (14.4R, 155) | 2024: +$142 (21.8R, 143) | 2025: $-26 (0.6R, 139) | 2026: +$292 (8.7R, 136)
+  DONO PLUS: M15|12-17UTC|R2|ULTA|k2
+    6 saal n 205, net $224, PF 1.27, jeet 35.6%, avg 0.047R, kul 9.6R, DD $123
+    saal: 2021: +$84 (13.4R, 40) | 2022: $-64 (-10R, 25) | 2023: +$0 (-0.9R, 45) | 2024: +$115 (16.9R, 39) | 2025: $-57 (-8.3R, 31) | 2026: +$146 (-1.5R, 25)
+  DONO PLUS: M15|12-17UTC|R3|ULTA|k2
+    6 saal n 203, net $312, PF 1.35, jeet 30%, avg 0.095R, kul 19.3R, DD $144
+    saal: 2021: +$135 (25.3R, 38) | 2022: $-81 (-13R, 25) | 2023: $-6 (-2.9R, 45) | 2024: +$86 (16.8R, 39) | 2025: $-93 (-9.9R, 31) | 2026: +$272 (3R, 25)
+video disha avg -0.032R/trade · ulta disha avg -0.067R/trade (36 combo har ek)
