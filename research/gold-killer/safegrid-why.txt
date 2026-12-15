@@ -1,0 +1,15 @@
+START 21052 | net 29910 | −1500 hadd 61 (kul -91486)
+bina hadd wale START ka jod: 121396
+float ≤ −300: 314 START · 253 wapas plus aaye (unka jod +3857) · 61 minus me band (-91486)
+float ≤ −500: 193 START · 132 wapas plus aaye (unka jod +2163) · 61 minus me band (-91486)
+float ≤ −700: 137 START · 76 wapas plus aaye (unka jod +1355) · 61 minus me band (-91486)
+float ≤ −1000: 88 START · 27 wapas plus aaye (unka jod +513) · 61 minus me band (-91486)
+hadd wale: level {"10":1,"12":2,"13":1,"14":4,"15":3,"16":5,"17":12,"18":12,"19":12,"20":6,"21":3}
+hadd wale: chaal START se sabse bure bhaav tak ($) {"30":15,"40":26,"50":13,"60":3,"70":1,"80":2,"90":1}
+hadd wale: minute START se {"4-24h":35,">1d":13,"1-4h":11,"<1h":2}
+hadd wale: din {"trend":48,"mid":7,"range":6}
+hadd wale: IST ghanta {"0":1,"1":3,"2":3,"4":2,"5":3,"6":1,"7":6,"8":1,"9":3,"10":1,"11":2,"12":1,"13":2,"14":1,"15":1,"16":3,"17":1,"18":8,"19":5,"20":3,"21":5,"22":4,"23":1}
+hadd wale: saal {"2021":5,"2022":3,"2023":9,"2024":17,"2025":17,"2026":10}
+hadd wale: side {"BUY":24,"SELL":37}
+float ≤ −300 wale: level {"6":1,"7":1,"8":4,"9":21,"10":26,"11":35,"12":40,"13":37,"14":28,"15":34,"16":21,"17":23,"18":18,"19":14,"20":8,"21":3}
+level tak gaye START: n / jod L1 1136/5734 L2 4508/22769 L3 7816/40109 L4 3492/20652 L5 1730/11470 L6 912/6618 L7 549/4421 L8 294/2672 L9 191/2034 L10 111/-273 L11 72/844 L12 55/-2325 L13 37/-980 L14 28/-5574 L15 34/-3957 L16 21/-7199 L17 23/-17809 L18 18/-17871 L19 14/-17954 L20 8/-8966 L21 3/-4503

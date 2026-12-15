@@ -1,0 +1,19 @@
+v1.20 (abhi)                 IS net   3875 ruin 1 DD 100% cap 16 | OOS net  28476 ruin 11 DD 101% cap 35 | bura -1508
+
+IS me ruin 0 + DD ≤ 60%: 13/109. IS net ke kram me top 15:
+cap500 L10 pair atr0.5       IS net   3791 ruin 0 DD 52% cap 40 | OOS net   9808 ruin 6 DD 100% cap 103 | bura -922
+cap300 L22 third atr0.5      IS net   3648 ruin 0 DD 44% cap 55 | OOS net  10356 ruin 5 DD 100% cap 153 | bura -638
+cap300 L12 third atr0.5      IS net   3327 ruin 0 DD 44% cap 56 | OOS net  10357 ruin 5 DD 100% cap 153 | bura -638
+cap500 L12 pair atr0.5       IS net   3148 ruin 0 DD 52% cap 42 | OOS net  10317 ruin 6 DD 100% cap 101 | bura -922
+cap300 L12 pair atr0.5       IS net   2683 ruin 0 DD 58% cap 72 | OOS net  14473 ruin 3 DD 103% cap 161 | bura -494
+cap300 L22 pair atr0.5       IS net   2683 ruin 0 DD 58% cap 72 | OOS net  14473 ruin 3 DD 103% cap 161 | bura -494
+cap500 L22 pair atr0.5       IS net   2649 ruin 0 DD 52% cap 43 | OOS net  11324 ruin 5 DD 100% cap 99 | bura -922
+cap300 L10 pair atr0.5       IS net   2601 ruin 0 DD 52% cap 72 | OOS net  15079 ruin 3 DD 103% cap 159 | bura -494
+cap300 L10 pair atr0         IS net   1905 ruin 0 DD 51% cap 93 | OOS net  24979 ruin 1 DD 100% cap 224 | bura -494
+cap300 L22 pair atr0         IS net   1760 ruin 0 DD 57% cap 94 | OOS net  23479 ruin 1 DD 100% cap 229 | bura -494
+cap300 L12 pair atr0         IS net   1754 ruin 0 DD 57% cap 94 | OOS net  23480 ruin 1 DD 100% cap 229 | bura -494
+cap300 L8 third atr0         IS net   1168 ruin 0 DD 59% cap 72 | OOS net  13968 ruin 5 DD 103% cap 218 | bura -536
+cap300 L8 pair atr1          IS net    795 ruin 0 DD 57% cap 52 | OOS net   3562 ruin 3 DD 100% cap 117 | bura -349
+
+IS + OOS dono: ruin 0 + net > 0: 0/109
+(408 s)
