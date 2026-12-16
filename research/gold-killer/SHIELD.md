@@ -382,3 +382,67 @@ Variants: **(a) poori linear (mukhya)**, (b) L1–6 1.3× + L7+ linear, (c) (a) 
 - **Seekh 1 (shor ki had — naya, aage ke har test ke liye):** placebo aur control (jo sirf gap ko thoda hilate hain) 6 saal kul me v1.13 se **−$12,900 tak** door gaye aur saal-wise ±$4,000–12,500 (2021 placebo −$16,526, 2022 control +$5,227). Yaani GK me koi bhi chhota badlaav sirf ye tay karta hai ki kaunsi 2–3 basket hard stop ($4,000) tak jaati hai → **6 saal kul me ~$10k se chhota farak = shor**. Kisi idea ko ⭐⭐⭐ tabhi jab farak is shor se bada ho AUR placebo se saaf alag.
 - **Seekh 2:** ghante ka mausam gold me pakka (rank corr 0.90–0.98) — par GK ka nuksaan ghante ke shor se nahi, kuch din ke ek-taraf trend se (hard stop). Gap "ghante ke barabar" karne se wo trend nahi rukta. Agla test hard-stop wali basket ki **shuruaat** par (kab / kis haal me START hua) ya hard stop ke niyam par hona chahiye, gap / lot par nahi.
 - Dhyan: f pichhle 20 din se (lookahead nahi), clamp 0.7–1.5 aur 20 din IDEAS se pehle se tay — koi optimize nahi; har saal ke pehle ~10 din f = 1 (warmup); M1 OHLC path, news filter nahi; Dukascopy ≠ Exness feed.
+
+---
+
+# Test 10 — Hard-stop basket ki shuruaat + kai-din trend gate (B20 / B95 parivaar) (16 Dec 2026, Lab v0.9.40)
+
+**Data:** (1) Exness — INVESTOR-ID `data/m1/XAUUSDm_M1.csv.gz` 16 Dec 17:13 ko dobara li, md5 same (`47b75359…`) → **10 Aug 2026 20:26 → 19 Nov 2026 14:24**, 100,000 bar (naya data nahi). (2) Dukascopy XAUUSD M1 2021-01-03 → 2026-12-04 (GK har saal $10k se alag; D1 bar lagaatar 6 saal se). Raw: `shield-result-t10.txt` (`node hardstart.mjs --both`), `shield-result-t10-rand.txt` (`node t10rand.mjs`).
+**Niyam (`hardstart.mjs`, test se pehle tay — Test 9 ka "Agla kadam"):** har basket ke shuru samay (t0) par sirf pehle ke band UTC din se: atrD = 14 din ka ausat range; k1 / k5 / k20 = pichhle 1 / 5 / 20 din ki chaal **basket ke khilaaf** (BUY ke liye girawat = plus) ÷ atrD; kDay = aaj 00:00 UTC se t0 tak; vY = kal ka range ÷ atrD.
+Gate menu pehle se tay: **G20(th)** k20 ≥ th → us side ki nayi basket nahi (th 1 / 2 / 3) · **G5(th)** same k5 se · **GV(th)** vY ≥ th → us din dono side nayi basket nahi (1.5 / 2). **Chunaav sirf 2021–23 (apna spread) ke kul net se**; 2024–26 + Exness 101 din + $0.26 = bahar ka data. Placebo = chuna gate par side ulti (trend ke SAATH wali basket roko). Khuli basket / TP / hard / NET same.
+
+## Hard-stop basket kis haal me shuru hui? (v1.13, median)
+| Daur | Basket | k5 | k20 | kDay | vY | k20 ≥ 2 | vY ≥ 1.5 | 22:30 IST START |
+|---|---|---|---|---|---|---|---|---|
+| 2021–23 hard / blown | 8 | −0.26 | **−2.19** | −0.18 | 0.49 | 38% | 13% | 75% |
+| 2021–23 saari | 2,392 | 0 | 0.02 | 0.01 | 0.95 | 27% | 16% | 57% |
+| 2024–26 hard / blown | 16 | −0.50 | −0.19 | 0.16 | 0.73 | 31% | 13% | 38% |
+| 2024–26 saari | 2,935 | 0.01 | 0.01 | 0.01 | 0.93 | 26% | 14% | 50% |
+→ Hard basket ki shuruaat me **koi sthir nishaan nahi**: 2021–23 me zyaadatar trend ke SAATH wali side (k20 −2.19) hard gayi, 2024–26 me koi jhukaav nahi; START slot ka jhukaav bhi palat gaya (75% → 38% raat). Kal ka bada range (vY) bhi nahi batata.
+
+## Menu (6 saal, apna spread, kul net $)
+| Gate | 2021–23 (chunaav) | 2024–26 (sirf dekhne ko) |
+|---|---|---|
+| v1.13 | −12,365 | −18,511 |
+| G20 th1 / **th2** / th3 | −4,606 / **−4,349** / −8,138 | −4,707 / **−1,506** / −3,521 |
+| G5 th1 / th2 / th3 | −12,271 / −7,257 / −12,190 | −13,385 / −20,645 / −18,822 |
+| GV 1.5 / 2 | −9,390 / −12,476 | −21,853 / −19,415 |
+Chuna (sirf 2021–23 se): **G20 th2** (20 din me 2 ATR se zyada chaal → uske khilaaf wali side ki nayi basket nahi).
+
+## 6 saal (Dukascopy, $10k har saal alag) — net $ (max DD $, hard / blown)
+| Saal | v1.13 | G20 th2 | Placebo (ulti side) | v1.13 $0.26 | G20 $0.26 | Placebo $0.26 |
+|---|---|---|---|---|---|---|
+| 2021 | −3,985 (8,514, 2/0) | −167 (5,817) | −182 (7,575) | −65 | −225 | −344 |
+| 2022 | +1,039 (5,673) | +316 | +434 | +5,412 | +4,490 | +4,763 |
+| 2023 | −9,419 (11,129, 3/1) | −4,498 (10,219, 2/0) | **+4,085 (2,341, 0/0)** | −4,363 | −4,673 | **+3,512** |
+| 2024 | −7,080 (10,425, 3/0) | **+805 (4,527, 1/0)** | −3,324 | −2,200 | +1,001 | −3,086 |
+| 2025 | −22,331 (11,286, 8/2) | −13,360 (**11,991**, 5/1) | −19,785 (11,660) | −12,592 (blown 1) | −8,599 (blown 1) | −3,060 |
+| 2026 (→4 Dec) | +10,900 (7,518) | +11,049 (4,623) | +6,319 | +5,360 | +5,901 | −1,664 (blown 1) |
+| **Kul** | **−30,876** (hard 19, blown 3) | **−5,855** (11 / 1) | −12,453 | **−8,448** | **−2,105** | **+121** |
+- 2024–26 (bahar ka data): apna spread −18,511 → G20 **−1,506** (placebo −16,790); $0.26 −9,432 → −1,697 (placebo −7,810). 2021–23 me ulta: placebo +4,337 vs G20 −4,349 (apna), +7,931 vs −408 ($0.26).
+- 6 saal ka sabse bura saal-DD: G20 **$11,991** (2025) vs v1.13 $11,286 → kam NAHI. 2025 me G20 bhi blown.
+
+## Exness 101 din, $10k (gate 38 din)
+| Variant | Net $ | Max DD $ | WF-1 net / DD | WF-2 net / DD |
+|---|---|---|---|---|
+| **v1.13** | **5,659** | 3,772 (34.2%) | 3,566 / 3,772 | 2,092 / 2,781 |
+| G20 th2 | 4,788 | 3,772 (34.2%) | 3,191 / 3,772 | 1,597 / 741 |
+| Placebo (ulti side) | 4,796 | 3,772 | 3,118 / 3,772 | 1,678 / 2,824 |
+| Post-hoc dono side | 3,461 | 3,772 | 2,493 / 3,772 | 967 / 733 |
+
+## Control: kya fayda trend se hai ya sirf "kam din trade" se? (post-hoc, score ke liye NAHI)
+G20 th2 ko dono side (|k20| ≥ 2 → us din START band) = ~52% din band (151–172 / saal). Control = har saal **utne hi random din** band (3 seed).
+| 6 saal kul | Net apna | Net $0.26 | Sabse bura saal-DD | Hard / blown (apna) |
+|---|---|---|---|---|
+| v1.13 | −30,876 | −8,448 | 11,286 | 19 / 3 |
+| k20 dono side | −2,294 | +5,287 | 9,762 | 6 / 0 |
+| Random din seed 11 | −18,000 | −5,228 | 10,710 | 9 / 1 |
+| Random din seed 22 | −8,418 | −1,222 | 10,354 | 8 / 0 |
+| Random din seed 33 | −4,514 | +3,048 | **9,219** | 7 / 0 |
+→ **Aadhe din random band karne se hi** 6-saal nuksaan $12k–26k kam aur hard 19 → 7–9. Trend wala gate random se thoda behtar (seed 33 se sirf ~$2.2k), DD me random seed 33 behtar.
+
+## Faisla
+- **G20 th2 (B20 / B95 kai-din trend gate) ⭐⭐⭐ NAHI (FAIL):** Exness 101 din net **−15%** ($4,788 vs $5,659), DD same $3,772; 6 saal ka sabse bura saal-DD kam nahi ($11,991 vs $11,286, 2025 me blown). 6-saal kul net bahut behtar (−$5,855 vs −$30,876) **par** placebo (ulti side) bhi behtar (−$12,453; $0.26 par +$121 > G20 −$2,105) aur 2021–23 me disha ulti (trend ke SAATH wali side zyada haari) → trend ki **disha** me sthir jaankari nahi.
+- **Badi seekh (Test 10):** GK v1.13 ka 6-saal nuksaan seedha **kitne din / basket chale** par tikta hai — random aadhe din band = nuksaan aadha se kam. Matlab 6 saal me har basket ka ausat edge ≈ 0 ya minus (Nakayama MQL5 779359 jaisa: lot / filter se edge nahi, sirf bantwaara badalta). Isliye **aage har gate / filter ka control = utne hi random din / basket band** (count-matched) — 6-saal ka "net behtar" tabhi gine jab ye control se saaf (> ~$10k) behtar ho.
+- Hard basket ki shuruaat (k5 / k20 / kDay / vY / slot) se pehle se pehchaan nahi hoti → hard stop ka ilaaj START gate nahi, basket ke **beech** (L5–L8 par) ya hard stop ka niyam.
+- Dhyan: D1 = UTC din (Dukascopy), Exness me D1 sirf 101 din se (pehle ~21 din warmup, gate nahi); M1 OHLC path, news filter nahi; Dukascopy ≠ Exness feed; post-hoc "dono side" aur random control chunaav ke baad jode — score ke liye nahi.
