@@ -1,0 +1,10 @@
+{
+  "schema": "samu-core3/1",
+  "name": "SAMU Core3 Shield",
+  "note": "EA 'SAMU Core3 Shield v1.00.mq5' ke default inputs. Lab rules: research/core3/lib.mjs. Backtest 2021-2026 (research/core3/REPORT.md): Leg T aur Leg M minus -> default band; Leg G (trend filter) chhota plus sirf 2024-26 me, IS shart fail.",
+  "server_gmt_offset_hours": 0,
+  "G": { "enabled": true, "symbol": "XAUUSD", "rmin": 0.25, "rmax": 1.0, "bufA": 0.02, "k": 2.0, "trend": true, "exitH": 20 },
+  "T": { "enabled": false, "symbols": ["EURUSD", "GBPUSD"], "adxMin": 22, "slA": 1.5, "tpR": 2.0, "maxH": 72 },
+  "M": { "enabled": false, "symbols": ["EURGBP", "AUDCAD"], "dev": 2.0, "rsiLo": 30, "slA": 2.0, "exitH": 7 },
+  "risk": { "basePct": 0.25, "ddCapPct": 5.0, "bufferPct": 1.0, "minPct": 0.05, "hardStopPct": 4.5, "dayPct": 1.0, "weekPct": 2.5, "maxOpen": 3 }
+}
