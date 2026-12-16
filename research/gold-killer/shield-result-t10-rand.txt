@@ -1,0 +1,16 @@
+2021 gate din 159 / 310 | v1.13 own -3985/8514/h2 | v1.13 0.26 -65/4945/h1 | POSTHOC k20 dono own 2220/1761/h0 | POSTHOC k20 dono 0.26 2216/1464/h0 | RANDOM seed11 own -5819/7628/h2 | RANDOM seed11 0.26 -1997/4168/h1 | RANDOM seed22 own -1943/4045/h1 | RANDOM seed22 0.26 -2179/4035/h1 | RANDOM seed33 own -6295/9219/h2 | RANDOM seed33 0.26 -2173/5249/h1
+2022 gate din 151 / 310 | v1.13 own 1039/5673/h1 | v1.13 0.26 5412/1837/h0 | POSTHOC k20 dono own -1730/4151/h1 | POSTHOC k20 dono 0.26 2505/1491/h0 | RANDOM seed11 own 2740/812/h0 | RANDOM seed11 0.26 2864/626/h0 | RANDOM seed22 own -1269/5744/h1 | RANDOM seed22 0.26 2873/1837/h0 | RANDOM seed33 own -1346/5819/h1 | RANDOM seed33 0.26 2762/1837/h0
+2023 gate din 170 / 309 | v1.13 own -9419/11129/h3 | v1.13 0.26 -4363/10028/h2 | POSTHOC k20 dono own 2216/2346/h0 | POSTHOC k20 dono 0.26 1916/2338/h0 | RANDOM seed11 own -6446/8187/h2 | RANDOM seed11 0.26 -2467/4649/h1 | RANDOM seed22 own -5862/7276/h2 | RANDOM seed22 0.26 -1992/4471/h1 | RANDOM seed33 own -1843/5977/h1 | RANDOM seed33 0.26 2061/2334/h0
+2024 gate din 161 / 313 | v1.13 own -7080/10425/h3 | v1.13 0.26 -2200/5754/h2 | POSTHOC k20 dono own -1686/4348/h1 | POSTHOC k20 dono 0.26 -1404/4491/h1 | RANDOM seed11 own -5597/7880/h2 | RANDOM seed11 0.26 -1182/5096/h1 | RANDOM seed22 own -1456/4575/h1 | RANDOM seed22 0.26 -1384/4398/h1 | RANDOM seed33 own -5659/8066/h2 | RANDOM seed33 0.26 -5645/8052/h2
+2025 gate din 172 / 312 | v1.13 own -22331/11286/h8 | v1.13 0.26 -12592/11296/h6 | POSTHOC k20 dono own -7611/9762/h3 | POSTHOC k20 dono 0.26 886/6623/h1 | RANDOM seed11 own -6725/10710/h2 | RANDOM seed11 0.26 -5819/10623/h2 | RANDOM seed22 own -6921/10354/h3 | RANDOM seed22 0.26 -3130/6535/h2 | RANDOM seed33 own 1449/4159/h1 | RANDOM seed33 0.26 1634/5558/h1
+2026 gate din 156 / 289 | v1.13 own 10900/7518/h2 | v1.13 0.26 5360/10490/h3 | POSTHOC k20 dono own 4297/4248/h1 | POSTHOC k20 dono 0.26 -832/7888/h2 | RANDOM seed11 own 3847/5327/h1 | RANDOM seed11 0.26 3373/4886/h1 | RANDOM seed22 own 9033/3233/h0 | RANDOM seed22 0.26 4590/4325/h1 | RANDOM seed33 own 9180/3233/h0 | RANDOM seed33 0.26 4409/5460/h1
+KUL v1.13 own                {"net":-30876,"dd":11286,"hard":19,"blown":3}
+KUL v1.13 0.26               {"net":-8448,"dd":11296,"hard":14,"blown":1}
+KUL POSTHOC k20 dono own     {"net":-2294,"dd":9762,"hard":6,"blown":0}
+KUL POSTHOC k20 dono 0.26    {"net":5287,"dd":7888,"hard":4,"blown":0}
+KUL RANDOM seed11 own        {"net":-18000,"dd":10710,"hard":9,"blown":1}
+KUL RANDOM seed11 0.26       {"net":-5228,"dd":10623,"hard":6,"blown":1}
+KUL RANDOM seed22 own        {"net":-8418,"dd":10354,"hard":8,"blown":0}
+KUL RANDOM seed22 0.26       {"net":-1222,"dd":6535,"hard":6,"blown":0}
+KUL RANDOM seed33 own        {"net":-4514,"dd":9219,"hard":7,"blown":0}
+KUL RANDOM seed33 0.26       {"net":3048,"dd":8052,"hard":5,"blown":0}
