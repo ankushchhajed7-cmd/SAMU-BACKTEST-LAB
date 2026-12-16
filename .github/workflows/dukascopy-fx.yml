@@ -1,5 +1,6 @@
-# SAMU Backtest Lab — Dukascopy forex M1 (bid + ask) chhota hissa (indicator signal jaanch ke liye)
-# Branch data-dukascopy-fx par push -> data/dukascopy-fx/<SYM>_M1_<FROM>_<TO>.csv.gz
+# SAMU Backtest Lab — Dukascopy forex M1 (bid + ask)
+# Branch data-dukascopy-fx par push -> data/dukascopy-fx/<SYM>_M1_<SAAL>.csv.gz (har saal alag file)
+# 16 Dec 2026: Core 3 Shield backtest ke liye EURUSD, GBPUSD, EURGBP, AUDCAD 2021 -> Dec 2026
 name: Dukascopy FX data
 on:
   push:
@@ -12,45 +13,65 @@ concurrency:
   group: dukascopy-fx
   cancel-in-progress: true
 env:
-  SYMS: usdjpy
-  FROM: '2024-01-01'
+  FROM: '2021-01-01'
   TO: '2026-12-12'
 jobs:
   fetch:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 170
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        sym: [eurusd, gbpusd, eurgbp, audcad]
     steps:
-      - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
       - name: Download + merge
         run: |
-          mkdir -p raw data/dukascopy-fx
-          for S in $SYMS; do for P in bid ask; do
+          S=${{ matrix.sym }}
+          mkdir -p raw out
+          for P in bid ask; do
             for i in 1 2 3; do
               npx -y dukascopy-node@1.52.0 -i $S -from "$FROM" -to "$TO" -t m1 -p $P -f csv -dir raw -fn "$S-$P" -r 10 -rp 2000 -bs 8 -bp 1500 && break
               echo "retry $i"; sleep 30
             done
-          done; done
+          done
           ls -la raw; wc -l raw/*.csv
           cat > /tmp/merge.mjs <<'JS'
           import fs from 'fs'; import zlib from 'zlib';
-          const [S, FROM, TO] = process.argv.slice(2);
+          const [S] = process.argv.slice(2);
           const read = f => { const m = new Map(); for (const ln of fs.readFileSync(f, 'utf8').split(/\r?\n/)) { const p = ln.split(','); if (p.length < 5 || isNaN(+p[0])) continue; m.set(Math.round(+p[0] / 1000), [+p[1], +p[2], +p[3], +p[4]]); } return m; };
           const B = read(`raw/${S}-bid.csv`), A = read(`raw/${S}-ask.csv`);
           const ts = [...B.keys()].filter(t => A.has(t)).sort((a, b) => a - b);
-          const L = ['time\tbo\tbh\tbl\tbc\tao\tah\tal\tac'];
-          for (const t of ts) L.push([t, ...B.get(t).map(v => v.toFixed(5)), ...A.get(t).map(v => v.toFixed(5))].join('\t'));
-          fs.writeFileSync(`data/dukascopy-fx/${S.toUpperCase()}_M1_${FROM}_${TO}.csv.gz`, zlib.gzipSync(L.join('\n')));
+          const byY = new Map();
+          for (const t of ts) { const y = new Date(t * 1000).getUTCFullYear(); if (!byY.has(y)) byY.set(y, ['time\tbo\tbh\tbl\tbc\tao\tah\tal\tac']); byY.get(y).push([t, ...B.get(t).map(v => v.toFixed(5)), ...A.get(t).map(v => v.toFixed(5))].join('\t')); }
+          for (const [y, L] of byY) fs.writeFileSync(`out/${S.toUpperCase()}_M1_${y}.csv.gz`, zlib.gzipSync(L.join('\n')));
           console.log(S, ts.length, new Date(ts[0] * 1000).toISOString(), new Date(ts[ts.length - 1] * 1000).toISOString());
           JS
-          for S in $SYMS; do node /tmp/merge.mjs $S $FROM $TO; done
-          ls -la data/dukascopy-fx
+          node /tmp/merge.mjs $S
+          ls -la out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fx-${{ matrix.sym }}
+          path: out/*.csv.gz
+          retention-days: 3
+  commit:
+    needs: fetch
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: data/dukascopy-fx
+          merge-multiple: true
       - name: Commit
         run: |
+          ls -la data/dukascopy-fx
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add data/dukascopy-fx
-          git commit -m "data: Dukascopy FX M1 ($SYMS $FROM..$TO)" || echo "nothing"
+          git commit -m "data: Dukascopy FX M1 (eurusd gbpusd eurgbp audcad $FROM..$TO)" || echo "nothing"
           git push origin HEAD:data-dukascopy-fx
