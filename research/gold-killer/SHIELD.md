@@ -446,3 +446,54 @@ G20 th2 ko dono side (|k20| ≥ 2 → us din START band) = ~52% din band (151–
 - **Badi seekh (Test 10):** GK v1.13 ka 6-saal nuksaan seedha **kitne din / basket chale** par tikta hai — random aadhe din band = nuksaan aadha se kam. Matlab 6 saal me har basket ka ausat edge ≈ 0 ya minus (Nakayama MQL5 779359 jaisa: lot / filter se edge nahi, sirf bantwaara badalta). Isliye **aage har gate / filter ka control = utne hi random din / basket band** (count-matched) — 6-saal ka "net behtar" tabhi gine jab ye control se saaf (> ~$10k) behtar ho.
 - Hard basket ki shuruaat (k5 / k20 / kDay / vY / slot) se pehle se pehchaan nahi hoti → hard stop ka ilaaj START gate nahi, basket ke **beech** (L5–L8 par) ya hard stop ka niyam.
 - Dhyan: D1 = UTC din (Dukascopy), Exness me D1 sirf 101 din se (pehle ~21 din warmup, gate nahi); M1 OHLC path, news filter nahi; Dukascopy ≠ Exness feed; post-hoc "dono side" aur random control chunaav ke baad jode — score ke liye nahi.
+
+# Test 11 — Basket ke BEECH ka niyam: L5+ par khilaaf chaal "tez" ho to naye level ruko (B108 acceleration) (17 Dec 2026, Lab v0.9.42)
+
+**Data:** (1) Exness — INVESTOR-ID `data/m1/XAUUSDm_M1.csv.gz` 17 Dec 17:13 ko dobara li, Lab wali file se byte-same (`cmp`) → **10 Aug 2026 20:26 → 19 Nov 2026 14:24**, 100,000 bar (naya data nahi; INVESTOR-ID `m1_status.json` me MT5 login error). (2) Dukascopy XAUUSD M1 2021-01-03 → 2026-12-04 (GK har saal $10k se alag). Raw: `shield-result-t11.txt` (`node accel.mjs`, ~2 min).
+**Niyam (`accel.mjs`, test se pehle tay — Test 10 ka "Agla kadam": basket ke beech ka niyam):** har M1 bar par sirf band bar tak: s_k = ATR(M15,14) × √(k/15); rNow = (c[i−1] − c[i−1−k]) / s_k, rPrev = (c[i−1−k] − c[i−1−2k]) / s_k; side d ke liye advNow = −d·rNow (khilaaf chaal), A = −d·(rNow − rPrev) (khilaaf chaal ki raftaar ka badlaav).
+Gate: side ka level ≥ 5 **aur** advNow > 0 **aur** A ≥ th → us side ka naya level + deep bounce nahi (khuli basket, TP / hard $4,000 / NET same). Menu: k ∈ {30, 60, 240} M1 bar × th ∈ {1, 2}. **Chunaav sirf 2021–23 (apna spread) kul net se**; 2024–26 + $0.26 + Exness 101 din = bahar. Placebo = "thakti" chaal (A ≤ −th) par freeze. **Control (B104):** chune gate jitna hi L5+ samay (har saal ka "on %") random 30-min tukdon me freeze, 3 seed. `shield.mjs` me naya `mf` hook + basket record me `t5`.
+
+## Naap: L5 bharte samay (v1.13, median)
+| Daur | Basket | adv60 | A60 | A60 ≥ 1 | A240 | A240 ≥ 1 | Avg P/L |
+|---|---|---|---|---|---|---|---|
+| 2021–23 hard / blown | 7 | 0.90 | 0.47 | 0% | 0.16 | 14% | −3,652 |
+| 2021–23 baaki L5+ | 559 | 0.85 | 0.55 | 30% | 0.77 | 37% | +9 |
+| 2024–26 hard / blown | 15 | 0.44 | 0.68 | 27% | 0.32 | 20% | −3,625 |
+| 2024–26 baaki L5+ | 1,055 | 0.37 | 0.37 | 18% | 0.22 | 18% | +20 |
+→ L5 par hard basket ki chaal **tez nahi** dikhti: 2021–23 me ulta (hard me A kam), 2024–26 me A60 thoda zyada (n = 15). Sthir nishaan nahi.
+
+## Menu (6 saal, apna spread, kul net $)
+| Gate | 2021–23 (chunaav) | 2024–26 (sirf dekhne ko) |
+|---|---|---|
+| v1.13 | −12,365 | −18,511 |
+| k30 th1 / th2 | −17,799 / −21,816 | −8,068 / −17,666 |
+| k60 th1 / th2 | −13,113 / −17,632 | −16,232 / −21,279 |
+| **k240 th1** / th2 | **−11,424** / −16,696 | −11,628 / −21,315 |
+Chuna (sirf 2021–23 se): **k240 th1** (L5+ par pichhle 4 ghante ki khilaaf chaal pichhle 4 ghante se ≥ 1 paimana tez → us side ruko). L5+ samay me "on" 9.6–21.7%. 6 me se 5 menu variant IS me v1.13 se bure.
+
+## 6 saal (Dukascopy, $10k har saal alag) — net $ (max DD $, hard / blown)
+| Saal | v1.13 | k240 th1 | Placebo (thaki) | Random s11 / s22 / s33 | v1.13 $0.26 | k240 $0.26 |
+|---|---|---|---|---|---|---|
+| 2021 | −3,985 (8,514, 2/0) | **−7,578 (11,889, 3/0)** | +120 (5,256) | −4,233 / −3,815 / −3,999 | −65 (4,945) | −8,995 (11,756, 3/1) |
+| 2022 | +1,039 (5,673) | +725 (5,084) | +1,095 | +1,439 / +5,254 / +5,289 | +5,412 | +973 (4,840) |
+| 2023 | −9,419 (11,129, 3/1) | −4,571 (10,227, 2/0) | −9,423 | −9,366 / −9,378 / −9,416 | −4,363 | −4,779 |
+| 2024 | −7,080 (10,425, 3/0) | −7,180 (10,357) | −6,963 | −6,945 / −3,160 / −6,638 | −2,200 | −2,655 |
+| 2025 | −22,331 (11,286, 8/2) | −19,346 (11,406, 7/1) | −21,930 | −19,909 / −22,074 / −19,595 | −12,592 (blown 1) | −4,103 (0 blown) |
+| 2026 (→4 Dec) | +10,900 (7,518) | +14,898 (4,584) | +10,859 | +10,850 / +7,651 / +6,905 | +5,360 | +13,868 (4,408) |
+| **Kul** | **−30,876** (hard 19, blown 3) | **−23,052** (17 / 1) | −26,242 | −28,164 / −25,522 / −27,454 | **−8,448** | **−5,691** |
+- Sabse bura saal-DD: k240 **$11,889** (2021) vs v1.13 $11,286 → kam NAHI ($0.26: $11,756 vs $11,296).
+- Random (count-matched) se farak: apna spread $2.5–5.1k, $0.26 par $1.4–6.8k — Test 10 ka niyam (> ~$10k saaf) poora nahi. 2021 me gate ne nuksaan do guna kiya.
+
+## Exness 101 din, $10k (L5+ samay me on ~21%)
+| Variant | Net $ | Max DD $ | WF-1 net / DD | WF-2 net / DD |
+|---|---|---|---|---|
+| **v1.13** | **5,659** | 3,772 (34.2%) | 3,566 / 3,772 | 2,092 / 2,781 |
+| k240 th1 | 5,781 | 3,772 (34.1%) | 3,642 / 3,772 | 2,139 / 2,445 |
+| Placebo (thaki) | 5,729 | 3,772 | 3,566 / 3,772 | 2,163 / 2,781 |
+| Random s11 / s22 / s33 | 5,904 / 6,008 / 5,870 | 3,804 / 3,672 / 3,772 | — | — |
+→ Max DD same (sabse bura floating basket wahi, −$3,803); random freeze bhi utna ya zyada net.
+
+## Faisla
+- **B108 acceleration freeze (k240 th1) ⭐⭐⭐ NAHI (FAIL):** Exness max DD kam nahi ($3,772 = same), net +2% par count-matched random freeze ($5,870–6,008) se behtar nahi; 6 saal kul net behtar (−$23,052 vs −$30,876) par sabse bura saal-DD bura ($11,889 vs $11,286), random se farak chhota ($2.5–5k) aur 2021 me nuksaan do guna. Naap me bhi hard basket ki L5 chaal tez nahi.
+- **Seekh (Test 11):** L5+ par naye level rokna = basket ke beech "average down" kam → kuch saal (2023 / 2025 / 2026) bachaata, kuch (2021) bigaadta; asar random freeze jaisa. GK ka sabse bura basket (~−$4,000 hard) L8 + deep bounce se aata hai, aur L5 ka "raftaar" signal use pehle se nahi pakadta. Aage: freeze nahi, **hard stop / deep bounce ka niyam** khud (jaise deep bounce kab ON — Test 5 control me deep lot 0.10 se 6-saal −$19,171) ya strategy-level switch (B40 / B67), har baar random control ke saath.
+- Dhyan: s_k ATR-paimana (σ nahi), k = M1 bar ginti (weekend gap ke paar bhi), M1 OHLC path, news filter nahi; Dukascopy ≠ Exness feed.
