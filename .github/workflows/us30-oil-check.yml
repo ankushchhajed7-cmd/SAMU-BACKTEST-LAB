@@ -1,0 +1,55 @@
+# SAMU Backtest Lab — US30 ⚡ sanket -> US OIL trade: ittefaq ya sach? (Ankush 17 Dec 2026)
+# Kaise chalaayein: branch run-us30-oil par research/us30-oil/run.json (from / to / n) badal kar push
+#   (ya Actions -> "US30 OIL check" -> Run workflow). Nateeja usi branch par research/us30-oil/out/<from>/REPORT.md
+name: US30 OIL check
+on:
+  push:
+    branches: [run-us30-oil]
+    paths: ['research/us30-oil/run.json']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: us30-oil-check
+  cancel-in-progress: false
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Window
+        id: w
+        run: |
+          node -e '
+            const r = require("./research/us30-oil/run.json");
+            const d = (t, add) => new Date(Date.parse(t) + add * 864e5).toISOString().slice(0, 10);
+            const tag = r.from.replace(/[:]/g, "").slice(0, 15);
+            console.log(`from=${r.from}\nto=${r.to}\nn=${r.n || 20}\nd1=${d(r.from, -2)}\nd2=${d(r.to, 1)}\ntag=${tag}`);
+          ' >> "$GITHUB_OUTPUT"
+          cat "$GITHUB_OUTPUT"
+      - name: Download Dukascopy M1 (US30 bid, US OIL bid + ask)
+        run: |
+          mkdir -p dl
+          get(){ for i in 1 2 3; do npx -y dukascopy-node@1.52.0 -i $1 -from ${{ steps.w.outputs.d1 }} -to ${{ steps.w.outputs.d2 }} -t m1 -p $2 -f csv -dir dl -fn $3 -r 10 -rp 2000 -bs 8 -bp 1500 && return 0; echo "retry $i"; sleep 20; done; return 1; }
+          get usa30idxusd bid us30-bid
+          get lightcmdusd bid oil-bid
+          get lightcmdusd ask oil-ask || echo "ask nahi mila - default spread"
+          ls -la dl; for f in dl/*.csv; do echo "$f: $(wc -l < $f) lines"; head -2 $f; tail -1 $f; done
+      - name: Check
+        run: |
+          node research/us30-oil/check.mjs --selftest
+          OUT=research/us30-oil/out/${{ steps.w.outputs.tag }}
+          node research/us30-oil/check.mjs --us30 dl/us30-bid.csv --oilb dl/oil-bid.csv --oila dl/oil-ask.csv \
+            --from ${{ steps.w.outputs.from }} --to ${{ steps.w.outputs.to }} --n ${{ steps.w.outputs.n }} --out $OUT
+          cat $OUT/REPORT.md
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add research/us30-oil/out
+          git commit -m "us30-oil: report ${{ steps.w.outputs.tag }}" || echo "nothing"
+          git push origin HEAD:${{ github.ref_name }}
