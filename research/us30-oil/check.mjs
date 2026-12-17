@@ -85,12 +85,12 @@ export function evalSet(sig, ob, oa, contract, slUsd){
     pCoin: n ? +(ge / T).toFixed(3) : null, rows};
 }
 const ist = t => new Date(t + 5.5 * 3600e3).toISOString().slice(0, 16).replace('T', ' ');
-export function report({sigAll, sig, sets, from, to, n, oilSpread}){
+export function report({sigAll, sig, sets, from, to, n, oilSpread, W}){
   const L = [];
   L.push(`# US30 ⚡ संकेत → US OIL trade: इत्तेफ़ाक या सच?`, '');
-  L.push(`- समय (IST): **${ist(from)} → ${ist(to)}** · Data: Dukascopy M1 (US30 = USA30IDXUSD bid, US OIL = LIGHTCMDUSD bid + ask, UTC)`);
+  L.push(`- समय (IST): **${(W || [[from, to]]).map(([a, b]) => ist(a) + ' → ' + ist(b).slice(11)).join(' और ')}** · Data: Dukascopy M1 (US30 = USA30IDXUSD bid, US OIL = LIGHTCMDUSD bid + ask, UTC)`);
   L.push(`- नियम (app SAMU FX PRIME v1.0.14 जैसा): 5m candle के 2:00 या 3:00 मिनट पर ⚡ confidence ≥ ${CFG.confMin}% **और** 🎯 trade लेने लायक = ${CFG.readyMin}% → US OIL पर उसी दिशा में trade, 0.01 lot, TP +$${CFG.tpUsd}, max ${CFG.maxMin} मिनट (फिर बाज़ार भाव पर बंद)। एक ही मिनट में TP और SL दोनों → SL गिना।`);
-  L.push(`- संकेत मिले: ${sigAll.length} (इस समय में) · जाँचे: पहले ${sig.length}${n ? ` (सीमा ${n})` : ''} · US OIL औसत spread ${oilSpread != null ? oilSpread.toFixed(3) : '—'}`);
+  L.push(`- संकेत मिले: ${sigAll.length} (इस समय में) · जाँचे: ${n ? `पहले ${sig.length} (सीमा ${n})` : `सारे ${sig.length}`} · US OIL औसत spread ${oilSpread != null ? oilSpread.toFixed(3) : '—'}`);
   L.push(`- ⚠ $ का हिसाब broker के contract पर टिका है: 1 lot = 1000 barrel हो तो $0.50 = भाव में ${(0.5 / 10).toFixed(2)} की चाल; 100 barrel हो तो ${(0.5 / 1).toFixed(2)}। दोनों दिखाए हैं — Ankush अपने MT5 में USOIL → Specification → Contract size देखें।`, '');
   L.push('| Contract | SL ($) | Trade | संकेत की दिशा जीत | संकेत $ | उल्टी दिशा जीत | सिक्का (50/50) जीत | सिक्के से इत्तेफ़ाक का chance |', '|---|---|---|---|---|---|---|---|');
   for(const s of sets) L.push(`| ${s.contract} bbl | ${s.slUsd} | ${s.n} | ${s.sig.win}/${s.n} (${s.sig.pct}%) | ${s.sig.usd >= 0 ? '+' : ''}${s.sig.usd} | ${s.opp.win}/${s.n} (${s.opp.pct}%) | ${s.coin.pct}% | ${s.pCoin == null ? '—' : Math.round(s.pCoin * 100) + '%'} |`);
@@ -119,18 +119,21 @@ function selftest(){
 
 if(import.meta.url === `file://${process.argv[1]}`){
   if(A.selftest){ selftest(); process.exit(0) }
-  const from = Date.parse(A.from), to = Date.parse(A.to), n = +(A.n || 20), out = A.out || 'research/us30-oil/out';
+  /* v0.9.45: kai samay-khidki: --windows "FROM/TO,FROM/TO" (UTC ISO). --n 0 = SAARE sanket */
+  const W = A.windows ? String(A.windows).split(',').map(x => x.split('/').map(Date.parse)) : [[Date.parse(A.from), Date.parse(A.to)]];
+  const from = Math.min(...W.map(w => w[0])), to = Math.max(...W.map(w => w[1])), n = A.n === undefined ? 20 : +A.n, out = A.out || 'research/us30-oil/out';
   const us = readCsv(A.us30), obB = readCsv(A.oilb), oaB = A.oila && fs.existsSync(A.oila) ? readCsv(A.oila) : [];
   const ix = b => ({b, idx: new Map(b.map((x, i) => [x.t, i]))}), ob = ix(obB), oa = ix(oaB);
-  const sp = oaB.length ? obB.filter(b => oa.idx.has(b.t) && b.t >= from && b.t < to).map(b => oa.b[oa.idx.get(b.t)].c - b.c) : [];
+  const inW = t => W.some(([a, b]) => t >= a && t < b);
+  const sp = oaB.length ? obB.filter(b => oa.idx.has(b.t) && inW(b.t)).map(b => oa.b[oa.idx.get(b.t)].c - b.c) : [];
   const oilSpread = sp.length ? sp.reduce((p, x) => p + x, 0) / sp.length : null;
   if(oilSpread != null) CFG.spreadDefault = oilSpread;
-  const sigAll = signals(us, from, to), sig = n ? sigAll.slice(0, n) : sigAll;
+  const sigAll = W.flatMap(([a, b]) => signals(us, a, b)), sig = n ? sigAll.slice(0, n) : sigAll;
   const sets = [];
   for(const c of CFG.contracts) for(const sl of CFG.slUsd) sets.push(evalSet(sig, ob, oa, c, sl));
   fs.mkdirSync(out, {recursive: true});
-  const meta = {from: A.from, to: A.to, n, us30Bars: us.length, oilBars: obB.length, oilAskBars: oaB.length, oilSpread, signalsAll: sigAll.length, made: new Date().toISOString()};
-  fs.writeFileSync(path.join(out, 'REPORT.md'), report({sigAll, sig, sets, from, to, n, oilSpread}));
+  const meta = {windows: W.map(w => w.map(t => new Date(t).toISOString())), n, us30Bars: us.length, oilBars: obB.length, oilAskBars: oaB.length, oilSpread, signalsAll: sigAll.length, made: new Date().toISOString()};
+  fs.writeFileSync(path.join(out, 'REPORT.md'), report({sigAll, sig, sets, from, to, n, oilSpread, W}));
   fs.writeFileSync(path.join(out, 'result.json'), JSON.stringify({meta, sets: sets.map(({rows, ...s}) => s), trades: sets.find(s => s.contract === 1000 && s.slUsd === 1).rows}, null, 1));
   console.log(JSON.stringify(meta));
   for(const s of sets) console.log(`contract ${s.contract} SL $${s.slUsd}: ${s.n} trade · sanket ${s.sig.win} jeet ${s.sig.usd}$ · ulta ${s.opp.win} · sikka ${s.coin.pct}% · ittefaq ${s.pCoin}`);

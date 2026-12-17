@@ -26,9 +26,11 @@ jobs:
         run: |
           node -e '
             const r = require("./research/us30-oil/run.json");
+            const W = r.windows || [[r.from, r.to]];
             const d = (t, add) => new Date(Date.parse(t) + add * 864e5).toISOString().slice(0, 10);
-            const tag = r.from.replace(/[:]/g, "").slice(0, 15);
-            console.log(`from=${r.from}\nto=${r.to}\nn=${r.n || 20}\nd1=${d(r.from, -2)}\nd2=${d(r.to, 1)}\ntag=${tag}`);
+            const first = W[0][0], last = W[W.length - 1][1];
+            const tag = first.replace(/[:]/g, "").slice(0, 15);
+            console.log(`windows=${W.map(w => w.join("/")).join(",")}\nn=${r.n === undefined ? 20 : r.n}\nd1=${d(first, -2)}\nd2=${d(last, 1)}\ntag=${tag}`);
           ' >> "$GITHUB_OUTPUT"
           cat "$GITHUB_OUTPUT"
       - name: Download Dukascopy M1 (US30 bid, US OIL bid + ask)
@@ -44,7 +46,7 @@ jobs:
           node research/us30-oil/check.mjs --selftest
           OUT=research/us30-oil/out/${{ steps.w.outputs.tag }}
           node research/us30-oil/check.mjs --us30 dl/us30-bid.csv --oilb dl/oil-bid.csv --oila dl/oil-ask.csv \
-            --from ${{ steps.w.outputs.from }} --to ${{ steps.w.outputs.to }} --n ${{ steps.w.outputs.n }} --out $OUT
+            --windows "${{ steps.w.outputs.windows }}" --n ${{ steps.w.outputs.n }} --out $OUT
           cat $OUT/REPORT.md
       - name: Commit
         run: |

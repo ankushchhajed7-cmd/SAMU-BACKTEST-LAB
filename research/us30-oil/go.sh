@@ -1,9 +1,11 @@
 #!/usr/bin/env bash
-# Ek command me US30 -> US OIL jaanch: bash research/us30-oil/go.sh 2026-12-17T17:30:00Z 2026-12-18T14:30:00Z [20]
+# Ek command me US30 -> US OIL jaanch (UTC; kai khidki comma se, N 0 = saare sanket):
+#   bash research/us30-oil/go.sh "2026-12-17T15:37:00Z/2026-12-17T17:30:00Z,2026-12-18T01:30:00Z/2026-12-18T11:30:00Z" 0
 # (repo ki jad se chalao; git push + gh chahiye). run-us30-oil par run.json likhta, workflow ka intezaar, report dikhata.
 set -e
-FROM=$1; TO=$2; N=${3:-20}
-[ -z "$FROM" ] || [ -z "$TO" ] && { echo "use: go.sh FROM TO [N]"; exit 1; }
+WIN=$1; N=${2:-0}
+[ -z "$WIN" ] && { echo 'use: go.sh "FROM/TO[,FROM/TO]" [N]'; exit 1; }
+FROM=${WIN%%/*}
 git fetch -q --depth=20 origin +refs/heads/main:refs/remotes/origin/main
 if git fetch -q --depth=20 origin +refs/heads/run-us30-oil:refs/remotes/origin/run-us30-oil 2>/dev/null; then
   git checkout -q -B run-us30-oil origin/run-us30-oil
@@ -11,8 +13,8 @@ if git fetch -q --depth=20 origin +refs/heads/run-us30-oil:refs/remotes/origin/r
 else
   git checkout -q -B run-us30-oil origin/main
 fi
-printf '{"from": "%s", "to": "%s", "n": %s, "run": %s}\n' "$FROM" "$TO" "$N" "$(date +%s)" > research/us30-oil/run.json
-git add research/us30-oil .github/workflows/us30-oil-check.yml && git commit -qm "us30-oil: run $FROM -> $TO" && git -c push.negotiate=true push -q origin run-us30-oil
+node -e 'const [w,n,r]=process.argv.slice(1);console.log(JSON.stringify({windows:w.split(",").map(x=>x.split("/")),n:+n,run:+r}))' "$WIN" "$N" "$(date +%s)" > research/us30-oil/run.json
+git add research/us30-oil .github/workflows/us30-oil-check.yml && git commit -qm "us30-oil: run $WIN n=$N" && git -c push.negotiate=true push -q origin run-us30-oil
 SHA=$(git rev-parse HEAD); echo "pushed $SHA, workflow ka intezaar..."
 for i in $(seq 1 60); do
   sleep 20
