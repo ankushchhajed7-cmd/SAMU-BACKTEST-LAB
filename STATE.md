@@ -1,7 +1,9 @@
 # STATE — SAMU Backtest Lab
 
 ## Current version
-**v0.9.45** (branch `feature-v0.9.45`), 17 Dec 2026 — **US30 → US OIL jaanch: do samay-khidki + SAARE trade** (Ankush 17 Dec 21:07 IST sudhar: "abhi se raat 11 baje tak, aur kal subah 7 se shaam 5 tak; 20, 30, 40 jo bhi trade mile sab ka record"). `check.mjs --windows "FROM/TO,FROM/TO"` + `--n 0` (saare sanket); workflow `run.json` me `windows` + `n`; `go.sh "<khidkiyaan>" [N=0]`. App code same.
+**v0.9.46** (branch `feature-v0.9.46`), 17 Dec 2026 — **US30 / US OIL ⚡ sudhaar ke idea** (Ankush 17 Dec 21:10 IST: "kal ka report galat aaye to kya points jod sakte hain, doosre end se research shuru rakho"). Naya `research/us30-oil/ideas.mjs`: har 5m candle 2:00 / 3:00 par US30 + OIL dono ka ⚡ (app copy), 14 variant (US30 sanket, ulta/fade, OIL apna, dono saath, session London / NY open / Asia band, OIL ATR, 1H / 15m trend, conf 85, volume) × 5 exit (TP $0.50 SL $1 / SL $3 / TP 1 SL 1 / TP 2 SL 2 / pullback 0.02) × contract 1000 / 100 × spread Dukascopy / 0.03; tulna usi waqt sikka (edge = sanket $ − sikka $), IS pehla 2/3 / OOS aakhri 1/3. Workflow `us30-oil-ideas.yml` (branch `run-us30-oil`, `research/us30-oil/ideas-run.json` = {"from","to"} push) → `research/us30-oil/ideas/IDEAS.md` + `ideas.json`. App code same.
+
+Pichhla: **v0.9.45** (branch `feature-v0.9.45`), 17 Dec 2026 — **US30 → US OIL jaanch: do samay-khidki + SAARE trade** (Ankush 17 Dec 21:07 IST sudhar: "abhi se raat 11 baje tak, aur kal subah 7 se shaam 5 tak; 20, 30, 40 jo bhi trade mile sab ka record"). `check.mjs --windows "FROM/TO,FROM/TO"` + `--n 0` (saare sanket); workflow `run.json` me `windows` + `n`; `go.sh "<khidkiyaan>" [N=0]`. App code same.
 - **18 Dec raat 8:15 IST ka ASLI RUN (repo ki jad se, ek command):**
   `bash research/us30-oil/go.sh "2026-12-17T15:37:00Z/2026-12-17T17:30:00Z,2026-12-18T01:30:00Z/2026-12-18T11:30:00Z" 0`
   = 17 Dec 21:07 → 23:00 IST aur 18 Dec 07:00 → 17:00 IST, saare sanket. Report: branch `run-us30-oil`, `research/us30-oil/out/2026-12-17T1537/REPORT.md` (+ `result.json`). Ye neeche wali v0.9.43 command ki jagah hai.
