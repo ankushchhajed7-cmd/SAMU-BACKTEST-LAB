@@ -36,6 +36,11 @@
 //    wali side (dir -1 = girawat -> BUY) ki NAYI basket nahi; both = dono side. Khuli basket same. Driver: hardstart.mjs.
 //  - Test 11 basket ke BEECH freeze (17 Dec 2026): mf = { from: 5, block: (d, i, t) => bool } (accel.mjs) -> side ka level >= from ho aur block() true
 //    to us side ka naya level / deep bounce order nahi (TP / hard / NET same). Basket record me t5 = L5 bharne ka samay. Driver: accel.mjs.
+//  - Test 12 A1 Profit Bank / Unwind (18 Dec 2026): pb = { from: 6, share: 0.5, keep: 3, free: false } (a1.mjs) -> side S ki basket khuli ho tab
+//    DOOSRI side jo bhi basket profit (pl > 0) me band kare uska share x pl S ke "bank" me (sirf hisaab — paisa balance me pehle se). S ka level >= from ho to
+//    S ki sabse KHARAB normal trade (deep bounce nahi, naye 'keep' live trade chhod ke) ka loss <= bank ho to wo trade band (loss balance me, bank se ghata).
+//    Kati trade lot 0 ki "ghost" ban ke rehti -> level ginti / agla lot / gap same (ladder nahi badalta). Basket ka pl = band ka floating + kaate gaye loss.
+//    bank S ki basket band hone par 0. free = true -> CONTROL: bank ki shart nahi (L>=from par purani trade seedhe kaato). Driver: a1.mjs.
 //  --dk : Dukascopy XAUUSD M1 2021-2026 (Lab data/dukascopy, bid + ask, UTC) par lamba check — baseline vs B38 mukhya, saal-dar-saal; --dk --b53 = baseline vs B53 a/b/c.
 // Usage: node shield.mjs [XAUUSDm_M1.csv.gz]       (default: ./data/XAUUSDm_M1.csv.gz = Exness XAUUSDm M1, INVESTOR-ID data/m1 ki copy, 4 Dec 2026)
 //        node shield.mjs --selftest                 (synthetic data par sirf code check — score ke liye NAHI)
@@ -47,7 +52,7 @@ export const BASE = {
   D: 0.80, gap: 0.80, step: 0.05, lot0: 0.01, mult: 1.3, tp: 30, maxLv: 22, balance: 10000, path: 'auto',
   starts: [540, 1350], win: 60, maxTP: 2, safe5: 8, safe15: 12, safeLv: 6, netClose: 5,
   deep: { fromLv: 8, lot: 0.2, D: 2, gap: 2, max: 2, tp: 15, hard: 4000 },
-  ae: null, bstop: 0, rf: null, lin: null, sw: null, ex: null, jf: null, vt: null, dg: null, tg: null, mf: null, restart: true
+  ae: null, bstop: 0, rf: null, lin: null, sw: null, ex: null, jf: null, vt: null, dg: null, tg: null, mf: null, pb: null, restart: true
 };
 
 // B55 (10 Dec 2026): M15 fractal swing (n-n). Har M1 bar i par: sabse naya PAKKA swing Low / High (n M15 bar baad band hone par pakka)
@@ -151,7 +156,8 @@ export function runShield(M, cfg, from = 0, to = M.n) {
   const gapAt = (k, i) => (C.dg ? C.dg.F[i] : 1) * (C.ae ? C.gap * (k >= C.ae.from2 ? C.ae.g2 : k >= C.ae.from1 ? C.ae.g1 : 1) : C.gap);
   const val = (p, b, a) => p.s > 0 ? (b - p.e) * p.lot * 100 : (p.e - a) * p.lot * 100;
   const prof = (S, b, a) => S.pos.reduce((x, p) => x + val(p, b, a), 0);
-  const side = [1, -1].map(d => ({ d, pos: [], pend: null, nb: 0, mae: 0, t0: 0, lv: 0 }));
+  const side = [1, -1].map(d => ({ d, pos: [], pend: null, nb: 0, mae: 0, t0: 0, lv: 0, cut: 0, bank: 0 }));
+  let pbN = 0, pbSum = 0, pbBank = 0;
   const ist = t => (Math.floor((t + 19800) / 60) % 1440 + 1440) % 1440;
   let bal = C.balance, peak = C.balance, maxDD = 0, maxDDpct = 0, pnl = 0, worstFloat = 0, bPeak = C.balance, balDD = 0;
   const baskets = [], blows = [], R = [];
@@ -161,9 +167,11 @@ export function runShield(M, cfg, from = 0, to = M.n) {
   const swOk = (S, b, i) => { const t0 = Math.floor(S.t0 / 900) * 900, a = A15[i] || 0;
     return S.d > 0 ? (SW.Lt[i] >= t0 && b >= SW.L[i] - C.sw.k * a) : (SW.Ht[i] >= t0 && b <= SW.H[i] + C.sw.k * a); };
   const closeSide = (S, b, a, t, why) => {
-    const pl = prof(S, b, a); bal += pl; if (bal > bPeak) bPeak = bal; if (bPeak - bal > balDD) balDD = bPeak - bal;
-    baskets.push({ d: S.d, lv: S.lv, deep: S.nb, pl, mae: Math.min(S.mae, pl), min: Math.round((t - S.t0) / 60), why, t, t0: S.t0, t5: S.t5 || 0 });
-    S.pos = []; S.pend = null; S.nb = 0; S.mae = 0; S.lv = 0; S.t5 = 0;
+    const fpl = prof(S, b, a); bal += fpl; if (bal > bPeak) bPeak = bal; if (bPeak - bal > balDD) balDD = bPeak - bal;
+    const pl = fpl + S.cut;
+    if (C.pb && pl > 0) for (const O of side) if (O !== S && O.pos.length) { O.bank += C.pb.share * pl; pbBank += C.pb.share * pl; }
+    baskets.push({ d: S.d, lv: S.lv, deep: S.nb, pl, mae: Math.min(S.mae + S.cut, pl), min: Math.round((t - S.t0) / 60), why, t, t0: S.t0, t5: S.t5 || 0, cut: S.cut });
+    S.pos = []; S.pend = null; S.nb = 0; S.mae = 0; S.lv = 0; S.t5 = 0; S.cut = 0; S.bank = 0;
   };
   const countTP = () => { if (!armed) return; armTP++; if (armTP >= C.maxTP) armed = false; };
   let exBlock = 0, exDays = new Set();
@@ -198,6 +206,13 @@ export function runShield(M, cfg, from = 0, to = M.n) {
         if (deep && prof(S, b, a) >= C.deep.tp) { closeSide(S, b, a, t, 'DEEP_TP'); countTP(); continue; }
         if (deep && C.deep.hard && prof(S, b, a) <= -C.deep.hard) { closeSide(S, b, a, t, 'HARD'); continue; }
         if (n && C.bstop && prof(S, b, a) <= -C.bstop * bal) { closeSide(S, b, a, t, 'BSTOP'); continue; }
+        if (C.pb && n >= C.pb.from) {   // A1: sabse kharab normal trade bank se kaato (ek price point par ek)
+          const live = S.pos.filter(p => p.lot > 0 && !p.dp);
+          if (live.length > (C.pb.keep ?? 3)) { const cand = live.slice(0, live.length - (C.pb.keep ?? 3));
+            let w = cand[0]; for (const p of cand) if (val(p, b, a) < val(w, b, a)) w = p;
+            const v = val(w, b, a);
+            if (v < 0 && (C.pb.free || S.bank >= -v)) { bal += v; S.cut += v; if (!C.pb.free) S.bank += v; w.lot = 0; pbN++; pbSum += v;
+              if (bPeak - bal > balDD) balDD = bPeak - bal; } } }
         if (C.jf && (t < jfz[S.d] || (n === 0 && t < jfStart))) { if (S.pend) jfBlock++; S.pend = null; continue; }
         if (C.mf && n >= C.mf.from) { const on = C.mf.block(S.d, i, t); if (b === path[0]) { mfElig++; if (on) mfOn++; } if (on) { if (S.pend) mfBlock++; S.pend = null; continue; } }
         if (n && C.rf && t < frz[S.d]) { if (S.pend) rfBlock++; S.pend = null; continue; }
@@ -218,7 +233,7 @@ export function runShield(M, cfg, from = 0, to = M.n) {
         if (S.pend && (S.d > 0 ? a >= S.pend.px : b <= S.pend.px)) {
           const e = S.d > 0 ? Math.max(a, S.pend.px) : Math.min(b, S.pend.px);
           if (!n) { S.t0 = t; S.vs = sc; }
-          S.pos.push({ s: S.d, e, lot }); S.pend = null; if (deep) S.nb++; else { S.lv = k; if (k === 5) S.t5 = t; }
+          S.pos.push({ s: S.d, e, lot, dp: !!deep }); S.pend = null; if (deep) S.nb++; else { S.lv = k; if (k === 5) S.t5 = t; }
         }
       }
       // START band ke baad: KUL profit >= $5 -> sab band
@@ -245,7 +260,7 @@ export function runShield(M, cfg, from = 0, to = M.n) {
   pnl += bal - C.balance;
   const net = pnl + openPL;
   const ui = Math.sqrt(R.reduce((x, y) => x + y * y, 0) / Math.max(1, R.length));
-  return { net, openPL, maxDD, maxDDpct, balDD, worstFloat, blows, baskets, starts, safeN, ui, rfN, rfBlock, swBlock, exBlock, exDays: exDays.size, jfN, jfBlock, vtBlock, vtOffDays: vtOff.size, tgBlock, mfElig, mfOn, mfBlock, martin: ui > 0 ? (net / C.balance * 100) / ui : null,
+  return { net, openPL, maxDD, maxDDpct, balDD, worstFloat, blows, baskets, starts, safeN, ui, rfN, rfBlock, swBlock, exBlock, exDays: exDays.size, jfN, jfBlock, vtBlock, vtOffDays: vtOff.size, tgBlock, mfElig, mfOn, mfBlock, pbN, pbSum, pbBank, martin: ui > 0 ? (net / C.balance * 100) / ui : null,
     maxLv: Math.max(0, ...baskets.map(x => x.lv), ...side.map(S => S.lv)), worstBasket: Math.min(0, ...baskets.map(x => x.pl)), days: (M.t[L] - M.t[from]) / 86400 };
 }
 
@@ -265,7 +280,7 @@ export function fmt(r) {
     tp: r.baskets.filter(x => x.why === 'TP' || x.why === 'DEEP_TP').length, worstMAE: Math.round(Math.min(0, ...r.baskets.map(x => x.mae))),
     balDD: Math.round(r.balDD), ddRatio: r.balDD > 0 ? +(r.maxDD / r.balDD).toFixed(1) : null,
     ageP95: q(r.baskets.map(x => x.min), .95), worstBasketLv: (r.baskets.find(x => x.pl === r.worstBasket) || {}).lv ?? null,
-    deepBounce: r.baskets.reduce((x, y) => x + (y.deep || 0), 0), ...(r.swBlock ? { swCancel: r.swBlock } : {}), ...(r.exDays ? { exDays: r.exDays } : {}), ...(r.jfN ? { jumps: r.jfN, jfCancel: r.jfBlock } : {}), ...(r.vtOffDays ? { vtOffDays: r.vtOffDays } : {}), ...(r.tgBlock ? { tgCancel: r.tgBlock } : {}), ...(r.mfElig ? { mfOnPct: +(100 * r.mfOn / r.mfElig).toFixed(1), mfCancel: r.mfBlock } : {}),
+    deepBounce: r.baskets.reduce((x, y) => x + (y.deep || 0), 0), ...(r.swBlock ? { swCancel: r.swBlock } : {}), ...(r.exDays ? { exDays: r.exDays } : {}), ...(r.jfN ? { jumps: r.jfN, jfCancel: r.jfBlock } : {}), ...(r.vtOffDays ? { vtOffDays: r.vtOffDays } : {}), ...(r.tgBlock ? { tgCancel: r.tgBlock } : {}), ...(r.pbN || r.pbBank ? { a1Cuts: r.pbN, a1CutLoss: Math.round(r.pbSum), a1Banked: Math.round(r.pbBank) } : {}), ...(r.mfElig ? { mfOnPct: +(100 * r.mfOn / r.mfElig).toFixed(1), mfCancel: r.mfBlock } : {}),
     starts: r.starts, safeExit: r.safeN, ...(r.rfN ? { rfCross: r.rfN } : {}), UI: +r.ui.toFixed(2), martin: r.martin === null ? null : +r.martin.toFixed(2) };
 }
 

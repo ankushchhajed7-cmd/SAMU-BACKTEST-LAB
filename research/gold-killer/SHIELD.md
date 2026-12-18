@@ -497,3 +497,41 @@ Chuna (sirf 2021–23 se): **k240 th1** (L5+ par pichhle 4 ghante ki khilaaf cha
 - **B108 acceleration freeze (k240 th1) ⭐⭐⭐ NAHI (FAIL):** Exness max DD kam nahi ($3,772 = same), net +2% par count-matched random freeze ($5,870–6,008) se behtar nahi; 6 saal kul net behtar (−$23,052 vs −$30,876) par sabse bura saal-DD bura ($11,889 vs $11,286), random se farak chhota ($2.5–5k) aur 2021 me nuksaan do guna. Naap me bhi hard basket ki L5 chaal tez nahi.
 - **Seekh (Test 11):** L5+ par naye level rokna = basket ke beech "average down" kam → kuch saal (2023 / 2025 / 2026) bachaata, kuch (2021) bigaadta; asar random freeze jaisa. GK ka sabse bura basket (~−$4,000 hard) L8 + deep bounce se aata hai, aur L5 ka "raftaar" signal use pehle se nahi pakadta. Aage: freeze nahi, **hard stop / deep bounce ka niyam** khud (jaise deep bounce kab ON — Test 5 control me deep lot 0.10 se 6-saal −$19,171) ya strategy-level switch (B40 / B67), har baar random control ke saath.
 - Dhyan: s_k ATR-paimana (σ nahi), k = M1 bar ginti (weekend gap ke paar bhi), M1 OHLC path, news filter nahi; Dukascopy ≠ Exness feed.
+
+---
+
+# Test 12 — A1 Profit Bank / Unwind: doosri side ke profit se gehri side ki sabse kharab trade kaatna (18 Dec 2026, Lab v0.9.48)
+
+**Data:** (1) Exness — INVESTOR-ID `data/m1/XAUUSDm_M1.csv.gz` 18 Dec 17:13 ko dobara li, md5 same `47b75359…` → **10 Aug 2026 20:26 → 19 Nov 2026 14:24**, 100,000 bar (naya data nahi). (2) Dukascopy XAUUSD M1 2021-01-03 → 2026-12-04 (GK har saal $10k se alag). Raw: `shield-result-a1.txt` (`node a1.mjs`, ~45 sec). Baseline number pichhle test jaise hi (−$30,876 / Exness $5,659 · DD $3,772) → `pb` jodne se v1.13 nahi badla.
+**Niyam (`a1.mjs` + `shield.mjs` `pb`, test se pehle tay):** side S ki basket khuli ho tab DOOSRI side jo bhi basket profit me band kare (pl > 0), uska share × pl S ke "bank" me (sirf hisaab, paisa pehle se balance me). S ka level ≥ from → S ki normal trade (deep bounce nahi; naye 3 live trade chhod ke) me sabse kharab ka loss ≤ bank ho to wo trade band (loss balance me, bank se ghata). Kati trade lot 0 "ghost" → level ginti / agla lot / gap same. TP / hard $4,000 / NET same. Basket pl me kaate loss jude. S band → bank 0. Menu: from ∈ {4, 6} × share ∈ {0.5, 1.0}. **Chunaav sirf 2021–23 (apna spread) kul net se.** Control "FREE" = chune from par bank ki shart hata do (purani trade seedhe kaato).
+
+## Menu (6 saal, apna spread, kul net $)
+| Variant | 2021–23 (chunaav) | 2024–26 (sirf dekhne ko) |
+|---|---|---|
+| v1.13 | −12,365 | −18,511 |
+| L4 s0.5 / s1 | −12,495 / −12,917 | −21,480 / −24,842 |
+| **L6 s0.5** / s1 | **−12,468** / −12,841 | −21,685 / −24,481 |
+Chuna: **L6 s0.5** — par **charon menu variant IS me v1.13 se bure**.
+
+## 6 saal (Dukascopy) — kul
+| Variant | Net (apna) | Net ($0.26) | Sabse bura saal-DD (apna / $0.26) | Hard | Blown | Kati trade / loss |
+|---|---|---|---|---|---|---|
+| **v1.13** | **−30,876** | −8,448 | 11,286 / 11,296 | 19 / 14 | 3 / 1 | — |
+| A1 L6 s0.5 | −34,153 | −7,551 | 11,321 / 11,241 | 18 / 12 | 3 / 1 | 326 / −$3,187 |
+| FREE (control) | −7,886 | +113 | **6,936 / 3,599** | **1 / 0** | **0 / 0** | 4,464 / −$40,887 |
+FREE saal-wise (apna): 2021 −174 · 2022 −796 (v1.13 +1,039) · 2023 −4,754 · 2024 −1,432 · 2025 −1,160 (v1.13 −22,331) · 2026 +430 (v1.13 +10,900).
+
+## Exness 101 din, $10k
+| Variant | Net $ | Max DD $ | WF-1 net / DD | WF-2 net / DD |
+|---|---|---|---|---|
+| **v1.13** | **5,659** | 3,772 | 3,566 / 3,772 | 2,092 / 2,781 |
+| A1 L6 s0.5 | 4,934 | 3,772 | 3,190 / 3,772 | 1,744 / 2,629 |
+| FREE | 470 | 3,310 | 197 / 3,310 | 273 / 369 |
+| menu L4 s0.5 | 4,672 | 3,772 | 2,999 / 3,772 | 1,673 / 733 |
+| menu L4 s1 / L6 s1 | 3,856 / 4,037 | 3,605 / 3,605 | — | 1,502 / 706 · 1,611 / 748 |
+
+## Faisla
+- **A1 Profit Bank (L6 s0.5) ⭐⭐⭐ NAHI (FAIL):** Exness net −13% ($4,934 vs $5,659), max DD same ($3,772); 6 saal apna spread −$34,153 vs −$30,876 (bura), $0.26 par +$897 behtar par saal-DD same ($11,241 vs $11,296), hard 18 vs 19 / blown same. Bank se kati trade = sabse purani 0.01–0.02 lot → basket ka floating thoda hi ghatta, hard $4,000 wali basket ko nahi rokta. Score ⭐⭐ hi.
+- **Control FREE (post-hoc, chuna nahi gaya):** L6+ par purani trade seedhe kaatna = 6 saal saal-DD aadha ($6,936 vs $11,286), hard 19 → 1, blown 3 → 0 — **par kamai ka daur khatam:** Exness 101 din net $470 vs $5,659 (−92%), 2022 / 2026 jaise achhe saal bhi minus / ~0. Matlab ye "DD ↔ kamai" ka seedha len-den hai, edge nahi. Ye pehle se tay variant nahi tha — score ke liye nahi gina.
+- **Seekh (Test 12):** GK ka DD gehri basket ki *badi* (naye) lot se aata hai, purani chhoti trade se nahi; doosri side ka thoda profit us par asar nahi karta. Aage agar unwind dobara jaanchna ho to pehle se tay menu me "FREE ka beech wala roop" (jaise from 8 / keep 5, ya sirf deep bounce ke baad) — kamai ka nuksaan naapte hue, random control ke saath.
+- Dhyan: kaat M1 OHLC path ke har price point par (asli EA tick par); kaat ka spread / commission alag nahi joda (bid/ask se band); hard $4,000 sirf floating par (kaate loss nahi gine — EA jaisa); news filter nahi; Dukascopy ≠ Exness feed.
