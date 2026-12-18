@@ -1,0 +1,107 @@
+{
+ "days": {
+  "2026-12-09": {
+   "bars": 1440,
+   "movingBars": 1373,
+   "askBars": 1440,
+   "first": "2026-12-09T00:00:00.000Z",
+   "last": "2026-12-09T23:59:00.000Z",
+   "complete": true,
+   "bid": "research/s6-recovery/data/daily/2026-12-09-bid.csv.gz",
+   "ask": "research/s6-recovery/data/daily/2026-12-09-ask.csv.gz"
+  },
+  "2026-12-10": {
+   "bars": 1440,
+   "movingBars": 1377,
+   "askBars": 1440,
+   "first": "2026-12-10T00:00:00.000Z",
+   "last": "2026-12-10T23:59:00.000Z",
+   "complete": true,
+   "bid": "research/s6-recovery/data/daily/2026-12-10-bid.csv.gz",
+   "ask": "research/s6-recovery/data/daily/2026-12-10-ask.csv.gz"
+  },
+  "2026-12-11": {
+   "bars": 1320,
+   "movingBars": 1319,
+   "askBars": 1320,
+   "first": "2026-12-11T00:00:00.000Z",
+   "last": "2026-12-11T21:59:00.000Z",
+   "complete": true,
+   "bid": "research/s6-recovery/data/daily/2026-12-11-bid.csv.gz",
+   "ask": "research/s6-recovery/data/daily/2026-12-11-ask.csv.gz"
+  },
+  "2026-12-13": {
+   "bars": 1440,
+   "movingBars": 60,
+   "askBars": 1440,
+   "first": "2026-12-13T00:00:00.000Z",
+   "last": "2026-12-13T23:59:00.000Z",
+   "complete": true,
+   "bid": "research/s6-recovery/data/daily/2026-12-13-bid.csv.gz",
+   "ask": "research/s6-recovery/data/daily/2026-12-13-ask.csv.gz"
+  },
+  "2026-12-14": {
+   "bars": 1440,
+   "movingBars": 1375,
+   "askBars": 1440,
+   "first": "2026-12-14T00:00:00.000Z",
+   "last": "2026-12-14T23:59:00.000Z",
+   "complete": true,
+   "bid": "research/s6-recovery/data/daily/2026-12-14-bid.csv.gz",
+   "ask": "research/s6-recovery/data/daily/2026-12-14-ask.csv.gz"
+  },
+  "2026-12-15": {
+   "bars": 1440,
+   "movingBars": 1375,
+   "askBars": 1440,
+   "first": "2026-12-15T00:00:00.000Z",
+   "last": "2026-12-15T23:59:00.000Z",
+   "complete": true,
+   "bid": "research/s6-recovery/data/daily/2026-12-15-bid.csv.gz",
+   "ask": "research/s6-recovery/data/daily/2026-12-15-ask.csv.gz"
+  },
+  "2026-12-16": {
+   "bars": 1440,
+   "movingBars": 1374,
+   "askBars": 1440,
+   "first": "2026-12-16T00:00:00.000Z",
+   "last": "2026-12-16T23:59:00.000Z",
+   "complete": true,
+   "bid": "research/s6-recovery/data/daily/2026-12-16-bid.csv.gz",
+   "ask": "research/s6-recovery/data/daily/2026-12-16-ask.csv.gz"
+  },
+  "2026-12-17": {
+   "bars": 1439,
+   "movingBars": 1350,
+   "askBars": 1440,
+   "first": "2026-12-17T00:00:00.000Z",
+   "last": "2026-12-17T23:58:00.000Z",
+   "complete": true,
+   "bid": "research/s6-recovery/data/daily/2026-12-17-bid.csv.gz",
+   "ask": "research/s6-recovery/data/daily/2026-12-17-ask.csv.gz"
+  },
+  "2026-12-18": {
+   "bars": 1074,
+   "movingBars": 1072,
+   "askBars": 1074,
+   "first": "2026-12-18T00:00:00.000Z",
+   "last": "2026-12-18T17:53:00.000Z",
+   "complete": false,
+   "bid": "research/s6-recovery/data/daily/2026-12-18-bid.csv.gz",
+   "ask": "research/s6-recovery/data/daily/2026-12-18-ask.csv.gz"
+  }
+ },
+ "symbol": "LIGHTCMDUSD (Dukascopy US OIL / WTI CFD), M1, timestamp ms UTC",
+ "broker": "USOILm: 0.01 lot = 10 bbl, $0.10 chaal = $1",
+ "rawBase": "https://raw.githubusercontent.com/ankushchhajed7-cmd/samu-backtest-lab/main/",
+ "updatedUtc": "2026-12-18T17:54Z",
+ "lastBarUtc": "2026-12-18T17:53:00.000Z",
+ "reports": [
+  "research/s6-recovery/out/daily/2026-12-12/REPORT.md",
+  "research/s6-recovery/out/daily/2026-12-14/REPORT.md",
+  "research/s6-recovery/out/daily/2026-12-15/REPORT.md",
+  "research/s6-recovery/out/daily/2026-12-16/REPORT.md",
+  "research/s6-recovery/out/daily/2026-12-17/REPORT.md",
+  "research/s6-recovery/out/daily/2026-12-18/REPORT.md"
+ ]
+}

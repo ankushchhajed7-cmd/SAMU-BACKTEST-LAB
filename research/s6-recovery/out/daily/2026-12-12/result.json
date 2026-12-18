@@ -1,0 +1,268 @@
+{
+ "2026-12-12": {
+  "1000-bid": {
+   "signals": 3,
+   "skipped": 1,
+   "trades": [
+    {
+     "t": 1797020100000,
+     "dir": -1,
+     "price": 76.895,
+     "rsi": 39.4,
+     "res": "TP",
+     "usd": 0.5,
+     "mae": 0.25,
+     "min": 7,
+     "entry": 76.895,
+     "spread": 0,
+     "opp": {
+      "res": "TP",
+      "usd": 0.5,
+      "mae": 1.31,
+      "min": 19,
+      "entry": 76.895,
+      "spread": 0
+     }
+    },
+    {
+     "t": 1797020700000,
+     "dir": -1,
+     "price": 76.784,
+     "rsi": 35,
+     "res": "SL",
+     "usd": -3,
+     "mae": 3,
+     "min": 20,
+     "entry": 76.784,
+     "spread": 0,
+     "opp": {
+      "res": "TP",
+      "usd": 0.5,
+      "mae": 0.2,
+      "min": 2,
+      "entry": 76.784,
+      "spread": 0
+     }
+    }
+   ],
+   "all": {
+    "n": 2,
+    "win": 1,
+    "sl": 1,
+    "time": 0,
+    "usd": -2.5
+   },
+   "buy": {
+    "n": 0,
+    "win": 0,
+    "sl": 0,
+    "time": 0,
+    "usd": 0
+   },
+   "sell": {
+    "n": 2,
+    "win": 1,
+    "sl": 1,
+    "time": 0,
+    "usd": -2.5
+   },
+   "opp": {
+    "n": 2,
+    "win": 2,
+    "sl": 0,
+    "time": 0,
+    "usd": 1
+   },
+   "avgMae": 1.63,
+   "avgSpread": 0
+  },
+  "1000-real": {
+   "signals": 3,
+   "skipped": 1,
+   "trades": [
+    {
+     "t": 1797020100000,
+     "dir": -1,
+     "price": 76.895,
+     "rsi": 39.4,
+     "res": "TP",
+     "usd": 0.5,
+     "mae": 0.75,
+     "min": 9,
+     "entry": 76.895,
+     "spread": 0.05,
+     "opp": {
+      "res": "TP",
+      "usd": 0.5,
+      "mae": 1.81,
+      "min": 27,
+      "entry": 76.945,
+      "spread": 0.05
+     }
+    },
+    {
+     "t": 1797020700000,
+     "dir": -1,
+     "price": 76.784,
+     "rsi": 35,
+     "res": "SL",
+     "usd": -3,
+     "mae": 3,
+     "min": 19,
+     "entry": 76.784,
+     "spread": 0.05,
+     "opp": {
+      "res": "TP",
+      "usd": 0.5,
+      "mae": 0.7,
+      "min": 7,
+      "entry": 76.834,
+      "spread": 0.05
+     }
+    }
+   ],
+   "all": {
+    "n": 2,
+    "win": 1,
+    "sl": 1,
+    "time": 0,
+    "usd": -2.5
+   },
+   "buy": {
+    "n": 0,
+    "win": 0,
+    "sl": 0,
+    "time": 0,
+    "usd": 0
+   },
+   "sell": {
+    "n": 2,
+    "win": 1,
+    "sl": 1,
+    "time": 0,
+    "usd": -2.5
+   },
+   "opp": {
+    "n": 2,
+    "win": 2,
+    "sl": 0,
+    "time": 0,
+    "usd": 1
+   },
+   "avgMae": 1.88,
+   "avgSpread": 0.05
+  },
+  "100-bid": {
+   "signals": 3,
+   "skipped": 2,
+   "trades": [
+    {
+     "t": 1797020100000,
+     "dir": -1,
+     "price": 76.895,
+     "rsi": 39.4,
+     "res": "TIME",
+     "usd": 0,
+     "mae": 0.24,
+     "min": 1665,
+     "entry": 76.895,
+     "spread": 0,
+     "opp": {
+      "res": "TIME",
+      "usd": 0,
+      "mae": 0.13,
+      "min": 1665,
+      "entry": 76.895,
+      "spread": 0
+     }
+    }
+   ],
+   "all": {
+    "n": 1,
+    "win": 0,
+    "sl": 0,
+    "time": 1,
+    "usd": 0
+   },
+   "buy": {
+    "n": 0,
+    "win": 0,
+    "sl": 0,
+    "time": 0,
+    "usd": 0
+   },
+   "sell": {
+    "n": 1,
+    "win": 0,
+    "sl": 0,
+    "time": 1,
+    "usd": 0
+   },
+   "opp": {
+    "n": 1,
+    "win": 0,
+    "sl": 0,
+    "time": 1,
+    "usd": 0
+   },
+   "avgMae": 0.24,
+   "avgSpread": 0
+  },
+  "100-real": {
+   "signals": 3,
+   "skipped": 2,
+   "trades": [
+    {
+     "t": 1797020100000,
+     "dir": -1,
+     "price": 76.895,
+     "rsi": 39.4,
+     "res": "TIME",
+     "usd": -0.09,
+     "mae": 0.29,
+     "min": 1665,
+     "entry": 76.895,
+     "spread": 0.05,
+     "opp": {
+      "res": "TIME",
+      "usd": -0.05,
+      "mae": 0.18,
+      "min": 1665,
+      "entry": 76.945,
+      "spread": 0.05
+     }
+    }
+   ],
+   "all": {
+    "n": 1,
+    "win": 0,
+    "sl": 0,
+    "time": 1,
+    "usd": -0.09
+   },
+   "buy": {
+    "n": 0,
+    "win": 0,
+    "sl": 0,
+    "time": 0,
+    "usd": 0
+   },
+   "sell": {
+    "n": 1,
+    "win": 0,
+    "sl": 0,
+    "time": 1,
+    "usd": -0.09
+   },
+   "opp": {
+    "n": 1,
+    "win": 0,
+    "sl": 0,
+    "time": 1,
+    "usd": -0.05
+   },
+   "avgMae": 0.29,
+   "avgSpread": 0.05
+  }
+ }
+}
