@@ -11,7 +11,7 @@
 // Spread: do hisaab — "bid" (spread nahi) aur "real" (Dukascopy bid/ask: BUY ask par khule bid par band, SELL ulta).
 // Chalao: node research/s6-recovery/strong.mjs --bid oil-bid.csv --ask oil-ask.csv --day 2026-12-17 --out DIR
 //         node research/s6-recovery/strong.mjs --selftest
-import fs from 'fs'; import path from 'path'; import zlib from 'zlib';
+import fs from 'fs'; import path from 'path'; import zlib from 'zlib'; import {pathToFileURL} from 'url';
 
 const A = Object.fromEntries(process.argv.slice(2).reduce((acc, x, i, arr) => { if(x.startsWith('--')) acc.push([x.slice(2), arr[i + 1] && !arr[i + 1].startsWith('--') ? arr[i + 1] : true]); return acc }, []));
 const M = 60e3, IST = 330 * M;
@@ -101,7 +101,7 @@ export function run(bidB, askB, from, to, perUsd, mode){
 const fmtT = t => new Date(t + IST).toISOString().slice(11, 16);
 const dayRange = d => { const s = Date.parse(d + 'T00:00:00Z') - IST; return [s, s + 864e5] };
 
-function report(bidB, askB, days, outDir){
+export function report(bidB, askB, days, outDir){
   const L = ['# S6 मज़बूत पल paper test — US OIL (LIGHTCMDUSD, Dukascopy M1)', '',
     'Niyam: 1h close>EMA20>EMA50 · 15m close>EMA20 · 5m close>EMA20 · 3 lagataar hari · RSI14 60–75 = BUY (SELL ulta, RSI 25–40). 0.01 lot, TP +$0.50, SL −$3, max 3 ghante, ek waqt par ek trade. Samay IST.', '',
     'Contract maana: 1000 bbl / lot → 0.01 lot = 10 bbl ($0.10 chaal = $1) → TP = 0.05, SL = 0.30 bhaav me. Neeche 100 bbl / lot wala bhi.', ''];
@@ -143,7 +143,9 @@ function selftest(){
   if(!(ok1 && ok2 && ok3 && ok4)) process.exit(1);
 }
 
-if(A.selftest) selftest();
+const isMain = process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href;
+if(!isMain){}  // daily.mjs jaise import kare to kuch na chale
+else if(A.selftest) selftest();
 else if(A.bid){
   const bidB = readCsv(A.bid), askB = A.ask ? readCsv(A.ask) : bidB;
   const days = String(A.day || '').split(',').filter(Boolean);
