@@ -1,0 +1,157 @@
+{
+ "from": "2026-12-15T00:00:00Z",
+ "to": "2026-12-19T00:00:00Z",
+ "spread": 0.05159744112739334,
+ "bbl": 10,
+ "tp": 0.5,
+ "sets": {
+  "4/4 + conf > 75 (आपका नियम)": [
+   {
+    "sl": 1,
+    "all": {
+     "n": 222,
+     "win": 61,
+     "pct": 27,
+     "usd": -130.5,
+     "oppWin": 85,
+     "oppPct": 38,
+     "oppUsd": -93.54,
+     "coinPct": 33,
+     "pCoin": 98
+    },
+    "day": {
+     "n": 144,
+     "win": 42,
+     "pct": 29,
+     "usd": -81,
+     "oppWin": 57,
+     "oppPct": 40,
+     "oppUsd": -57.54,
+     "coinPct": 34,
+     "pCoin": 95
+    },
+    "night": {
+     "n": 78,
+     "win": 19,
+     "pct": 24,
+     "usd": -49.5,
+     "oppWin": 28,
+     "oppPct": 36,
+     "oppUsd": -36,
+     "coinPct": 30,
+     "pCoin": 93
+    }
+   },
+   {
+    "sl": 3,
+    "all": {
+     "n": 222,
+     "win": 141,
+     "pct": 64,
+     "usd": -117.94,
+     "oppWin": 154,
+     "oppPct": 69,
+     "oppUsd": -84.79,
+     "coinPct": 66,
+     "pCoin": 88
+    },
+    "day": {
+     "n": 144,
+     "win": 92,
+     "pct": 64,
+     "usd": -74.58,
+     "oppWin": 98,
+     "oppPct": 68,
+     "oppUsd": -68.71,
+     "coinPct": 66,
+     "pCoin": 77
+    },
+    "night": {
+     "n": 78,
+     "win": 49,
+     "pct": 63,
+     "usd": -43.36,
+     "oppWin": 56,
+     "oppPct": 72,
+     "oppUsd": -16.08,
+     "coinPct": 67,
+     "pCoin": 88
+    }
+   }
+  ],
+  "4/4 + conf > 75 + 🎯 100%": [
+   {
+    "sl": 1,
+    "all": {
+     "n": 197,
+     "win": 49,
+     "pct": 25,
+     "usd": -123.5,
+     "oppWin": 75,
+     "oppPct": 38,
+     "oppUsd": -83.54,
+     "coinPct": 31,
+     "pCoin": 99
+    },
+    "day": {
+     "n": 134,
+     "win": 37,
+     "pct": 28,
+     "usd": -78.5,
+     "oppWin": 53,
+     "oppPct": 40,
+     "oppUsd": -53.54,
+     "coinPct": 34,
+     "pCoin": 96
+    },
+    "night": {
+     "n": 63,
+     "win": 12,
+     "pct": 19,
+     "usd": -45,
+     "oppWin": 22,
+     "oppPct": 35,
+     "oppUsd": -30,
+     "coinPct": 27,
+     "pCoin": 97
+    }
+   },
+   {
+    "sl": 3,
+    "all": {
+     "n": 197,
+     "win": 122,
+     "pct": 62,
+     "usd": -110.73,
+     "oppWin": 138,
+     "oppPct": 70,
+     "oppUsd": -71.35,
+     "coinPct": 66,
+     "pCoin": 94
+    },
+    "day": {
+     "n": 134,
+     "win": 84,
+     "pct": 63,
+     "usd": -72.58,
+     "oppWin": 92,
+     "oppPct": 69,
+     "oppUsd": -59.71,
+     "coinPct": 66,
+     "pCoin": 83
+    },
+    "night": {
+     "n": 63,
+     "win": 38,
+     "pct": 60,
+     "usd": -38.15,
+     "oppWin": 46,
+     "oppPct": 73,
+     "oppUsd": -11.64,
+     "coinPct": 67,
+     "pCoin": 93
+    }
+   }
+  ]
+ }
+}
