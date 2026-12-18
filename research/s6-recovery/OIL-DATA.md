@@ -6,7 +6,17 @@
 - Dukascopy datafeed, Yahoo `CL=F`: Claude session ke proxy se band (HTTP 403).
 - **Chala:** GitHub Actions me `npx dukascopy-node@1.52.0 -i lightcmdusd -t m1 -p bid|ask` (us30-oil workflow wala rasta) — 1 min me data.
 
-## Chalaana (koi bhi session / routine)
+## Roz apne aap — "S6 OIL daily" (18 Dec 2026 se, sabse aasaan rasta)
+- Workflow `.github/workflows/s6-oil-daily.yml` roz **02:30 UTC (8:00 IST)** apne aap chalta hai (GitHub kabhi 10–60 min der karta hai) aur **main** par commit karta hai. Haath se: Actions → "S6 OIL daily" → Run workflow (`include_today` = aaj ka adhoora din bhi).
+- Pichhle 9 din ka LIGHTCMDUSD M1 bid + ask → `research/s6-recovery/data/daily/<UTC din>-bid.csv.gz` / `-ask.csv.gz` (header `timestamp,open,high,low,close`, ms UTC; bazaar band samay me Dukascopy flat bar bharta hai) + `data/daily/index.json` (har din: bars, movingBars, poora/adhoora, file path).
+- Har poore IST din ka "100% मज़बूत पल" report: `research/s6-recovery/out/daily/<IST din>/REPORT.md` + `result.json` (adhoora din ke REPORT ki pehli line ⚠).
+- Roz ki tracking table: `research/s6-recovery/DAILY.md`.
+- **Push ki zarurat nahi.** Repo public hai, routine sirf padhe:
+  `curl -s https://raw.githubusercontent.com/ankushchhajed7-cmd/samu-backtest-lab/main/research/s6-recovery/data/daily/index.json`
+  phir usme likha `bid` / `ask` path isi base URL ke saath (`| gunzip`). Ya `git clone --depth 1 https://github.com/ankushchhajed7-cmd/samu-backtest-lab`.
+- Script: `research/s6-recovery/daily.mjs` (`--selftest`). Neeche wala oil-run.json rasta purane / lambe window ke liye ab bhi chalta hai.
+
+## Chalaana — apni window (branch + push chahiye)
 1. `git clone https://github.com/ankushchhajed7-cmd/samu-backtest-lab` → branch `feature-s6-recovery-YYYYMMDD` (main se) banao.
 2. `research/s6-recovery/oil-run.json` = `{"from":"YYYY-MM-DD","to":"YYYY-MM-DD","days":"YYYY-MM-DD[,..]","run":N}` (from = test din se 3+ din pehle, EMA50 1h garam ho; to = test din + 1) → commit + push.
 3. Workflow **S6 OIL data** (~1–2 min) usi branch par commit karta: `research/s6-recovery/data/oil-<from>_<to>-bid.csv.gz` + `-ask.csv.gz` (M1, timestamp ms UTC, o,h,l,c) aur `days` diye to `research/s6-recovery/out/oil-<days>/REPORT.md` + `result.json`.

@@ -1,0 +1,67 @@
+# SAMU Backtest Lab — S6 recovery: US OIL data ROZ apne aap (Ankush 18 Dec 2026: "इसका डेली ट्रैकिंग रखना")
+# Kyun: S6 ka subah 9:42 IST wala routine Lab me push nahi kar sakta, isliye data ka intezaam yahin se.
+# Kab: roz 02:30 UTC (8:00 IST) apne aap + Actions -> "S6 OIL daily" -> Run workflow (haath se, kabhi bhi).
+# Kya: Dukascopy LIGHTCMDUSD M1 bid + ask (pichhle 9 din) -> main par
+#   research/s6-recovery/data/daily/<UTC din>-bid|ask.csv.gz + index.json
+#   research/s6-recovery/out/daily/<IST din>/REPORT.md + result.json ("100% मज़बूत पल" paper test)
+#   research/s6-recovery/DAILY.md (roz ki tracking table + bina login padhne ke URL)
+# Repo public hai: koi bhi session https://raw.githubusercontent.com/ankushchhajed7-cmd/samu-backtest-lab/main/<path> se padh sakta hai.
+name: S6 OIL daily
+on:
+  schedule:
+    - cron: '30 2 * * *'
+  workflow_dispatch:
+    inputs:
+      days_back:
+        description: 'Kitne din pichhe se data (EMA garam hone ke liye 9 theek)'
+        default: '9'
+      include_today:
+        description: 'Aaj ka adhoora IST din bhi report karo'
+        type: boolean
+        default: false
+permissions:
+  contents: write
+concurrency:
+  group: s6-oil-daily
+  cancel-in-progress: false
+jobs:
+  daily:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Window
+        id: w
+        run: |
+          N="${{ inputs.days_back }}"; [ -z "$N" ] && N=9
+          echo "from=$(date -u -d "-$N days" +%F)" >> "$GITHUB_OUTPUT"
+          echo "to=$(date -u -d '+1 day' +%F)" >> "$GITHUB_OUTPUT"
+          if [ "${{ inputs.include_today }}" = "true" ]; then echo "today=--today" >> "$GITHUB_OUTPUT"; else echo "today=" >> "$GITHUB_OUTPUT"; fi
+      - name: Download Dukascopy M1 US OIL (LIGHTCMDUSD bid + ask)
+        run: |
+          mkdir -p dl
+          get(){ for i in 1 2 3; do npx -y dukascopy-node@1.52.0 -i lightcmdusd -from ${{ steps.w.outputs.from }} -to ${{ steps.w.outputs.to }} -t m1 -p $1 -f csv -dir dl -fn $2 -r 10 -rp 2000 -bs 8 -bp 1500 && return 0; echo "retry $i"; sleep 20; done; return 1; }
+          get bid oil-bid
+          get ask oil-ask || echo "ask nahi mila"
+          for f in dl/*.csv; do echo "$f: $(wc -l < $f) lines"; head -2 $f; tail -1 $f; done
+      - name: Selftest + split + report
+        run: |
+          node research/s6-recovery/strong.mjs --selftest
+          node research/s6-recovery/daily.mjs --selftest
+          ASK=""; [ -f dl/oil-ask.csv ] && ASK="--ask dl/oil-ask.csv"
+          node research/s6-recovery/daily.mjs --bid dl/oil-bid.csv $ASK --from ${{ steps.w.outputs.from }} ${{ steps.w.outputs.today }}
+      - name: Commit to main
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add research/s6-recovery/data/daily research/s6-recovery/out/daily research/s6-recovery/DAILY.md
+          # sirf index.json ka samay badla ho to commit nahi
+          if git diff --cached --quiet -- . ':(exclude)research/s6-recovery/data/daily/index.json'; then echo "naya data nahi"; exit 0; fi
+          git commit -m "s6-recovery: US OIL daily data ${{ steps.w.outputs.from }} -> ${{ steps.w.outputs.to }}"
+          for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && exit 0; echo "push retry $i"; sleep 10; done
+          exit 1
