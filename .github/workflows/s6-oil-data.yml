@@ -1,0 +1,52 @@
+# SAMU Backtest Lab — S6 recovery: US OIL (WTI) data + "100% मज़बूत पल" test (Ankush 18 Dec 2026)
+# Kyun: Twelve Data free plan me WTI/USD nahi, aur Claude ke session se Dukascopy / Yahoo seedha band hai.
+# Kaise: kisi bhi branch feature-s6-recovery-* par research/s6-recovery/oil-run.json
+#   {"from":"YYYY-MM-DD","to":"YYYY-MM-DD","days":"YYYY-MM-DD[,..]","run":N} badal kar push (ya Actions -> Run workflow).
+# Nateeja usi branch par: research/s6-recovery/data/oil-<from>_<to>-bid|ask.csv.gz (M1) + research/s6-recovery/out/oil-<days>/REPORT.md
+name: S6 OIL data
+on:
+  push:
+    branches: ['feature-s6-recovery-*']
+    paths: ['research/s6-recovery/oil-run.json']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: s6-oil-data
+  cancel-in-progress: false
+jobs:
+  oil:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Window
+        id: w
+        run: node -e 'const r=require("./research/s6-recovery/oil-run.json");console.log(`from=${r.from}\nto=${r.to}\ndays=${r.days||""}\ntag=${(r.days||r.from).replace(/,/g,"_")}`)' >> "$GITHUB_OUTPUT"
+      - name: Download Dukascopy M1 US OIL (LIGHTCMDUSD bid + ask)
+        run: |
+          mkdir -p dl
+          get(){ for i in 1 2 3; do npx -y dukascopy-node@1.52.0 -i lightcmdusd -from ${{ steps.w.outputs.from }} -to ${{ steps.w.outputs.to }} -t m1 -p $1 -f csv -dir dl -fn $2 -r 10 -rp 2000 -bs 8 -bp 1500 && return 0; echo "retry $i"; sleep 20; done; return 1; }
+          get bid oil-bid
+          get ask oil-ask || echo "ask nahi mila"
+          for f in dl/*.csv; do echo "$f: $(wc -l < $f) lines"; head -2 $f; tail -1 $f; done
+      - name: Test
+        run: |
+          node research/s6-recovery/strong.mjs --selftest
+          D=research/s6-recovery/data; mkdir -p $D
+          B=$D/oil-${{ steps.w.outputs.from }}_${{ steps.w.outputs.to }}-bid.csv.gz; gzip -c dl/oil-bid.csv > $B
+          ASK=""; if [ -f dl/oil-ask.csv ]; then gzip -c dl/oil-ask.csv > $D/oil-${{ steps.w.outputs.from }}_${{ steps.w.outputs.to }}-ask.csv.gz; ASK="--ask dl/oil-ask.csv"; fi
+          if [ -n "${{ steps.w.outputs.days }}" ]; then
+            node research/s6-recovery/strong.mjs --bid dl/oil-bid.csv $ASK --day "${{ steps.w.outputs.days }}" --out research/s6-recovery/out/oil-${{ steps.w.outputs.tag }}
+          fi
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add research/s6-recovery/data research/s6-recovery/out || true
+          git commit -m "s6-recovery: US OIL data ${{ steps.w.outputs.from }} -> ${{ steps.w.outputs.to }}" || echo "nothing"
+          git pull --rebase origin ${{ github.ref_name }} || true
+          git push origin HEAD:${{ github.ref_name }}
