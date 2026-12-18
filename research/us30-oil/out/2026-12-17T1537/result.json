@@ -1,0 +1,1614 @@
+{
+ "meta": {
+  "windows": [
+   [
+    "2026-12-17T15:37:00.000Z",
+    "2026-12-17T17:30:00.000Z"
+   ],
+   [
+    "2026-12-18T01:30:00.000Z",
+    "2026-12-18T11:30:00.000Z"
+   ]
+  ],
+  "n": 0,
+  "us30Bars": 5593,
+  "oilBars": 5639,
+  "oilAskBars": 5640,
+  "oilSpread": 0.04999999999999961,
+  "signalsAll": 65,
+  "made": "2026-12-18T23:13:07.932Z"
+ },
+ "sets": [
+  {
+   "contract": 1000,
+   "slUsd": 0.5,
+   "tpUsd": 0.5,
+   "tpPrice": 0.05,
+   "slPrice": 0.05,
+   "n": 65,
+   "sig": {
+    "win": 2,
+    "pct": 3,
+    "usd": -30.5
+   },
+   "opp": {
+    "win": 1,
+    "pct": 2,
+    "usd": -31.5
+   },
+   "coin": {
+    "pct": 2,
+    "usd": -31
+   },
+   "pCoin": 0.496
+  },
+  {
+   "contract": 1000,
+   "slUsd": 1,
+   "tpUsd": 0.5,
+   "tpPrice": 0.05,
+   "slPrice": 0.1,
+   "n": 65,
+   "sig": {
+    "win": 23,
+    "pct": 35,
+    "usd": -30.5
+   },
+   "opp": {
+    "win": 21,
+    "pct": 32,
+    "usd": -33.5
+   },
+   "coin": {
+    "pct": 34,
+    "usd": -32
+   },
+   "pCoin": 0.438
+  },
+  {
+   "contract": 1000,
+   "slUsd": 3,
+   "tpUsd": 0.5,
+   "tpPrice": 0.05,
+   "slPrice": 0.3,
+   "n": 65,
+   "sig": {
+    "win": 43,
+    "pct": 66,
+    "usd": -30.36
+   },
+   "opp": {
+    "win": 43,
+    "pct": 66,
+    "usd": -29.14
+   },
+   "coin": {
+    "pct": 66,
+    "usd": -29.75
+   },
+   "pCoin": 0.56
+  },
+  {
+   "contract": 100,
+   "slUsd": 0.5,
+   "tpUsd": 0.5,
+   "tpPrice": 0.5,
+   "slPrice": 0.5,
+   "n": 65,
+   "sig": {
+    "win": 24,
+    "pct": 37,
+    "usd": -3.08
+   },
+   "opp": {
+    "win": 26,
+    "pct": 40,
+    "usd": -3.26
+   },
+   "coin": {
+    "pct": 38,
+    "usd": -3.17
+   },
+   "pCoin": 0.664
+  },
+  {
+   "contract": 100,
+   "slUsd": 1,
+   "tpUsd": 0.5,
+   "tpPrice": 0.5,
+   "slPrice": 1,
+   "n": 65,
+   "sig": {
+    "win": 24,
+    "pct": 37,
+    "usd": -3.25
+   },
+   "opp": {
+    "win": 26,
+    "pct": 40,
+    "usd": -2.74
+   },
+   "coin": {
+    "pct": 38,
+    "usd": -2.99
+   },
+   "pCoin": 0.664
+  },
+  {
+   "contract": 100,
+   "slUsd": 3,
+   "tpUsd": 0.5,
+   "tpPrice": 0.5,
+   "slPrice": 3,
+   "n": 65,
+   "sig": {
+    "win": 24,
+    "pct": 37,
+    "usd": -3.22
+   },
+   "opp": {
+    "win": 26,
+    "pct": 40,
+    "usd": -2.71
+   },
+   "coin": {
+    "pct": 38,
+    "usd": -2.96
+   },
+   "pCoin": 0.664
+  }
+ ],
+ "trades": [
+  {
+   "t": 1797522120000,
+   "dir": "BUY",
+   "conf": 82,
+   "ready": 100,
+   "el": 2,
+   "us30": 48622.675,
+   "mvA": 0.14,
+   "sig": {
+    "r": 0.05,
+    "res": "TP",
+    "min": 2
+   },
+   "opp": {
+    "r": -0.1,
+    "res": "SL",
+    "min": 2,
+    "both": false
+   },
+   "usd": 0.5,
+   "oppUsd": -1
+  },
+  {
+   "t": 1797522480000,
+   "dir": "BUY",
+   "conf": 76,
+   "ready": 100,
+   "el": 3,
+   "us30": 48657.675,
+   "mvA": 0.1,
+   "sig": {
+    "r": 0.05,
+    "res": "TP",
+    "min": 13
+   },
+   "opp": {
+    "r": -0.1,
+    "res": "SL",
+    "min": 1,
+    "both": false
+   },
+   "usd": 0.5,
+   "oppUsd": -1
+  },
+  {
+   "t": 1797523980000,
+   "dir": "BUY",
+   "conf": 90,
+   "ready": 100,
+   "el": 3,
+   "us30": 48702.675,
+   "mvA": 0.39,
+   "sig": {
+    "r": -0.1,
+    "res": "SL",
+    "min": 2,
+    "both": false
+   },
+   "opp": {
+    "r": -0.1,
+    "res": "SL",
+    "min": 5,
+    "both": false
+   },
+   "usd": -1,
+   "oppUsd": -1
+  },
+  {
+   "t": 1797524280000,
+   "dir": "BUY",
+   "conf": 78,
+   "ready": 100,
+   "el": 3,
+   "us30": 48702.603,
+   "mvA": 0.06,
+   "sig": {
+    "r": -0.1,
+    "res": "SL",
+    "min": 2,
+    "both": false
+   },
+   "opp": {
+    "r": 0.05,
+    "res": "TP",
+    "min": 2
+   },
+   "usd": -1,
+   "oppUsd": 0.5
+  },
+  {
+   "t": 1797524520000,
+   "dir": "BUY",
+   "conf": 94,
+   "ready": 100,
+   "el": 2,
+   "us30": 48745.627,
+   "mvA": 0.61,
+   "sig": {
+    "r": -0.1,
+    "res": "SL",
+    "min": 2,
+    "both": false
+   },
+   "opp": {
+    "r": 0.05,
+    "res": "TP",
+    "min": 2
+   },
+   "usd": -1,
+   "oppUsd": 0.5
+  },
+  {
+   "t": 1797524820000,
+   "dir": "BUY",
+   "conf": 75,
+   "ready": 100,
+   "el": 2,
+   "us30": 48730.639,
+   "mvA": 0.05,
+   "sig": {
+    "r": 0.05,
+    "res": "TP",
+    "min": 4
+   },
+   "opp": {
+    "r": -0.1,
+    "res": "SL",
+    "min": 1,
+    "both": false
+   },
+   "usd": 0.5,
+   "oppUsd": -1
+  },
+  {
+   "t": 1797525120000,
+   "dir": "BUY",
+   "conf": 86,
+   "ready": 100,
+   "el": 2,
+   "us30": 48767.651,
+   "mvA": 0.52,
+   "sig": {
+    "r": -0.1,
+    "res": "SL",
+    "min": 2,
+    "both": false
+   },
+   "opp": {
+    "r": -0.1,
+    "res": "SL",
+    "min": 2,
+    "both": false
+   },
+   "usd": -1,
+   "oppUsd": -1
+  },
+  {
+   "t": 1797525480000,
+   "dir": "BUY",
+   "conf": 81,
+   "ready": 100,
+   "el": 3,
+   "us30": 48787.187,
+   "mvA": 0.11,
+   "sig": {
+    "r": 0.05,
+    "res": "TP",
+    "min": 1
+   },
+   "opp": {
+    "r": -0.1,
+    "res": "SL",
+    "min": 1,
+    "both": false
+   },
+   "usd": 0.5,
+   "oppUsd": -1
+  },
+  {
+   "t": 1797525720000,
+   "dir": "BUY",
+   "conf": 83,
+   "ready": 100,
+   "el": 2,
+   "us30": 48809.663,
+   "mvA": 0.7,
+   "sig": {
+    "r": -0.1,
+    "res": "SL",
+    "min": 1,
+    "both": false
+   },
+   "opp": {
+    "r": 0.05,
+    "res": "TP",
+    "min": 3
+   },
+   "usd": -1,
+   "oppUsd": 0.5
+  },
+  {
+   "t": 1797526320000,
+   "dir": "BUY",
+   "conf": 81,
+   "ready": 100,
+   "el": 2,
+   "us30": 48831.699,
+   "mvA": 0.25,
+   "sig": {
+    "r": -0.1,
+    "res": "SL",
+    "min": 1,
+    "both": false
+   },
+   "opp": {
+    "r": 0.05,
+    "res": "TP",
+    "min": 3
+   },
+   "usd": -1,
+   "oppUsd": 0.5
+  },
+  {
+   "t": 1797526680000,
+   "dir": "BUY",
+   "conf": 77,
+   "ready": 100,
+   "el": 3,
+   "us30": 48833.127,
+   "mvA": 0.28,
+   "sig": {
+    "r": -0.1,
+    "res": "SL",
+    "min": 2,
+    "both": false
+   },
+   "opp": {
+    "r": 0.05,
+    "res": "TP",
+    "min": 2
+   },
+   "usd": -1,
+   "oppUsd": 0.5
+  },
+  {
+   "t": 1797526920000,
+   "dir": "BUY",
+   "conf": 76,
+   "ready": 100,
+   "el": 2,
+   "us30": 48836.615,
+   "mvA": 0.3,
+   "sig": {
+    "r": -0.1,
+    "res": "SL",
+    "min": 3,
+    "both": false
+   },
+   "opp": {
+    "r": 0.05,
+    "res": "TP",
+    "min": 6
+   },
+   "usd": -1,
+   "oppUsd": 0.5
+  },
+  {
+   "t": 1797527220000,
+   "dir": "BUY",
+   "conf": 88,
+   "ready": 100,
+   "el": 2,
+   "us30": 48866.651,
+   "mvA": 0.45,
+   "sig": {
+    "r": -0.1,
+    "res": "SL",
+    "min": 1,
+    "both": false
+   },
+   "opp": {
+    "r": -0.1,
+    "res": "SL",
+    "min": 4,
+    "both": false
+   },
+   "usd": -1,
+   "oppUsd": -1
+  },
+  {
+   "t": 1797557520000,
+   "dir": "SELL",
+   "conf": 92,
+   "ready": 100,
+   "el": 2,
+   "us30": 48840.499,
+   "mvA": -0.4,
+   "sig": {
+    "r": -0.1,
+    "res": "SL",
+    "min": 1,
+    "both": false
+   },
+   "opp": {
+    "r": 0.05,
+    "res": "TP",
+    "min": 4
+   },
+   "usd": -1,
+   "oppUsd": 0.5
+  },
+  {
+   "t": 1797559020000,
+   "dir": "SELL",
+   "conf": 77,
+   "ready": 100,
+   "el": 2,
+   "us30": 48881.451,
+   "mvA": -0.58,
+   "sig": {
+    "r": -0.1,
+    "res": "SL",
+    "min": 5,
+    "both": false
+   },
+   "opp": {
+    "r": -0.1,
+    "res": "SL",
+    "min": 4,
+    "both": false
+   },
+   "usd": -1,
+   "oppUsd": -1
+  },
+  {
+   "t": 1797559920000,
+   "dir": "SELL",
+   "conf": 86,
+   "ready": 100,
+   "el": 2,
+   "us30": 48864.963,
+   "mvA": -0.53,
+   "sig": {
+    "r": 0.05,
+    "res": "TP",
+    "min": 27
+   },
+   "opp": {
+    "r": -0.1,
+    "res": "SL",
+    "min": 20,
+    "both": false
+   },
+   "usd": 0.5,
+   "oppUsd": -1
+  },
+  {
+   "t": 1797560220000,
+   "dir": "SELL",
+   "conf": 86,
+   "ready": 100,
+   "el": 2,
+   "us30": 48855.427,
+   "mvA": -0.3,
+   "sig": {
+    "r": 0.05,
+    "res": "TP",
+    "min": 22
+   },
+   "opp": {
+    "r": -0.1,
+    "res": "SL",
+    "min": 2,
+    "both": false
+   },
+   "usd": 0.5,
+   "oppUsd": -1
+  },
+  {
+   "t": 1797564180000,
+   "dir": "BUY",
+   "conf": 81,
+   "ready": 100,
+   "el": 3,
+   "us30": 48905.927,
+   "mvA": 0.39,
+   "sig": {
+    "r": -0.1,
+    "res": "SL",
+    "min": 16,
+    "both": false
+   },
+   "opp": {
+    "r": -0.1,
+    "res": "SL",
+    "min": 38,
+    "both": false
+   },
+   "usd": -1,
+   "oppUsd": -1
+  },
+  {
+   "t": 1797564420000,
+   "dir": "BUY",
+   "conf": 78,
+   "ready": 100,
+   "el": 2,
+   "us30": 48911.963,
+   "mvA": 0.19,
+   "sig": {
+    "r": -0.1,
+    "res": "SL",
+    "min": 12,
+    "both": false
+   },
+   "opp": {
+    "r": -0.1,
+    "res": "SL",
+    "min": 34,
+    "both": false
+   },
+   "usd": -1,
+   "oppUsd": -1
+  },
+  {
+   "t": 1797564720000,
+   "dir": "BUY",
+   "conf": 95,
+   "ready": 100,
+   "el": 2,
+   "us30": 48928.951,
+   "mvA": 0.81,
+   "sig": {
+    "r": -0.1,
+    "res": "SL",
+    "min": 6,
+    "both": false
+   },
+   "opp": {
+    "r": -0.1,
+    "res": "SL",
+    "min": 29,
+    "both": false
+   },
+   "usd": -1,
+   "oppUsd": -1
+  },
+  {
+   "t": 1797565020000,
+   "dir": "BUY",
+   "conf": 92,
+   "ready": 100,
+   "el": 2,
+   "us30": 48936.951,
+   "mvA": 0.38,
+   "sig": {
+    "r": -0.1,
+    "res": "SL",
+    "min": 3,
+    "both": false
+   },
+   "opp": {
+    "r": -0.1,
+    "res": "SL",
+    "min": 24,
+    "both": false
+   },
+   "usd": -1,
+   "oppUsd": -1
+  },
+  {
+   "t": 1797565320000,
+   "dir": "BUY",
+   "conf": 88,
+   "ready": 100,
+   "el": 2,
+   "us30": 48938.451,
+   "mvA": 0.43,
+   "sig": {
+    "r": -0.1,
+    "res": "SL",
+    "min": 10,
+    "both": false
+   },
+   "opp": {
+    "r": -0.1,
+    "res": "SL",
+    "min": 19,
+    "both": false
+   },
+   "usd": -1,
+   "oppUsd": -1
+  },
+  {
+   "t": 1797566580000,
+   "dir": "SELL",
+   "conf": 76,
+   "ready": 100,
+   "el": 3,
+   "us30": 48910.487,
+   "mvA": -0.87,
+   "sig": {
+    "r": 0.05,
+    "res": "TP",
+    "min": 17
+   },
+   "opp": {
+    "r": -0.1,
+    "res": "SL",
+    "min": 3,
+    "both": false
+   },
+   "usd": 0.5,
+   "oppUsd": -1
+  },
+  {
+   "t": 1797567120000,
+   "dir": "BUY",
+   "conf": 78,
+   "ready": 100,
+   "el": 2,
+   "us30": 48919.403,
+   "mvA": 0.49,
+   "sig": {
+    "r": -0.1,
+    "res": "SL",
+    "min": 8,
+    "both": false
+   },
+   "opp": {
+    "r": 0.05,
+    "res": "TP",
+    "min": 21
+   },
+   "usd": -1,
+   "oppUsd": 0.5
+  },
+  {
+   "t": 1797567420000,
+   "dir": "BUY",
+   "conf": 91,
+   "ready": 100,
+   "el": 2,
+   "us30": 48935.403,
+   "mvA": 0.64,
+   "sig": {
+    "r": -0.1,
+    "res": "SL",
+    "min": 16,
+    "both": false
+   },
+   "opp": {
+    "r": 0.05,
+    "res": "TP",
+    "min": 18
+   },
+   "usd": -1,
+   "oppUsd": 0.5
+  },
+  {
+   "t": 1797568380000,
+   "dir": "BUY",
+   "conf": 78,
+   "ready": 100,
+   "el": 3,
+   "us30": 48939.975,
+   "mvA": 0.34,
+   "sig": {
+    "r": -0.1,
+    "res": "SL",
+    "min": 6,
+    "both": false
+   },
+   "opp": {
+    "r": 0.05,
+    "res": "TP",
+    "min": 46
+   },
+   "usd": -1,
+   "oppUsd": 0.5
+  },
+  {
+   "t": 1797568620000,
+   "dir": "BUY",
+   "conf": 79,
+   "ready": 100,
+   "el": 2,
+   "us30": 48940.927,
+   "mvA": 0.47,
+   "sig": {
+    "r": -0.1,
+    "res": "SL",
+    "min": 2,
+    "both": false
+   },
+   "opp": {
+    "r": 0.05,
+    "res": "TP",
+    "min": 42
+   },
+   "usd": -1,
+   "oppUsd": 0.5
+  },
+  {
+   "t": 1797569520000,
+   "dir": "SELL",
+   "conf": 76,
+   "ready": 100,
+   "el": 2,
+   "us30": 48918.427,
+   "mvA": -0.39,
+   "sig": {
+    "r": -0.1,
+    "res": "SL",
+    "min": 2,
+    "both": false
+   },
+   "opp": {
+    "r": -0.1,
+    "res": "SL",
+    "min": 27,
+    "both": false
+   },
+   "usd": -1,
+   "oppUsd": -1
+  },
+  {
+   "t": 1797570120000,
+   "dir": "BUY",
+   "conf": 83,
+   "ready": 100,
+   "el": 2,
+   "us30": 48939.487,
+   "mvA": 0.24,
+   "sig": {
+    "r": -0.1,
+    "res": "SL",
+    "min": 12,
+    "both": false
+   },
+   "opp": {
+    "r": -0.1,
+    "res": "SL",
+    "min": 4,
+    "both": false
+   },
+   "usd": -1,
+   "oppUsd": -1
+  },
+  {
+   "t": 1797570480000,
+   "dir": "BUY",
+   "conf": 89,
+   "ready": 100,
+   "el": 3,
+   "us30": 48950.439,
+   "mvA": 0.66,
+   "sig": {
+    "r": -0.1,
+    "res": "SL",
+    "min": 2,
+    "both": false
+   },
+   "opp": {
+    "r": 0.05,
+    "res": "TP",
+    "min": 3
+   },
+   "usd": -1,
+   "oppUsd": 0.5
+  },
+  {
+   "t": 1797570720000,
+   "dir": "BUY",
+   "conf": 95,
+   "ready": 100,
+   "el": 2,
+   "us30": 48959.487,
+   "mvA": 0.35,
+   "sig": {
+    "r": -0.1,
+    "res": "SL",
+    "min": 9,
+    "both": false
+   },
+   "opp": {
+    "r": -0.1,
+    "res": "SL",
+    "min": 26,
+    "both": false
+   },
+   "usd": -1,
+   "oppUsd": -1
+  },
+  {
+   "t": 1797571020000,
+   "dir": "BUY",
+   "conf": 89,
+   "ready": 100,
+   "el": 2,
+   "us30": 48967.987,
+   "mvA": 0.11,
+   "sig": {
+    "r": -0.1,
+    "res": "SL",
+    "min": 3,
+    "both": false
+   },
+   "opp": {
+    "r": -0.1,
+    "res": "SL",
+    "min": 21,
+    "both": false
+   },
+   "usd": -1,
+   "oppUsd": -1
+  },
+  {
+   "t": 1797571920000,
+   "dir": "SELL",
+   "conf": 88,
+   "ready": 100,
+   "el": 2,
+   "us30": 48911.487,
+   "mvA": -0.46,
+   "sig": {
+    "r": -0.1,
+    "res": "SL",
+    "min": 4,
+    "both": false
+   },
+   "opp": {
+    "r": 0.05,
+    "res": "TP",
+    "min": 6
+   },
+   "usd": -1,
+   "oppUsd": 0.5
+  },
+  {
+   "t": 1797572220000,
+   "dir": "SELL",
+   "conf": 89,
+   "ready": 100,
+   "el": 2,
+   "us30": 48911.915,
+   "mvA": -0.28,
+   "sig": {
+    "r": -0.1,
+    "res": "SL",
+    "min": 1,
+    "both": false
+   },
+   "opp": {
+    "r": 0.05,
+    "res": "TP",
+    "min": 2
+   },
+   "usd": -1,
+   "oppUsd": 0.5
+  },
+  {
+   "t": 1797573120000,
+   "dir": "SELL",
+   "conf": 75,
+   "ready": 100,
+   "el": 2,
+   "us30": 48913.975,
+   "mvA": -0.89,
+   "sig": {
+    "r": -0.1,
+    "res": "SL",
+    "min": 10,
+    "both": false
+   },
+   "opp": {
+    "r": -0.1,
+    "res": "SL",
+    "min": 2,
+    "both": false
+   },
+   "usd": -1,
+   "oppUsd": -1
+  },
+  {
+   "t": 1797574080000,
+   "dir": "SELL",
+   "conf": 78,
+   "ready": 100,
+   "el": 3,
+   "us30": 48902.499,
+   "mvA": -0.38,
+   "sig": {
+    "r": 0.05,
+    "res": "TP",
+    "min": 7
+   },
+   "opp": {
+    "r": -0.1,
+    "res": "SL",
+    "min": 3,
+    "both": false
+   },
+   "usd": 0.5,
+   "oppUsd": -1
+  },
+  {
+   "t": 1797574680000,
+   "dir": "BUY",
+   "conf": 78,
+   "ready": 100,
+   "el": 3,
+   "us30": 48924.415,
+   "mvA": 0.67,
+   "sig": {
+    "r": 0.05,
+    "res": "TP",
+    "min": 10
+   },
+   "opp": {
+    "r": -0.1,
+    "res": "SL",
+    "min": 5,
+    "both": false
+   },
+   "usd": 0.5,
+   "oppUsd": -1
+  },
+  {
+   "t": 1797575820000,
+   "dir": "SELL",
+   "conf": 81,
+   "ready": 100,
+   "el": 2,
+   "us30": 48908.975,
+   "mvA": -0.28,
+   "sig": {
+    "r": 0.05,
+    "res": "TP",
+    "min": 12
+   },
+   "opp": {
+    "r": -0.1,
+    "res": "SL",
+    "min": 4,
+    "both": false
+   },
+   "usd": 0.5,
+   "oppUsd": -1
+  },
+  {
+   "t": 1797576120000,
+   "dir": "SELL",
+   "conf": 84,
+   "ready": 100,
+   "el": 2,
+   "us30": 48896.975,
+   "mvA": -0.15,
+   "sig": {
+    "r": 0.05,
+    "res": "TP",
+    "min": 7
+   },
+   "opp": {
+    "r": -0.1,
+    "res": "SL",
+    "min": 7,
+    "both": false
+   },
+   "usd": 0.5,
+   "oppUsd": -1
+  },
+  {
+   "t": 1797577920000,
+   "dir": "BUY",
+   "conf": 94,
+   "ready": 100,
+   "el": 2,
+   "us30": 48958.999,
+   "mvA": 0.73,
+   "sig": {
+    "r": 0.05,
+    "res": "TP",
+    "min": 5
+   },
+   "opp": {
+    "r": -0.1,
+    "res": "SL",
+    "min": 2,
+    "both": false
+   },
+   "usd": 0.5,
+   "oppUsd": -1
+  },
+  {
+   "t": 1797578220000,
+   "dir": "BUY",
+   "conf": 92,
+   "ready": 100,
+   "el": 2,
+   "us30": 48969.487,
+   "mvA": 0.22,
+   "sig": {
+    "r": -0.1,
+    "res": "SL",
+    "min": 2,
+    "both": false
+   },
+   "opp": {
+    "r": 0.05,
+    "res": "TP",
+    "min": 5
+   },
+   "usd": -1,
+   "oppUsd": 0.5
+  },
+  {
+   "t": 1797580020000,
+   "dir": "SELL",
+   "conf": 76,
+   "ready": 100,
+   "el": 2,
+   "us30": 48917.427,
+   "mvA": -0.59,
+   "sig": {
+    "r": 0.05,
+    "res": "TP",
+    "min": 11
+   },
+   "opp": {
+    "r": -0.1,
+    "res": "SL",
+    "min": 3,
+    "both": false
+   },
+   "usd": 0.5,
+   "oppUsd": -1
+  },
+  {
+   "t": 1797580320000,
+   "dir": "SELL",
+   "conf": 78,
+   "ready": 100,
+   "el": 2,
+   "us30": 48909.915,
+   "mvA": -0.1,
+   "sig": {
+    "r": 0.05,
+    "res": "TP",
+    "min": 6
+   },
+   "opp": {
+    "r": -0.1,
+    "res": "SL",
+    "min": 4,
+    "both": false
+   },
+   "usd": 0.5,
+   "oppUsd": -1
+  },
+  {
+   "t": 1797580620000,
+   "dir": "SELL",
+   "conf": 78,
+   "ready": 100,
+   "el": 2,
+   "us30": 48902.487,
+   "mvA": -0.1,
+   "sig": {
+    "r": -0.1,
+    "res": "SL",
+    "min": 3,
+    "both": false
+   },
+   "opp": {
+    "r": 0.05,
+    "res": "TP",
+    "min": 4
+   },
+   "usd": -1,
+   "oppUsd": 0.5
+  },
+  {
+   "t": 1797580920000,
+   "dir": "SELL",
+   "conf": 87,
+   "ready": 100,
+   "el": 2,
+   "us30": 48891.499,
+   "mvA": -0.5,
+   "sig": {
+    "r": 0.05,
+    "res": "TP",
+    "min": 2
+   },
+   "opp": {
+    "r": -0.1,
+    "res": "SL",
+    "min": 1,
+    "both": false
+   },
+   "usd": 0.5,
+   "oppUsd": -1
+  },
+  {
+   "t": 1797581520000,
+   "dir": "SELL",
+   "conf": 83,
+   "ready": 100,
+   "el": 2,
+   "us30": 48861.987,
+   "mvA": -0.71,
+   "sig": {
+    "r": -0.1,
+    "res": "SL",
+    "min": 1,
+    "both": false
+   },
+   "opp": {
+    "r": 0.05,
+    "res": "TP",
+    "min": 2
+   },
+   "usd": -1,
+   "oppUsd": 0.5
+  },
+  {
+   "t": 1797582180000,
+   "dir": "BUY",
+   "conf": 76,
+   "ready": 100,
+   "el": 3,
+   "us30": 48905.939,
+   "mvA": 0.66,
+   "sig": {
+    "r": 0.05,
+    "res": "TP",
+    "min": 9
+   },
+   "opp": {
+    "r": -0.1,
+    "res": "SL",
+    "min": 1,
+    "both": false
+   },
+   "usd": 0.5,
+   "oppUsd": -1
+  },
+  {
+   "t": 1797582480000,
+   "dir": "BUY",
+   "conf": 84,
+   "ready": 100,
+   "el": 3,
+   "us30": 48931.915,
+   "mvA": 0.58,
+   "sig": {
+    "r": 0.05,
+    "res": "TP",
+    "min": 4
+   },
+   "opp": {
+    "r": -0.1,
+    "res": "SL",
+    "min": 3,
+    "both": false
+   },
+   "usd": 0.5,
+   "oppUsd": -1
+  },
+  {
+   "t": 1797583320000,
+   "dir": "BUY",
+   "conf": 86,
+   "ready": 100,
+   "el": 2,
+   "us30": 48949.951,
+   "mvA": 0.48,
+   "sig": {
+    "r": -0.1,
+    "res": "SL",
+    "min": 1,
+    "both": false
+   },
+   "opp": {
+    "r": 0.05,
+    "res": "TP",
+    "min": 8
+   },
+   "usd": -1,
+   "oppUsd": 0.5
+  },
+  {
+   "t": 1797583620000,
+   "dir": "BUY",
+   "conf": 78,
+   "ready": 100,
+   "el": 2,
+   "us30": 48954.439,
+   "mvA": 0.09,
+   "sig": {
+    "r": -0.1,
+    "res": "SL",
+    "min": 3,
+    "both": false
+   },
+   "opp": {
+    "r": 0.05,
+    "res": "TP",
+    "min": 6
+   },
+   "usd": -1,
+   "oppUsd": 0.5
+  },
+  {
+   "t": 1797583920000,
+   "dir": "BUY",
+   "conf": 77,
+   "ready": 100,
+   "el": 2,
+   "us30": 48961.415,
+   "mvA": 0.12,
+   "sig": {
+    "r": -0.1,
+    "res": "SL",
+    "min": 1,
+    "both": false
+   },
+   "opp": {
+    "r": 0.05,
+    "res": "TP",
+    "min": 1
+   },
+   "usd": -1,
+   "oppUsd": 0.5
+  },
+  {
+   "t": 1797584220000,
+   "dir": "BUY",
+   "conf": 78,
+   "ready": 100,
+   "el": 2,
+   "us30": 48965.927,
+   "mvA": 0.14,
+   "sig": {
+    "r": -0.1,
+    "res": "SL",
+    "min": 3,
+    "both": false
+   },
+   "opp": {
+    "r": 0.05,
+    "res": "TP",
+    "min": 3
+   },
+   "usd": -1,
+   "oppUsd": 0.5
+  },
+  {
+   "t": 1797584820000,
+   "dir": "SELL",
+   "conf": 75,
+   "ready": 100,
+   "el": 2,
+   "us30": 48908.403,
+   "mvA": -0.22,
+   "sig": {
+    "r": -0.1,
+    "res": "SL",
+    "min": 6,
+    "both": false
+   },
+   "opp": {
+    "r": -0.1,
+    "res": "SL",
+    "min": 1,
+    "both": false
+   },
+   "usd": -1,
+   "oppUsd": -1
+  },
+  {
+   "t": 1797585720000,
+   "dir": "BUY",
+   "conf": 79,
+   "ready": 100,
+   "el": 2,
+   "us30": 48953.939,
+   "mvA": 0.41,
+   "sig": {
+    "r": 0.05,
+    "res": "TP",
+    "min": 10
+   },
+   "opp": {
+    "r": -0.1,
+    "res": "SL",
+    "min": 1,
+    "both": false
+   },
+   "usd": 0.5,
+   "oppUsd": -1
+  },
+  {
+   "t": 1797586020000,
+   "dir": "BUY",
+   "conf": 95,
+   "ready": 100,
+   "el": 2,
+   "us30": 49002.975,
+   "mvA": 0.39,
+   "sig": {
+    "r": -0.1,
+    "res": "SL",
+    "min": 2,
+    "both": false
+   },
+   "opp": {
+    "r": -0.1,
+    "res": "SL",
+    "min": 1,
+    "both": false
+   },
+   "usd": -1,
+   "oppUsd": -1
+  },
+  {
+   "t": 1797586320000,
+   "dir": "BUY",
+   "conf": 80,
+   "ready": 100,
+   "el": 2,
+   "us30": 49021.987,
+   "mvA": 0,
+   "sig": {
+    "r": 0.05,
+    "res": "TP",
+    "min": 22
+   },
+   "opp": {
+    "r": -0.1,
+    "res": "SL",
+    "min": 2,
+    "both": false
+   },
+   "usd": 0.5,
+   "oppUsd": -1
+  },
+  {
+   "t": 1797588180000,
+   "dir": "BUY",
+   "conf": 82,
+   "ready": 100,
+   "el": 3,
+   "us30": 48992.439,
+   "mvA": 0.21,
+   "sig": {
+    "r": -0.1,
+    "res": "SL",
+    "min": 2,
+    "both": false
+   },
+   "opp": {
+    "r": -0.1,
+    "res": "SL",
+    "min": 3,
+    "both": false
+   },
+   "usd": -1,
+   "oppUsd": -1
+  },
+  {
+   "t": 1797588780000,
+   "dir": "SELL",
+   "conf": 79,
+   "ready": 100,
+   "el": 3,
+   "us30": 48950.951,
+   "mvA": -0.4,
+   "sig": {
+    "r": 0.05,
+    "res": "TP",
+    "min": 7
+   },
+   "opp": {
+    "r": -0.1,
+    "res": "SL",
+    "min": 2,
+    "both": false
+   },
+   "usd": 0.5,
+   "oppUsd": -1
+  },
+  {
+   "t": 1797589020000,
+   "dir": "SELL",
+   "conf": 83,
+   "ready": 100,
+   "el": 2,
+   "us30": 48935.415,
+   "mvA": -0.47,
+   "sig": {
+    "r": -0.1,
+    "res": "SL",
+    "min": 7,
+    "both": false
+   },
+   "opp": {
+    "r": -0.1,
+    "res": "SL",
+    "min": 3,
+    "both": false
+   },
+   "usd": -1,
+   "oppUsd": -1
+  },
+  {
+   "t": 1797590280000,
+   "dir": "BUY",
+   "conf": 84,
+   "ready": 100,
+   "el": 3,
+   "us30": 48981.463,
+   "mvA": 0.52,
+   "sig": {
+    "r": -0.1,
+    "res": "SL",
+    "min": 1,
+    "both": false
+   },
+   "opp": {
+    "r": -0.1,
+    "res": "SL",
+    "min": 4,
+    "both": false
+   },
+   "usd": -1,
+   "oppUsd": -1
+  },
+  {
+   "t": 1797590820000,
+   "dir": "BUY",
+   "conf": 80,
+   "ready": 100,
+   "el": 2,
+   "us30": 48985.927,
+   "mvA": 0.16,
+   "sig": {
+    "r": -0.1,
+    "res": "SL",
+    "min": 13,
+    "both": false
+   },
+   "opp": {
+    "r": -0.1,
+    "res": "SL",
+    "min": 5,
+    "both": false
+   },
+   "usd": -1,
+   "oppUsd": -1
+  },
+  {
+   "t": 1797591720000,
+   "dir": "SELL",
+   "conf": 75,
+   "ready": 100,
+   "el": 2,
+   "us30": 48948.999,
+   "mvA": -0.54,
+   "sig": {
+    "r": 0.05,
+    "res": "TP",
+    "min": 6
+   },
+   "opp": {
+    "r": -0.1,
+    "res": "SL",
+    "min": 6,
+    "both": false
+   },
+   "usd": 0.5,
+   "oppUsd": -1
+  },
+  {
+   "t": 1797592320000,
+   "dir": "BUY",
+   "conf": 85,
+   "ready": 100,
+   "el": 2,
+   "us30": 48981.915,
+   "mvA": 0.25,
+   "sig": {
+    "r": -0.1,
+    "res": "SL",
+    "min": 1,
+    "both": false
+   },
+   "opp": {
+    "r": -0.1,
+    "res": "SL",
+    "min": 7,
+    "both": false
+   },
+   "usd": -1,
+   "oppUsd": -1
+  },
+  {
+   "t": 1797592620000,
+   "dir": "BUY",
+   "conf": 83,
+   "ready": 100,
+   "el": 2,
+   "us30": 48990.963,
+   "mvA": 0.16,
+   "sig": {
+    "r": 0.05,
+    "res": "TP",
+    "min": 5
+   },
+   "opp": {
+    "r": -0.1,
+    "res": "SL",
+    "min": 3,
+    "both": false
+   },
+   "usd": 0.5,
+   "oppUsd": -1
+  },
+  {
+   "t": 1797593280000,
+   "dir": "BUY",
+   "conf": 75,
+   "ready": 100,
+   "el": 3,
+   "us30": 48987.451,
+   "mvA": 0.49,
+   "sig": {
+    "r": 0.05,
+    "res": "TP",
+    "min": 6
+   },
+   "opp": {
+    "r": -0.1,
+    "res": "SL",
+    "min": 2,
+    "both": false
+   },
+   "usd": 0.5,
+   "oppUsd": -1
+  }
+ ]
+}
