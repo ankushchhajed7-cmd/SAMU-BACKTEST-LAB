@@ -76,3 +76,79 @@ Sabse achhi: **ATR × 2 / 3 / 4, TP $20, max 3 leg, 120 ghante** — $0.26: +$57
 - Model GRIDHEDGEEA v3.1 ke likhe hue niyam se bana hai, EA ka code line-by-line nahi chalaya (MetaTrader yahan nahi). Supertrend (10, 3) maana gaya.
 - Pair close bar close par jaancha (bar ke andar nahi). Stop order ka slippage sirf bar open gap par.
 - Swap asli Exness table nahi (pata nahi chala); $0.3 aur $0 dono dikhaye.
+
+---
+
+# Part 2 — gold ka bada ek-tarfa move (19 Dec 2026)
+
+Ankush (19 Dec 2026, timeline): GRIDHEDGEEA kuch mahine achha chala, par jab gold kuch dino me ek taraf bahut bada move karta hai to bada DD leta hai. **Sabse zaroori: DD ki pakki hadd, profit kam chalega.** Ulta trap kab khule, kya naya niyam lage?
+
+**Ek line me:** bade move ka DD sabse zyada **"tez trend me ulta trap mat kholo"** niyam se ghatta hai (v3.1 ka sabse bura $6,253 → $1,005). Saath me 1:1 lot, ATR gap, chain stop $150 + 24 ghante ruko, aur khata stop $750 + 7 din ruko lagaane par **10 sabse bade move me sabse bura DD sirf $229–230**, 6 saal ka max DD **$6,487 → $1,744**, khata kabhi khatam nahi. Par 6 saal ka net **phir bhi lagbhag zero / minus** (DK −$473, $0.26 +$183), aur 2021–23 teeno saal minus. → DD ki hadd ho gayi, kamai pakki nahi. **EA badalna hai to PAPER pehle.**
+
+## Sabse bade 10 ek-tarfa move (5 din, %)
+Sab 2025–26 ke (gold $3,000–5,600, bahut tez). `trend.mjs`
+| # | Tareekh (UTC) | Move |
+|---|---|---|
+| E1 | 8 → 13 Apr 2025 | +8.1% (+$243) |
+| E2 | 12 → 16 Oct 2025 | +8.8% (+$353) |
+| E3 | 23 → 28 Jan 2026 | +11.2% (+$553) |
+| E4 | 29 Jan → 3 Feb 2026 | −10.3% (−$566) |
+| E5 | 18 → 23 Mar 2026 | −11.2% (−$562) |
+| E6 | 27 Mar → 1 Apr 2026 | +8.6% (+$379) |
+| E7 | 5 → 10 Jun 2026 | −9.3% (−$415) |
+| E8 | 5 → 10 Aug 2026 | +8.1% (+$330) |
+| E9 | 19 → 24 Aug 2026 | +8.0% (+$347) |
+| E10 | 16 → 20 Nov 2026 | −9.3% (−$362) |
+
+## Naye niyam (`bt.mjs` options, sab ek-ek karke v3.1 par)
+- **T1 tez trend me ulta trap band** (`trendBlock`): agla leg Supertrend (H1) ke khilaaf ho aur ADX(14 H1) ≥ 25 ho to pending STOP nahi bharta. Aakhri leg trend ki disha me hai, use chalne do. ADX gire ya ST palte, tab trap phir chalu (price paar ho to market par).
+- **T2 lot hadd 0.05** (1.5x seedhi 0.05 par ruk jaati).
+- **T3 chain stop $300 + 24 ghante ruko** (`ddUsd`, `cooldownH`).
+- **T4 tez market break**: ATR(H1) ≥ 1.8 × pichhle 20 din ka ausat → naya chain nahi, ghaate wala chain band.
+- **T5 din ka nuksan $200** → us din naya chain nahi.
+- **T6 khata stop**: khata peak se $750 (15%) neeche → sab band + 7 din ruko (`acctDD`, bar ke andar exact price par).
+- **T7 ATR(H1) gap** ×1 / ×1.5 / ×2.
+
+## Nateeja — Dukascopy asli spread, $5,000, 6 saal (`trend-result.txt`, `trend-R-result.txt`)
+| Version | Net | Max DD | Sabse bura chain | Bade move me sabse bura DD | Blown |
+|---|---|---|---|---|---|
+| **B GRIDHEDGEEA v3.1** | **−$30,990** | **$6,487** | −$1,267 | **$6,253** (E4) | 6 |
+| T1 ulta trap band (ADX ≥ 25) | −$12,748 | $5,363 | −$1,073 | $1,005 | 2 |
+| T2 lot hadd 0.05 | −$20,193 | $5,316 | −$1,069 | $2,161 | 4 |
+| T3 chain stop $300 + 24h | −$20,952 | $5,120 | −$446 | $1,077 | 4 |
+| T4 tez market break | −$26,667 | $6,655 | −$1,267 | $1,544 | 5 |
+| T5 din ka nuksan $200 | −$23,341 | $7,488 | −$1,267 | $2,721 | 4 |
+| T6 khata stop $750 + 7 din | −$14,414 | $6,196 | −$780 | $781 | 3 |
+| T7 ATR gap | −$24,697 | $6,405 | −$1,206 | $1,482 | 5 |
+| C1 T1 + T2 + T3 | −$12,433 | $5,037 | −$387 | $478 | 2 |
+| C2 C1 + T6 | −$10,035 | $5,333 | −$360 | $410 | 2 |
+| C3 1:1 lock + ATR gap + T1 + stop $300 + T6 | −$3,537 | $3,682 | −$300 | $478 | 0 |
+| C4 C3 + ATR ×2/×3/×4, TP $20, max 3 leg | −$1,126 | $2,002 | −$304 | $379 | 0 |
+| **R C4 par chain stop $150** ⭐ | **−$473** | **$1,744** | **−$163** | **$229** | **0** |
+
+Fixed spread $0.26: B −$8,034 / DD $7,595 / bade move $2,474 · C4 −$915 / $2,180 / $380 · **R +$183 / DD $1,934 / bade move $230**.
+R saal-dar-saal (DK): 2021 −$660 · 2022 −$608 · 2023 −$174 · 2024 +$193 · 2025 +$104 · 2026 +$672.
+
+## Aas-paas ki 216 setting (`trend-grid.mjs`, raw `trend-grid.txt`)
+trend ADX 20 / 25 / 30 × chain stop $150 / 300 / 500 × lot (1:1 ya hadd 0.03) × gap (5+2, ATR ×1/1.5/2, ATR ×2/3/4 max 3) × TP $5 / $20, sab me 24h ruko + khata stop $750.
+| Spread | Net plus | IS + OOS dono plus | 6/6 saal plus |
+|---|---|---|---|
+| Dukascopy | 0 / 108 | **0** | 0 |
+| $0.26 | 3 / 108 | **0** | 0 |
+1:1 lock har baar lot hadd 0.03 se behtar. Plus wali setting sirf 2024–26 me plus.
+
+## Ankush ke sawaal ka jawab
+- **Ulta trap kab khule?** Jab trend tez na ho. Supertrend (H1) agle leg ke khilaaf aur ADX ≥ 25 ho to trap mat bharo — aakhri leg trend ke saath hai, use TP tak jaane do. Yeh akela niyam bade move ka DD 6× kam karta hai. (15 Dec ka "ADX < 20 par ruko" ulta tha aur bekaar nikla; yeh "tez trend me ruko" hai.)
+- **DD ki pakki hadd kaise?** Teen parat: (1) har chain ka stop $150 (lot 1:1 hone se gap me bhi ~$163 se zyada nahi gaya), (2) stop ke baad 24 ghante naya chain nahi, (3) khata peak se $750 gire to sab band + 7 din ruko. Isse 10 sabse bade move me sabse bura DD $230.
+- **Martingale (1.5x)** hi bade DD ki jad hai: lot 0.41 tak jaata hai. 1:1 rakho.
+- **Kya kaam nahi aaya:** din ka nuksan limit (T5), tez market break (T4) — akele kamzor.
+
+## Faisla
+- Bade move ka DD **hal ho gaya** (R: $229 vs v3.1 $6,253), poore 6 saal ka max DD $1,744 (v3.1 $6,487).
+- Par kamai **pakki nahi**: 6 saal net DK −$473 / $0.26 +$183, 2021–23 minus, koi setting dono hisson me plus nahi. Bacha DD dheere-dheere ka ghaata hai (2021–22), bada move nahi.
+- Agar GRIDHEDGEEA me lagana hai: **R wale niyam** (1:1 lot, ATR H1 gap ×2/×3/×4, max 3 leg, TP $20, tez trend me ulta trap band ADX 25, chain stop $150 + 24h, khata stop $750 + 7 din) — **pehle demo / PAPER**.
+
+## Seemayein (Part 2)
+- "Khata stop" ke baad naya ginti shuru hoti hai, isliye do stop lagaataar = $1,500 tak gir sakta hai (6 saal me R me 3 khata-stop).
+- Daily target (v3.1 ka $50 option) model me nahi.
+- Baaki seemayein Part 1 jaisi (model niyam se, EA code nahi; swap $0.3).

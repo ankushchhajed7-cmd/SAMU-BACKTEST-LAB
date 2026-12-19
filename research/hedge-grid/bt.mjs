@@ -88,11 +88,13 @@ function supertrend(B, n = 10, mult = 3) {
 export function prep(M) {
   const H1 = bars(M, 3600), M15 = bars(M, 900);
   const st = supertrend(H1), ad = adx(H1), a1 = wilderATR(H1, 14), a15 = wilderATR(M15, 14);
-  const n = M.n, stDir = new Int8Array(n), adxA = new Float32Array(n).fill(NaN), atrH1 = new Float32Array(n).fill(NaN), atrM15 = new Float32Array(n).fill(NaN);
+  const n = M.n, stDir = new Int8Array(n), adxA = new Float32Array(n).fill(NaN), atrH1 = new Float32Array(n).fill(NaN), atrM15 = new Float32Array(n).fill(NaN), volR = new Float32Array(n).fill(NaN);
+  // ATR(H1) / pichhle 480 H1 (≈20 din) ka ausat ATR — "aaj kitna tez"
+  const vr = new Float64Array(H1.length).fill(NaN); { let sum = 0, cnt = 0; for (let j = 0; j < H1.length; j++) { if (!isNaN(a1[j])) { sum += a1[j]; cnt++; } if (j >= 480 && !isNaN(a1[j - 480])) { sum -= a1[j - 480]; cnt--; } if (cnt >= 240) vr[j] = a1[j] / (sum / cnt); } }
   const fill = (B, f) => { for (let j = 1; j < B.length; j++) for (let i = B[j].i0; i <= B[j].i1; i++) f(i, j - 1); };
-  fill(H1, (i, j) => { stDir[i] = st[j]; adxA[i] = ad[j]; atrH1[i] = a1[j]; });
+  fill(H1, (i, j) => { stDir[i] = st[j]; adxA[i] = ad[j]; atrH1[i] = a1[j]; volR[i] = vr[j]; });
   fill(M15, (i, j) => { atrM15[i] = a15[j]; });
-  return { stDir, adx: adxA, atrH1, atrM15 };
+  return { stDir, adx: adxA, atrH1, atrM15, volR };
 }
 
 export const DEF = {
@@ -104,6 +106,15 @@ export const DEF = {
   maxL: 12, ddUsd: 1000, eqStop: 0, maxHours: 120,
   chop: 0,                                // >0 = ADX < chop ho to naya hedge nahi bharta
   lock: false, pairMin: 0.5,
+  // 19 Dec (bade ek-tarfa move ke liye):
+  cooldownH: 0,      // stop (DD / eq / time) ke baad itne ghante naya chain nahi
+  trendBlock: 0,     // >0: naya leg trend ke khilaaf (ST H1 ulta) aur ADX >= trendBlock ho to nahi bharta (ruko)
+  volBreak: 0,       // >0: ATR(H1) / 20 din ausat >= volBreak ho to naya chain nahi
+  volClose: false,   // volBreak par chalta chain bhi band (agar floating < 0)
+  dayLoss: 0,        // >0: din (UTC) ka pakka nuksan <= -dayLoss ho to us din naya chain nahi
+  acctDD: 0,         // >0: khata peak se $acctDD neeche => sab band + pauseDays din ruko (pakki hadd)
+  pauseDays: 7,
+  curve: false,      // true: har M1 bar ka equity (Float32Array)
   from: 0, to: Infinity,
 };
 
@@ -123,6 +134,8 @@ export function run(M, P, cfg = {}) {
   const yearOf = (t) => new Date(t * 1000).getUTCFullYear();
   const addY = (t, v) => { const y = yearOf(t); byYear[y] = (byYear[y] || 0) + v; };
   let s = 0, cur = 0, i = 0;
+  let gPeak = C.bal, blockUntil = 0, dayKey = -1, dayReal = 0, worstChain = 0, acctStops = 0, volCloses = 0, trendWaits = 0;
+  const curve = C.curve ? new Float32Array(M.n) : null;
 
   const gapFor = (n, idx) => {
     if (C.gapMode === 'fixed') return C.gap;
@@ -142,6 +155,9 @@ export function run(M, P, cfg = {}) {
     const v = pl(b); realized += v; chainReal += v; addY(cur, v);
     if (why === 'tp') tpHits++; else if (why === 'dd') ddHits++; else if (why === 'eq') eqHits++; else if (why === 'time') timeHits++;
     deepest[Math.min(chainMaxL, 40)]++;
+    dayReal += v;
+    if (chainReal < worstChain) worstChain = chainReal;
+    if (C.cooldownH && (why === 'dd' || why === 'eq' || why === 'time' || why === 'vol')) blockUntil = Math.max(blockUntil, cur + C.cooldownH * 3600);
     legs = []; pend = null;
   };
   const open = (d, price, idx) => { legs.push({ d, k: lotFor(legs.length), p: price, t: cur }); opened++; if (legs.length > chainMaxL) chainMaxL = legs.length; setPend(idx); };
@@ -175,8 +191,11 @@ export function run(M, P, cfg = {}) {
     }
     lastRoll = day;
 
+    const dk = Math.floor(cur / 86400); if (dk !== dayKey) { dayKey = dk; dayReal = 0; }
+    if (C.volBreak && C.volClose && legs.length && P.volR[i] >= C.volBreak && pl(M.o[i]) < 0) { closeAll(M.o[i], 'vol'); volCloses++; }
     // naya chain: bar open par
-    if (!legs.length && !weekend(cur) && P.stDir[i] !== 0 && P.adx[i] >= C.entryAdx) {
+    if (!legs.length && !weekend(cur) && P.stDir[i] !== 0 && P.adx[i] >= C.entryAdx && cur >= blockUntil
+        && !(C.volBreak && P.volR[i] >= C.volBreak) && !(C.dayLoss && dayReal <= -C.dayLoss)) {
       const d = P.stDir[i]; chains++; chainStart = cur; chainReal = 0; chainMaxL = 0;
       open(d, d === 1 ? M.o[i] + s : M.o[i], i);
     }
@@ -185,7 +204,8 @@ export function run(M, P, cfg = {}) {
     // raasta
     const up = M.c[i] >= M.o[i];
     const pts = up ? [M.o[i], M.l[i], M.h[i], M.c[i]] : [M.o[i], M.h[i], M.l[i], M.c[i]];
-    const hedgeOk = !C.chop || P.adx[i] >= C.chop;
+    let hedgeOk = !C.chop || P.adx[i] >= C.chop;
+    if (hedgeOk && C.trendBlock && pend && P.stDir[i] === -pend.d && P.adx[i] >= C.trendBlock) { hedgeOk = false; trendWaits++; }
     for (let q = 0; q < 4 && legs.length; q++) {
       let a = q === 0 ? pts[0] : pts[q - 1], b = pts[q];
       // a -> b par events; q==0: sirf "open par pehle se paar" jaanch (a == b)
@@ -203,18 +223,20 @@ export function run(M, P, cfg = {}) {
         if (N !== 0) {
           const tpB = (C.dist * Math.abs(N) - c) / N; // pl = N*b + c
           if (N > 0 ? (a >= tpB || (dir === 1 && b >= tpB)) : (a <= tpB || (dir === -1 && b <= tpB))) ev.push({ kind: 'tp', at: (N > 0 ? a >= tpB : a <= tpB) ? a : tpB });
-          const lim = Math.min(C.ddUsd || Infinity, C.eqStop ? C.eqStop * C.bal : Infinity);
+          const cand = [['dd', C.ddUsd || Infinity], ['eq', C.eqStop ? C.eqStop * C.bal : Infinity], ['acct', C.acctDD ? Math.max(0, C.bal + realized - (gPeak - C.acctDD)) : Infinity]];
+          cand.sort((x, y) => x[1] - y[1]);
+          const [kind, lim] = cand[0];
           if (lim < Infinity) {
             const stB = (-lim - c) / N;
             if (N > 0 ? (a <= stB || (dir === -1 && b <= stB)) : (a >= stB || (dir === 1 && b >= stB)))
-              ev.push({ kind: C.eqStop && C.eqStop * C.bal <= (C.ddUsd || Infinity) ? 'eq' : 'dd', at: (N > 0 ? a <= stB : a >= stB) ? a : stB });
+              ev.push({ kind, at: (N > 0 ? a <= stB : a >= stB) ? a : stB });
           }
         }
         if (!ev.length) break;
         ev.sort((x, y) => dir * (x.at - y.at));
         const e = ev[0];
         if (e.kind === 'fill') { const d = pend.d; pend = null; open(d, d === 1 ? e.at + s : e.at, i); }
-        else closeAll(e.at, e.kind);
+        else { closeAll(e.at, e.kind); if (e.kind === 'acct') { acctStops++; blockUntil = Math.max(blockUntil, cur + C.pauseDays * 86400); gPeak = C.bal + realized; } }
         a = e.at;
       }
     }
@@ -228,10 +250,15 @@ export function run(M, P, cfg = {}) {
     if (eq > peak) peak = eq;
     if (peak - eq > maxDD) maxDD = peak - eq;
     if (eq < minEq) minEq = eq;
-    if (eq <= 0) { blown++; if (legs.length) closeAll(M.c[i], 'blown'); realized += C.bal; peak = C.bal + realized; }
+    if (eq > gPeak) gPeak = eq;
+    if (C.acctDD && !legs.length && gPeak - eq >= C.acctDD) { // swap se gira (chain khula nahi) — pause
+      acctStops++; blockUntil = Math.max(blockUntil, cur + C.pauseDays * 86400); gPeak = eq;
+    }
+    if (curve) curve[i] = C.bal + realized + (legs.length ? pl(M.c[i]) : 0);
+    if (eq <= 0) { blown++; if (legs.length) closeAll(M.c[i], 'blown'); realized += C.bal; peak = gPeak = C.bal + realized; }
   }
   if (legs.length) closeAll(M.c[M.n - 1], 'end');
-  return { net: realized - blown * C.bal, maxDD, minEq, worstFloat, opened, chains, tpHits, ddHits, eqHits, timeHits, pairCloses, swapPaid, blown, byYear, deepest };
+  return { net: realized - blown * C.bal, worstChain, acctStops, volCloses, trendWaits, curve, maxDD, minEq, worstFloat, opened, chains, tpHits, ddHits, eqHits, timeHits, pairCloses, swapPaid, blown, byYear, deepest };
 }
 
 if (process.argv.includes('--selftest')) {

@@ -1,0 +1,24 @@
+
+spread DK | 108 setting | net plus 0 | IS + OOS dono plus 0 | 6/6 saal plus 0 | maxDD <= $1,500: 1
+{"sp":"DK","trendBlock":25,"ddUsd":150,"lots":"lock","gap":"atr234","dist":20,"net":-473,"dd":1744,"worstChain":-163,"is":-1442,"oos":969,"plusYears":3,"legs":1280,"blown":0}
+{"sp":"DK","trendBlock":20,"ddUsd":150,"lots":"lock","gap":"atr234","dist":20,"net":-535,"dd":1895,"worstChain":-163,"is":-1474,"oos":939,"plusYears":3,"legs":1288,"blown":0}
+{"sp":"DK","trendBlock":25,"ddUsd":500,"lots":"lock","gap":"atr234","dist":20,"net":-576,"dd":2002,"worstChain":-414,"is":-1442,"oos":866,"plusYears":2,"legs":1266,"blown":0}
+{"sp":"DK","trendBlock":25,"ddUsd":150,"lots":"lock","gap":"atr234","dist":5,"net":-792,"dd":1487,"worstChain":-163,"is":-937,"oos":145,"plusYears":1,"legs":2662,"blown":0}
+{"sp":"DK","trendBlock":30,"ddUsd":500,"lots":"lock","gap":"atr234","dist":20,"net":-817,"dd":2016,"worstChain":-414,"is":-1377,"oos":560,"plusYears":2,"legs":1268,"blown":0}
+{"sp":"DK","trendBlock":25,"ddUsd":500,"lots":"lock","gap":"atr234","dist":5,"net":-847,"dd":1545,"worstChain":-414,"is":-937,"oos":90,"plusYears":2,"legs":2563,"blown":0}
+{"sp":"DK","trendBlock":30,"ddUsd":150,"lots":"lock","gap":"atr234","dist":20,"net":-888,"dd":1927,"worstChain":-164,"is":-1377,"oos":489,"plusYears":2,"legs":1276,"blown":0}
+{"sp":"DK","trendBlock":25,"ddUsd":150,"lots":"lock","gap":"ladder","dist":20,"net":-922,"dd":1764,"worstChain":-158,"is":-1378,"oos":455,"plusYears":1,"legs":3007,"blown":0}
+{"sp":"DK","trendBlock":25,"ddUsd":300,"lots":"lock","gap":"atr234","dist":20,"net":-1126,"dd":2002,"worstChain":-304,"is":-1442,"oos":315,"plusYears":2,"legs":1272,"blown":0}
+{"sp":"DK","trendBlock":20,"ddUsd":150,"lots":"lock","gap":"atr234","dist":5,"net":-1185,"dd":1697,"worstChain":-163,"is":-1055,"oos":-130,"plusYears":1,"legs":2669,"blown":0}
+
+spread 0.26 | 108 setting | net plus 3 | IS + OOS dono plus 0 | 6/6 saal plus 0 | maxDD <= $1,500: 1
+{"sp":0.26,"trendBlock":30,"ddUsd":150,"lots":"lock","gap":"atr234","dist":20,"net":375,"dd":1607,"worstChain":-160,"is":-1202,"oos":1576,"plusYears":2,"legs":1303,"blown":0}
+{"sp":0.26,"trendBlock":20,"ddUsd":300,"lots":"lock","gap":"ladder","dist":20,"net":313,"dd":1910,"worstChain":-306,"is":-1317,"oos":1630,"plusYears":2,"legs":2367,"blown":0}
+{"sp":0.26,"trendBlock":25,"ddUsd":150,"lots":"lock","gap":"atr234","dist":20,"net":183,"dd":1934,"worstChain":-158,"is":-1288,"oos":1471,"plusYears":2,"legs":1293,"blown":0}
+{"sp":0.26,"trendBlock":30,"ddUsd":500,"lots":"lock","gap":"atr234","dist":20,"net":-67,"dd":1881,"worstChain":-410,"is":-1202,"oos":1134,"plusYears":2,"legs":1270,"blown":0}
+{"sp":0.26,"trendBlock":25,"ddUsd":150,"lots":"lock","gap":"atr234","dist":5,"net":-185,"dd":1455,"worstChain":-161,"is":-915,"oos":731,"plusYears":2,"legs":2779,"blown":0}
+{"sp":0.26,"trendBlock":20,"ddUsd":150,"lots":"lock","gap":"ladder","dist":20,"net":-215,"dd":1663,"worstChain":-157,"is":-1317,"oos":1102,"plusYears":2,"legs":2321,"blown":0}
+{"sp":0.26,"trendBlock":20,"ddUsd":150,"lots":"lock","gap":"atr234","dist":20,"net":-229,"dd":1960,"worstChain":-158,"is":-1402,"oos":1173,"plusYears":2,"legs":1299,"blown":0}
+{"sp":0.26,"trendBlock":25,"ddUsd":300,"lots":"lock","gap":"atr234","dist":5,"net":-275,"dd":1555,"worstChain":-300,"is":-915,"oos":640,"plusYears":2,"legs":2738,"blown":0}
+{"sp":0.26,"trendBlock":20,"ddUsd":500,"lots":"lock","gap":"ladder","dist":20,"net":-348,"dd":1909,"worstChain":-507,"is":-1317,"oos":970,"plusYears":2,"legs":2343,"blown":0}
+{"sp":0.26,"trendBlock":25,"ddUsd":500,"lots":"lock","gap":"atr234","dist":20,"net":-403,"dd":2180,"worstChain":-410,"is":-1288,"oos":885,"plusYears":2,"legs":1263,"blown":0}
