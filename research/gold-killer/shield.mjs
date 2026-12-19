@@ -41,6 +41,10 @@
 //    S ki sabse KHARAB normal trade (deep bounce nahi, naye 'keep' live trade chhod ke) ka loss <= bank ho to wo trade band (loss balance me, bank se ghata).
 //    Kati trade lot 0 ki "ghost" ban ke rehti -> level ginti / agla lot / gap same (ladder nahi badalta). Basket ka pl = band ka floating + kaate gaye loss.
 //    bank S ki basket band hone par 0. free = true -> CONTROL: bank ki shart nahi (L>=from par purani trade seedhe kaato). Driver: a1.mjs.
+//  - Test 13 B126 equity-MA farsh lot scalar (19 Dec 2026): ef = { N: 20, mode: 'bin' | 'cps', C0: 1000 } (b126.mjs) -> har naye UTC din par
+//    kal ke din-ant ki equity (balance + floating) se EMA_N update; bin: equity < EMA -> s = 0.5, warna 1; cps: s = clip((equity - EMA) / C0, 0.5, 1)
+//    (Chen-Tian CPS: risk ~ gaddi). Nayi basket ka har level lot = max(0.01, round2(lot x s)), deep lot = round2(0.20 x s), s basket shuru par lock
+//    (B73 vt jaisa, scalar kabhi 1 se upar nahi). EMA shuru = balance; blown -> EMA = balance. Driver: b126.mjs.
 //  --dk : Dukascopy XAUUSD M1 2021-2026 (Lab data/dukascopy, bid + ask, UTC) par lamba check — baseline vs B38 mukhya, saal-dar-saal; --dk --b53 = baseline vs B53 a/b/c.
 // Usage: node shield.mjs [XAUUSDm_M1.csv.gz]       (default: ./data/XAUUSDm_M1.csv.gz = Exness XAUUSDm M1, INVESTOR-ID data/m1 ki copy, 4 Dec 2026)
 //        node shield.mjs --selftest                 (synthetic data par sirf code check — score ke liye NAHI)
@@ -52,7 +56,7 @@ export const BASE = {
   D: 0.80, gap: 0.80, step: 0.05, lot0: 0.01, mult: 1.3, tp: 30, maxLv: 22, balance: 10000, path: 'auto',
   starts: [540, 1350], win: 60, maxTP: 2, safe5: 8, safe15: 12, safeLv: 6, netClose: 5,
   deep: { fromLv: 8, lot: 0.2, D: 2, gap: 2, max: 2, tp: 15, hard: 4000 },
-  ae: null, bstop: 0, rf: null, lin: null, sw: null, ex: null, jf: null, vt: null, dg: null, tg: null, mf: null, pb: null, restart: true
+  ae: null, bstop: 0, rf: null, lin: null, sw: null, ex: null, jf: null, vt: null, dg: null, tg: null, mf: null, pb: null, ef: null, restart: true
 };
 
 // B55 (10 Dec 2026): M15 fractal swing (n-n). Har M1 bar i par: sabse naya PAKKA swing Low / High (n M15 bar baad band hone par pakka)
@@ -178,10 +182,18 @@ export function runShield(M, cfg, from = 0, to = M.n) {
   const jfz = { '1': 0, '-1': 0 }; let jfStart = 0, jfP = 0, jfN = 0, jfBlock = 0;
   let vtBlock = 0; const vtOff = new Set();
   let tgBlock = 0, mfElig = 0, mfOn = 0, mfBlock = 0;
+  const EF = C.ef ? { day: -1, ema: C.balance, s: 1, days: 0, half: 0, sSum: 0 } : null, efA = C.ef ? 2 / (C.ef.N + 1) : 0;
   for (let i = from; i < to; i++) {
     const t = M.t[i], sp = M.s[i] || 0.2, o = M.o[i], h = M.h[i], l = M.l[i], c = M.c[i], m = ist(t);
     const exDir = C.ex ? (C.ex.map.get(Math.floor(t / 86400)) || 0) : 0; if (exDir) exDays.add(Math.floor(t / 86400));
-    const vs = C.vt ? (C.vt.map.has(Math.floor(t / 86400)) ? C.vt.map.get(Math.floor(t / 86400)) : 1) : 1;
+    let vs = C.vt ? (C.vt.map.has(Math.floor(t / 86400)) ? C.vt.map.get(Math.floor(t / 86400)) : 1) : 1;
+    if (EF) { const dd = Math.floor(t / 86400);
+      if (dd !== EF.day) {   // naya UTC din: kal ke aakhri bar ki equity se EMA + scalar (lookahead nahi)
+        if (EF.day >= 0 && i > from) { const pc = M.c[i - 1], ps = M.s[i - 1] || 0.2, eqD = bal + side.reduce((x, S) => x + prof(S, pc, pc + ps), 0);
+          EF.ema += efA * (eqD - EF.ema); const g = eqD - EF.ema;
+          EF.s = C.ef.mode === 'cps' ? Math.min(1, Math.max(0.5, g / C.ef.C0)) : (g < 0 ? 0.5 : 1); }
+        EF.day = dd; EF.days++; if (EF.s < 1) EF.half++; EF.sSum += EF.s; }
+      vs = EF.s; }
     if (C.vt && vs < C.vt.min && C.starts.includes(m)) vtOff.add(Math.floor(t / 86400));
     const exStop = d => exDir !== 0 && (C.ex.mode === 'both' || d === -exDir);
     if (C.jf) while (jfP < C.jf.ev.length && C.jf.ev[jfP].t <= t) { const e = C.jf.ev[jfP++]; if (e.t + C.jf.f2 * 60 < t) continue;
@@ -223,7 +235,7 @@ export function runShield(M, cfg, from = 0, to = M.n) {
         if (deep && SW) { if (!swOk(S, b, i)) { if (S.pend) swBlock++; S.pend = null; continue; } swAllow++; }
         const k = n + 1;
         const dist = deep ? C.deep.D : C.D * (C.dg && C.dg.d ? C.dg.F[i] : 1), gap = deep ? C.deep.gap : gapAt(k, i), lot0 = deep ? C.deep.lot : lotAt(k);
-        const sc = C.vt ? (n ? S.vs : vs) : 1, lot = C.vt ? Math.max(0.01, r2(lot0 * sc)) : lot0;
+        const sc = (C.vt || EF) ? (n ? S.vs : vs) : 1, lot = (C.vt || EF) ? Math.max(0.01, r2(lot0 * sc)) : lot0;
         const want = S.d > 0 ? a + dist : b - dist;
         const ext = n ? (S.d > 0 ? Math.min(...S.pos.map(p => p.e)) : Math.max(...S.pos.map(p => p.e))) : null;
         const gapOk = w => ext === null || (S.d > 0 ? w <= ext - gap + 1e-9 : w >= ext + gap - 1e-9);
@@ -249,7 +261,7 @@ export function runShield(M, cfg, from = 0, to = M.n) {
       if (eq <= 0) {
         for (const S of side) if (S.pos.length) closeSide(S, b, a, t, 'BLOWN');
         blows.push(t); if (!C.restart) { i = to; break; }
-        pnl += bal - C.balance; bal = C.balance; peak = C.balance; bPeak = C.balance;
+        pnl += bal - C.balance; bal = C.balance; peak = C.balance; bPeak = C.balance; if (EF) EF.ema = C.balance;
       }
     }
     if (C.rf) { const d = roundCross(M, i, C.rf, A15); if (d) { rfN++; const k = String(-d); frz[k] = Math.max(frz[k], t + 60 + C.rf.min * 60); } }
@@ -260,7 +272,7 @@ export function runShield(M, cfg, from = 0, to = M.n) {
   pnl += bal - C.balance;
   const net = pnl + openPL;
   const ui = Math.sqrt(R.reduce((x, y) => x + y * y, 0) / Math.max(1, R.length));
-  return { net, openPL, maxDD, maxDDpct, balDD, worstFloat, blows, baskets, starts, safeN, ui, rfN, rfBlock, swBlock, exBlock, exDays: exDays.size, jfN, jfBlock, vtBlock, vtOffDays: vtOff.size, tgBlock, mfElig, mfOn, mfBlock, pbN, pbSum, pbBank, martin: ui > 0 ? (net / C.balance * 100) / ui : null,
+  return { net, openPL, maxDD, maxDDpct, balDD, worstFloat, blows, baskets, starts, safeN, ui, rfN, rfBlock, swBlock, exBlock, exDays: exDays.size, jfN, jfBlock, vtBlock, vtOffDays: vtOff.size, tgBlock, mfElig, mfOn, mfBlock, pbN, pbSum, pbBank, efDays: EF ? EF.days : 0, efHalf: EF ? EF.half : 0, efAvg: EF && EF.days ? EF.sSum / EF.days : 1, martin: ui > 0 ? (net / C.balance * 100) / ui : null,
     maxLv: Math.max(0, ...baskets.map(x => x.lv), ...side.map(S => S.lv)), worstBasket: Math.min(0, ...baskets.map(x => x.pl)), days: (M.t[L] - M.t[from]) / 86400 };
 }
 
@@ -281,6 +293,7 @@ export function fmt(r) {
     balDD: Math.round(r.balDD), ddRatio: r.balDD > 0 ? +(r.maxDD / r.balDD).toFixed(1) : null,
     ageP95: q(r.baskets.map(x => x.min), .95), worstBasketLv: (r.baskets.find(x => x.pl === r.worstBasket) || {}).lv ?? null,
     deepBounce: r.baskets.reduce((x, y) => x + (y.deep || 0), 0), ...(r.swBlock ? { swCancel: r.swBlock } : {}), ...(r.exDays ? { exDays: r.exDays } : {}), ...(r.jfN ? { jumps: r.jfN, jfCancel: r.jfBlock } : {}), ...(r.vtOffDays ? { vtOffDays: r.vtOffDays } : {}), ...(r.tgBlock ? { tgCancel: r.tgBlock } : {}), ...(r.pbN || r.pbBank ? { a1Cuts: r.pbN, a1CutLoss: Math.round(r.pbSum), a1Banked: Math.round(r.pbBank) } : {}), ...(r.mfElig ? { mfOnPct: +(100 * r.mfOn / r.mfElig).toFixed(1), mfCancel: r.mfBlock } : {}),
+    ...(r.efDays ? { efLowDays: r.efHalf, efDays: r.efDays, efAvgS: +r.efAvg.toFixed(2) } : {}),
     starts: r.starts, safeExit: r.safeN, ...(r.rfN ? { rfCross: r.rfN } : {}), UI: +r.ui.toFixed(2), martin: r.martin === null ? null : +r.martin.toFixed(2) };
 }
 

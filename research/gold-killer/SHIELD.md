@@ -535,3 +535,51 @@ FREE saal-wise (apna): 2021 −174 · 2022 −796 (v1.13 +1,039) · 2023 −4,75
 - **Control FREE (post-hoc, chuna nahi gaya):** L6+ par purani trade seedhe kaatna = 6 saal saal-DD aadha ($6,936 vs $11,286), hard 19 → 1, blown 3 → 0 — **par kamai ka daur khatam:** Exness 101 din net $470 vs $5,659 (−92%), 2022 / 2026 jaise achhe saal bhi minus / ~0. Matlab ye "DD ↔ kamai" ka seedha len-den hai, edge nahi. Ye pehle se tay variant nahi tha — score ke liye nahi gina.
 - **Seekh (Test 12):** GK ka DD gehri basket ki *badi* (naye) lot se aata hai, purani chhoti trade se nahi; doosri side ka thoda profit us par asar nahi karta. Aage agar unwind dobara jaanchna ho to pehle se tay menu me "FREE ka beech wala roop" (jaise from 8 / keep 5, ya sirf deep bounce ke baad) — kamai ka nuksaan naapte hue, random control ke saath.
 - Dhyan: kaat M1 OHLC path ke har price point par (asli EA tick par); kaat ka spread / commission alag nahi joda (bid/ask se band); hard $4,000 sirf floating par (kaate loss nahi gine — EA jaisa); news filter nahi; Dukascopy ≠ Exness feed.
+
+---
+
+# Test 13 — B126 equity-MA farsh: GK ki apni equity EMA se neeche ho to nayi basket ka lot ½ (19 Dec 2026, Lab v0.9.50)
+
+**Data:** (1) Exness — INVESTOR-ID `data/m1/XAUUSDm_M1.csv.gz` 19 Dec 17:13 ko dobara li, md5 same `47b75359…` → **10 Aug 2026 20:26 → 19 Nov 2026 14:24**, 100,000 bar (naya data nahi). (2) Dukascopy XAUUSD M1 2021-01-03 → 2026-12-04 (har saal $10k se alag). Raw: `shield-result-b126.txt` (`node b126.mjs`). Baseline pichhle test jaise hi (−$30,876 / Exness $5,659 · DD $3,772) → `ef` jodne se v1.13 nahi badla.
+**Source:** Chen & Tian, "A consistent investment strategy", *Journal of Investment Strategies* 8(3), 2019 (risk ~ equity − MA(equity)). Idea Bank B126.
+**Niyam (`b126.mjs` + `shield.mjs` `ef`, test se pehle tay):** har naye UTC din par kal ke aakhri bar ki equity (balance + floating) se EMA_N; **bin:** equity < EMA → s = 0.5, warna 1; **cps:** s = clip((equity − EMA) ÷ $1,000, 0.5, 1). Nayi basket ka har level lot = max(0.01, round2(lot × s)), deep lot = round2(0.20 × s), s basket shuru par lock (scalar kabhi 1 se upar nahi). TP / hard $4,000 / NET same. Menu N ∈ {20, 60} × {bin, cps}; **chunaav sirf 2021–23 (apna spread) kul net se.** Control: RANDOM (har saal utne hi din random lot ½, 3 seed) + ALL-½ (har din lot ½).
+
+## Menu (6 saal, apna spread, kul net $)
+| Variant | 2021–23 (chunaav) | 2024–26 (sirf dekhne ko) |
+|---|---|---|
+| v1.13 | −12,365 | −18,511 |
+| **N20 bin** / N20 cps | **−7,379** / −10,657 | −14,323 / −25,392 |
+| N60 bin / N60 cps | −7,912 / −10,191 | −23,618 / −15,445 |
+Chuna: **N20 bin** (cps me lot ~95% din ½ — asal me "hamesha aadha").
+
+## 6 saal (Dukascopy) — kul
+| Variant | Net (apna) | Net ($0.26) | Sabse bura saal-DD (apna / $0.26) | Hard (apna / $0.26) | Blown | Lot ½ din |
+|---|---|---|---|---|---|---|
+| **v1.13** | **−30,876** | −8,448 | 11,286 / 11,296 | 19 / 14 | 3 / 1 | — |
+| **N20 bin** | **−21,702** | −8,810 | 11,252 / 11,336 | 16 / 13 | 1 / 1 | 503 / 1,853 |
+| RANDOM s11 / s22 / s33 | −32,461 / −35,269 / −33,155 | −9,876 / −14,568 / −20,882 | 11,225–12,682 / 11,306–13,712 | 18–19 / 13–15 | 2–3 / 1–2 | same ginti |
+| ALL-½ | −36,020 | −24,260 | 11,998 / 12,022 | 17 / 12 | 3 / 3 | sab |
+Saal-wise N20 bin (apna, net / DD): 2021 −3,955 / 8,486 · 2022 +988 / 4,196 · 2023 **−4,412 / 9,441** (v1.13 −9,419 / 11,129) · 2024 −7,420 / 10,239 · 2025 **−17,352 / 11,252** (v1.13 −22,331 / 11,286) · 2026 +10,449 / 5,839 (v1.13 +10,900 / 7,518).
+
+## B125 scorecard — saal-wise equity DD + "naya record" (pichhle har saal se gehra)
+| Variant | 2021 / 22 / 23 / 24 / 25 / 26 DD $ | Naya record (jump) |
+|---|---|---|
+| v1.13 apna | 8,514 / 5,673 / 11,129 / 10,425 / 11,286 / 7,518 | 2023 (1.31×), 2025 (1.01×) |
+| v1.13 $0.26 | 4,945 / 1,837 / 10,028 / 5,754 / 11,296 / 10,490 | 2023 (**2.03×**), 2025 (1.13×) |
+| N20 bin apna | 8,486 / 4,196 / 9,441 / 10,239 / 11,252 / 5,839 | 2023 (1.11×), 2024 (1.08×), 2025 (1.10×) |
+→ GK me "naya sabse gehra saal" 6 me se 2–3 baar aaya, jump 2× tak → capital plan = itihaas ka max × 2, sirf max nahi.
+
+## Exness 101 din, $10k
+| Variant | Net $ | Max DD $ | WF-1 net / DD | WF-2 net / DD |
+|---|---|---|---|---|
+| **v1.13** | **5,659** | 3,772 | 3,566 / 3,772 | 2,092 / 2,781 |
+| N20 bin (lot ½: 2 / 88 din) | 5,675 | 3,772 | 3,531 / 3,772 | 2,144 / 2,781 |
+| RANDOM s11 / s22 / s33 | 5,641 / 5,525 / 5,478 | 3,772 | — | — |
+| ALL-½ | 3,688 | 2,006 | 2,444 / 2,006 | 1,244 / 398 |
+| menu N20 cps / N60 bin / N60 cps | 3,688 / 5,623 / 5,276 | 2,006 / 3,772 / 2,781 | — | 1,249 / 398 · 2,144 / 2,781 · 1,405 / 446 |
+
+## Faisla
+- **B126 equity-MA farsh (N20 bin) ⭐⭐⭐ NAHI (FAIL):** sabse bura DD kam NAHI — 6 saal saal-DD $11,252 vs $11,286 (apna, −$34 = barabar), $0.26 par $11,336 vs $11,296 (bura); Exness max DD same $3,772 (101 din me sirf 2 din lot ½). Net: apna spread −$21,702 vs −$30,876 (behtar) par $0.26 par −$8,810 vs −$8,448 (thoda bura) → README shart nahi.
+- **Par ek asli nishaan:** count-matched RANDOM ½-lot din se N20 bin saaf behtar — apna spread $10.8–13.6k, $0.26 par $1.1–12.1k; hard 19 → 16, blown 3 → 1. Matlab "apni equity EMA se neeche = bura daur" me thodi jaankari hai (loss daur mausami hain — B31 sawaal ka pehla saboot). Kami: sabse buri basket (~−$4,200, L8 + deep) us din ke pehle se khuli hoti / pehle hi din aati, isliye max DD nahi badalta.
+- Post-hoc (chuna nahi, score ke liye nahi): N60 cps Exness DD $2,781 (−26%) / net −7%; ALL-½ Exness DD $2,006 / net −35%, par 6 saal ALL-½ −$36,020 → lot chhota karna akela DD ka ilaaj nahi (B73 jaisa).
+- Dhyan: min lot 0.01 ki wajah se L1–L3 lot ½ par bhi 0.01 hi; equity din-ant UTC; M1 OHLC path; news filter nahi; Dukascopy ≠ Exness feed.
