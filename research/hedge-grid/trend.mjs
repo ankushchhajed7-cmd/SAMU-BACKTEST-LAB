@@ -33,6 +33,8 @@ export const V = [
   ['C3 1:1 lock + ATR gap + T1 + chain stop $300/24h + T6', { gapMode: 'atr', lock: true, trendBlock: 25, ddUsd: 300, cooldownH: 24, acctDD: 750 }],
   ['C4 C3 + ATR x2/x3/x4, TP $20, max 3 leg', { gapMode: 'atr', mults: [2, 3, 4], dist: 20, maxL: 3, lock: true, trendBlock: 25, ddUsd: 300, cooldownH: 24, acctDD: 750 }],
   ['R  C4 par chain stop $150 (trend-grid.mjs ka best)', { gapMode: 'atr', mults: [2, 3, 4], dist: 20, maxL: 3, lock: true, trendBlock: 25, ddUsd: 150, cooldownH: 24, acctDD: 750 }],
+  ['P  Part 3: sirf 1 trend trade (hedge nahi), ADX >= 22, 7–17 UTC, ATR trailing 1.5 / 0.5, stop $150 (profit-grid.mjs ka best)', { gapMode: 'atr', lock: true, trendBlock: 25, ddUsd: 150, cooldownH: 24, acctDD: 750, atrUnits: true, noTP: true, entryAdx: 22, maxL: 1, trailStart: 1.5, trailGap: 0.5, sess: [7, 17] }],
+  ['P3 Part 3: max 3 leg hedge + trailing (ADX >= 30, 7–17 UTC, ATR x2/3/4, trailing 1.5 / 0.5)', { gapMode: 'atr', mults: [2, 3, 4], lock: true, trendBlock: 25, ddUsd: 150, cooldownH: 24, acctDD: 750, atrUnits: true, noTP: true, entryAdx: 30, maxL: 3, trailStart: 1.5, trailGap: 0.5, sess: [7, 17] }],
 ];
 if (process.argv.includes('--only')) { const k = process.argv[process.argv.indexOf('--only') + 1]; V.splice(0, V.length, ...V.filter(([n]) => n.split(' ')[0] === k)); }
 

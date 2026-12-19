@@ -115,6 +115,12 @@ export const DEF = {
   acctDD: 0,         // >0: khata peak se $acctDD neeche => sab band + pauseDays din ruko (pakki hadd)
   pauseDays: 7,
   curve: false,      // true: har M1 bar ka equity (Float32Array)
+  // 19 Dec Part 3 (kamai): trend wale chain ko daudne do
+  trailStart: 0,     // >0: basket net disha me +trailStart (price $) aage jaaye to trailing chalu
+  trailGap: 0,       // trailing: sabse achhe price se itna (price $) wapas aaye to sab band
+  atrUnits: false,   // true: dist, trailStart, trailGap = ATR(H1, chain shuru par) ke guna
+  noTP: false,       // true: fixed avg TP nahi (sirf trailing / stop)
+  sess: null,        // [fromH, toH] UTC: naya chain sirf is samay (jaise [7, 17] London + NY)
   from: 0, to: Infinity,
 };
 
@@ -134,7 +140,7 @@ export function run(M, P, cfg = {}) {
   const yearOf = (t) => new Date(t * 1000).getUTCFullYear();
   const addY = (t, v) => { const y = yearOf(t); byYear[y] = (byYear[y] || 0) + v; };
   let s = 0, cur = 0, i = 0;
-  let gPeak = C.bal, blockUntil = 0, dayKey = -1, dayReal = 0, worstChain = 0, acctStops = 0, volCloses = 0, trendWaits = 0;
+  let chainAtr = 0, tPeak = -Infinity, gPeak = C.bal, blockUntil = 0, dayKey = -1, dayReal = 0, worstChain = 0, acctStops = 0, volCloses = 0, trendWaits = 0;
   const curve = C.curve ? new Float32Array(M.n) : null;
 
   const gapFor = (n, idx) => {
@@ -153,14 +159,14 @@ export function run(M, P, cfg = {}) {
   const lin = () => { let N = 0, c = 0; for (const x of legs) { if (x.d === 1) { N += x.k; c -= x.k * x.p; } else { N -= x.k; c += x.k * (x.p - s); } } return { N, c }; };
   const closeAll = (b, why) => {
     const v = pl(b); realized += v; chainReal += v; addY(cur, v);
-    if (why === 'tp') tpHits++; else if (why === 'dd') ddHits++; else if (why === 'eq') eqHits++; else if (why === 'time') timeHits++;
+    if (why === 'tp' || why === 'trail') tpHits++; else if (why === 'dd') ddHits++; else if (why === 'eq') eqHits++; else if (why === 'time') timeHits++;
     deepest[Math.min(chainMaxL, 40)]++;
     dayReal += v;
     if (chainReal < worstChain) worstChain = chainReal;
     if (C.cooldownH && (why === 'dd' || why === 'eq' || why === 'time' || why === 'vol')) blockUntil = Math.max(blockUntil, cur + C.cooldownH * 3600);
     legs = []; pend = null;
   };
-  const open = (d, price, idx) => { legs.push({ d, k: lotFor(legs.length), p: price, t: cur }); opened++; if (legs.length > chainMaxL) chainMaxL = legs.length; setPend(idx); };
+  const open = (d, price, idx) => { tPeak = -Infinity; legs.push({ d, k: lotFor(legs.length), p: price, t: cur }); opened++; if (legs.length > chainMaxL) chainMaxL = legs.length; setPend(idx); };
   const pairClose = (b) => {
     // jeetne wale legs + sabse bura harne wala: milkar >= pairMin => band
     let win = 0, worst = null, wv = 0;
@@ -195,8 +201,10 @@ export function run(M, P, cfg = {}) {
     if (C.volBreak && C.volClose && legs.length && P.volR[i] >= C.volBreak && pl(M.o[i]) < 0) { closeAll(M.o[i], 'vol'); volCloses++; }
     // naya chain: bar open par
     if (!legs.length && !weekend(cur) && P.stDir[i] !== 0 && P.adx[i] >= C.entryAdx && cur >= blockUntil
-        && !(C.volBreak && P.volR[i] >= C.volBreak) && !(C.dayLoss && dayReal <= -C.dayLoss)) {
-      const d = P.stDir[i]; chains++; chainStart = cur; chainReal = 0; chainMaxL = 0;
+        && !(C.volBreak && P.volR[i] >= C.volBreak) && !(C.dayLoss && dayReal <= -C.dayLoss)
+        && !(C.sess && (((cur % 86400) / 3600) < C.sess[0] || ((cur % 86400) / 3600) >= C.sess[1]))) {
+      const d = P.stDir[i]; chains++; chainStart = cur; chainReal = 0; chainMaxL = 0; tPeak = -Infinity;
+      chainAtr = isNaN(P.atrH1[i]) ? 5 : P.atrH1[i];
       open(d, d === 1 ? M.o[i] + s : M.o[i], i);
     }
     if (legs.length && C.maxHours && cur - chainStart >= C.maxHours * 3600) closeAll(M.o[i], 'time');
@@ -221,8 +229,17 @@ export function run(M, P, cfg = {}) {
         }
         const { N, c } = lin();
         if (N !== 0) {
-          const tpB = (C.dist * Math.abs(N) - c) / N; // pl = N*b + c
-          if (N > 0 ? (a >= tpB || (dir === 1 && b >= tpB)) : (a <= tpB || (dir === -1 && b <= tpB))) ev.push({ kind: 'tp', at: (N > 0 ? a >= tpB : a <= tpB) ? a : tpB });
+          const U = C.atrUnits ? chainAtr : 1;
+          const tpB = (C.dist * U * Math.abs(N) - c) / N; // pl = N*b + c
+          if (!C.noTP && (N > 0 ? (a >= tpB || (dir === 1 && b >= tpB)) : (a <= tpB || (dir === -1 && b <= tpB)))) ev.push({ kind: 'tp', at: (N > 0 ? a >= tpB : a <= tpB) ? a : tpB });
+          if (C.trailGap > 0) {
+            // trailing: basket P/L ka peak (per net unit = price), chalu jab peak >= trailStart
+            const pa = (N * a + c) / Math.abs(N); if (pa > tPeak) tPeak = pa;
+            if (tPeak >= C.trailStart * U) {
+              const tgt = (tPeak - C.trailGap * U) * Math.abs(N), trB = (tgt - c) / N;
+              if (N > 0 ? (a <= trB || (dir === -1 && b <= trB)) : (a >= trB || (dir === 1 && b >= trB))) ev.push({ kind: 'trail', at: (N > 0 ? a <= trB : a >= trB) ? a : trB });
+            }
+          }
           const cand = [['dd', C.ddUsd || Infinity], ['eq', C.eqStop ? C.eqStop * C.bal : Infinity], ['acct', C.acctDD ? Math.max(0, C.bal + realized - (gPeak - C.acctDD)) : Infinity]];
           cand.sort((x, y) => x[1] - y[1]);
           const [kind, lim] = cand[0];
@@ -232,7 +249,7 @@ export function run(M, P, cfg = {}) {
               ev.push({ kind, at: (N > 0 ? a <= stB : a >= stB) ? a : stB });
           }
         }
-        if (!ev.length) break;
+        if (!ev.length) { if (C.trailGap > 0 && legs.length) { const l2 = lin(); if (l2.N) { const pb = (l2.N * b + l2.c) / Math.abs(l2.N); if (pb > tPeak) tPeak = pb; } } break; }
         ev.sort((x, y) => dir * (x.at - y.at));
         const e = ev[0];
         if (e.kind === 'fill') { const d = pend.d; pend = null; open(d, d === 1 ? e.at + s : e.at, i); }
@@ -240,7 +257,7 @@ export function run(M, P, cfg = {}) {
         a = e.at;
       }
     }
-    if (legs.length && C.lock && pairClose(M.c[i])) setPend(i);
+    if (legs.length && C.lock && pairClose(M.c[i])) { tPeak = -Infinity; setPend(i); }
     if (legs.length && pend === null && legs.length < C.maxL) setPend(i);
 
     // equity

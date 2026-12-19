@@ -152,3 +152,49 @@ trend ADX 20 / 25 / 30 × chain stop $150 / 300 / 500 × lot (1:1 ya hadd 0.03) 
 - "Khata stop" ke baad naya ginti shuru hoti hai, isliye do stop lagaataar = $1,500 tak gir sakta hai (6 saal me R me 3 khata-stop).
 - Daily target (v3.1 ka $50 option) model me nahi.
 - Baaki seemayein Part 1 jaisi (model niyam se, EA code nahi; swap $0.3).
+
+---
+
+# Part 3 — DD bhi kam, kamai bhi (19 Dec 2026)
+
+Ankush (19 Dec 2026): "DD ki shart poori ho gayi, lekin kamai bhi to honi chahiye. Aisa raasta banao ki DD bhi kam rahe aur kamai bhi ho."
+
+**Ek line me:** kamai **hedge se nahi, trend wale trade ko trailing se daudaane se** aati hai. Sabse achha rup **P** = hedge band, sirf ek 0.01 trend trade (Supertrend H1 + ADX ≥ 22, 7–17 UTC), fixed TP nahi, ATR trailing (1.5 ATR aage jaaye to chalu, 0.5 ATR wapas aaye to band), stop $150: **6 saal +$1,961, max DD $578, bade move me sabse bura DD $344** ($0.26: +$2,418, DD $483). Par 2021–23 sirf **+$60** aur aas-paas ki setting (ADX 25 / 30, ya session ke bina) 2021–23 me minus. → kaagaz par dono shart poori, par **kamzor / curve-fit ka khatra**, aur jaisa hi hedge leg (2–3) jodo, koi bhi setting dono hisson me plus nahi.
+
+## Naye options (`bt.mjs`)
+- `trailStart`, `trailGap`: basket net disha me trailStart aage jaaye to trailing chalu, sabse achhe price se trailGap wapas = sab band (bar ke andar exact). Har naye leg par trailing nayi.
+- `atrUnits`: dist / trailStart / trailGap = ATR(H1, chain shuru par) ke guna (2021 me ATR ~$5, 2026 me ~$20–30).
+- `noTP`: fixed avg TP band, sirf trailing / stop.
+- `sess`: naya chain sirf [from, to) UTC ghante me.
+
+## 864 setting (`profit-grid.mjs`, raw `profit-grid.txt`)
+R (Part 2) ke upar: ADX 22 / 25 / 30 × max leg 1 / 2 / 3 × trailing shuru 0.5 / 1 / 1.5 ATR × trailing gap 0.5 / 1 / 1.5 / 2 ATR × gap ATR ×1/1.5/2 ya ×2/3/4 × session 7–17 UTC ya poora din × spread DK / $0.26. (max leg 1 par gap ka farak nahi, isliye wahan har setting do baar.)
+| Max leg | Spread | Net plus | 2021–23 aur 2024–26 dono plus | Sabse achha net |
+|---|---|---|---|---|
+| **1 (hedge nahi)** | DK | 37 / 72 | **5** | +$1,961 |
+| 1 | $0.26 | 42 / 72 | 8 | +$2,418 |
+| 2 | DK | 2 / 144 | **0** | +$96 |
+| 2 | $0.26 | 13 / 144 | 0 | +$358 |
+| 3 | DK | 17 / 144 | **0** | +$697 |
+| 3 | $0.26 | 46 / 144 | 0 | +$1,242 |
+Dono spread par dono hisse plus: sirf 5 alag setting, **sab ADX 22 + session 7–17 UTC + max 1 leg**. ADX 25 par 0/12, ADX 30 par 0/12, session ke bina 0/36.
+
+## Mukhya rup — DK, $5,000, 6 saal (`trend-P-result.txt`, `trend-P3-result.txt`)
+| Rup | Net | Max DD | Bade move me sabse bura DD | Saal-dar-saal |
+|---|---|---|---|---|
+| B GRIDHEDGEEA v3.1 | −$30,990 | $6,487 | $6,253 | 6/6 minus |
+| R (Part 2, DD wala) | −$473 | $1,744 | $229 | 3 minus (21–23) |
+| **P 1 trend trade + trailing** ⭐ | **+$1,961** | **$578** | $344 | 21 +141 · 22 +81 · 23 −161 · 24 −153 · 25 +495 · 26 +1,558 |
+| P3 max 3 leg hedge + trailing | +$672 | $781 | $344 | 21–24 minus, 25–26 plus |
+$0.26 par: P +$2,418 / DD $483 (2021–23 +$224) · P3 +$1,242 / DD $685 (2021–23 −$399).
+
+## Ankush ke sawaal ka jawab
+- **Hedge grid se DD kam + kamai?** Is data par **nahi mila**. Har bar hedge leg jodne par 2021–23 minus.
+- **Kamai kahaan se aati hai?** Trend wale trade ko jaldi band na karke trailing se daudaane se (fixed TP $5–20 hata kar). Gold ke 2025–26 ke bade trend me isi se kamai.
+- **Sabse achha rup (P):** ek 0.01 trade, Supertrend H1 ki disha, ADX ≥ 22, sirf 12:30 PM – 10:30 PM IST, 1.5 ATR profit par trailing chalu, 0.5 ATR wapas = band, stop $150, $750 khata stop.
+- **Khatra:** 2021–23 lagbhag barabar (+$60); poori kamai 2025–26 se (+$2,053), baaki 4 saal mila kar −$92. ADX 22 → 25 badalte hi 2021–23 minus. Gold ka bada trend na rahe to yeh bhi lagbhag zero ho sakta hai. Trailing tez market me slippage le sakta hai (model me bar ke andar exact maana).
+
+## Faisla
+- DD + kamai dono ka sabse paas wala rup **P** hai, par woh hedge grid nahi, trend trade hai, aur 2021–23 ka nateeja kamzor hai.
+- GRIDHEDGEEA me hedge chain rakhte hue koi setting dono hisson me plus nahi.
+- Agla kadam (Ankush chune to): P ko EA me PAPER / demo par 1–2 mahine, phir faisla. Live nahi.

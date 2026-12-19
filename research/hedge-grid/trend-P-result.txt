@@ -1,0 +1,25 @@
+HEDGE GRID Part 2 — bade ek-tarfa move. Dukascopy XAUUSD M1 2021-01-03 -> 2026-12-04, khata $5,000, swap $0.3
+
+Sabse bade 10 ek-tarfa 5-din move:
+  E1 2025-04-08 -> 2025-04-13: +8.1% (+$243)
+  E2 2025-10-12 -> 2025-10-16: +8.8% (+$353)
+  E3 2026-01-23 -> 2026-01-28: +11.2% (+$553)
+  E4 2026-01-29 -> 2026-02-03: -10.3% ($-566)
+  E5 2026-03-18 -> 2026-03-23: -11.2% ($-562)
+  E6 2026-03-27 -> 2026-04-01: +8.6% (+$379)
+  E7 2026-06-05 -> 2026-06-10: -9.3% ($-415)
+  E8 2026-08-05 -> 2026-08-10: +8.1% (+$330)
+  E9 2026-08-19 -> 2026-08-24: +8% (+$347)
+  E10 2026-11-16 -> 2026-11-20: -9.3% ($-362)
+
+=== Dukascopy asli spread ===
+P  Part 3: sirf 1 trend trade (hedge nahi), ADX >= 22, 7–17 UTC, ATR trailing 1.5 / 0.5, stop $150 (profit-grid.mjs ka best)
+   net 1,961 | maxDD 578 | sabse bura chain -152 | bura saal -161 | IS 60 / OOS 1,900 | legs 1171 chains 1171 TP 989 stop 24 khata-stop 0 blown 0
+   21:141 22:81 23:-161 24:-153 25:495 26:1,558
+   bade move me DD: E1 52 · E2 164 · E3 106 · E4 344 · E5 251 · E6 210 · E7 77 · E8 59 · E9 63 · E10 52 | sabse bura 344
+
+=== fixed $0.26 ===
+P  Part 3: sirf 1 trend trade (hedge nahi), ADX >= 22, 7–17 UTC, ATR trailing 1.5 / 0.5, stop $150 (profit-grid.mjs ka best)
+   net 2,418 | maxDD 483 | sabse bura chain -187 | bura saal -99 | IS 224 / OOS 2,193 | legs 1196 chains 1196 TP 1019 stop 24 khata-stop 0 blown 0
+   21:184 22:140 23:-99 24:-45 25:555 26:1,684
+   bade move me DD: E1 52 · E2 164 · E3 105 · E4 344 · E5 250 · E6 209 · E7 76 · E8 59 · E9 62 · E10 52 | sabse bura 344
