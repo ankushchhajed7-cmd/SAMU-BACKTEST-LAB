@@ -1,0 +1,2521 @@
+{
+ "meta": {
+  "from": "2026-09-28T00:00:00.000Z",
+  "to": "2026-12-18T21:59:00.000Z",
+  "bars": 100363,
+  "moving": 80318,
+  "locks": 142,
+  "split": "2026-11-20T11:23:00.000Z",
+  "seeds": 100,
+  "eia": 12,
+  "ml": {
+   "w": [
+    0.449,
+    -0.018,
+    -0.003,
+    -0.113,
+    0.017,
+    -0.095,
+    0.044
+   ],
+   "thr": 0.611,
+   "trainN": 2248,
+   "trainWin": 61
+  }
+ },
+ "random": {
+  "okPct": 9.7,
+  "net": -669.6,
+  "left": -688.1,
+  "isNet": -440.1,
+  "oosNet": -229.5,
+  "isN": 93,
+  "oosN": 49,
+  "okPctIS": 9.7,
+  "okPctOOS": 9.8,
+  "trWin": 61.8,
+  "trPer": -0.528
+ },
+ "randomNetRange": [
+  -741.6,
+  -708.8,
+  -635.7,
+  -589.6
+ ],
+ "P": {
+  "cycle": {
+   "n": 142,
+   "ok": 9,
+   "okPct": 6.3,
+   "bePct": 6.3,
+   "stop": 133,
+   "tout": 0,
+   "left": -700.6,
+   "net": -688.4,
+   "trades": 343,
+   "hOk": 1.2
+  },
+  "is": {
+   "n": 93,
+   "ok": 6,
+   "okPct": 6.5,
+   "bePct": 6.5,
+   "stop": 87,
+   "tout": 0,
+   "left": -468.5,
+   "net": -460.2,
+   "trades": 215,
+   "hOk": 0.9
+  },
+  "oos": {
+   "n": 49,
+   "ok": 3,
+   "okPct": 6.1,
+   "bePct": 6.1,
+   "stop": 46,
+   "tout": 0,
+   "left": -232,
+   "net": -228.3,
+   "trades": 128,
+   "hOk": 1.7
+  },
+  "trade": {
+   "n": 3138,
+   "win": 61.9,
+   "usd": -1642,
+   "per": -0.523
+  }
+ },
+ "ideas": [
+  {
+   "id": "S6-012",
+   "name": "EIA बुधवार परहेज़ + बाद की वापसी",
+   "vars": [
+    {
+     "v": "R+EIA±30m बंद",
+     "cycle": {
+      "n": 142,
+      "okPct": 9.8,
+      "bePct": 9.8,
+      "net": -669.8,
+      "left": -688.3,
+      "stop": 127.5,
+      "tout": 0.6,
+      "trades": 341.4,
+      "isNet": -439.9,
+      "oosNet": -229.8
+     },
+     "pairBeat": 25,
+     "rand": true
+    },
+    {
+     "v": "P+EIA±30m बंद",
+     "cycle": {
+      "n": 142,
+      "ok": 9,
+      "okPct": 6.3,
+      "bePct": 6.3,
+      "stop": 133,
+      "tout": 0,
+      "left": -701.6,
+      "net": -689.4,
+      "trades": 342,
+      "hOk": 1.2,
+      "isNet": -461.2,
+      "oosNet": -228.3,
+      "okIS": 6.5,
+      "okOOS": 6.1
+     },
+     "pctVsRandom": 23,
+     "trade": {
+      "n": 3095,
+      "win": 61.9,
+      "usd": -1621,
+      "per": -0.524
+     },
+     "tradeIS": {
+      "n": 2215,
+      "win": 60.9,
+      "usd": -1249,
+      "per": -0.564
+     },
+     "tradeOOS": {
+      "n": 880,
+      "win": 64.4,
+      "usd": -372,
+      "per": -0.423
+     }
+    },
+    {
+     "v": "EIA आधी वापसी पर साथ वाली दिशा (trade test)",
+     "trade": {
+      "n": 3,
+      "win": 100,
+      "usd": 3,
+      "per": 1
+     },
+     "tradeIS": {
+      "n": 2,
+      "win": 100,
+      "usd": 2,
+      "per": 1
+     },
+     "tradeOOS": {
+      "n": 1,
+      "win": 100,
+      "usd": 1,
+      "per": 1
+     }
+    },
+    {
+     "v": "EIA आधी वापसी पर उल्टी दिशा (trade test)",
+     "trade": {
+      "n": 3,
+      "win": 66.7,
+      "usd": -1,
+      "per": -0.333
+     },
+     "tradeIS": {
+      "n": 2,
+      "win": 50,
+      "usd": -2,
+      "per": -1
+     },
+     "tradeOOS": {
+      "n": 1,
+      "win": 100,
+      "usd": 1,
+      "per": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "S6-013",
+   "name": "Lock पैर H1 S/R पर खोलना",
+   "vars": [
+    {
+     "v": "support छुए तो SELL पैर बंद (bounce), लौटे तो फिर lock",
+     "cycle": {
+      "n": 142,
+      "ok": 84,
+      "okPct": 59.2,
+      "bePct": 59.2,
+      "stop": 0,
+      "tout": 58,
+      "left": -1298.1,
+      "net": -1168.5,
+      "trades": 0,
+      "hOk": 9.2,
+      "isNet": -508.9,
+      "oosNet": -659.6,
+      "okIS": 69.9,
+      "okOOS": 38.8
+     },
+     "pctVsRandom": 0
+    },
+    {
+     "v": "उल्टा: support टूटे तो BUY पैर बंद",
+     "cycle": {
+      "n": 142,
+      "ok": 40,
+      "okPct": 28.2,
+      "bePct": 28.2,
+      "stop": 0,
+      "tout": 102,
+      "left": -696.4,
+      "net": -631.9,
+      "trades": 0,
+      "hOk": 11.1,
+      "isNet": -471.8,
+      "oosNet": -160.1,
+      "okIS": 24.7,
+      "okOOS": 34.7
+     },
+     "pctVsRandom": 94
+    },
+    {
+     "v": "bounce + P recovery trades",
+     "cycle": {
+      "n": 142,
+      "ok": 8,
+      "okPct": 5.6,
+      "bePct": 5.6,
+      "stop": 134,
+      "tout": 0,
+      "left": -746.7,
+      "net": -735.8,
+      "trades": 346,
+      "hOk": 1.4,
+      "isNet": -488.9,
+      "oosNet": -246.8,
+      "okIS": 6.5,
+      "okOOS": 4.1
+     },
+     "pctVsRandom": 1
+    }
+   ]
+  },
+  {
+   "id": "S6-014",
+   "name": "Session ORB (London 1:30 PM / NY 6:30 PM IST)",
+   "vars": [
+    {
+     "v": "breakout + retest",
+     "cycle": {
+      "n": 142,
+      "ok": 0,
+      "okPct": 0,
+      "bePct": 0,
+      "stop": 61,
+      "tout": 81,
+      "left": -509.6,
+      "net": -509.6,
+      "trades": 234,
+      "hOk": null,
+      "isNet": -338.4,
+      "oosNet": -171.2,
+      "okIS": 0,
+      "okOOS": 0
+     },
+     "pctVsRandom": 100,
+     "trade": {
+      "n": 110,
+      "win": 71.8,
+      "usd": -14,
+      "per": -0.127
+     },
+     "tradeIS": {
+      "n": 72,
+      "win": 70.8,
+      "usd": -12,
+      "per": -0.167
+     },
+     "tradeOOS": {
+      "n": 38,
+      "win": 73.7,
+      "usd": -2,
+      "per": -0.053
+     }
+    },
+    {
+     "v": "सिर्फ breakout",
+     "cycle": {
+      "n": 142,
+      "ok": 0,
+      "okPct": 0,
+      "bePct": 0,
+      "stop": 72,
+      "tout": 70,
+      "left": -551.7,
+      "net": -551.7,
+      "trades": 235,
+      "hOk": null,
+      "isNet": -375.5,
+      "oosNet": -176.2,
+      "okIS": 0,
+      "okOOS": 0
+     },
+     "pctVsRandom": 100,
+     "trade": {
+      "n": 118,
+      "win": 66.9,
+      "usd": -38,
+      "per": -0.322
+     },
+     "tradeIS": {
+      "n": 78,
+      "win": 62.8,
+      "usd": -38,
+      "per": -0.487
+     },
+     "tradeOOS": {
+      "n": 40,
+      "win": 75,
+      "usd": 0,
+      "per": 0
+     }
+    },
+    {
+     "v": "उल्टा: false breakout fade",
+     "cycle": {
+      "n": 142,
+      "ok": 0,
+      "okPct": 0,
+      "bePct": 0,
+      "stop": 106,
+      "tout": 36,
+      "left": -712.8,
+      "net": -712.8,
+      "trades": 210,
+      "hOk": null,
+      "isNet": -456.4,
+      "oosNet": -256.5,
+      "okIS": 0,
+      "okOOS": 0
+     },
+     "pctVsRandom": 8,
+     "trade": {
+      "n": 105,
+      "win": 51.4,
+      "usd": -99,
+      "per": -0.943
+     },
+     "tradeIS": {
+      "n": 70,
+      "win": 55.7,
+      "usd": -54,
+      "per": -0.771
+     },
+     "tradeOOS": {
+      "n": 35,
+      "win": 42.9,
+      "usd": -45,
+      "per": -1.286
+     }
+    },
+    {
+     "v": "retest उल्टी दिशा",
+     "cycle": {
+      "n": 142,
+      "ok": 0,
+      "okPct": 0,
+      "bePct": 0,
+      "stop": 95,
+      "tout": 47,
+      "left": -667.3,
+      "net": -667.3,
+      "trades": 210,
+      "hOk": null,
+      "isNet": -449.4,
+      "oosNet": -217.9,
+      "okIS": 0,
+      "okOOS": 0
+     },
+     "pctVsRandom": 49,
+     "trade": {
+      "n": 110,
+      "win": 53.6,
+      "usd": -94,
+      "per": -0.855
+     },
+     "tradeIS": {
+      "n": 72,
+      "win": 54.2,
+      "usd": -60,
+      "per": -0.833
+     },
+     "tradeOOS": {
+      "n": 38,
+      "win": 52.6,
+      "usd": -34,
+      "per": -0.895
+     }
+    }
+   ]
+  },
+  {
+   "id": "S6-015",
+   "name": "ATR बैंड (बहुत कम/बहुत ज़्यादा में रुको)",
+   "vars": [
+    {
+     "v": "R+ATR 20–80 pct",
+     "cycle": {
+      "n": 142,
+      "okPct": 9.5,
+      "bePct": 9.5,
+      "net": -676.1,
+      "left": -694.2,
+      "stop": 127.9,
+      "tout": 0.6,
+      "trades": 336.5,
+      "isNet": -444.1,
+      "oosNet": -232.1
+     },
+     "pairBeat": 50,
+     "rand": true
+    },
+    {
+     "v": "P+ATR 20–80 pct",
+     "cycle": {
+      "n": 142,
+      "ok": 13,
+      "okPct": 9.2,
+      "bePct": 9.2,
+      "stop": 129,
+      "tout": 0,
+      "left": -687.5,
+      "net": -669.9,
+      "trades": 346,
+      "hOk": 3.2,
+      "isNet": -434.9,
+      "oosNet": -235,
+      "okIS": 10.8,
+      "okOOS": 6.1
+     },
+     "pctVsRandom": 44,
+     "trade": {
+      "n": 2029,
+      "win": 63.1,
+      "usd": -963,
+      "per": -0.475
+     },
+     "tradeIS": {
+      "n": 1428,
+      "win": 61.8,
+      "usd": -756,
+      "per": -0.529
+     },
+     "tradeOOS": {
+      "n": 601,
+      "win": 66.4,
+      "usd": -207,
+      "per": -0.344
+     }
+    },
+    {
+     "v": "P+ATR 10–90",
+     "cycle": {
+      "n": 142,
+      "ok": 11,
+      "okPct": 7.7,
+      "bePct": 7.7,
+      "stop": 131,
+      "tout": 0,
+      "left": -695.6,
+      "net": -680,
+      "trades": 343,
+      "hOk": 1.8,
+      "isNet": -439.5,
+      "oosNet": -240.5,
+      "okIS": 10.8,
+      "okOOS": 2
+     },
+     "pctVsRandom": 32,
+     "trade": {
+      "n": 2607,
+      "win": 62.6,
+      "usd": -1293,
+      "per": -0.496
+     },
+     "tradeIS": {
+      "n": 1864,
+      "win": 61.6,
+      "usd": -996,
+      "per": -0.534
+     },
+     "tradeOOS": {
+      "n": 743,
+      "win": 65,
+      "usd": -297,
+      "per": -0.4
+     }
+    },
+    {
+     "v": "उल्टा: P सिर्फ ATR <20 या >80",
+     "cycle": {
+      "n": 142,
+      "ok": 10,
+      "okPct": 7,
+      "bePct": 7,
+      "stop": 131,
+      "tout": 1,
+      "left": -695.8,
+      "net": -682.7,
+      "trades": 343,
+      "hOk": 7.8,
+      "isNet": -464.3,
+      "oosNet": -218.5,
+      "okIS": 6.5,
+      "okOOS": 8.2
+     },
+     "pctVsRandom": 29,
+     "trade": {
+      "n": 1264,
+      "win": 60.4,
+      "usd": -740,
+      "per": -0.585
+     },
+     "tradeIS": {
+      "n": 914,
+      "win": 60.5,
+      "usd": -530,
+      "per": -0.58
+     },
+     "tradeOOS": {
+      "n": 350,
+      "win": 60,
+      "usd": -210,
+      "per": -0.6
+     }
+    }
+   ]
+  },
+  {
+   "id": "S6-016",
+   "name": "Asia high/low sweep + वापस अंदर",
+   "vars": [
+    {
+     "v": "sweep उलटी दिशा",
+     "cycle": {
+      "n": 142,
+      "ok": 0,
+      "okPct": 0,
+      "bePct": 0,
+      "stop": 66,
+      "tout": 76,
+      "left": -592.4,
+      "net": -592.4,
+      "trades": 169,
+      "hOk": null,
+      "isNet": -372,
+      "oosNet": -220.4,
+      "okIS": 0,
+      "okOOS": 0
+     },
+     "pctVsRandom": 99,
+     "trade": {
+      "n": 79,
+      "win": 58.2,
+      "usd": -53,
+      "per": -0.671
+     },
+     "tradeIS": {
+      "n": 55,
+      "win": 61.8,
+      "usd": -29,
+      "per": -0.527
+     },
+     "tradeOOS": {
+      "n": 24,
+      "win": 50,
+      "usd": -24,
+      "per": -1
+     }
+    },
+    {
+     "v": "sweep + 0.03 अंदर close",
+     "cycle": {
+      "n": 142,
+      "ok": 0,
+      "okPct": 0,
+      "bePct": 0,
+      "stop": 59,
+      "tout": 83,
+      "left": -570.4,
+      "net": -570.4,
+      "trades": 163,
+      "hOk": null,
+      "isNet": -360.5,
+      "oosNet": -209.9,
+      "okIS": 0,
+      "okOOS": 0
+     },
+     "pctVsRandom": 100,
+     "trade": {
+      "n": 74,
+      "win": 59.5,
+      "usd": -46,
+      "per": -0.622
+     },
+     "tradeIS": {
+      "n": 52,
+      "win": 63.5,
+      "usd": -24,
+      "per": -0.462
+     },
+     "tradeOOS": {
+      "n": 22,
+      "win": 50,
+      "usd": -22,
+      "per": -1
+     }
+    },
+    {
+     "v": "उल्टा: sweep की दिशा में",
+     "cycle": {
+      "n": 142,
+      "ok": 0,
+      "okPct": 0,
+      "bePct": 0,
+      "stop": 59,
+      "tout": 83,
+      "left": -563,
+      "net": -563,
+      "trades": 172,
+      "hOk": null,
+      "isNet": -391.7,
+      "oosNet": -171.2,
+      "okIS": 0,
+      "okOOS": 0
+     },
+     "pctVsRandom": 100,
+     "trade": {
+      "n": 79,
+      "win": 64.6,
+      "usd": -33,
+      "per": -0.418
+     },
+     "tradeIS": {
+      "n": 55,
+      "win": 60,
+      "usd": -33,
+      "per": -0.6
+     },
+     "tradeOOS": {
+      "n": 24,
+      "win": 75,
+      "usd": 0,
+      "per": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "S6-017",
+   "name": "Zone recovery 3 कदम (0.01/0.02/0.03)",
+   "vars": [
+    {
+     "v": "P दिशा, zone $1.5, cap −$4.5",
+     "cycle": {
+      "n": 142,
+      "ok": 11,
+      "okPct": 7.7,
+      "bePct": 7.7,
+      "stop": 131,
+      "tout": 0,
+      "left": -1041.6,
+      "net": -1021,
+      "trades": 0,
+      "hOk": 1,
+      "isNet": -673.3,
+      "oosNet": -347.7,
+      "okIS": 8.6,
+      "okOOS": 6.1
+     },
+     "pctVsRandom": 0
+    },
+    {
+     "v": "random दिशा, zone $1.5",
+     "cycle": {
+      "n": 142,
+      "okPct": 10.5,
+      "bePct": 10.5,
+      "net": -985.3,
+      "left": -1012.5,
+      "stop": 126.8,
+      "tout": 0.3,
+      "trades": 0,
+      "isNet": -649.3,
+      "oosNet": -336
+     },
+     "pairBeat": 0,
+     "rand": true
+    },
+    {
+     "v": "P दिशा, zone $1.0, lots 1/1/2",
+     "cycle": {
+      "n": 142,
+      "ok": 23,
+      "okPct": 16.2,
+      "bePct": 16.2,
+      "stop": 118,
+      "tout": 1,
+      "left": -960.2,
+      "net": -893.7,
+      "trades": 0,
+      "hOk": 1,
+      "isNet": -593.8,
+      "oosNet": -299.9,
+      "okIS": 15.1,
+      "okOOS": 18.4
+     },
+     "pctVsRandom": 0
+    },
+    {
+     "v": "P दिशा, zone $2.0",
+     "cycle": {
+      "n": 142,
+      "ok": 19,
+      "okPct": 13.4,
+      "bePct": 13.4,
+      "stop": 123,
+      "tout": 0,
+      "left": -979.1,
+      "net": -937.5,
+      "trades": 0,
+      "hOk": 1.1,
+      "isNet": -605.9,
+      "oosNet": -331.6,
+      "okIS": 15.1,
+      "okOOS": 10.2
+     },
+     "pctVsRandom": 0
+    }
+   ]
+  },
+  {
+   "id": "S6-018",
+   "name": "Daily pivot S1/R1 rejection",
+   "vars": [
+    {
+     "v": "S1/R1 rejection candle",
+     "cycle": {
+      "n": 142,
+      "ok": 0,
+      "okPct": 0,
+      "bePct": 0,
+      "stop": 44,
+      "tout": 98,
+      "left": -575.3,
+      "net": -575.3,
+      "trades": 99,
+      "hOk": null,
+      "isNet": -353.1,
+      "oosNet": -222.2,
+      "okIS": 0,
+      "okOOS": 0
+     },
+     "pctVsRandom": 100,
+     "trade": {
+      "n": 53,
+      "win": 54.7,
+      "usd": -43,
+      "per": -0.811
+     },
+     "tradeIS": {
+      "n": 31,
+      "win": 61.3,
+      "usd": -17,
+      "per": -0.548
+     },
+     "tradeOOS": {
+      "n": 22,
+      "win": 45.5,
+      "usd": -26,
+      "per": -1.182
+     }
+    },
+    {
+     "v": "सिर्फ छूना (rejection नहीं)",
+     "cycle": {
+      "n": 142,
+      "ok": 9,
+      "okPct": 6.3,
+      "bePct": 7,
+      "stop": 85,
+      "tout": 48,
+      "left": -624.1,
+      "net": -611.8,
+      "trades": 229,
+      "hOk": 10.4,
+      "isNet": -365.5,
+      "oosNet": -246.3,
+      "okIS": 8.6,
+      "okOOS": 2
+     },
+     "pctVsRandom": 98,
+     "trade": {
+      "n": 261,
+      "win": 59.8,
+      "usd": -159,
+      "per": -0.609
+     },
+     "tradeIS": {
+      "n": 169,
+      "win": 61.5,
+      "usd": -91,
+      "per": -0.538
+     },
+     "tradeOOS": {
+      "n": 92,
+      "win": 56.5,
+      "usd": -68,
+      "per": -0.739
+     }
+    },
+    {
+     "v": "उल्टा: level टूटने की दिशा",
+     "cycle": {
+      "n": 142,
+      "ok": 0,
+      "okPct": 0,
+      "bePct": 0,
+      "stop": 35,
+      "tout": 107,
+      "left": -546,
+      "net": -546,
+      "trades": 93,
+      "hOk": null,
+      "isNet": -370.8,
+      "oosNet": -175.2,
+      "okIS": 0,
+      "okOOS": 0
+     },
+     "pctVsRandom": 100,
+     "trade": {
+      "n": 55,
+      "win": 60,
+      "usd": -33,
+      "per": -0.6
+     },
+     "tradeIS": {
+      "n": 31,
+      "win": 54.8,
+      "usd": -25,
+      "per": -0.806
+     },
+     "tradeOOS": {
+      "n": 24,
+      "win": 66.7,
+      "usd": -8,
+      "per": -0.333
+     }
+    }
+   ]
+  },
+  {
+   "id": "S6-019",
+   "name": "समय के साथ लक्ष्य घटे (0–8h +$1, 8–20h BE, 20–24h −$1)",
+   "vars": [
+    {
+     "v": "R + decay",
+     "cycle": {
+      "n": 142,
+      "okPct": 9.8,
+      "bePct": 9.8,
+      "net": -669.4,
+      "left": -687.8,
+      "stop": 127.5,
+      "tout": 0.6,
+      "trades": 341.8,
+      "isNet": -439.9,
+      "oosNet": -229.5
+     },
+     "pairBeat": 13,
+     "rand": true
+    },
+    {
+     "v": "P + decay",
+     "cycle": {
+      "n": 142,
+      "ok": 9,
+      "okPct": 6.3,
+      "bePct": 6.3,
+      "stop": 133,
+      "tout": 0,
+      "left": -700.6,
+      "net": -688.4,
+      "trades": 343,
+      "hOk": 1.2,
+      "isNet": -460.2,
+      "oosNet": -228.3,
+      "okIS": 6.5,
+      "okOOS": 6.1
+     },
+     "pctVsRandom": 24
+    },
+    {
+     "v": "R + तेज़ decay (0–4h +1, 4–12h BE, फिर −1)",
+     "cycle": {
+      "n": 142,
+      "okPct": 12.4,
+      "bePct": 12.4,
+      "net": -663.6,
+      "left": -678.3,
+      "stop": 123.8,
+      "tout": 0.6,
+      "trades": 334,
+      "isNet": -436.5,
+      "oosNet": -227.2
+     },
+     "pairBeat": 63,
+     "rand": true
+    },
+    {
+     "v": "R + सिर्फ BE लक्ष्य",
+     "cycle": {
+      "n": 142,
+      "okPct": 15.3,
+      "bePct": 15.3,
+      "net": -663.2,
+      "left": -670.2,
+      "stop": 119.7,
+      "tout": 0.5,
+      "trades": 318.2,
+      "isNet": -433.3,
+      "oosNet": -229.9
+     },
+     "pairBeat": 65,
+     "rand": true
+    },
+    {
+     "v": "R + −$1 लक्ष्य शुरू से",
+     "cycle": {
+      "n": 142,
+      "okPct": 24.7,
+      "bePct": 0,
+      "net": -645.6,
+      "left": -645.6,
+      "stop": 106.3,
+      "tout": 0.6,
+      "trades": 284.3,
+      "isNet": -424.1,
+      "oosNet": -221.5
+     },
+     "pairBeat": 75,
+     "rand": true
+    }
+   ]
+  },
+  {
+   "id": "S6-020",
+   "name": "USD (EURUSD) साथ दे तभी",
+   "vars": [
+    {
+     "v": "R+USD साथ",
+     "cycle": {
+      "n": 142,
+      "okPct": 9,
+      "bePct": 9,
+      "net": -677.7,
+      "left": -694.6,
+      "stop": 128.7,
+      "tout": 0.6,
+      "trades": 338.6,
+      "isNet": -442.8,
+      "oosNet": -234.8
+     },
+     "pairBeat": 46,
+     "rand": true
+    },
+    {
+     "v": "P+USD साथ",
+     "cycle": {
+      "n": 142,
+      "ok": 12,
+      "okPct": 8.5,
+      "bePct": 8.5,
+      "stop": 130,
+      "tout": 0,
+      "left": -700.1,
+      "net": -682.6,
+      "trades": 336,
+      "hOk": 4.9,
+      "isNet": -461.8,
+      "oosNet": -220.8,
+      "okIS": 6.5,
+      "okOOS": 12.2
+     },
+     "pctVsRandom": 29,
+     "trade": {
+      "n": 1530,
+      "win": 61.2,
+      "usd": -846,
+      "per": -0.553
+     },
+     "tradeIS": {
+      "n": 1035,
+      "win": 59.8,
+      "usd": -629,
+      "per": -0.608
+     },
+     "tradeOOS": {
+      "n": 495,
+      "win": 64,
+      "usd": -217,
+      "per": -0.438
+     }
+    },
+    {
+     "v": "उल्टा: P+USD उल्टा",
+     "cycle": {
+      "n": 142,
+      "ok": 12,
+      "okPct": 8.5,
+      "bePct": 8.5,
+      "stop": 129,
+      "tout": 1,
+      "left": -684.3,
+      "net": -667.7,
+      "trades": 349,
+      "hOk": 2.9,
+      "isNet": -452.6,
+      "oosNet": -215.1,
+      "okIS": 6.5,
+      "okOOS": 12.2
+     },
+     "pctVsRandom": 49,
+     "trade": {
+      "n": 1893,
+      "win": 62.4,
+      "usd": -951,
+      "per": -0.502
+     },
+     "tradeIS": {
+      "n": 1395,
+      "win": 61.6,
+      "usd": -749,
+      "per": -0.537
+     },
+     "tradeOOS": {
+      "n": 498,
+      "win": 64.9,
+      "usd": -202,
+      "per": -0.406
+     }
+    },
+    {
+     "v": "P+EURUSD 60 min slope",
+     "cycle": {
+      "n": 142,
+      "ok": 12,
+      "okPct": 8.5,
+      "bePct": 8.5,
+      "stop": 130,
+      "tout": 0,
+      "left": -706.8,
+      "net": -690.3,
+      "trades": 330,
+      "hOk": 2.8,
+      "isNet": -452.5,
+      "oosNet": -237.8,
+      "okIS": 9.7,
+      "okOOS": 6.1
+     },
+     "pctVsRandom": 22,
+     "trade": {
+      "n": 1608,
+      "win": 61.8,
+      "usd": -848,
+      "per": -0.527
+     },
+     "tradeIS": {
+      "n": 1092,
+      "win": 60,
+      "usd": -656,
+      "per": -0.601
+     },
+     "tradeOOS": {
+      "n": 516,
+      "win": 65.7,
+      "usd": -192,
+      "per": -0.372
+     }
+    }
+   ]
+  },
+  {
+   "id": "S6-021",
+   "name": "ML meta-labeling (सरल model)",
+   "vars": [
+    {
+     "v": "P + model ≥ median (सिर्फ OOS आख़िरी 1/3)",
+     "cycle": {
+      "n": 49,
+      "ok": 2,
+      "okPct": 4.1,
+      "bePct": 4.1,
+      "stop": 47,
+      "tout": 0,
+      "left": -261.5,
+      "net": -258.8,
+      "trades": 101,
+      "hOk": 5.8,
+      "isNet": 0,
+      "oosNet": -258.8,
+      "okIS": 0,
+      "okOOS": 4.1
+     },
+     "trade": {
+      "n": 494,
+      "win": 64.8,
+      "usd": -202,
+      "per": -0.409
+     },
+     "tradeIS": {
+      "n": 1208,
+      "win": 63.3,
+      "usd": -564,
+      "per": -0.467
+     },
+     "tradeOOS": {
+      "n": 494,
+      "win": 64.8,
+      "usd": -202,
+      "per": -0.409
+     }
+    },
+    {
+     "v": "उल्टा: P + model < median",
+     "cycle": {
+      "n": 49,
+      "ok": 4,
+      "okPct": 8.2,
+      "bePct": 8.2,
+      "stop": 45,
+      "tout": 0,
+      "left": -225.5,
+      "net": -220.2,
+      "trades": 132,
+      "hOk": 7.1,
+      "isNet": 0,
+      "oosNet": -220.2,
+      "okIS": 0,
+      "okOOS": 8.2
+     },
+     "trade": {
+      "n": 496,
+      "win": 61.1,
+      "usd": -276,
+      "per": -0.556
+     },
+     "tradeIS": {
+      "n": 1257,
+      "win": 58.9,
+      "usd": -807,
+      "per": -0.642
+     },
+     "tradeOOS": {
+      "n": 496,
+      "win": 61.1,
+      "usd": -276,
+      "per": -0.556
+     }
+    }
+   ]
+  },
+  {
+   "id": "S6-022",
+   "name": "Spread-gate ≤ 0.03",
+   "untestable": "Dukascopy data में spread लगभग हर मिनट 0.050 (0.03 से नीचे 0%) — broker का spread log चाहिए",
+   "vars": []
+  },
+  {
+   "id": "S6-023",
+   "name": "ATR percentile 40–70 (\"perfect time\")",
+   "vars": [
+    {
+     "v": "R+ATR 40–70",
+     "cycle": {
+      "n": 142,
+      "okPct": 8.6,
+      "bePct": 8.9,
+      "net": -683,
+      "left": -699.6,
+      "stop": 127.9,
+      "tout": 1.9,
+      "trades": 329.5,
+      "isNet": -449.2,
+      "oosNet": -233.8
+     },
+     "pairBeat": 38,
+     "rand": true
+    },
+    {
+     "v": "P+ATR 40–70",
+     "cycle": {
+      "n": 142,
+      "ok": 13,
+      "okPct": 9.2,
+      "bePct": 9.2,
+      "stop": 129,
+      "tout": 0,
+      "left": -679.9,
+      "net": -663.3,
+      "trades": 353,
+      "hOk": 8.5,
+      "isNet": -439.1,
+      "oosNet": -224.3,
+      "okIS": 8.6,
+      "okOOS": 10.2
+     },
+     "pctVsRandom": 58,
+     "trade": {
+      "n": 1128,
+      "win": 63.7,
+      "usd": -508,
+      "per": -0.45
+     },
+     "tradeIS": {
+      "n": 793,
+      "win": 62.4,
+      "usd": -399,
+      "per": -0.503
+     },
+     "tradeOOS": {
+      "n": 335,
+      "win": 66.9,
+      "usd": -109,
+      "per": -0.325
+     }
+    },
+    {
+     "v": "P+ATR 0–40 (शांत)",
+     "cycle": {
+      "n": 142,
+      "ok": 16,
+      "okPct": 11.3,
+      "bePct": 12,
+      "stop": 124,
+      "tout": 2,
+      "left": -687.3,
+      "net": -665.5,
+      "trades": 334,
+      "hOk": 7.5,
+      "isNet": -436,
+      "oosNet": -229.5,
+      "okIS": 10.8,
+      "okOOS": 12.2
+     },
+     "pctVsRandom": 53,
+     "trade": {
+      "n": 985,
+      "win": 64.1,
+      "usd": -431,
+      "per": -0.438
+     },
+     "tradeIS": {
+      "n": 688,
+      "win": 64.2,
+      "usd": -296,
+      "per": -0.43
+     },
+     "tradeOOS": {
+      "n": 297,
+      "win": 63.6,
+      "usd": -135,
+      "per": -0.455
+     }
+    },
+    {
+     "v": "P+ATR 70–100 (तेज़)",
+     "cycle": {
+      "n": 142,
+      "ok": 7,
+      "okPct": 4.9,
+      "bePct": 4.9,
+      "stop": 133,
+      "tout": 2,
+      "left": -690.9,
+      "net": -680.4,
+      "trades": 349,
+      "hOk": 6.6,
+      "isNet": -447.9,
+      "oosNet": -232.5,
+      "okIS": 6.5,
+      "okOOS": 2
+     },
+     "pctVsRandom": 32,
+     "trade": {
+      "n": 1182,
+      "win": 57.9,
+      "usd": -810,
+      "per": -0.685
+     },
+     "tradeIS": {
+      "n": 858,
+      "win": 57.3,
+      "usd": -606,
+      "per": -0.706
+     },
+     "tradeOOS": {
+      "n": 324,
+      "win": 59.3,
+      "usd": -204,
+      "per": -0.63
+     }
+    }
+   ]
+  },
+  {
+   "id": "S6-024",
+   "name": "Two-clock confirm (1m + 5m दबाव, 1m pullback)",
+   "vars": [
+    {
+     "v": "pullback candle close पर",
+     "cycle": {
+      "n": 142,
+      "ok": 19,
+      "okPct": 13.4,
+      "bePct": 13.4,
+      "stop": 123,
+      "tout": 0,
+      "left": -666.2,
+      "net": -640.6,
+      "trades": 352,
+      "hOk": 1.6,
+      "isNet": -456.7,
+      "oosNet": -183.9,
+      "okIS": 9.7,
+      "okOOS": 20.4
+     },
+     "pctVsRandom": 87,
+     "trade": {
+      "n": 4041,
+      "win": 61.8,
+      "usd": -2139,
+      "per": -0.529
+     },
+     "tradeIS": {
+      "n": 2894,
+      "win": 61.2,
+      "usd": -1594,
+      "per": -0.551
+     },
+     "tradeOOS": {
+      "n": 1147,
+      "win": 63.1,
+      "usd": -545,
+      "per": -0.475
+     }
+    },
+    {
+     "v": "+ conf > 75",
+     "cycle": {
+      "n": 142,
+      "ok": 15,
+      "okPct": 10.6,
+      "bePct": 10.6,
+      "stop": 127,
+      "tout": 0,
+      "left": -695.8,
+      "net": -675.3,
+      "trades": 333,
+      "hOk": 2.7,
+      "isNet": -463.7,
+      "oosNet": -211.6,
+      "okIS": 9.7,
+      "okOOS": 12.2
+     },
+     "pctVsRandom": 39,
+     "trade": {
+      "n": 2208,
+      "win": 61.6,
+      "usd": -1184,
+      "per": -0.536
+     },
+     "tradeIS": {
+      "n": 1520,
+      "win": 60.9,
+      "usd": -860,
+      "per": -0.566
+     },
+     "tradeOOS": {
+      "n": 688,
+      "win": 63.2,
+      "usd": -324,
+      "per": -0.471
+     }
+    },
+    {
+     "v": "pullback के बाद वापसी candle पर",
+     "cycle": {
+      "n": 142,
+      "ok": 15,
+      "okPct": 10.6,
+      "bePct": 10.6,
+      "stop": 127,
+      "tout": 0,
+      "left": -686.2,
+      "net": -665.6,
+      "trades": 342,
+      "hOk": 1.7,
+      "isNet": -455,
+      "oosNet": -210.5,
+      "okIS": 8.6,
+      "okOOS": 14.3
+     },
+     "pctVsRandom": 53,
+     "trade": {
+      "n": 3670,
+      "win": 62,
+      "usd": -1902,
+      "per": -0.518
+     },
+     "tradeIS": {
+      "n": 2624,
+      "win": 62.1,
+      "usd": -1356,
+      "per": -0.517
+     },
+     "tradeOOS": {
+      "n": 1046,
+      "win": 62,
+      "usd": -546,
+      "per": -0.522
+     }
+    },
+    {
+     "v": "उल्टा",
+     "cycle": {
+      "n": 142,
+      "ok": 12,
+      "okPct": 8.5,
+      "bePct": 8.5,
+      "stop": 129,
+      "tout": 1,
+      "left": -698,
+      "net": -681.7,
+      "trades": 337,
+      "hOk": 2,
+      "isNet": -435.7,
+      "oosNet": -246,
+      "okIS": 8.6,
+      "okOOS": 8.2
+     },
+     "pctVsRandom": 32,
+     "trade": {
+      "n": 3812,
+      "win": 62.3,
+      "usd": -1944,
+      "per": -0.51
+     },
+     "tradeIS": {
+      "n": 2745,
+      "win": 62.7,
+      "usd": -1355,
+      "per": -0.494
+     },
+     "tradeOOS": {
+      "n": 1067,
+      "win": 61.2,
+      "usd": -589,
+      "per": -0.552
+     }
+    }
+   ]
+  },
+  {
+   "id": "S6-025",
+   "name": "🤖 Unlock-on-structure (15m swing)",
+   "vars": [
+    {
+     "v": "8×15m swing टूटे, सही पैर रखो, SL $1.5",
+     "cycle": {
+      "n": 142,
+      "ok": 32,
+      "okPct": 22.5,
+      "bePct": 22.5,
+      "stop": 110,
+      "tout": 0,
+      "left": -546.3,
+      "net": -502,
+      "trades": 0,
+      "hOk": 1.6,
+      "isNet": -351.3,
+      "oosNet": -150.6,
+      "okIS": 19.4,
+      "okOOS": 28.6
+     },
+     "pctVsRandom": 100
+    },
+    {
+     "v": "16×15m swing",
+     "cycle": {
+      "n": 142,
+      "ok": 28,
+      "okPct": 19.7,
+      "bePct": 19.7,
+      "stop": 114,
+      "tout": 0,
+      "left": -564.8,
+      "net": -519.9,
+      "trades": 0,
+      "hOk": 2.3,
+      "isNet": -350.3,
+      "oosNet": -169.6,
+      "okIS": 18.3,
+      "okOOS": 22.4
+     },
+     "pctVsRandom": 100
+    },
+    {
+     "v": "4×15m swing",
+     "cycle": {
+      "n": 142,
+      "ok": 28,
+      "okPct": 19.7,
+      "bePct": 19.7,
+      "stop": 114,
+      "tout": 0,
+      "left": -559.2,
+      "net": -508.4,
+      "trades": 0,
+      "hOk": 1,
+      "isNet": -347.6,
+      "oosNet": -160.7,
+      "okIS": 17.2,
+      "okOOS": 24.5
+     },
+     "pctVsRandom": 100
+    },
+    {
+     "v": "उल्टा: टूटने के उलट पैर रखो",
+     "cycle": {
+      "n": 142,
+      "ok": 31,
+      "okPct": 21.8,
+      "bePct": 21.8,
+      "stop": 111,
+      "tout": 0,
+      "left": -548.8,
+      "net": -500.6,
+      "trades": 0,
+      "hOk": 1.3,
+      "isNet": -315.6,
+      "oosNet": -185,
+      "okIS": 23.7,
+      "okOOS": 18.4
+     },
+     "pctVsRandom": 100
+    }
+   ]
+  },
+  {
+   "id": "S6-026",
+   "name": "🤖 Hedge पैर +$1 पर cash, sell stop से फिर lock",
+   "vars": [
+    {
+     "v": "+$1 cash, stop 0.03",
+     "cycle": {
+      "n": 142,
+      "ok": 36,
+      "okPct": 25.4,
+      "bePct": 25.4,
+      "stop": 0,
+      "tout": 106,
+      "left": -952.6,
+      "net": -899.1,
+      "trades": 0,
+      "hOk": 6.2,
+      "isNet": -586.4,
+      "oosNet": -312.7,
+      "okIS": 30.1,
+      "okOOS": 16.3
+     },
+     "pctVsRandom": 0
+    },
+    {
+     "v": "+$0.50 cash",
+     "cycle": {
+      "n": 142,
+      "ok": 40,
+      "okPct": 28.2,
+      "bePct": 28.2,
+      "stop": 0,
+      "tout": 102,
+      "left": -1110.5,
+      "net": -1057,
+      "trades": 0,
+      "hOk": 6.6,
+      "isNet": -696.9,
+      "oosNet": -360.1,
+      "okIS": 30.1,
+      "okOOS": 24.5
+     },
+     "pctVsRandom": 0
+    },
+    {
+     "v": "+$2 cash",
+     "cycle": {
+      "n": 142,
+      "ok": 30,
+      "okPct": 21.1,
+      "bePct": 21.1,
+      "stop": 0,
+      "tout": 112,
+      "left": -849,
+      "net": -804.5,
+      "trades": 0,
+      "hOk": 8.1,
+      "isNet": -526,
+      "oosNet": -278.5,
+      "okIS": 23.7,
+      "okOOS": 16.3
+     },
+     "pctVsRandom": 0
+    },
+    {
+     "v": "+$1 cash + P recovery",
+     "cycle": {
+      "n": 142,
+      "ok": 5,
+      "okPct": 3.5,
+      "bePct": 3.5,
+      "stop": 137,
+      "tout": 0,
+      "left": -768.1,
+      "net": -761.8,
+      "trades": 348,
+      "hOk": 2.2,
+      "isNet": -494.6,
+      "oosNet": -267.2,
+      "okIS": 4.3,
+      "okOOS": 2
+     },
+     "pctVsRandom": 0
+    }
+   ]
+  },
+  {
+   "id": "S6-027",
+   "name": "Roll-day परहेज़ (roll + 2 दिन पहले)",
+   "vars": [
+    {
+     "v": "R+roll दिन बंद",
+     "cycle": {
+      "n": 142,
+      "okPct": 8.4,
+      "bePct": 8.5,
+      "net": -657,
+      "left": -673,
+      "stop": 114,
+      "tout": 16,
+      "trades": 300.3,
+      "isNet": -431,
+      "oosNet": -226
+     },
+     "pairBeat": 64,
+     "rand": true
+    },
+    {
+     "v": "P+roll दिन बंद",
+     "cycle": {
+      "n": 142,
+      "ok": 10,
+      "okPct": 7,
+      "bePct": 7,
+      "stop": 116,
+      "tout": 16,
+      "left": -674.3,
+      "net": -660.7,
+      "trades": 305,
+      "hOk": 4.7,
+      "isNet": -437.7,
+      "oosNet": -223,
+      "okIS": 7.5,
+      "okOOS": 6.1
+     },
+     "pctVsRandom": 61,
+     "trade": {
+      "n": 2748,
+      "win": 61.8,
+      "usd": -1456,
+      "per": -0.53
+     },
+     "tradeIS": {
+      "n": 1951,
+      "win": 60.8,
+      "usd": -1105,
+      "per": -0.566
+     },
+     "tradeOOS": {
+      "n": 797,
+      "win": 64,
+      "usd": -351,
+      "per": -0.44
+     }
+    },
+    {
+     "v": "उल्टा: P सिर्फ roll दिन",
+     "cycle": {
+      "n": 142,
+      "ok": 2,
+      "okPct": 1.4,
+      "bePct": 1.4,
+      "stop": 23,
+      "tout": 117,
+      "left": -528.9,
+      "net": -525.9,
+      "trades": 65,
+      "hOk": 0.5,
+      "isNet": -339.4,
+      "oosNet": -186.5,
+      "okIS": 2.2,
+      "okOOS": 0
+     },
+     "pctVsRandom": 100,
+     "trade": {
+      "n": 392,
+      "win": 63,
+      "usd": -188,
+      "per": -0.48
+     },
+     "tradeIS": {
+      "n": 298,
+      "win": 62.1,
+      "usd": -154,
+      "per": -0.517
+     },
+     "tradeOOS": {
+      "n": 94,
+      "win": 66,
+      "usd": -34,
+      "per": -0.362
+     }
+    }
+   ]
+  },
+  {
+   "id": "S6-028",
+   "name": "Brent भी उसी दिशा 0.1% (15 min)",
+   "vars": [
+    {
+     "v": "R+Brent 0.1%",
+     "cycle": {
+      "n": 142,
+      "okPct": 9.4,
+      "bePct": 9.5,
+      "net": -674,
+      "left": -692.1,
+      "stop": 127.7,
+      "tout": 1,
+      "trades": 337,
+      "isNet": -445.1,
+      "oosNet": -228.8
+     },
+     "pairBeat": 45,
+     "rand": true
+    },
+    {
+     "v": "P+Brent 0.1%",
+     "cycle": {
+      "n": 142,
+      "ok": 10,
+      "okPct": 7,
+      "bePct": 7,
+      "stop": 132,
+      "tout": 0,
+      "left": -706.9,
+      "net": -693,
+      "trades": 334,
+      "hOk": 2.2,
+      "isNet": -461.2,
+      "oosNet": -231.8,
+      "okIS": 7.5,
+      "okOOS": 6.1
+     },
+     "pctVsRandom": 19,
+     "trade": {
+      "n": 2818,
+      "win": 61.8,
+      "usd": -1490,
+      "per": -0.529
+     },
+     "tradeIS": {
+      "n": 2011,
+      "win": 60.9,
+      "usd": -1133,
+      "per": -0.563
+     },
+     "tradeOOS": {
+      "n": 807,
+      "win": 63.9,
+      "usd": -357,
+      "per": -0.442
+     }
+    },
+    {
+     "v": "P+Brent 0.05%",
+     "cycle": {
+      "n": 142,
+      "ok": 9,
+      "okPct": 6.3,
+      "bePct": 6.3,
+      "stop": 133,
+      "tout": 0,
+      "left": -703.4,
+      "net": -691.1,
+      "trades": 340,
+      "hOk": 2,
+      "isNet": -460.3,
+      "oosNet": -230.8,
+      "okIS": 7.5,
+      "okOOS": 4.1
+     },
+     "pctVsRandom": 20,
+     "trade": {
+      "n": 2915,
+      "win": 62,
+      "usd": -1521,
+      "per": -0.522
+     },
+     "tradeIS": {
+      "n": 2072,
+      "win": 61.1,
+      "usd": -1156,
+      "per": -0.558
+     },
+     "tradeOOS": {
+      "n": 843,
+      "win": 64.2,
+      "usd": -365,
+      "per": -0.433
+     }
+    },
+    {
+     "v": "उल्टा: Brent उल्टी दिशा 0.1%",
+     "cycle": {
+      "n": 142,
+      "ok": 1,
+      "okPct": 0.7,
+      "bePct": 0.7,
+      "stop": 77,
+      "tout": 64,
+      "left": -646.8,
+      "net": -645.3,
+      "trades": 161,
+      "hOk": 12.1,
+      "isNet": -444,
+      "oosNet": -201.3,
+      "okIS": 1.1,
+      "okOOS": 0
+     },
+     "pctVsRandom": 81,
+     "trade": {
+      "n": 87,
+      "win": 52.9,
+      "usd": -77,
+      "per": -0.885
+     },
+     "tradeIS": {
+      "n": 68,
+      "win": 52.9,
+      "usd": -60,
+      "per": -0.882
+     },
+     "tradeOOS": {
+      "n": 19,
+      "win": 52.6,
+      "usd": -17,
+      "per": -0.895
+     }
+    }
+   ]
+  },
+  {
+   "id": "S6-029",
+   "name": "Round number (.00/.50) magnet",
+   "vars": [
+    {
+     "v": "level की तरफ़ $0.50",
+     "cycle": {
+      "n": 142,
+      "ok": 4,
+      "okPct": 2.8,
+      "bePct": 2.8,
+      "stop": 138,
+      "tout": 0,
+      "left": -760.6,
+      "net": -754.6,
+      "trades": 453,
+      "hOk": 4.6,
+      "isNet": -488.8,
+      "oosNet": -265.8,
+      "okIS": 3.2,
+      "okOOS": 2
+     },
+     "pctVsRandom": 0,
+     "trade": {
+      "n": 3338,
+      "win": 70.8,
+      "usd": -1743.5,
+      "per": -0.522
+     },
+     "tradeIS": {
+      "n": 2402,
+      "win": 70.9,
+      "usd": -1245.5,
+      "per": -0.519
+     },
+     "tradeOOS": {
+      "n": 936,
+      "win": 70.5,
+      "usd": -498,
+      "per": -0.532
+     }
+    },
+    {
+     "v": "उल्टा: level से दूर $1",
+     "cycle": {
+      "n": 142,
+      "ok": 16,
+      "okPct": 11.3,
+      "bePct": 11.3,
+      "stop": 125,
+      "tout": 1,
+      "left": -678.4,
+      "net": -657.9,
+      "trades": 346,
+      "hOk": 3.8,
+      "isNet": -448.2,
+      "oosNet": -209.7,
+      "okIS": 10.8,
+      "okOOS": 12.2
+     },
+     "pctVsRandom": 63,
+     "trade": {
+      "n": 2327,
+      "win": 61.3,
+      "usd": -1277,
+      "per": -0.549
+     },
+     "tradeIS": {
+      "n": 1713,
+      "win": 60.5,
+      "usd": -991,
+      "per": -0.579
+     },
+     "tradeOOS": {
+      "n": 614,
+      "win": 63.4,
+      "usd": -286,
+      "per": -0.466
+     }
+    }
+   ]
+  },
+  {
+   "id": "S6-030",
+   "name": "🤖 Recovery budget (6h में max 2, 30 min cooldown)",
+   "vars": [
+    {
+     "v": "R + budget",
+     "cycle": {
+      "n": 142,
+      "okPct": 9.8,
+      "bePct": 9.8,
+      "net": -672.6,
+      "left": -690.9,
+      "stop": 127.5,
+      "tout": 0.6,
+      "trades": 338.7,
+      "isNet": -439.4,
+      "oosNet": -233.2
+     },
+     "pairBeat": 47,
+     "rand": true
+    },
+    {
+     "v": "P + budget",
+     "cycle": {
+      "n": 142,
+      "ok": 18,
+      "okPct": 12.7,
+      "bePct": 12.7,
+      "stop": 124,
+      "tout": 0,
+      "left": -686.7,
+      "net": -662.5,
+      "trades": 335,
+      "hOk": 12.6,
+      "isNet": -441.6,
+      "oosNet": -220.9,
+      "okIS": 11.8,
+      "okOOS": 14.3
+     },
+     "pctVsRandom": 58
+    },
+    {
+     "v": "R + budget 3/6h, 15 min",
+     "cycle": {
+      "n": 142,
+      "okPct": 9.2,
+      "bePct": 9.2,
+      "net": -677,
+      "left": -694.3,
+      "stop": 128.3,
+      "tout": 0.6,
+      "trades": 337.4,
+      "isNet": -443.9,
+      "oosNet": -233.1
+     },
+     "pairBeat": 38,
+     "rand": true
+    }
+   ]
+  },
+  {
+   "id": "S6-031",
+   "name": "Loss-split ladder ($3 के 3 हिस्से, virtual)",
+   "vars": [
+    {
+     "v": "R + BE लक्ष्य (ladder = सिर्फ हिसाब)",
+     "cycle": {
+      "n": 142,
+      "okPct": 15.3,
+      "bePct": 15.3,
+      "net": -663.2,
+      "left": -670.2,
+      "stop": 119.7,
+      "tout": 0.5,
+      "trades": 318.2,
+      "isNet": -433.3,
+      "oosNet": -229.9
+     },
+     "pairBeat": 65,
+     "rand": true
+    },
+    {
+     "v": "R + लक्ष्य नहीं, पूरे 24h scalp",
+     "cycle": {
+      "n": 142,
+      "okPct": 0,
+      "bePct": 3.3,
+      "net": -691,
+      "left": -699.7,
+      "stop": 141.5,
+      "tout": 0.5,
+      "trades": 373.9,
+      "isNet": -453.2,
+      "oosNet": -237.8
+     },
+     "pairBeat": 27,
+     "rand": true
+    },
+    {
+     "v": "R + −$2 मान लो (2/3 वसूली)",
+     "cycle": {
+      "n": 142,
+      "okPct": 40.9,
+      "bePct": 0,
+      "net": -612.2,
+      "left": -612.2,
+      "stop": 83.5,
+      "tout": 0.5,
+      "trades": 230.4,
+      "isNet": -400.3,
+      "oosNet": -211.8
+     },
+     "pairBeat": 93,
+     "rand": true
+    }
+   ]
+  },
+  {
+   "id": "S6-019+024",
+   "name": "जोड़ी: two-clock entry + समय-decay लक्ष्य",
+   "vars": [
+    {
+     "v": "tc + decay",
+     "cycle": {
+      "n": 142,
+      "ok": 19,
+      "okPct": 13.4,
+      "bePct": 13.4,
+      "stop": 123,
+      "tout": 0,
+      "left": -666.2,
+      "net": -640.6,
+      "trades": 352,
+      "hOk": 1.6,
+      "isNet": -456.7,
+      "oosNet": -183.9,
+      "okIS": 9.7,
+      "okOOS": 20.4
+     },
+     "pctVsRandom": 87
+    },
+    {
+     "v": "tc conf>75 + decay",
+     "cycle": {
+      "n": 142,
+      "ok": 15,
+      "okPct": 10.6,
+      "bePct": 10.6,
+      "stop": 127,
+      "tout": 0,
+      "left": -695.8,
+      "net": -675.3,
+      "trades": 333,
+      "hOk": 2.7,
+      "isNet": -463.7,
+      "oosNet": -211.6,
+      "okIS": 9.7,
+      "okOOS": 12.2
+     },
+     "pctVsRandom": 39
+    }
+   ]
+  }
+ ],
+ "extra": {
+  "WAIT": {
+   "all": {
+    "n": 142,
+    "ok": 0,
+    "okPct": 0,
+    "bePct": 0,
+    "stop": 0,
+    "tout": 142,
+    "left": -498.8,
+    "net": -498.8,
+    "trades": 0,
+    "hOk": null
+   },
+   "is": {
+    "n": 93,
+    "ok": 0,
+    "okPct": 0,
+    "bePct": 0,
+    "stop": 0,
+    "tout": 93,
+    "left": -326.5,
+    "net": -326.5,
+    "trades": 0,
+    "hOk": null
+   },
+   "oos": {
+    "n": 49,
+    "ok": 0,
+    "okPct": 0,
+    "bePct": 0,
+    "stop": 0,
+    "tout": 49,
+    "left": -172.2,
+    "net": -172.2,
+    "trades": 0,
+    "hOk": null
+   }
+  },
+  "randomTradeIS": -0.531,
+  "randomTradeOOS": -0.52,
+  "spread03": {
+   "random": -0.323,
+   "P": {
+    "n": 3371,
+    "win": 66.1,
+    "usd": -1197,
+    "per": -0.355
+   },
+   "orbRetest": {
+    "n": 110,
+    "win": 76.4,
+    "usd": 6,
+    "per": 0.055
+   },
+   "twoClock": {
+    "n": 4257,
+    "win": 67.2,
+    "usd": -1331,
+    "per": -0.313
+   },
+   "atr040": {
+    "n": 1063,
+    "win": 68.3,
+    "usd": -285,
+    "per": -0.268
+   },
+   "asiaRev": {
+    "n": 79,
+    "win": 77.2,
+    "usd": 7,
+    "per": 0.089
+   }
+  },
+  "grid": {
+   "random": [
+    {
+     "tp": 1,
+     "sl": 3,
+     "win": 62.1,
+     "per": -0.514
+    },
+    {
+     "tp": 1,
+     "sl": 1,
+     "win": 25.5,
+     "per": -0.49
+    },
+    {
+     "tp": 2,
+     "sl": 2,
+     "win": 37.4,
+     "per": -0.505
+    },
+    {
+     "tp": 3,
+     "sl": 1,
+     "win": 13.3,
+     "per": -0.469
+    },
+    {
+     "tp": 0.5,
+     "sl": 3,
+     "win": 70.5,
+     "per": -0.534
+    }
+   ],
+   "P": [
+    {
+     "tp": 1,
+     "sl": 3,
+     "n": 3138,
+     "win": 61.9,
+     "usd": -1642,
+     "per": -0.523
+    },
+    {
+     "tp": 1,
+     "sl": 1,
+     "n": 5504,
+     "win": 24.3,
+     "usd": -2824,
+     "per": -0.513
+    },
+    {
+     "tp": 2,
+     "sl": 2,
+     "n": 2784,
+     "win": 36.8,
+     "usd": -1468,
+     "per": -0.527
+    },
+    {
+     "tp": 3,
+     "sl": 1,
+     "n": 3932,
+     "win": 12.6,
+     "usd": -1952,
+     "per": -0.496
+    },
+    {
+     "tp": 0.5,
+     "sl": 3,
+     "n": 3973,
+     "win": 69.6,
+     "usd": -2241.5,
+     "per": -0.564
+    }
+   ],
+   "orbRetest": [
+    {
+     "tp": 1,
+     "sl": 3,
+     "n": 110,
+     "win": 71.8,
+     "usd": -14,
+     "per": -0.127
+    },
+    {
+     "tp": 1,
+     "sl": 1,
+     "n": 110,
+     "win": 23.6,
+     "usd": -58,
+     "per": -0.527
+    },
+    {
+     "tp": 2,
+     "sl": 2,
+     "n": 110,
+     "win": 46.4,
+     "usd": -16,
+     "per": -0.145
+    },
+    {
+     "tp": 3,
+     "sl": 1,
+     "n": 110,
+     "win": 11.8,
+     "usd": -58,
+     "per": -0.527
+    },
+    {
+     "tp": 0.5,
+     "sl": 3,
+     "n": 110,
+     "win": 77.3,
+     "usd": -32.5,
+     "per": -0.295
+    }
+   ],
+   "orbBreak": [
+    {
+     "tp": 1,
+     "sl": 3,
+     "n": 118,
+     "win": 66.9,
+     "usd": -38,
+     "per": -0.322
+    },
+    {
+     "tp": 1,
+     "sl": 1,
+     "n": 118,
+     "win": 26.3,
+     "usd": -56,
+     "per": -0.475
+    },
+    {
+     "tp": 2,
+     "sl": 2,
+     "n": 118,
+     "win": 38.1,
+     "usd": -56,
+     "per": -0.475
+    },
+    {
+     "tp": 3,
+     "sl": 1,
+     "n": 118,
+     "win": 16.1,
+     "usd": -42,
+     "per": -0.356
+    },
+    {
+     "tp": 0.5,
+     "sl": 3,
+     "n": 118,
+     "win": 74.6,
+     "usd": -46,
+     "per": -0.39
+    }
+   ],
+   "twoClock": [
+    {
+     "tp": 1,
+     "sl": 3,
+     "n": 4041,
+     "win": 61.8,
+     "usd": -2139,
+     "per": -0.529
+    },
+    {
+     "tp": 1,
+     "sl": 1,
+     "n": 7087,
+     "win": 24.3,
+     "usd": -3639,
+     "per": -0.513
+    },
+    {
+     "tp": 2,
+     "sl": 2,
+     "n": 3849,
+     "win": 37.2,
+     "usd": -1970,
+     "per": -0.512
+    },
+    {
+     "tp": 3,
+     "sl": 1,
+     "n": 5282,
+     "win": 12.6,
+     "usd": -2626,
+     "per": -0.497
+    },
+    {
+     "tp": 0.5,
+     "sl": 3,
+     "n": 5120,
+     "win": 70.4,
+     "usd": -2749.5,
+     "per": -0.537
+    }
+   ],
+   "asiaRev": [
+    {
+     "tp": 1,
+     "sl": 3,
+     "n": 79,
+     "win": 64.6,
+     "usd": -33,
+     "per": -0.418
+    },
+    {
+     "tp": 1,
+     "sl": 1,
+     "n": 79,
+     "win": 24.1,
+     "usd": -41,
+     "per": -0.519
+    },
+    {
+     "tp": 2,
+     "sl": 2,
+     "n": 79,
+     "win": 41.8,
+     "usd": -26,
+     "per": -0.329
+    },
+    {
+     "tp": 3,
+     "sl": 1,
+     "n": 79,
+     "win": 15.2,
+     "usd": -31,
+     "per": -0.392
+    },
+    {
+     "tp": 0.5,
+     "sl": 3,
+     "n": 79,
+     "win": 78.5,
+     "usd": -20,
+     "per": -0.253
+    }
+   ],
+   "pivR": [
+    {
+     "tp": 1,
+     "sl": 3,
+     "n": 53,
+     "win": 54.7,
+     "usd": -43,
+     "per": -0.811
+    },
+    {
+     "tp": 1,
+     "sl": 1,
+     "n": 64,
+     "win": 25,
+     "usd": -32,
+     "per": -0.5
+    },
+    {
+     "tp": 2,
+     "sl": 2,
+     "n": 55,
+     "win": 38.2,
+     "usd": -26,
+     "per": -0.473
+    },
+    {
+     "tp": 3,
+     "sl": 1,
+     "n": 64,
+     "win": 14.1,
+     "usd": -28,
+     "per": -0.437
+    },
+    {
+     "tp": 0.5,
+     "sl": 3,
+     "n": 57,
+     "win": 64.9,
+     "usd": -41.5,
+     "per": -0.728
+    }
+   ]
+  }
+ },
+ "randomOOS": {
+  "net": -229.5,
+  "okPct": 9.8,
+  "n": 49
+ },
+ "P_OOS": {
+  "n": 49,
+  "ok": 3,
+  "okPct": 6.1,
+  "bePct": 6.1,
+  "stop": 46,
+  "tout": 0,
+  "left": -232,
+  "net": -228.3,
+  "trades": 128,
+  "hOk": 1.7
+ }
+}

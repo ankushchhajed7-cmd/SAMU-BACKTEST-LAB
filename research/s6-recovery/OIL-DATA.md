@@ -32,3 +32,5 @@
 | 16 Dec | asli | 7 SELL | 3 | 4/0 | −10.50 | 7/7, +3.5 |
 | 15 Dec | asli | 15 SELL | 13 | 2/0 | +0.50 | 11/15, −6.5 |
 Teen din asli spread: 39 trade, $ −5.0. 17 Dec trend wala din (78.5 → 81.4) tha. Chhota data — faisla nahi.
+
+- 19 Dec 2026: `oil-run.json` me `"extra": ["brentcmdusd","eurusd"]` do to workflow inke bid M1 bhi laata hai (`data/<inst>-bid-<from>_<to>.csv.gz`). Lamba window (28 Sep → 19 Dec) bhi ek run me aaya. 20 ideas ka backtest: `ideas20/RESULTS.md`.
