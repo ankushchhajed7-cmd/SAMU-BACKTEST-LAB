@@ -1,0 +1,113 @@
+HEDGE GRID Part 2 — bade ek-tarfa move. Dukascopy XAUUSD M1 2021-01-03 -> 2026-12-04, khata $5,000, swap $0.3
+
+Sabse bade 10 ek-tarfa 5-din move:
+  E1 2025-04-08 -> 2025-04-13: +8.1% (+$243)
+  E2 2025-10-12 -> 2025-10-16: +8.8% (+$353)
+  E3 2026-01-23 -> 2026-01-28: +11.2% (+$553)
+  E4 2026-01-29 -> 2026-02-03: -10.3% ($-566)
+  E5 2026-03-18 -> 2026-03-23: -11.2% ($-562)
+  E6 2026-03-27 -> 2026-04-01: +8.6% (+$379)
+  E7 2026-06-05 -> 2026-06-10: -9.3% ($-415)
+  E8 2026-08-05 -> 2026-08-10: +8.1% (+$330)
+  E9 2026-08-19 -> 2026-08-24: +8% (+$347)
+  E10 2026-11-16 -> 2026-11-20: -9.3% ($-362)
+
+=== Dukascopy asli spread ===
+B  GRIDHEDGEEA v3.1 (gap 5+2, lot 1.5x, avgTP $5, max 12, DD $1000)
+   net -30,990 | maxDD 6,487 | sabse bura chain -1,267 | bura saal -18,117 | IS -5,054 / OOS -25,935 | legs 15897 chains 6548 TP 6395 stop 74 khata-stop 0 blown 6
+   21:-1,768 22:-1,730 23:-1,557 24:-55 25:-7,764 26:-18,117
+   bade move me DD: E1 1,330 · E2 349 · E3 2,031 · E4 6,253 · E5 2,247 · E6 1,293 · E7 1,530 · E8 956 · E9 366 · E10 1,713 | sabse bura 6,253
+T1 B + ulta trap band jab trend tez (ST H1 ulta + ADX >= 25)
+   net -12,748 | maxDD 5,363 | sabse bura chain -1,073 | bura saal -5,044 | IS -3,553 / OOS -9,195 | legs 6045 chains 3556 TP 3437 stop 22 khata-stop 0 blown 2
+   21:-2,475 22:341 23:-1,419 24:-2,015 25:-2,135 26:-5,044
+   bade move me DD: E1 195 · E2 137 · E3 1,005 · E4 904 · E5 683 · E6 186 · E7 349 · E8 191 · E9 156 · E10 404 | sabse bura 1,005
+T2 B + lot hadd 0.05
+   net -20,193 | maxDD 5,316 | sabse bura chain -1,069 | bura saal -9,472 | IS -4,941 / OOS -15,252 | legs 8332 chains 3325 TP 3152 stop 6 khata-stop 0 blown 4
+   21:-1,433 22:-1,150 23:-2,359 24:-1,366 25:-4,414 26:-9,472
+   bade move me DD: E1 420 · E2 210 · E3 2,123 · E4 2,161 · E5 1,291 · E6 419 · E7 255 · E8 256 · E9 228 · E10 190 | sabse bura 2,161
+T3 B + chain stop $300 + 24 ghante ruko
+   net -20,952 | maxDD 5,120 | sabse bura chain -446 | bura saal -11,668 | IS -4,961 / OOS -15,991 | legs 10264 chains 4321 TP 4108 stop 154 khata-stop 0 blown 4
+   21:-1,649 22:-984 23:-2,328 24:-522 25:-3,801 26:-11,668
+   bade move me DD: E1 306 · E2 337 · E3 1,077 · E4 835 · E5 317 · E6 659 · E7 454 · E8 361 · E9 485 · E10 403 | sabse bura 1,077
+T4 B + tez market (ATR H1 >= 1.8x ausat) par naya chain nahi, ghaate wala chain band
+   net -26,667 | maxDD 6,655 | sabse bura chain -1,267 | bura saal -15,851 | IS -4,836 / OOS -21,831 | legs 12759 chains 5302 TP 5083 stop 55 khata-stop 0 blown 5
+   21:-1,635 22:-1,349 23:-1,852 24:989 25:-6,970 26:-15,851
+   bade move me DD: E1 344 · E2 103 · E3 1,544 · E4 561 · E5 1,344 · E6 1,293 · E7 1,230 · E8 956 · E9 366 · E10 1,118 | sabse bura 1,544
+T5 B + din ka nuksan $200 par us din band
+   net -23,341 | maxDD 7,488 | sabse bura chain -1,267 | bura saal -10,789 | IS -5,046 / OOS -18,295 | legs 13676 chains 5665 TP 5531 stop 59 khata-stop 0 blown 4
+   21:-1,768 22:-1,730 23:-1,548 24:-65 25:-7,442 26:-10,789
+   bade move me DD: E1 1,385 · E2 349 · E3 1,163 · E4 2,721 · E5 1,128 · E6 1,000 · E7 1,815 · E8 956 · E9 366 · E10 1,589 | sabse bura 2,721
+T6 B + khata peak se $750 (15%) neeche = sab band + 7 din ruko
+   net -14,414 | maxDD 6,196 | sabse bura chain -780 | bura saal -4,803 | IS -4,371 / OOS -10,042 | legs 8240 chains 3421 TP 3308 stop 0 khata-stop 50 blown 3
+   21:-2,070 22:-1,070 23:-1,231 24:-550 25:-4,689 26:-4,803
+   bade move me DD: E1 0 · E2 0 · E3 765 · E4 750 · E5 59 · E6 781 · E7 0 · E8 750 · E9 366 · E10 750 | sabse bura 781
+T7 B + ATR(H1) gap x1/x1.5/x2
+   net -24,697 | maxDD 6,405 | sabse bura chain -1,206 | bura saal -7,662 | IS -13,878 / OOS -10,819 | legs 7717 chains 3988 TP 3891 stop 31 khata-stop 0 blown 5
+   21:-5,727 22:-2,089 23:-6,062 24:-1,633 25:-1,525 26:-7,662
+   bade move me DD: E1 107 · E2 95 · E3 1,482 · E4 1,197 · E5 783 · E6 448 · E7 323 · E8 72 · E9 652 · E10 592 | sabse bura 1,482
+C1 T1 + T2 + T3
+   net -12,433 | maxDD 5,037 | sabse bura chain -387 | bura saal -6,137 | IS -3,655 / OOS -8,778 | legs 4871 chains 2909 TP 2741 stop 43 khata-stop 0 blown 2
+   21:-1,462 22:-848 23:-1,346 24:-1,925 25:-717 26:-6,137
+   bade move me DD: E1 139 · E2 114 · E3 331 · E4 478 · E5 410 · E6 95 · E7 214 · E8 191 · E9 179 · E10 218 | sabse bura 478
+C2 C1 + T6
+   net -10,035 | maxDD 5,333 | sabse bura chain -360 | bura saal -3,955 | IS -3,560 / OOS -6,475 | legs 4517 chains 2680 TP 2519 stop 29 khata-stop 17 blown 2
+   21:-1,360 22:-823 23:-1,377 24:-1,714 25:-806 26:-3,955
+   bade move me DD: E1 139 · E2 114 · E3 141 · E4 112 · E5 410 · E6 0 · E7 214 · E8 191 · E9 121 · E10 218 | sabse bura 410
+C3 1:1 lock + ATR gap + T1 + chain stop $300/24h + T6
+   net -3,537 | maxDD 3,682 | sabse bura chain -300 | bura saal -749 | IS -1,458 / OOS -2,080 | legs 3539 chains 1773 TP 1528 stop 3 khata-stop 6 blown 0
+   21:-668 22:-418 23:-372 24:-685 25:-646 26:-749
+   bade move me DD: E1 54 · E2 88 · E3 111 · E4 478 · E5 300 · E6 21 · E7 52 · E8 105 · E9 74 · E10 77 | sabse bura 478
+C4 C3 + ATR x2/x3/x4, TP $20, max 3 leg
+   net -1,126 | maxDD 2,002 | sabse bura chain -304 | bura saal -660 | IS -1,442 / OOS 315 | legs 1272 chains 728 TP 468 stop 4 khata-stop 4 blown 0
+   21:-660 22:-608 23:-174 24:193 25:-154 26:276
+   bade move me DD: E1 278 · E2 57 · E3 105 · E4 379 · E5 307 · E6 68 · E7 90 · E8 133 · E9 54 · E10 79 | sabse bura 379
+
+=== fixed $0.26 ===
+B  GRIDHEDGEEA v3.1 (gap 5+2, lot 1.5x, avgTP $5, max 12, DD $1000)
+   net -8,034 | maxDD 7,595 | sabse bura chain -1,120 | bura saal -5,307 | IS -2,999 / OOS -5,035 | legs 17547 chains 7947 TP 7814 stop 63 khata-stop 0 blown 2
+   21:-828 22:-902 23:-1,269 24:-478 25:750 26:-5,307
+   bade move me DD: E1 1,000 · E2 889 · E3 2,474 · E4 2,460 · E5 2,282 · E6 1,823 · E7 1,205 · E8 932 · E9 350 · E10 1,704 | sabse bura 2,474
+T1 B + ulta trap band jab trend tez (ST H1 ulta + ADX >= 25)
+   net -4,146 | maxDD 5,037 | sabse bura chain -1,069 | bura saal -1,970 | IS -2,658 / OOS -1,488 | legs 6424 chains 3935 TP 3828 stop 16 khata-stop 0 blown 1
+   21:-1,970 22:437 23:-1,125 24:-965 25:1,365 26:-1,889
+   bade move me DD: E1 98 · E2 133 · E3 1,002 · E4 893 · E5 680 · E6 162 · E7 338 · E8 188 · E9 130 · E10 397 | sabse bura 1,002
+T2 B + lot hadd 0.05
+   net -9,502 | maxDD 5,098 | sabse bura chain -1,031 | bura saal -2,473 | IS -3,484 / OOS -6,018 | legs 9454 chains 4122 TP 3965 stop 2 khata-stop 0 blown 2
+   21:-907 22:-969 23:-1,608 24:-1,869 25:-2,473 26:-1,675
+   bade move me DD: E1 297 · E2 371 · E3 1,412 · E4 527 · E5 298 · E6 419 · E7 367 · E8 291 · E9 241 · E10 189 | sabse bura 1,412
+T3 B + chain stop $300 + 24 ghante ruko
+   net -9,123 | maxDD 5,849 | sabse bura chain -359 | bura saal -4,280 | IS -3,603 / OOS -5,520 | legs 11689 chains 5340 TP 5146 stop 141 khata-stop 0 blown 1
+   21:-528 22:-652 23:-2,423 24:-1,309 25:69 26:-4,280
+   bade move me DD: E1 300 · E2 361 · E3 427 · E4 647 · E5 319 · E6 527 · E7 438 · E8 316 · E9 300 · E10 403 | sabse bura 647
+T4 B + tez market (ATR H1 >= 1.8x ausat) par naya chain nahi, ghaate wala chain band
+   net -14,121 | maxDD 5,465 | sabse bura chain -1,120 | bura saal -8,538 | IS -2,823 / OOS -11,298 | legs 13865 chains 6212 TP 6003 stop 50 khata-stop 0 blown 3
+   21:-496 22:-924 23:-1,402 24:-568 25:-2,192 26:-8,538
+   bade move me DD: E1 1,000 · E2 889 · E3 1,672 · E4 102 · E5 1,065 · E6 1,823 · E7 1,205 · E8 932 · E9 350 · E10 1,118 | sabse bura 1,823
+T5 B + din ka nuksan $200 par us din band
+   net -10,480 | maxDD 7,203 | sabse bura chain -1,120 | bura saal -7,277 | IS -2,866 / OOS -7,614 | legs 15095 chains 6818 TP 6694 stop 55 khata-stop 0 blown 2
+   21:-828 22:-902 23:-1,137 24:-487 25:150 26:-7,277
+   bade move me DD: E1 1,000 · E2 889 · E3 1,509 · E4 2,305 · E5 1,110 · E6 1,002 · E7 1,804 · E8 932 · E9 350 · E10 1,585 | sabse bura 2,305
+T6 B + khata peak se $750 (15%) neeche = sab band + 7 din ruko
+   net -9,853 | maxDD 6,037 | sabse bura chain -757 | bura saal -3,664 | IS -2,615 / OOS -7,238 | legs 9144 chains 4127 TP 4016 stop 0 khata-stop 49 blown 1
+   21:-843 22:-525 23:-1,246 24:-960 25:-2,614 26:-3,664
+   bade move me DD: E1 750 · E2 750 · E3 260 · E4 750 · E5 59 · E6 750 · E7 88 · E8 750 · E9 350 · E10 750 | sabse bura 750
+T7 B + ATR(H1) gap x1/x1.5/x2
+   net -16,872 | maxDD 5,723 | sabse bura chain -1,182 | bura saal -4,979 | IS -8,392 / OOS -8,480 | legs 8141 chains 4383 TP 4291 stop 25 khata-stop 0 blown 3
+   21:-1,356 22:-2,056 23:-4,979 24:-2,506 25:-1,494 26:-4,480
+   bade move me DD: E1 104 · E2 93 · E3 1,496 · E4 762 · E5 357 · E6 433 · E7 318 · E8 70 · E9 595 · E10 590 | sabse bura 1,496
+C1 T1 + T2 + T3
+   net -6,621 | maxDD 5,038 | sabse bura chain -394 | bura saal -2,228 | IS -3,420 / OOS -3,200 | legs 5161 chains 3196 TP 3042 stop 29 khata-stop 0 blown 1
+   21:-1,502 22:-702 23:-1,216 24:-1,608 25:636 26:-2,228
+   bade move me DD: E1 136 · E2 112 · E3 326 · E4 415 · E5 350 · E6 265 · E7 207 · E8 188 · E9 190 · E10 216 | sabse bura 415
+C2 C1 + T6
+   net -7,917 | maxDD 5,043 | sabse bura chain -394 | bura saal -3,830 | IS -3,334 / OOS -4,583 | legs 4820 chains 2945 TP 2791 stop 27 khata-stop 14 blown 1
+   21:-1,678 22:-702 23:-953 24:-1,421 25:668 26:-3,830
+   bade move me DD: E1 136 · E2 112 · E3 326 · E4 415 · E5 350 · E6 257 · E7 122 · E8 188 · E9 190 · E10 216 | sabse bura 415
+C3 1:1 lock + ATR gap + T1 + chain stop $300/24h + T6
+   net -2,476 | maxDD 2,621 | sabse bura chain -300 | bura saal -624 | IS -1,328 / OOS -1,147 | legs 3689 chains 1943 TP 1695 stop 3 khata-stop 4 blown 0
+   21:-619 22:-350 23:-360 24:-624 25:-215 26:-308
+   bade move me DD: E1 52 · E2 88 · E3 107 · E4 415 · E5 300 · E6 21 · E7 52 · E8 88 · E9 74 · E10 71 | sabse bura 415
+C4 C3 + ATR x2/x3/x4, TP $20, max 3 leg
+   net -915 | maxDD 2,180 | sabse bura chain -304 | bura saal -643 | IS -1,288 / OOS 372 | legs 1275 chains 734 TP 470 stop 4 khata-stop 4 blown 0
+   21:-643 22:-432 23:-213 24:30 25:-262 26:605
+   bade move me DD: E1 277 · E2 57 · E3 102 · E4 380 · E5 308 · E6 68 · E7 126 · E8 130 · E9 53 · E10 80 | sabse bura 380
