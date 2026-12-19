@@ -161,17 +161,17 @@
      "dir": 1,
      "price": 81.105,
      "rsi": 62.1,
-     "res": "OPEN",
-     "usd": 0,
+     "res": "TIME",
+     "usd": 0.1,
      "mae": 0.45,
-     "min": 0,
+     "min": 180,
      "entry": 81.105,
      "spread": 0,
      "opp": {
-      "res": "OPEN",
-      "usd": 0,
+      "res": "TIME",
+      "usd": -0.1,
       "mae": 0.39,
-      "min": 0,
+      "min": 180,
       "entry": 81.105,
       "spread": 0
      }
@@ -181,15 +181,15 @@
     "n": 1,
     "win": 0,
     "sl": 0,
-    "time": 0,
-    "usd": 0
+    "time": 1,
+    "usd": 0.1
    },
    "buy": {
     "n": 1,
     "win": 0,
     "sl": 0,
-    "time": 0,
-    "usd": 0
+    "time": 1,
+    "usd": 0.1
    },
    "sell": {
     "n": 0,
@@ -202,8 +202,8 @@
     "n": 1,
     "win": 0,
     "sl": 0,
-    "time": 0,
-    "usd": 0
+    "time": 1,
+    "usd": -0.1
    },
    "avgMae": 0.45,
    "avgSpread": 0
@@ -217,17 +217,17 @@
      "dir": 1,
      "price": 81.105,
      "rsi": 62.1,
-     "res": "OPEN",
-     "usd": 0,
+     "res": "TIME",
+     "usd": 0.05,
      "mae": 0.5,
-     "min": 0,
+     "min": 180,
      "entry": 81.155,
      "spread": 0.05,
      "opp": {
-      "res": "OPEN",
-      "usd": 0,
+      "res": "TIME",
+      "usd": -0.15,
       "mae": 0.44,
-      "min": 0,
+      "min": 180,
       "entry": 81.105,
       "spread": 0.05
      }
@@ -237,15 +237,15 @@
     "n": 1,
     "win": 0,
     "sl": 0,
-    "time": 0,
-    "usd": 0
+    "time": 1,
+    "usd": 0.05
    },
    "buy": {
     "n": 1,
     "win": 0,
     "sl": 0,
-    "time": 0,
-    "usd": 0
+    "time": 1,
+    "usd": 0.05
    },
    "sell": {
     "n": 0,
@@ -258,8 +258,8 @@
     "n": 1,
     "win": 0,
     "sl": 0,
-    "time": 0,
-    "usd": 0
+    "time": 1,
+    "usd": -0.15
    },
    "avgMae": 0.5,
    "avgSpread": 0.05
