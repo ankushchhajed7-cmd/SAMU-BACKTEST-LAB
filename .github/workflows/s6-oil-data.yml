@@ -25,19 +25,25 @@ jobs:
           node-version: '20'
       - name: Window
         id: w
-        run: node -e 'const r=require("./research/s6-recovery/oil-run.json");console.log(`from=${r.from}\nto=${r.to}\ndays=${r.days||""}\ntag=${(r.days||r.from).replace(/,/g,"_")}`)' >> "$GITHUB_OUTPUT"
+        run: node -e 'const r=require("./research/s6-recovery/oil-run.json");console.log(`from=${r.from}\nto=${r.to}\ndays=${r.days||""}\nextra=${(r.extra||[]).join(" ")}\ntag=${(r.days||r.from).replace(/,/g,"_")}`)' >> "$GITHUB_OUTPUT"
       - name: Download Dukascopy M1 US OIL (LIGHTCMDUSD bid + ask)
         run: |
           mkdir -p dl
           get(){ for i in 1 2 3; do npx -y dukascopy-node@1.52.0 -i lightcmdusd -from ${{ steps.w.outputs.from }} -to ${{ steps.w.outputs.to }} -t m1 -p $1 -f csv -dir dl -fn $2 -r 10 -rp 2000 -bs 8 -bp 1500 && return 0; echo "retry $i"; sleep 20; done; return 1; }
           get bid oil-bid
           get ask oil-ask || echo "ask nahi mila"
+          # extra instruments (oil-run.json "extra": ["brentcmdusd","eurusd"]) — sirf bid M1, S6 ideas ke filter ke liye
+          for X in ${{ steps.w.outputs.extra }}; do
+            ok=0; for i in 1 2 3; do npx -y dukascopy-node@1.52.0 -i $X -from ${{ steps.w.outputs.from }} -to ${{ steps.w.outputs.to }} -t m1 -p bid -f csv -dir dl -fn x-$X-bid -r 10 -rp 2000 -bs 8 -bp 1500 && { ok=1; break; }; sleep 20; done
+            [ $ok = 1 ] || echo "$X nahi mila"
+          done
           for f in dl/*.csv; do echo "$f: $(wc -l < $f) lines"; head -2 $f; tail -1 $f; done
       - name: Test
         run: |
           node research/s6-recovery/strong.mjs --selftest
           D=research/s6-recovery/data; mkdir -p $D
           B=$D/oil-${{ steps.w.outputs.from }}_${{ steps.w.outputs.to }}-bid.csv.gz; gzip -c dl/oil-bid.csv > $B
+          for f in dl/x-*-bid.csv; do [ -f "$f" ] || continue; n=$(basename $f .csv); gzip -c $f > $D/${n#x-}-${{ steps.w.outputs.from }}_${{ steps.w.outputs.to }}.csv.gz; done
           ASK=""; if [ -f dl/oil-ask.csv ]; then gzip -c dl/oil-ask.csv > $D/oil-${{ steps.w.outputs.from }}_${{ steps.w.outputs.to }}-ask.csv.gz; ASK="--ask dl/oil-ask.csv"; fi
           if [ -n "${{ steps.w.outputs.days }}" ]; then
             node research/s6-recovery/strong.mjs --bid dl/oil-bid.csv $ASK --day "${{ steps.w.outputs.days }}" --out research/s6-recovery/out/oil-${{ steps.w.outputs.tag }}
