@@ -94,7 +94,7 @@
  "symbol": "LIGHTCMDUSD (Dukascopy US OIL / WTI CFD), M1, timestamp ms UTC",
  "broker": "USOILm: 0.01 lot = 10 bbl, $0.10 chaal = $1",
  "rawBase": "https://raw.githubusercontent.com/ankushchhajed7-cmd/samu-backtest-lab/main/",
- "updatedUtc": "2026-12-19T08:24Z",
+ "updatedUtc": "2026-12-20T08:39Z",
  "lastBarUtc": "2026-12-18T21:59:00.000Z",
  "reports": [
   "research/s6-recovery/out/daily/2026-12-12/REPORT.md",
