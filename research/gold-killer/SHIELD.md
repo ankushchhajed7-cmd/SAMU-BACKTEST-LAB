@@ -583,3 +583,43 @@ Saal-wise N20 bin (apna, net / DD): 2021 −3,955 / 8,486 · 2022 +988 / 4,196 �
 - **Par ek asli nishaan:** count-matched RANDOM ½-lot din se N20 bin saaf behtar — apna spread $10.8–13.6k, $0.26 par $1.1–12.1k; hard 19 → 16, blown 3 → 1. Matlab "apni equity EMA se neeche = bura daur" me thodi jaankari hai (loss daur mausami hain — B31 sawaal ka pehla saboot). Kami: sabse buri basket (~−$4,200, L8 + deep) us din ke pehle se khuli hoti / pehle hi din aati, isliye max DD nahi badalta.
 - Post-hoc (chuna nahi, score ke liye nahi): N60 cps Exness DD $2,781 (−26%) / net −7%; ALL-½ Exness DD $2,006 / net −35%, par 6 saal ALL-½ −$36,020 → lot chhota karna akela DD ka ilaaj nahi (B73 jaisa).
 - Dhyan: min lot 0.01 ki wajah se L1–L3 lot ½ par bhi 0.01 hi; equity din-ant UTC; M1 OHLC path; news filter nahi; Dukascopy ≠ Exness feed.
+
+---
+
+# Test 14 — B131 pathaar map: v1.13 ke gap / lot guna / TP ke aas-paas 27 setting (20 Dec 2026, Lab v0.9.53)
+
+**Data:** (1) Exness — INVESTOR-ID `data/m1/XAUUSDm_M1.csv.gz` 20 Dec 17:13 ko dobara li, md5 same `47b75359…` → **10 Aug 2026 20:26 → 19 Nov 2026 14:24**, 100,000 bar (naya data nahi). (2) Dukascopy XAUUSD M1 2021-01-03 → 2026-12-04 (har saal $10k se alag). Raw: `shield-result-b131.txt` (`node b131.mjs`). Baseline pichhle test jaise hi (−$30,876 / Exness $5,659 · DD $3,772).
+**Source:** Idea Bank B131 (padosi-smoothed "pathaar" chunaav + random-parameter control).
+**Niyam (`b131.mjs`, test se pehle tay):** grid gap {0.64, **0.80**, 0.96} × lot guna {1.2, **1.3**, 1.4} × side TP {24, **30**, 36} = 27 cell, baaki sab v1.13. Chunaav **sirf 2021–23 (apna spread)**: har cell ka kul net, phir cell + uske face-padosi ka ausat ("smoothed"); sabse uncha smoothed = CHUNA. Bahar: 2024–26, $0.26 spread, Exness 101 din + WF 60/40. Control: 26 gair-v1.13 cell me se kitne bahar (2024–26) v1.13 se behtar.
+
+## Pathaar map (6 saal, $; apna spread)
+| Sawaal | Nateeja |
+|---|---|
+| v1.13 2021–23 me kahan? | **27 me 26th** (smoothed 25th) — IS −$12,365; padosi g0.8 m1.2 −$47, g0.64 m1.3 −$6,200, g0.8 m1.4 −$6,958, g0.96 m1.3 −$7,987 |
+| IS rank → 2024–26 rank (Spearman, 27 cell) | **0.10** (smoothed 0.19) → 2021–23 ka "achha" 2024–26 me achha nahi |
+| 26 padosi me 2024–26 v1.13 se behtar | net 7 / 26 · saal-DD kam 10 / 26 · **dono 3 / 26** |
+| Sabse bura saal-DD (27 cell, apna) | **$10,397 – $12,972** — har cell ~$11k (hard $4,000 + blow); gap / guna / TP se DD nahi hilta |
+| 6 saal kul net range | −$13,519 (g0.8 m1.2 tp30) … −$48,391 (g0.8 m1.4 tp36) — shor bada |
+| Exness 101 din (m1.3, saare gap / TP) | net $5,092 – $6,315, DD $3,762 – $3,778 → **gap / TP par pathaar** |
+| Exness m1.4 (saare 9) | **hard 1, DD $4,174 – $7,380, net $1,680 – $3,243** → 1.4 = khai (cliff) |
+| Exness m1.2 (saare 9) | DD $3,242 – $3,258 (−14%), net $4,111 – $5,188 (−8 … −27%) |
+
+## CHUNA (sirf IS smoothed se): g0.96 m1.2 tp30 — 6 saal
+| Variant | Net (apna) | Net ($0.26) | Sabse bura saal-DD (apna / $0.26) | Hard (apna / $0.26) | Blown | Sabse buri basket |
+|---|---|---|---|---|---|---|
+| **v1.13** | **−30,876** | −8,448 | 11,286 / 11,296 | 19 / 14 | 3 / 1 | −4,242 |
+| **g0.96 m1.2 tp30** | **−23,915** | −11,223 | 11,378 / 11,326 | 14 / 12 | 3 / 1 | −4,795 |
+Saal-wise CHUNA (apna, net / DD): 2021 +4,246 / 3,907 · 2022 +4,860 / 2,601 · 2023 −8,487 / 11,165 · 2024 −2,924 / 7,343 · 2025 −20,873 / 11,378 · 2026 **−737** / 10,593 (v1.13 +10,900 / 7,518).
+
+## Exness 101 din, $10k
+| Variant | Net $ | Max DD $ | WF-1 net / DD | WF-2 net / DD |
+|---|---|---|---|---|
+| **v1.13** | **5,659** | 3,772 | 3,566 / 3,772 | 2,092 / 2,781 |
+| g0.96 m1.2 tp30 (CHUNA) | 4,506 | 3,252 | 2,845 / 3,252 | 1,661 / 1,115 |
+| post-hoc: g0.8 m1.3 tp24 (sabse uncha Exness net) | 6,315 | 3,778 | 3,864 / 3,778 | 2,451 / 2,786 |
+
+## Faisla
+- **B131 chunaav (g0.96 m1.2 tp30) ⭐⭐⭐ NAHI (FAIL):** 6 saal sabse bura saal-DD kam NAHI ($11,378 vs $11,286 apna; $11,326 vs $11,296 $0.26); net $0.26 par −$11,223 vs −$8,448 (bura) aur Exness $4,506 vs $5,659 (−20%) — Exness DD −14% ($3,252) par kamai zyada giri. 2026 (sabse naya saal) −$737 vs +$10,900.
+- **B131 sawaal ka jawab (process):** v1.13 koi "choti" (overfit peak) par NAHI — 2021–23 me wo 27 me 26th tha, phir bhi 2024–26 me 26 me se sirf 7 padosi net me behtar. IS → OOS rank corr 0.10 → is gold data par **parameter chunaav = shor**; kisi padosi ko "behtar" bolna 6 saal ke data se saabit nahi hota. Exness par gap ($0.64–0.96) aur TP ($24–36) ka pathaar hai; **lot guna 1.4 khai hai** (hard stop aa jaata) → v1.14 me guna kabhi 1.3 se upar nahi.
+- **Seekh (14 test ka saar):** sabse bura saal-DD har setting me ~$11k = hard $4,000 basket × 2–3. DD ki jad seedhi ki setting nahi, hard stop ka size + ek saal me kai hard. Agla DD-test hard / basket gehraai par hi ho (jaise B118 stop card, B24 MAE had), parameter tweak par nahi.
+- Dhyan: 27 × 6 saal × 2 spread = 324 run + Exness 81 → B101 / B51 overfit niyam: post-hoc best (g0.8 m1.3 tp24) ko score nahi diya; M1 OHLC path; news filter nahi; Dukascopy ≠ Exness feed.
