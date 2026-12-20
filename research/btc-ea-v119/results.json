@@ -1,0 +1,1423 @@
+{
+ "made": "2026-12-20T15:08:16.081Z",
+ "btc": {
+  "spread $18": {
+   "poora (1 Apr–3 Dec)": {
+    "A  v1.18 jaisa": {
+     "n": 467,
+     "net": 101.94,
+     "win": 63.8,
+     "pf": 1.51,
+     "dd": 33.12,
+     "worst": -3.5,
+     "avgWin": 1.01,
+     "avgLoss": -1.19,
+     "buy": "69.81",
+     "sell": "32.12"
+    },
+    "B1 A + fill ke baad SL": {
+     "n": 467,
+     "net": 101.68,
+     "win": 58.7,
+     "pf": 1.57,
+     "dd": 18.68,
+     "worst": -3.5,
+     "avgWin": 1.02,
+     "avgLoss": -0.92,
+     "buy": "48.85",
+     "sell": "52.84"
+    },
+    "B2 A + profit lock (trailing ki jagah)": {
+     "n": 460,
+     "net": 80.53,
+     "win": 63.9,
+     "pf": 1.4,
+     "dd": 37.28,
+     "worst": -3.5,
+     "avgWin": 0.95,
+     "avgLoss": -1.2,
+     "buy": "67.84",
+     "sell": "12.69"
+    },
+    "B  A + dono (Rk exit)": {
+     "n": 467,
+     "net": 90.54,
+     "win": 59.3,
+     "pf": 1.51,
+     "dd": 16.74,
+     "worst": -3.5,
+     "avgWin": 0.96,
+     "avgLoss": -0.93,
+     "buy": "48.51",
+     "sell": "42.04"
+    },
+    "C1 B + RSI filter": {
+     "n": 453,
+     "net": 98.4,
+     "win": 60,
+     "pf": 1.59,
+     "dd": 15.14,
+     "worst": -3.5,
+     "avgWin": 0.98,
+     "avgLoss": -0.93,
+     "buy": "57.47",
+     "sell": "40.93"
+    },
+    "C2 B + BOS filter": {
+     "n": 408,
+     "net": 82.69,
+     "win": 57.6,
+     "pf": 1.5,
+     "dd": 16.05,
+     "worst": -3.5,
+     "avgWin": 1.05,
+     "avgLoss": -0.95,
+     "buy": "52.16",
+     "sell": "30.53"
+    },
+    "C  B + RSI + BOS": {
+     "n": 394,
+     "net": 84.66,
+     "win": 57.4,
+     "pf": 1.54,
+     "dd": 14.32,
+     "worst": -3.5,
+     "avgWin": 1.07,
+     "avgLoss": -0.94,
+     "buy": "56.76",
+     "sell": "27.90"
+    }
+   },
+   "IS (Apr–Jul)": {
+    "A  v1.18 jaisa": {
+     "n": 228,
+     "net": 31.4,
+     "win": 61.8,
+     "pf": 1.32,
+     "dd": 33.12,
+     "worst": -2.25,
+     "avgWin": 0.91,
+     "avgLoss": -1.11,
+     "buy": "35.41",
+     "sell": "-4.02"
+    },
+    "B1 A + fill ke baad SL": {
+     "n": 226,
+     "net": 30.09,
+     "win": 56.2,
+     "pf": 1.35,
+     "dd": 10.23,
+     "worst": -2.25,
+     "avgWin": 0.91,
+     "avgLoss": -0.87,
+     "buy": "21.67",
+     "sell": "8.42"
+    },
+    "B2 A + profit lock (trailing ki jagah)": {
+     "n": 222,
+     "net": 16.4,
+     "win": 62.2,
+     "pf": 1.17,
+     "dd": 37.28,
+     "worst": -2.25,
+     "avgWin": 0.82,
+     "avgLoss": -1.15,
+     "buy": "25.14",
+     "sell": "-8.74"
+    },
+    "B  A + dono (Rk exit)": {
+     "n": 224,
+     "net": 24.77,
+     "win": 57.1,
+     "pf": 1.29,
+     "dd": 14.75,
+     "worst": -2.25,
+     "avgWin": 0.86,
+     "avgLoss": -0.88,
+     "buy": "13.63",
+     "sell": "11.14"
+    },
+    "C1 B + RSI filter": {
+     "n": 219,
+     "net": 31.62,
+     "win": 58.4,
+     "pf": 1.39,
+     "dd": 12.84,
+     "worst": -2.25,
+     "avgWin": 0.88,
+     "avgLoss": -0.89,
+     "buy": "17.41",
+     "sell": "14.20"
+    },
+    "C2 B + BOS filter": {
+     "n": 198,
+     "net": 29.66,
+     "win": 55.6,
+     "pf": 1.37,
+     "dd": 15.15,
+     "worst": -2.25,
+     "avgWin": 1,
+     "avgLoss": -0.92,
+     "buy": "16.32",
+     "sell": "13.35"
+    },
+    "C  B + RSI + BOS": {
+     "n": 195,
+     "net": 29.91,
+     "win": 54.9,
+     "pf": 1.38,
+     "dd": 14.32,
+     "worst": -2.25,
+     "avgWin": 1.02,
+     "avgLoss": -0.91,
+     "buy": "15.74",
+     "sell": "14.17"
+    }
+   },
+   "OOS (Aug–Dec)": {
+    "A  v1.18 jaisa": {
+     "n": 235,
+     "net": 69.8,
+     "win": 65.1,
+     "pf": 1.68,
+     "dd": 20.38,
+     "worst": -3.5,
+     "avgWin": 1.12,
+     "avgLoss": -1.24,
+     "buy": "36.66",
+     "sell": "33.14"
+    },
+    "B1 A + fill ke baad SL": {
+     "n": 237,
+     "net": 71.39,
+     "win": 60.8,
+     "pf": 1.8,
+     "dd": 18.68,
+     "worst": -3.5,
+     "avgWin": 1.12,
+     "avgLoss": -0.96,
+     "buy": "28.94",
+     "sell": "42.46"
+    },
+    "B2 A + profit lock (trailing ki jagah)": {
+     "n": 234,
+     "net": 64.39,
+     "win": 65,
+     "pf": 1.63,
+     "dd": 19.7,
+     "worst": -3.5,
+     "avgWin": 1.09,
+     "avgLoss": -1.24,
+     "buy": "44.81",
+     "sell": "19.58"
+    },
+    "B  A + dono (Rk exit)": {
+     "n": 237,
+     "net": 65.1,
+     "win": 60.8,
+     "pf": 1.73,
+     "dd": 16.74,
+     "worst": -3.5,
+     "avgWin": 1.07,
+     "avgLoss": -0.96,
+     "buy": "35.01",
+     "sell": "30.09"
+    },
+    "C1 B + RSI filter": {
+     "n": 228,
+     "net": 66.11,
+     "win": 61,
+     "pf": 1.78,
+     "dd": 15.14,
+     "worst": -3.5,
+     "avgWin": 1.08,
+     "avgLoss": -0.95,
+     "buy": "40.19",
+     "sell": "25.92"
+    },
+    "C2 B + BOS filter": {
+     "n": 208,
+     "net": 53.1,
+     "win": 59.1,
+     "pf": 1.64,
+     "dd": 16.05,
+     "worst": -3.5,
+     "avgWin": 1.11,
+     "avgLoss": -0.98,
+     "buy": "36.81",
+     "sell": "16.29"
+    },
+    "C  B + RSI + BOS": {
+     "n": 197,
+     "net": 54.82,
+     "win": 59.4,
+     "pf": 1.71,
+     "dd": 13.4,
+     "worst": -3.5,
+     "avgWin": 1.13,
+     "avgLoss": -0.97,
+     "buy": "41.99",
+     "sell": "12.83"
+    }
+   }
+  },
+  "spread $25": {
+   "poora (1 Apr–3 Dec)": {
+    "A  v1.18 jaisa": {
+     "n": 461,
+     "net": 74.96,
+     "win": 61.4,
+     "pf": 1.36,
+     "dd": 34.04,
+     "worst": -3.57,
+     "avgWin": 1.01,
+     "avgLoss": -1.18,
+     "buy": "54.47",
+     "sell": "20.49"
+    },
+    "B1 A + fill ke baad SL": {
+     "n": 469,
+     "net": 77.69,
+     "win": 56.3,
+     "pf": 1.41,
+     "dd": 19.64,
+     "worst": -3.57,
+     "avgWin": 1.01,
+     "avgLoss": -0.92,
+     "buy": "37.82",
+     "sell": "39.87"
+    },
+    "B2 A + profit lock (trailing ki jagah)": {
+     "n": 457,
+     "net": 59.38,
+     "win": 61.5,
+     "pf": 1.29,
+     "dd": 37.57,
+     "worst": -3.57,
+     "avgWin": 0.95,
+     "avgLoss": -1.18,
+     "buy": "50.16",
+     "sell": "9.22"
+    },
+    "B  A + dono (Rk exit)": {
+     "n": 468,
+     "net": 61.82,
+     "win": 56.4,
+     "pf": 1.33,
+     "dd": 18.6,
+     "worst": -3.57,
+     "avgWin": 0.95,
+     "avgLoss": -0.92,
+     "buy": "32.73",
+     "sell": "29.09"
+    },
+    "C1 B + RSI filter": {
+     "n": 457,
+     "net": 64.77,
+     "win": 56.5,
+     "pf": 1.35,
+     "dd": 16.6,
+     "worst": -3.57,
+     "avgWin": 0.96,
+     "avgLoss": -0.92,
+     "buy": "37.21",
+     "sell": "27.56"
+    },
+    "C2 B + BOS filter": {
+     "n": 409,
+     "net": 62.76,
+     "win": 54.5,
+     "pf": 1.36,
+     "dd": 19.72,
+     "worst": -3.57,
+     "avgWin": 1.07,
+     "avgLoss": -0.94,
+     "buy": "41.97",
+     "sell": "20.79"
+    },
+    "C  B + RSI + BOS": {
+     "n": 398,
+     "net": 66.18,
+     "win": 54.5,
+     "pf": 1.39,
+     "dd": 18.87,
+     "worst": -3.57,
+     "avgWin": 1.08,
+     "avgLoss": -0.93,
+     "buy": "47.10",
+     "sell": "19.08"
+    }
+   },
+   "IS (Apr–Jul)": {
+    "A  v1.18 jaisa": {
+     "n": 226,
+     "net": 25.02,
+     "win": 60.6,
+     "pf": 1.25,
+     "dd": 34.04,
+     "worst": -2.32,
+     "avgWin": 0.9,
+     "avgLoss": -1.11,
+     "buy": "31.66",
+     "sell": "-6.64"
+    },
+    "B1 A + fill ke baad SL": {
+     "n": 226,
+     "net": 19.48,
+     "win": 53.5,
+     "pf": 1.21,
+     "dd": 15.8,
+     "worst": -2.32,
+     "avgWin": 0.92,
+     "avgLoss": -0.87,
+     "buy": "17.34",
+     "sell": "2.14"
+    },
+    "B2 A + profit lock (trailing ki jagah)": {
+     "n": 223,
+     "net": 20.72,
+     "win": 61,
+     "pf": 1.22,
+     "dd": 37.57,
+     "worst": -2.32,
+     "avgWin": 0.86,
+     "avgLoss": -1.11,
+     "buy": "25.45",
+     "sell": "-4.73"
+    },
+    "B  A + dono (Rk exit)": {
+     "n": 225,
+     "net": 13.8,
+     "win": 53.8,
+     "pf": 1.15,
+     "dd": 18.6,
+     "worst": -2.32,
+     "avgWin": 0.87,
+     "avgLoss": -0.88,
+     "buy": "9.58",
+     "sell": "4.22"
+    },
+    "C1 B + RSI filter": {
+     "n": 223,
+     "net": 14.72,
+     "win": 53.8,
+     "pf": 1.16,
+     "dd": 16.6,
+     "worst": -2.32,
+     "avgWin": 0.89,
+     "avgLoss": -0.89,
+     "buy": "8.88",
+     "sell": "5.84"
+    },
+    "C2 B + BOS filter": {
+     "n": 197,
+     "net": 20.18,
+     "win": 52.3,
+     "pf": 1.23,
+     "dd": 19.72,
+     "worst": -2.32,
+     "avgWin": 1.03,
+     "avgLoss": -0.91,
+     "buy": "13.11",
+     "sell": "7.08"
+    },
+    "C  B + RSI + BOS": {
+     "n": 196,
+     "net": 20.98,
+     "win": 52,
+     "pf": 1.25,
+     "dd": 18.87,
+     "worst": -2.32,
+     "avgWin": 1.04,
+     "avgLoss": -0.91,
+     "buy": "13.06",
+     "sell": "7.92"
+    }
+   },
+   "OOS (Aug–Dec)": {
+    "A  v1.18 jaisa": {
+     "n": 230,
+     "net": 49.59,
+     "win": 62.2,
+     "pf": 1.45,
+     "dd": 21.43,
+     "worst": -3.57,
+     "avgWin": 1.11,
+     "avgLoss": -1.26,
+     "buy": "25.11",
+     "sell": "24.48"
+    },
+    "B1 A + fill ke baad SL": {
+     "n": 236,
+     "net": 56.37,
+     "win": 58.5,
+     "pf": 1.6,
+     "dd": 19.64,
+     "worst": -3.57,
+     "avgWin": 1.09,
+     "avgLoss": -0.96,
+     "buy": "20.32",
+     "sell": "36.05"
+    },
+    "B2 A + profit lock (trailing ki jagah)": {
+     "n": 229,
+     "net": 39.11,
+     "win": 62,
+     "pf": 1.36,
+     "dd": 20.26,
+     "worst": -3.57,
+     "avgWin": 1.05,
+     "avgLoss": -1.26,
+     "buy": "26.86",
+     "sell": "12.25"
+    },
+    "B  A + dono (Rk exit)": {
+     "n": 236,
+     "net": 47.45,
+     "win": 58.5,
+     "pf": 1.5,
+     "dd": 17.56,
+     "worst": -3.57,
+     "avgWin": 1.03,
+     "avgLoss": -0.96,
+     "buy": "23.32",
+     "sell": "24.13"
+    },
+    "C1 B + RSI filter": {
+     "n": 227,
+     "net": 49.48,
+     "win": 58.6,
+     "pf": 1.55,
+     "dd": 15.65,
+     "worst": -3.57,
+     "avgWin": 1.04,
+     "avgLoss": -0.95,
+     "buy": "28.50",
+     "sell": "20.98"
+    },
+    "C2 B + BOS filter": {
+     "n": 209,
+     "net": 42.73,
+     "win": 56.5,
+     "pf": 1.48,
+     "dd": 18.28,
+     "worst": -3.57,
+     "avgWin": 1.11,
+     "avgLoss": -0.97,
+     "buy": "29.87",
+     "sell": "12.86"
+    },
+    "C  B + RSI + BOS": {
+     "n": 199,
+     "net": 45.35,
+     "win": 56.8,
+     "pf": 1.55,
+     "dd": 14.08,
+     "worst": -3.57,
+     "avgWin": 1.13,
+     "avgLoss": -0.95,
+     "buy": "35.05",
+     "sell": "10.30"
+    }
+   }
+  }
+ },
+ "gold": {
+  "fill SL $2.5": {
+   "1 Apr–4 Dec 2026": {
+    "B1 A + fill ke baad SL": {
+     "n": 405,
+     "net": -144.2,
+     "win": 44.4,
+     "pf": 0.79,
+     "dd": 197.14,
+     "worst": -15.48,
+     "avgWin": 3.09,
+     "avgLoss": -3.11,
+     "buy": "-119.35",
+     "sell": "-24.86"
+    },
+    "B  A + dono (Rk exit)": {
+     "n": 403,
+     "net": -152.17,
+     "win": 44.7,
+     "pf": 0.78,
+     "dd": 174.99,
+     "worst": -15.48,
+     "avgWin": 2.98,
+     "avgLoss": -3.08,
+     "buy": "-105.84",
+     "sell": "-46.33"
+    },
+    "C1 B + RSI filter": {
+     "n": 382,
+     "net": -109.36,
+     "win": 44.5,
+     "pf": 0.83,
+     "dd": 167.33,
+     "worst": -13.77,
+     "avgWin": 3.15,
+     "avgLoss": -3.04,
+     "buy": "-95.16",
+     "sell": "-14.20"
+    },
+    "C2 B + BOS filter": {
+     "n": 334,
+     "net": -115.9,
+     "win": 44.3,
+     "pf": 0.81,
+     "dd": 191.13,
+     "worst": -19.07,
+     "avgWin": 3.28,
+     "avgLoss": -3.24,
+     "buy": "-45.44",
+     "sell": "-70.46"
+    },
+    "C  B + RSI + BOS": {
+     "n": 306,
+     "net": -68.48,
+     "win": 44.4,
+     "pf": 0.87,
+     "dd": 169.17,
+     "worst": -19.07,
+     "avgWin": 3.43,
+     "avgLoss": -3.15,
+     "buy": "-29.65",
+     "sell": "-38.83"
+    }
+   },
+   "IS 2021–23": {
+    "B1 A + fill ke baad SL": {
+     "n": 1584,
+     "net": -405.22,
+     "win": 51.1,
+     "pf": 0.79,
+     "dd": 469.2,
+     "worst": -13.22,
+     "avgWin": 1.92,
+     "avgLoss": -2.54,
+     "buy": "-169.09",
+     "sell": "-236.13"
+    },
+    "B  A + dono (Rk exit)": {
+     "n": 1583,
+     "net": -436.43,
+     "win": 51.1,
+     "pf": 0.78,
+     "dd": 482.71,
+     "worst": -13.22,
+     "avgWin": 1.89,
+     "avgLoss": -2.54,
+     "buy": "-160.83",
+     "sell": "-275.60"
+    },
+    "C1 B + RSI filter": {
+     "n": 1523,
+     "net": -421.99,
+     "win": 51,
+     "pf": 0.78,
+     "dd": 472.02,
+     "worst": -13.22,
+     "avgWin": 1.89,
+     "avgLoss": -2.54,
+     "buy": "-149.74",
+     "sell": "-272.24"
+    },
+    "C2 B + BOS filter": {
+     "n": 1238,
+     "net": -264.93,
+     "win": 51.3,
+     "pf": 0.82,
+     "dd": 359.6,
+     "worst": -7.79,
+     "avgWin": 1.94,
+     "avgLoss": -2.49,
+     "buy": "-83.05",
+     "sell": "-181.88"
+    },
+    "C  B + RSI + BOS": {
+     "n": 1178,
+     "net": -241.26,
+     "win": 51.5,
+     "pf": 0.83,
+     "dd": 342.91,
+     "worst": -7.79,
+     "avgWin": 1.94,
+     "avgLoss": -2.48,
+     "buy": "-65.43",
+     "sell": "-175.83"
+    }
+   },
+   "OOS 2024–26": {
+    "B1 A + fill ke baad SL": {
+     "n": 1640,
+     "net": -381.17,
+     "win": 48.9,
+     "pf": 0.84,
+     "dd": 457.09,
+     "worst": -24.14,
+     "avgWin": 2.5,
+     "avgLoss": -2.85,
+     "buy": "-209.82",
+     "sell": "-171.35"
+    },
+    "B  A + dono (Rk exit)": {
+     "n": 1636,
+     "net": -364.41,
+     "win": 48.9,
+     "pf": 0.85,
+     "dd": 471.43,
+     "worst": -24.14,
+     "avgWin": 2.51,
+     "avgLoss": -2.84,
+     "buy": "-161.13",
+     "sell": "-203.28"
+    },
+    "C1 B + RSI filter": {
+     "n": 1552,
+     "net": -300.61,
+     "win": 49,
+     "pf": 0.87,
+     "dd": 420.46,
+     "worst": -24.14,
+     "avgWin": 2.55,
+     "avgLoss": -2.82,
+     "buy": "-174.44",
+     "sell": "-126.17"
+    },
+    "C2 B + BOS filter": {
+     "n": 1328,
+     "net": -271.89,
+     "win": 48.6,
+     "pf": 0.86,
+     "dd": 430.9,
+     "worst": -24.14,
+     "avgWin": 2.68,
+     "avgLoss": -2.94,
+     "buy": "-110.83",
+     "sell": "-161.06"
+    },
+    "C  B + RSI + BOS": {
+     "n": 1228,
+     "net": -181.9,
+     "win": 49.2,
+     "pf": 0.9,
+     "dd": 376.41,
+     "worst": -24.14,
+     "avgWin": 2.71,
+     "avgLoss": -2.91,
+     "buy": "-92.28",
+     "sell": "-89.63"
+    }
+   }
+  },
+  "fill SL $3.3": {
+   "1 Apr–4 Dec 2026": {
+    "A  v1.18 jaisa": {
+     "n": 382,
+     "net": -241.26,
+     "win": 52.6,
+     "pf": 0.7,
+     "dd": 280.18,
+     "worst": -15.48,
+     "avgWin": 2.77,
+     "avgLoss": -4.41,
+     "buy": "-114.06",
+     "sell": "-127.20"
+    },
+    "B1 A + fill ke baad SL": {
+     "n": 405,
+     "net": -126.93,
+     "win": 49.9,
+     "pf": 0.82,
+     "dd": 175.6,
+     "worst": -15.48,
+     "avgWin": 2.93,
+     "avgLoss": -3.54,
+     "buy": "-75.66",
+     "sell": "-51.27"
+    },
+    "B2 A + profit lock (trailing ki jagah)": {
+     "n": 384,
+     "net": -224.84,
+     "win": 53.6,
+     "pf": 0.71,
+     "dd": 262.18,
+     "worst": -15.48,
+     "avgWin": 2.72,
+     "avgLoss": -4.42,
+     "buy": "-99.25",
+     "sell": "-125.59"
+    },
+    "B  A + dono (Rk exit)": {
+     "n": 404,
+     "net": -162.1,
+     "win": 49.3,
+     "pf": 0.78,
+     "dd": 192.23,
+     "worst": -15.48,
+     "avgWin": 2.82,
+     "avgLoss": -3.53,
+     "buy": "-80.12",
+     "sell": "-81.99"
+    },
+    "C1 B + RSI filter": {
+     "n": 383,
+     "net": -117.23,
+     "win": 49.1,
+     "pf": 0.83,
+     "dd": 165.02,
+     "worst": -13.77,
+     "avgWin": 2.98,
+     "avgLoss": -3.47,
+     "buy": "-72.17",
+     "sell": "-45.06"
+    },
+    "C2 B + BOS filter": {
+     "n": 331,
+     "net": -105.31,
+     "win": 49.2,
+     "pf": 0.83,
+     "dd": 185.63,
+     "worst": -19.07,
+     "avgWin": 3.13,
+     "avgLoss": -3.66,
+     "buy": "-37.08",
+     "sell": "-68.23"
+    },
+    "C  B + RSI + BOS": {
+     "n": 303,
+     "net": -49.89,
+     "win": 49.8,
+     "pf": 0.91,
+     "dd": 162.02,
+     "worst": -19.07,
+     "avgWin": 3.24,
+     "avgLoss": -3.55,
+     "buy": "-18.09",
+     "sell": "-31.80"
+    }
+   },
+   "IS 2021–23": {
+    "A  v1.18 jaisa": {
+     "n": 1485,
+     "net": -462.67,
+     "win": 66.5,
+     "pf": 0.8,
+     "dd": 517.95,
+     "worst": -13.22,
+     "avgWin": 1.91,
+     "avgLoss": -4.72,
+     "buy": "-176.21",
+     "sell": "-286.46"
+    },
+    "B1 A + fill ke baad SL": {
+     "n": 1578,
+     "net": -478.36,
+     "win": 57,
+     "pf": 0.78,
+     "dd": 537.71,
+     "worst": -13.22,
+     "avgWin": 1.92,
+     "avgLoss": -3.26,
+     "buy": "-191.53",
+     "sell": "-286.82"
+    },
+    "B2 A + profit lock (trailing ki jagah)": {
+     "n": 1488,
+     "net": -445.15,
+     "win": 66.7,
+     "pf": 0.81,
+     "dd": 489.53,
+     "worst": -13.22,
+     "avgWin": 1.91,
+     "avgLoss": -4.74,
+     "buy": "-148.00",
+     "sell": "-297.15"
+    },
+    "B  A + dono (Rk exit)": {
+     "n": 1578,
+     "net": -492.35,
+     "win": 57,
+     "pf": 0.78,
+     "dd": 526.68,
+     "worst": -13.22,
+     "avgWin": 1.91,
+     "avgLoss": -3.26,
+     "buy": "-175.64",
+     "sell": "-316.71"
+    },
+    "C1 B + RSI filter": {
+     "n": 1520,
+     "net": -498.42,
+     "win": 56.9,
+     "pf": 0.77,
+     "dd": 538.14,
+     "worst": -13.22,
+     "avgWin": 1.89,
+     "avgLoss": -3.25,
+     "buy": "-178.94",
+     "sell": "-319.48"
+    },
+    "C2 B + BOS filter": {
+     "n": 1232,
+     "net": -287.52,
+     "win": 57.6,
+     "pf": 0.83,
+     "dd": 368.17,
+     "worst": -7.79,
+     "avgWin": 1.96,
+     "avgLoss": -3.22,
+     "buy": "-88.19",
+     "sell": "-199.34"
+    },
+    "C  B + RSI + BOS": {
+     "n": 1172,
+     "net": -283.83,
+     "win": 57.8,
+     "pf": 0.82,
+     "dd": 376.26,
+     "worst": -7.79,
+     "avgWin": 1.93,
+     "avgLoss": -3.21,
+     "buy": "-83.53",
+     "sell": "-200.30"
+    }
+   },
+   "OOS 2024–26": {
+    "A  v1.18 jaisa": {
+     "n": 1574,
+     "net": -459.89,
+     "win": 62.5,
+     "pf": 0.83,
+     "dd": 556.22,
+     "worst": -24.14,
+     "avgWin": 2.33,
+     "avgLoss": -4.67,
+     "buy": "-159.48",
+     "sell": "-300.41"
+    },
+    "B1 A + fill ke baad SL": {
+     "n": 1631,
+     "net": -349.18,
+     "win": 54.8,
+     "pf": 0.86,
+     "dd": 427.4,
+     "worst": -24.14,
+     "avgWin": 2.45,
+     "avgLoss": -3.44,
+     "buy": "-150.15",
+     "sell": "-199.04"
+    },
+    "B2 A + profit lock (trailing ki jagah)": {
+     "n": 1571,
+     "net": -467.31,
+     "win": 62.6,
+     "pf": 0.83,
+     "dd": 550.27,
+     "worst": -24.14,
+     "avgWin": 2.32,
+     "avgLoss": -4.68,
+     "buy": "-130.73",
+     "sell": "-336.58"
+    },
+    "B  A + dono (Rk exit)": {
+     "n": 1629,
+     "net": -356.02,
+     "win": 54.6,
+     "pf": 0.86,
+     "dd": 418.43,
+     "worst": -24.14,
+     "avgWin": 2.46,
+     "avgLoss": -3.44,
+     "buy": "-114.22",
+     "sell": "-241.80"
+    },
+    "C1 B + RSI filter": {
+     "n": 1547,
+     "net": -285.61,
+     "win": 54.7,
+     "pf": 0.88,
+     "dd": 357.3,
+     "worst": -24.14,
+     "avgWin": 2.49,
+     "avgLoss": -3.41,
+     "buy": "-127.59",
+     "sell": "-158.02"
+    },
+    "C2 B + BOS filter": {
+     "n": 1321,
+     "net": -276.09,
+     "win": 54,
+     "pf": 0.87,
+     "dd": 393.03,
+     "worst": -24.14,
+     "avgWin": 2.62,
+     "avgLoss": -3.53,
+     "buy": "-106.95",
+     "sell": "-169.14"
+    },
+    "C  B + RSI + BOS": {
+     "n": 1223,
+     "net": -168.1,
+     "win": 54.8,
+     "pf": 0.91,
+     "dd": 331.42,
+     "worst": -24.14,
+     "avgWin": 2.64,
+     "avgLoss": -3.51,
+     "buy": "-80.62",
+     "sell": "-87.47"
+    }
+   }
+  },
+  "fill SL $5": {
+   "1 Apr–4 Dec 2026": {
+    "B1 A + fill ke baad SL": {
+     "n": 382,
+     "net": -241.26,
+     "win": 52.6,
+     "pf": 0.7,
+     "dd": 280.18,
+     "worst": -15.48,
+     "avgWin": 2.77,
+     "avgLoss": -4.41,
+     "buy": "-114.06",
+     "sell": "-127.20"
+    },
+    "B  A + dono (Rk exit)": {
+     "n": 384,
+     "net": -224.84,
+     "win": 53.6,
+     "pf": 0.71,
+     "dd": 262.18,
+     "worst": -15.48,
+     "avgWin": 2.72,
+     "avgLoss": -4.42,
+     "buy": "-99.25",
+     "sell": "-125.59"
+    },
+    "C1 B + RSI filter": {
+     "n": 366,
+     "net": -170.39,
+     "win": 53.3,
+     "pf": 0.77,
+     "dd": 214.06,
+     "worst": -13.77,
+     "avgWin": 2.9,
+     "avgLoss": -4.3,
+     "buy": "-98.17",
+     "sell": "-72.22"
+    },
+    "C2 B + BOS filter": {
+     "n": 320,
+     "net": -141.62,
+     "win": 54.1,
+     "pf": 0.78,
+     "dd": 237.9,
+     "worst": -15.48,
+     "avgWin": 2.88,
+     "avgLoss": -4.36,
+     "buy": "-115.83",
+     "sell": "-25.79"
+    },
+    "C  B + RSI + BOS": {
+     "n": 290,
+     "net": -82.5,
+     "win": 54.8,
+     "pf": 0.85,
+     "dd": 209.6,
+     "worst": -13.21,
+     "avgWin": 2.99,
+     "avgLoss": -4.25,
+     "buy": "-87.41",
+     "sell": "4.91"
+    }
+   },
+   "IS 2021–23": {
+    "B1 A + fill ke baad SL": {
+     "n": 1486,
+     "net": -461.64,
+     "win": 66.4,
+     "pf": 0.8,
+     "dd": 516.92,
+     "worst": -13.22,
+     "avgWin": 1.92,
+     "avgLoss": -4.72,
+     "buy": "-182.75",
+     "sell": "-278.89"
+    },
+    "B  A + dono (Rk exit)": {
+     "n": 1489,
+     "net": -445.44,
+     "win": 66.7,
+     "pf": 0.81,
+     "dd": 489.81,
+     "worst": -13.22,
+     "avgWin": 1.92,
+     "avgLoss": -4.73,
+     "buy": "-155.79",
+     "sell": "-289.65"
+    },
+    "C1 B + RSI filter": {
+     "n": 1436,
+     "net": -491.14,
+     "win": 66.5,
+     "pf": 0.78,
+     "dd": 515.7,
+     "worst": -13.22,
+     "avgWin": 1.87,
+     "avgLoss": -4.74,
+     "buy": "-159.35",
+     "sell": "-331.79"
+    },
+    "C2 B + BOS filter": {
+     "n": 1154,
+     "net": -350.82,
+     "win": 66.7,
+     "pf": 0.81,
+     "dd": 438.47,
+     "worst": -7.79,
+     "avgWin": 1.92,
+     "avgLoss": -4.77,
+     "buy": "-133.40",
+     "sell": "-217.42"
+    },
+    "C  B + RSI + BOS": {
+     "n": 1105,
+     "net": -348.56,
+     "win": 67,
+     "pf": 0.8,
+     "dd": 423.49,
+     "worst": -7.79,
+     "avgWin": 1.88,
+     "avgLoss": -4.77,
+     "buy": "-112.67",
+     "sell": "-235.89"
+    }
+   },
+   "OOS 2024–26": {
+    "B1 A + fill ke baad SL": {
+     "n": 1574,
+     "net": -458.72,
+     "win": 62.5,
+     "pf": 0.83,
+     "dd": 555.78,
+     "worst": -24.14,
+     "avgWin": 2.33,
+     "avgLoss": -4.66,
+     "buy": "-160.42",
+     "sell": "-298.30"
+    },
+    "B  A + dono (Rk exit)": {
+     "n": 1571,
+     "net": -466.13,
+     "win": 62.5,
+     "pf": 0.83,
+     "dd": 549.83,
+     "worst": -24.14,
+     "avgWin": 2.32,
+     "avgLoss": -4.66,
+     "buy": "-131.67",
+     "sell": "-334.46"
+    },
+    "C1 B + RSI filter": {
+     "n": 1491,
+     "net": -379.24,
+     "win": 62.3,
+     "pf": 0.85,
+     "dd": 426.68,
+     "worst": -24.14,
+     "avgWin": 2.38,
+     "avgLoss": -4.61,
+     "buy": "-135.38",
+     "sell": "-243.86"
+    },
+    "C2 B + BOS filter": {
+     "n": 1300,
+     "net": -177.06,
+     "win": 63.2,
+     "pf": 0.92,
+     "dd": 272.79,
+     "worst": -24.14,
+     "avgWin": 2.49,
+     "avgLoss": -4.66,
+     "buy": "-111.81",
+     "sell": "-65.26"
+    },
+    "C  B + RSI + BOS": {
+     "n": 1205,
+     "net": -95.21,
+     "win": 63.8,
+     "pf": 0.95,
+     "dd": 209.6,
+     "worst": -24.14,
+     "avgWin": 2.51,
+     "avgLoss": -4.65,
+     "buy": "-86.26",
+     "sell": "-8.95"
+    }
+   }
+  },
+  "spread $0.26, fill SL $3.3": {
+   "1 Apr–4 Dec 2026": {
+    "A  v1.18 jaisa": {
+     "n": 376,
+     "net": -15.6,
+     "win": 59.3,
+     "pf": 0.98,
+     "dd": 160.73,
+     "worst": -14.46,
+     "avgWin": 2.86,
+     "avgLoss": -4.27,
+     "buy": "-36.44",
+     "sell": "20.83"
+    },
+    "B1 A + fill ke baad SL": {
+     "n": 403,
+     "net": 14.81,
+     "win": 53.3,
+     "pf": 1.02,
+     "dd": 127.41,
+     "worst": -14.46,
+     "avgWin": 3.07,
+     "avgLoss": -3.43,
+     "buy": "-28.47",
+     "sell": "43.28"
+    },
+    "B2 A + profit lock (trailing ki jagah)": {
+     "n": 376,
+     "net": -13.12,
+     "win": 59.6,
+     "pf": 0.98,
+     "dd": 139.53,
+     "worst": -14.46,
+     "avgWin": 2.86,
+     "avgLoss": -4.3,
+     "buy": "-38.75",
+     "sell": "25.63"
+    },
+    "B  A + dono (Rk exit)": {
+     "n": 403,
+     "net": 3.4,
+     "win": 53.8,
+     "pf": 1.01,
+     "dd": 106.6,
+     "worst": -14.46,
+     "avgWin": 2.95,
+     "avgLoss": -3.42,
+     "buy": "-23.08",
+     "sell": "26.48"
+    },
+    "C1 B + RSI filter": {
+     "n": 384,
+     "net": 18.87,
+     "win": 53.1,
+     "pf": 1.03,
+     "dd": 98.47,
+     "worst": -13.33,
+     "avgWin": 3.05,
+     "avgLoss": -3.36,
+     "buy": "-31.27",
+     "sell": "50.13"
+    },
+    "C2 B + BOS filter": {
+     "n": 331,
+     "net": 87.01,
+     "win": 54.7,
+     "pf": 1.16,
+     "dd": 126.58,
+     "worst": -16.69,
+     "avgWin": 3.4,
+     "avgLoss": -3.52,
+     "buy": "25.28",
+     "sell": "61.73"
+    },
+    "C  B + RSI + BOS": {
+     "n": 303,
+     "net": 116.11,
+     "win": 54.8,
+     "pf": 1.25,
+     "dd": 114.3,
+     "worst": -16.69,
+     "avgWin": 3.53,
+     "avgLoss": -3.43,
+     "buy": "21.48",
+     "sell": "94.62"
+    }
+   },
+   "IS 2021–23": {
+    "A  v1.18 jaisa": {
+     "n": 1480,
+     "net": -322.44,
+     "win": 67.8,
+     "pf": 0.86,
+     "dd": 403.77,
+     "worst": -13.09,
+     "avgWin": 1.91,
+     "avgLoss": -4.7,
+     "buy": "-117.01",
+     "sell": "-205.43"
+    },
+    "B1 A + fill ke baad SL": {
+     "n": 1570,
+     "net": -308.87,
+     "win": 58.8,
+     "pf": 0.85,
+     "dd": 386.66,
+     "worst": -13.09,
+     "avgWin": 1.92,
+     "avgLoss": -3.22,
+     "buy": "-109.90",
+     "sell": "-198.98"
+    },
+    "B2 A + profit lock (trailing ki jagah)": {
+     "n": 1483,
+     "net": -327.37,
+     "win": 68,
+     "pf": 0.85,
+     "dd": 390.12,
+     "worst": -13.09,
+     "avgWin": 1.89,
+     "avgLoss": -4.71,
+     "buy": "-88.51",
+     "sell": "-238.87"
+    },
+    "B  A + dono (Rk exit)": {
+     "n": 1570,
+     "net": -349.42,
+     "win": 58.8,
+     "pf": 0.83,
+     "dd": 401,
+     "worst": -13.09,
+     "avgWin": 1.88,
+     "avgLoss": -3.22,
+     "buy": "-100.28",
+     "sell": "-249.13"
+    },
+    "C1 B + RSI filter": {
+     "n": 1516,
+     "net": -362.38,
+     "win": 58.6,
+     "pf": 0.82,
+     "dd": 416.78,
+     "worst": -13.09,
+     "avgWin": 1.86,
+     "avgLoss": -3.21,
+     "buy": "-105.32",
+     "sell": "-257.06"
+    },
+    "C2 B + BOS filter": {
+     "n": 1225,
+     "net": -219.23,
+     "win": 58.9,
+     "pf": 0.86,
+     "dd": 306.84,
+     "worst": -7.26,
+     "avgWin": 1.92,
+     "avgLoss": -3.2,
+     "buy": "-42.61",
+     "sell": "-176.62"
+    },
+    "C  B + RSI + BOS": {
+     "n": 1168,
+     "net": -224.56,
+     "win": 59,
+     "pf": 0.85,
+     "dd": 317.31,
+     "worst": -7.26,
+     "avgWin": 1.89,
+     "avgLoss": -3.19,
+     "buy": "-41.80",
+     "sell": "-182.76"
+    }
+   },
+   "OOS 2024–26": {
+    "A  v1.18 jaisa": {
+     "n": 1574,
+     "net": 208.79,
+     "win": 66.4,
+     "pf": 1.09,
+     "dd": 160.73,
+     "worst": -22.84,
+     "avgWin": 2.48,
+     "avgLoss": -4.5,
+     "buy": "120.81",
+     "sell": "87.98"
+    },
+    "B1 A + fill ke baad SL": {
+     "n": 1620,
+     "net": 142.26,
+     "win": 58,
+     "pf": 1.06,
+     "dd": 226.66,
+     "worst": -22.84,
+     "avgWin": 2.53,
+     "avgLoss": -3.29,
+     "buy": "99.83",
+     "sell": "42.44"
+    },
+    "B2 A + profit lock (trailing ki jagah)": {
+     "n": 1573,
+     "net": 186.89,
+     "win": 66.4,
+     "pf": 1.08,
+     "dd": 187.74,
+     "worst": -22.84,
+     "avgWin": 2.46,
+     "avgLoss": -4.51,
+     "buy": "129.37",
+     "sell": "57.51"
+    },
+    "B  A + dono (Rk exit)": {
+     "n": 1618,
+     "net": 122.5,
+     "win": 58,
+     "pf": 1.05,
+     "dd": 271.22,
+     "worst": -22.84,
+     "avgWin": 2.51,
+     "avgLoss": -3.29,
+     "buy": "125.70",
+     "sell": "-3.20"
+    },
+    "C1 B + RSI filter": {
+     "n": 1542,
+     "net": 190.67,
+     "win": 58.2,
+     "pf": 1.09,
+     "dd": 225.59,
+     "worst": -22.84,
+     "avgWin": 2.55,
+     "avgLoss": -3.25,
+     "buy": "99.16",
+     "sell": "91.51"
+    },
+    "C2 B + BOS filter": {
+     "n": 1315,
+     "net": 216.41,
+     "win": 58.3,
+     "pf": 1.12,
+     "dd": 253.09,
+     "worst": -22.84,
+     "avgWin": 2.69,
+     "avgLoss": -3.36,
+     "buy": "136.06",
+     "sell": "80.35"
+    },
+    "C  B + RSI + BOS": {
+     "n": 1218,
+     "net": 257.64,
+     "win": 58.6,
+     "pf": 1.15,
+     "dd": 215.6,
+     "worst": -22.84,
+     "avgWin": 2.71,
+     "avgLoss": -3.33,
+     "buy": "112.34",
+     "sell": "145.30"
+    }
+   }
+  }
+ }
+}
