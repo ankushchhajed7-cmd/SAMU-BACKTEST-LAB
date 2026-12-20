@@ -1,0 +1,70 @@
+YEAR 2021 v1.13 own {"net":-3985,"maxDD":8514,"maxDDpct":72.8,"worstFloat":-3991,"blown":0,"maxLv":8,"worstBasket":-4017,"hard":2,"baskets":777,"bstop":0,"bstopLoss":0,"tp":27,"worstMAE":-4017,"balDD":7290,"ddRatio":1.2,"ageP95":3301,"worstBasketLv":8,"deepBounce":29,"starts":620,"safeExit":120,"UI":38.3,"martin":-1.04}
+YEAR 2022 v1.13 own {"net":1039,"maxDD":5673,"maxDDpct":38.9,"worstFloat":-3972,"blown":0,"maxLv":8,"worstBasket":-4151,"hard":1,"baskets":878,"bstop":0,"bstopLoss":0,"tp":47,"worstMAE":-4151,"balDD":4151,"ddRatio":1.4,"ageP95":1201,"worstBasketLv":8,"deepBounce":63,"starts":620,"safeExit":62,"UI":10.35,"martin":1}
+YEAR 2023 v1.13 own {"net":-9419,"maxDD":11129,"maxDDpct":100.4,"worstFloat":-3964,"blown":1,"maxLv":8,"worstBasket":-4067,"hard":3,"baskets":805,"bstop":0,"bstopLoss":0,"tp":27,"worstMAE":-4067,"balDD":11184,"ddRatio":1,"ageP95":3356,"worstBasketLv":8,"deepBounce":30,"starts":618,"safeExit":89,"UI":37.8,"martin":-2.49}
+YEAR 2024 v1.13 own {"net":-7080,"maxDD":10425,"maxDDpct":91.1,"worstFloat":-3995,"blown":0,"maxLv":8,"worstBasket":-4242,"hard":3,"baskets":944,"bstop":0,"bstopLoss":0,"tp":35,"worstMAE":-4242,"balDD":9812,"ddRatio":1.1,"ageP95":669,"worstBasketLv":8,"deepBounce":51,"starts":626,"safeExit":83,"UI":47.78,"martin":-1.48}
+YEAR 2025 v1.13 own {"net":-22331,"maxDD":11286,"maxDDpct":100.5,"worstFloat":-3999,"blown":2,"maxLv":8,"worstBasket":-4230,"hard":8,"baskets":1009,"bstop":0,"bstopLoss":0,"tp":186,"worstMAE":-4230,"balDD":11313,"ddRatio":1,"ageP95":374,"worstBasketLv":8,"deepBounce":124,"starts":623,"safeExit":231,"UI":34.16,"martin":-6.54}
+YEAR 2026 v1.13 own {"net":10900,"maxDD":7518,"maxDDpct":63.7,"worstFloat":-3981,"blown":0,"maxLv":8,"worstBasket":-4099,"hard":2,"baskets":982,"bstop":0,"bstopLoss":0,"tp":320,"worstMAE":-4099,"balDD":4099,"ddRatio":1.8,"ageP95":118,"worstBasketLv":8,"deepBounce":131,"starts":576,"safeExit":401,"UI":14,"martin":7.79}
+
+MAP (cell | IS net own | smoothed | OOS net own | 6y net own | 6y net 0.26 | worst saal-DD own / 0.26 | hard own | blown own)
+CELL g0.64 m1.2 tp24    -6370 -4690 -17952 -24322 9033 11138 / 11432 h17 b2
+CELL g0.64 m1.2 tp30    -7357 -4749 -15407 -22764 2216 10397 / 11419 h16 b2
+CELL g0.64 m1.2 tp36    -3769 -4704 -25338 -29107 4083 10650 / 11672 h15 b3
+CELL g0.64 m1.3 tp24    -5580 -7766 -13919 -19499 -8640 12222 / 11935 h17 b2
+CELL g0.64 m1.3 tp30    -6200 -7890 -11730 -17930 -4725 11800 / 11667 h16 b2
+CELL g0.64 m1.3 tp36    -6684 -7781 -12050 -18734 -2198 11762 / 11592 h16 b2
+CELL g0.64 m1.4 tp24    -8513 -7443 -28663 -37176 -25074 12972 / 12275 h22 b4
+CELL g0.64 m1.4 tp30    -9157 -8064 -24819 -33976 -23853 12067 / 12472 h21 b3
+CELL g0.64 m1.4 tp36    -9493 -8093 -25661 -35154 -20782 12036 / 11872 h21 b3
+CELL g0.8 m1.2 tp24     546 -3520 -29069 -28523 -15319 11494 / 11337 h16 b5
+CELL g0.8 m1.2 tp30     -47 -3268 -13472 -13519 -21584 11203 / 11232 h13 b3
+CELL g0.8 m1.2 tp36     -1007 -3596 -20959 -21966 -19965 11279 / 11204 h14 b4
+CELL g0.8 m1.3 tp24     -12168 -7311 -22432 -34600 -11517 11118 / 10947 h20 b3
+CELL g0.8 m1.3 tp30     -12365 -8355 -18511 -30876 -8448 11286 / 11296 h19 b3
+CELL g0.8 m1.3 tp36     -12759 -8097 -22249 -35008 -14251 11148 / 11285 h19 b3
+CELL g0.8 m1.4 tp24     -6523 -9102 -28978 -35501 -17550 11750 / 12122 h21 b4
+CELL g0.8 m1.4 tp30     -6958 -8272 -25723 -32681 -18284 11698 / 11633 h20 b4
+CELL g0.8 m1.4 tp36     -7039 -8761 -41352 -48391 -23192 12214 / 12101 h22 b6
+CELL g0.96 m1.2 tp24    438 -1543 -22900 -22462 -13227 11437 / 11388 h14 b4
+CELL g0.96 m1.2 tp30    619 -1475 -24534 -23915 -11223 11378 / 11326 h14 b3
+CELL g0.96 m1.2 tp36    -398 -2379 -21260 -21658 -13359 11332 / 11321 h14 b3
+CELL g0.96 m1.3 tp24    -7776 -7768 -27581 -35357 -6841 11618 / 11517 h20 b4
+CELL g0.96 m1.3 tp30    -7987 -7305 -28810 -36797 -10836 11601 / 11503 h18 b4
+CELL g0.96 m1.3 tp36    -8730 -7486 -23092 -31822 -11148 11658 / 11520 h17 b4
+CELL g0.96 m1.4 tp24    -11349 -8310 -18182 -29531 -15911 11610 / 12419 h19 b3
+CELL g0.96 m1.4 tp30    -7593 -8289 -26301 -33894 -17528 11705 / 10472 h19 b4
+CELL g0.96 m1.4 tp36    -7557 -7730 -26256 -33813 -15450 11476 / 12287 h19 b4
+v1.13 IS rank (raw / smoothed): 26 / 25 of 27 | v1.13 IS -12365 | padosi IS: g0.64 m1.3 tp30 -6200, g0.8 m1.2 tp30 -47, g0.8 m1.3 tp24 -12168, g0.8 m1.3 tp36 -12759, g0.8 m1.4 tp30 -6958, g0.96 m1.3 tp30 -7987
+CHUNA (sirf IS smoothed se): g0.96 m1.2 tp30 smoothed -1475 raw IS 619
+RANDOM-PARAM control (26 cell, OOS 2024-26 own): net behtar 7/26, saal-DD kam 10/26, dono 3/26
+KUL g0.8 m1.3 tp30 own         {"net":-30876,"IS":-12365,"OOS":-18511,"worstYearDD":11286,"hard":19,"blown":3,"worstBasket":-4242,"yearNetDD":"-3985/8514 1039/5673 -9419/11129 -7080/10425 -22331/11286 10900/7518"}
+KUL g0.8 m1.3 tp30 0.26        {"net":-8448,"IS":984,"OOS":-9432,"worstYearDD":11296,"hard":14,"blown":1,"worstBasket":-4172,"yearNetDD":"-65/4945 5412/1837 -4363/10028 -2200/5754 -12592/11296 5360/10490"}
+KUL g0.96 m1.2 tp30 own        {"net":-23915,"IS":619,"OOS":-24534,"worstYearDD":11378,"hard":14,"blown":3,"worstBasket":-4795,"yearNetDD":"4246/3907 4860/2601 -8487/11165 -2924/7343 -20873/11378 -737/10593"}
+KUL g0.96 m1.2 tp30 0.26       {"net":-11223,"IS":781,"OOS":-12004,"worstYearDD":11326,"hard":12,"blown":1,"worstBasket":-4777,"yearNetDD":"3943/3903 5176/1569 -8338/11051 -2932/7350 -13988/11326 4916/4475"}
+EXNESS 100000 bars 2026-08-10T20:26 -> 2026-11-19T14:24 | WF cut 2026-10-09
+  EX g0.8 m1.3 tp30     ALL 5659 3772 L8 wb-19 h0 | WF-1 3566 3772 | WF-2 2092 2781 <- v1.13
+  EX g0.96 m1.2 tp30    ALL 4506 3252 L8 wb-14 h0 | WF-1 2845 3252 | WF-2 1661 1115 <- CHUNA
+  EX g0.64 m1.2 tp24    ALL 5188 3258 L8 wb-11 h0 | WF-1 3250 3258 | WF-2 1938 2566 
+  EX g0.64 m1.2 tp30    ALL 4722 3252 L8 wb-12 h0 | WF-1 3026 3252 | WF-2 1696 2560 
+  EX g0.64 m1.2 tp36    ALL 4386 3242 L8 wb-21 h0 | WF-1 2841 3242 | WF-2 1545 597 
+  EX g0.64 m1.3 tp24    ALL 6062 3778 L8 wb-14 h0 | WF-1 3648 3778 | WF-2 2414 782 
+  EX g0.64 m1.3 tp30    ALL 5662 3772 L8 wb-15 h0 | WF-1 3488 3772 | WF-2 2175 782 
+  EX g0.64 m1.3 tp36    ALL 5211 3762 L8 wb-27 h0 | WF-1 3250 3762 | WF-2 1961 724 
+  EX g0.64 m1.4 tp24    ALL 2907 7380 L8 wb-4102 h1 | WF-1 -176 7380 | WF-2 3083 944 
+  EX g0.64 m1.4 tp30    ALL 3243 4314 L8 wb-4102 h1 | WF-1 221 4314 | WF-2 3023 1015 
+  EX g0.64 m1.4 tp36    ALL 2506 4180 L8 wb-4102 h1 | WF-1 -424 4180 | WF-2 2930 964 
+  EX g0.8 m1.2 tp24     ALL 5162 3258 L8 wb-15 h0 | WF-1 3306 3258 | WF-2 1856 2395 
+  EX g0.8 m1.2 tp30     ALL 4599 3252 L8 wb-14 h0 | WF-1 3018 3252 | WF-2 1580 2390 
+  EX g0.8 m1.2 tp36     ALL 4336 3242 L8 wb-21 h0 | WF-1 2827 3242 | WF-2 1509 2423 
+  EX g0.8 m1.3 tp24     ALL 6315 3778 L8 wb-14 h0 | WF-1 3864 3778 | WF-2 2451 2786 
+  EX g0.8 m1.3 tp36     ALL 5463 3762 L8 wb-27 h0 | WF-1 3396 3762 | WF-2 2067 2772 
+  EX g0.8 m1.4 tp24     ALL 2860 7182 L8 wb-4102 h1 | WF-1 -168 7182 | WF-2 3028 3320 
+  EX g0.8 m1.4 tp30     ALL 2700 4679 L8 wb-4102 h1 | WF-1 -66 4194 | WF-2 2766 3310 
+  EX g0.8 m1.4 tp36     ALL 2280 4897 L8 wb-4102 h1 | WF-1 -283 4184 | WF-2 2563 3301 
+  EX g0.96 m1.2 tp24    ALL 4844 3258 L8 wb-17 h0 | WF-1 3105 3258 | WF-2 1739 1119 
+  EX g0.96 m1.2 tp36    ALL 4111 3242 L8 wb-16 h0 | WF-1 2624 3242 | WF-2 1487 1108 
+  EX g0.96 m1.3 tp24    ALL 5871 3778 L8 wb-11 h0 | WF-1 3761 3778 | WF-2 2110 1314 
+  EX g0.96 m1.3 tp30    ALL 5367 3772 L8 wb-19 h0 | WF-1 3348 3772 | WF-2 2020 1310 
+  EX g0.96 m1.3 tp36    ALL 5092 3762 L8 wb-21 h0 | WF-1 3084 3762 | WF-2 2008 1303 
+  EX g0.96 m1.4 tp24    ALL 2404 7007 L8 wb-4102 h1 | WF-1 -24 7007 | WF-2 2428 890 
+  EX g0.96 m1.4 tp30    ALL 2116 4184 L8 wb-4102 h1 | WF-1 -251 4184 | WF-2 2367 915 
+  EX g0.96 m1.4 tp36    ALL 1680 4174 L8 wb-4102 h1 | WF-1 -617 4174 | WF-2 2297 906 
