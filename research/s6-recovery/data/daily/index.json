@@ -86,22 +86,43 @@
    "askBars": 1320,
    "first": "2026-12-18T00:00:00.000Z",
    "last": "2026-12-18T21:59:00.000Z",
-   "complete": false,
+   "complete": true,
    "bid": "research/s6-recovery/data/daily/2026-12-18-bid.csv.gz",
    "ask": "research/s6-recovery/data/daily/2026-12-18-ask.csv.gz"
+  },
+  "2026-12-20": {
+   "bars": 1439,
+   "movingBars": 56,
+   "askBars": 1440,
+   "first": "2026-12-20T00:00:00.000Z",
+   "last": "2026-12-20T23:58:00.000Z",
+   "complete": true,
+   "bid": "research/s6-recovery/data/daily/2026-12-20-bid.csv.gz",
+   "ask": "research/s6-recovery/data/daily/2026-12-20-ask.csv.gz"
+  },
+  "2026-12-21": {
+   "bars": 569,
+   "movingBars": 569,
+   "askBars": 569,
+   "first": "2026-12-21T00:00:00.000Z",
+   "last": "2026-12-21T09:28:00.000Z",
+   "complete": false,
+   "bid": "research/s6-recovery/data/daily/2026-12-21-bid.csv.gz",
+   "ask": "research/s6-recovery/data/daily/2026-12-21-ask.csv.gz"
   }
  },
  "symbol": "LIGHTCMDUSD (Dukascopy US OIL / WTI CFD), M1, timestamp ms UTC",
  "broker": "USOILm: 0.01 lot = 10 bbl, $0.10 chaal = $1",
  "rawBase": "https://raw.githubusercontent.com/ankushchhajed7-cmd/samu-backtest-lab/main/",
- "updatedUtc": "2026-12-20T08:39Z",
- "lastBarUtc": "2026-12-18T21:59:00.000Z",
+ "updatedUtc": "2026-12-21T09:29Z",
+ "lastBarUtc": "2026-12-21T09:28:00.000Z",
  "reports": [
   "research/s6-recovery/out/daily/2026-12-12/REPORT.md",
   "research/s6-recovery/out/daily/2026-12-14/REPORT.md",
   "research/s6-recovery/out/daily/2026-12-15/REPORT.md",
   "research/s6-recovery/out/daily/2026-12-16/REPORT.md",
   "research/s6-recovery/out/daily/2026-12-17/REPORT.md",
-  "research/s6-recovery/out/daily/2026-12-18/REPORT.md"
+  "research/s6-recovery/out/daily/2026-12-18/REPORT.md",
+  "research/s6-recovery/out/daily/2026-12-19/REPORT.md"
  ]
 }

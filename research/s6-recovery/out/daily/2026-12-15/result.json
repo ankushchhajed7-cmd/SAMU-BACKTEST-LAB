@@ -1,146 +1,66 @@
 {
  "2026-12-15": {
   "1000-bid": {
-   "signals": 16,
-   "skipped": 0,
+   "signals": 13,
+   "skipped": 1,
    "trades": [
     {
-     "t": 1797281100000,
-     "dir": -1,
-     "price": 77.474,
-     "rsi": 34.7,
+     "t": 1797311400000,
+     "dir": 1,
+     "price": 77.885,
+     "rsi": 71.1,
      "res": "TP",
      "usd": 0.5,
-     "mae": 0.86,
-     "min": 15,
-     "entry": 77.474,
+     "mae": 0.41,
+     "min": 3,
+     "entry": 77.885,
      "spread": 0,
      "opp": {
       "res": "TP",
       "usd": 0.5,
-      "mae": 0.1,
+      "mae": 1.5,
+      "min": 24,
+      "entry": 77.885,
+      "spread": 0
+     }
+    },
+    {
+     "t": 1797311700000,
+     "dir": 1,
+     "price": 77.964,
+     "rsi": 74.2,
+     "res": "TP",
+     "usd": 0.5,
+     "mae": 0.58,
+     "min": 8,
+     "entry": 77.964,
+     "spread": 0,
+     "opp": {
+      "res": "TP",
+      "usd": 0.5,
+      "mae": 0.31,
       "min": 5,
-      "entry": 77.474,
+      "entry": 77.964,
       "spread": 0
      }
     },
     {
-     "t": 1797284100000,
-     "dir": -1,
-     "price": 77.444,
-     "rsi": 39.2,
-     "res": "TP",
-     "usd": 0.5,
-     "mae": 0.6,
-     "min": 11,
-     "entry": 77.444,
-     "spread": 0,
-     "opp": {
-      "res": "TP",
-      "usd": 0.5,
-      "mae": 0.1,
-      "min": 5,
-      "entry": 77.444,
-      "spread": 0
-     }
-    },
-    {
-     "t": 1797290400000,
-     "dir": -1,
-     "price": 77.24,
-     "rsi": 37,
-     "res": "TP",
-     "usd": 0.5,
-     "mae": 0.65,
-     "min": 43,
-     "entry": 77.24,
-     "spread": 0,
-     "opp": {
-      "res": "TP",
-      "usd": 0.5,
-      "mae": 0.26,
-      "min": 7,
-      "entry": 77.24,
-      "spread": 0
-     }
-    },
-    {
-     "t": 1797296700000,
-     "dir": -1,
-     "price": 76.926,
-     "rsi": 26.6,
+     "t": 1797314400000,
+     "dir": 1,
+     "price": 77.966,
+     "rsi": 66.1,
      "res": "SL",
      "usd": -3,
      "mae": 3,
-     "min": 16,
-     "entry": 76.926,
+     "min": 66,
+     "entry": 77.966,
      "spread": 0,
      "opp": {
       "res": "TP",
       "usd": 0.5,
-      "mae": 0.42,
+      "mae": 0.24,
       "min": 2,
-      "entry": 76.926,
-      "spread": 0
-     }
-    },
-    {
-     "t": 1797327600000,
-     "dir": -1,
-     "price": 77.016,
-     "rsi": 31.4,
-     "res": "TP",
-     "usd": 0.5,
-     "mae": 0.84,
-     "min": 4,
-     "entry": 77.016,
-     "spread": 0,
-     "opp": {
-      "res": "TP",
-      "usd": 0.5,
-      "mae": 0.26,
-      "min": 2,
-      "entry": 77.016,
-      "spread": 0
-     }
-    },
-    {
-     "t": 1797327900000,
-     "dir": -1,
-     "price": 76.985,
-     "rsi": 30.5,
-     "res": "TP",
-     "usd": 0.5,
-     "mae": 0.5,
-     "min": 5,
-     "entry": 76.985,
-     "spread": 0,
-     "opp": {
-      "res": "TP",
-      "usd": 0.5,
-      "mae": 1,
-      "min": 10,
-      "entry": 76.985,
-      "spread": 0
-     }
-    },
-    {
-     "t": 1797328200000,
-     "dir": -1,
-     "price": 76.914,
-     "rsi": 28.6,
-     "res": "TP",
-     "usd": 0.5,
-     "mae": 1.91,
-     "min": 16,
-     "entry": 76.914,
-     "spread": 0,
-     "opp": {
-      "res": "TP",
-      "usd": 0.5,
-      "mae": 0.29,
-      "min": 2,
-      "entry": 76.914,
+      "entry": 77.966,
       "spread": 0
      }
     },
@@ -326,157 +246,77 @@
     }
    ],
    "all": {
-    "n": 16,
-    "win": 15,
+    "n": 12,
+    "win": 11,
     "sl": 1,
     "time": 0,
-    "usd": 4.5
+    "usd": 2.5
    },
    "buy": {
-    "n": 0,
-    "win": 0,
-    "sl": 0,
+    "n": 3,
+    "win": 2,
+    "sl": 1,
     "time": 0,
-    "usd": 0
+    "usd": -2
    },
    "sell": {
-    "n": 16,
-    "win": 15,
-    "sl": 1,
+    "n": 9,
+    "win": 9,
+    "sl": 0,
     "time": 0,
     "usd": 4.5
    },
    "opp": {
-    "n": 16,
-    "win": 15,
+    "n": 12,
+    "win": 11,
     "sl": 1,
     "time": 0,
-    "usd": 4.5
+    "usd": 2.5
    },
-   "avgMae": 0.79,
+   "avgMae": 0.69,
    "avgSpread": 0
   },
   "1000-real": {
-   "signals": 16,
-   "skipped": 1,
+   "signals": 13,
+   "skipped": 2,
    "trades": [
     {
-     "t": 1797281100000,
-     "dir": -1,
-     "price": 77.474,
-     "rsi": 34.7,
+     "t": 1797311400000,
+     "dir": 1,
+     "price": 77.885,
+     "rsi": 71.1,
      "res": "TP",
      "usd": 0.5,
-     "mae": 1.36,
-     "min": 15,
-     "entry": 77.474,
+     "mae": 0.91,
+     "min": 5,
+     "entry": 77.935,
      "spread": 0.05,
      "opp": {
       "res": "TP",
       "usd": 0.5,
-      "mae": 1.54,
-      "min": 25,
-      "entry": 77.524,
+      "mae": 2,
+      "min": 27,
+      "entry": 77.885,
       "spread": 0.05
      }
     },
     {
-     "t": 1797284100000,
-     "dir": -1,
-     "price": 77.444,
-     "rsi": 39.2,
-     "res": "TP",
-     "usd": 0.5,
-     "mae": 1.19,
-     "min": 20,
-     "entry": 77.444,
-     "spread": 0.059,
-     "opp": {
-      "res": "SL",
-      "usd": -3,
-      "mae": 3,
-      "min": 147,
-      "entry": 77.503,
-      "spread": 0.059
-     }
-    },
-    {
-     "t": 1797290400000,
-     "dir": -1,
-     "price": 77.24,
-     "rsi": 37,
-     "res": "TP",
-     "usd": 0.5,
-     "mae": 2.75,
-     "min": 102,
-     "entry": 77.24,
-     "spread": 0.05,
-     "opp": {
-      "res": "TP",
-      "usd": 0.5,
-      "mae": 1.46,
-      "min": 63,
-      "entry": 77.29,
-      "spread": 0.05
-     }
-    },
-    {
-     "t": 1797296700000,
-     "dir": -1,
-     "price": 76.926,
-     "rsi": 26.6,
+     "t": 1797311700000,
+     "dir": 1,
+     "price": 77.964,
+     "rsi": 74.2,
      "res": "SL",
      "usd": -3,
      "mae": 3,
-     "min": 16,
-     "entry": 76.926,
+     "min": 71,
+     "entry": 78.014,
      "spread": 0.05,
      "opp": {
       "res": "TP",
       "usd": 0.5,
-      "mae": 0.92,
-      "min": 3,
-      "entry": 76.976,
-      "spread": 0.05
-     }
-    },
-    {
-     "t": 1797327600000,
-     "dir": -1,
-     "price": 77.016,
-     "rsi": 31.4,
-     "res": "TP",
-     "usd": 0.5,
-     "mae": 1.34,
-     "min": 10,
-     "entry": 77.016,
-     "spread": 0.05,
-     "opp": {
-      "res": "SL",
-      "usd": -3,
-      "mae": 3,
-      "min": 40,
-      "entry": 77.066,
-      "spread": 0.05
-     }
-    },
-    {
-     "t": 1797328200000,
-     "dir": -1,
-     "price": 76.914,
-     "rsi": 28.6,
-     "res": "TP",
-     "usd": 0.5,
-     "mae": 2.41,
-     "min": 30,
-     "entry": 76.914,
-     "spread": 0.05,
-     "opp": {
-      "res": "TP",
-      "usd": 0.5,
-      "mae": 0.79,
-      "min": 3,
-      "entry": 76.964,
+      "mae": 1.21,
+      "min": 17,
+      "entry": 77.964,
       "spread": 0.05
      }
     },
@@ -662,97 +502,57 @@
     }
    ],
    "all": {
-    "n": 15,
-    "win": 13,
+    "n": 11,
+    "win": 9,
     "sl": 2,
     "time": 0,
-    "usd": 0.5
+    "usd": -1.5
    },
    "buy": {
-    "n": 0,
-    "win": 0,
-    "sl": 0,
+    "n": 2,
+    "win": 1,
+    "sl": 1,
     "time": 0,
-    "usd": 0
+    "usd": -2.5
    },
    "sell": {
-    "n": 15,
-    "win": 13,
-    "sl": 2,
+    "n": 9,
+    "win": 8,
+    "sl": 1,
     "time": 0,
-    "usd": 0.5
+    "usd": 1
    },
    "opp": {
-    "n": 15,
-    "win": 11,
-    "sl": 4,
+    "n": 11,
+    "win": 9,
+    "sl": 2,
     "time": 0,
-    "usd": -6.5
+    "usd": -1.5
    },
-   "avgMae": 1.52,
-   "avgSpread": 0.051
+   "avgMae": 1.34,
+   "avgSpread": 0.05
   },
   "100-bid": {
-   "signals": 16,
-   "skipped": 11,
+   "signals": 13,
+   "skipped": 10,
    "trades": [
     {
-     "t": 1797281100000,
-     "dir": -1,
-     "price": 77.474,
-     "rsi": 34.7,
+     "t": 1797311400000,
+     "dir": 1,
+     "price": 77.885,
+     "rsi": 71.1,
      "res": "TIME",
-     "usd": 0.21,
-     "mae": 0.15,
+     "usd": -0.08,
+     "mae": 0.28,
      "min": 180,
-     "entry": 77.474,
+     "entry": 77.885,
      "spread": 0,
      "opp": {
       "res": "TIME",
-      "usd": -0.21,
-      "mae": 0.26,
+      "usd": 0.08,
+      "mae": 0.15,
       "min": 180,
-      "entry": 77.474,
-      "spread": 0
-     }
-    },
-    {
-     "t": 1797296700000,
-     "dir": -1,
-     "price": 76.926,
-     "rsi": 26.6,
-     "res": "TIME",
-     "usd": -0.59,
-     "mae": 0.75,
-     "min": 180,
-     "entry": 76.926,
-     "spread": 0,
-     "opp": {
-      "res": "TP",
-      "usd": 0.5,
-      "mae": 0.04,
-      "min": 17,
-      "entry": 76.926,
-      "spread": 0
-     }
-    },
-    {
-     "t": 1797327600000,
-     "dir": -1,
-     "price": 77.016,
-     "rsi": 31.4,
-     "res": "TP",
-     "usd": 0.5,
-     "mae": 0.09,
-     "min": 47,
-     "entry": 77.016,
-     "spread": 0,
-     "opp": {
-      "res": "TIME",
-      "usd": 0.12,
-      "mae": 0.55,
-      "min": 180,
-      "entry": 77.016,
+      "entry": 77.885,
       "spread": 0
      }
     },
@@ -798,97 +598,57 @@
     }
    ],
    "all": {
-    "n": 5,
-    "win": 2,
-    "sl": 0,
-    "time": 3,
-    "usd": 0.96
-   },
-   "buy": {
-    "n": 0,
-    "win": 0,
-    "sl": 0,
-    "time": 0,
-    "usd": 0
-   },
-   "sell": {
-    "n": 5,
-    "win": 2,
-    "sl": 0,
-    "time": 3,
-    "usd": 0.96
-   },
-   "opp": {
-    "n": 5,
+    "n": 3,
     "win": 1,
     "sl": 0,
-    "time": 4,
-    "usd": -0.81
+    "time": 2,
+    "usd": 0.76
    },
-   "avgMae": 0.3,
+   "buy": {
+    "n": 1,
+    "win": 0,
+    "sl": 0,
+    "time": 1,
+    "usd": -0.08
+   },
+   "sell": {
+    "n": 2,
+    "win": 1,
+    "sl": 0,
+    "time": 1,
+    "usd": 0.84
+   },
+   "opp": {
+    "n": 3,
+    "win": 0,
+    "sl": 0,
+    "time": 3,
+    "usd": -1.14
+   },
+   "avgMae": 0.27,
    "avgSpread": 0
   },
   "100-real": {
-   "signals": 16,
-   "skipped": 11,
+   "signals": 13,
+   "skipped": 10,
    "trades": [
     {
-     "t": 1797281100000,
-     "dir": -1,
-     "price": 77.474,
-     "rsi": 34.7,
+     "t": 1797311400000,
+     "dir": 1,
+     "price": 77.885,
+     "rsi": 71.1,
      "res": "TIME",
-     "usd": 0.16,
-     "mae": 0.21,
+     "usd": -0.13,
+     "mae": 0.33,
      "min": 180,
-     "entry": 77.474,
+     "entry": 77.935,
      "spread": 0.05,
      "opp": {
       "res": "TIME",
-      "usd": -0.26,
-      "mae": 0.31,
+      "usd": 0.03,
+      "mae": 0.2,
       "min": 180,
-      "entry": 77.524,
-      "spread": 0.05
-     }
-    },
-    {
-     "t": 1797296700000,
-     "dir": -1,
-     "price": 76.926,
-     "rsi": 26.6,
-     "res": "TIME",
-     "usd": -0.64,
-     "mae": 0.8,
-     "min": 180,
-     "entry": 76.926,
-     "spread": 0.05,
-     "opp": {
-      "res": "TP",
-      "usd": 0.5,
-      "mae": 0.09,
-      "min": 27,
-      "entry": 76.976,
-      "spread": 0.05
-     }
-    },
-    {
-     "t": 1797327600000,
-     "dir": -1,
-     "price": 77.016,
-     "rsi": 31.4,
-     "res": "TIME",
-     "usd": -0.17,
-     "mae": 0.25,
-     "min": 180,
-     "entry": 77.016,
-     "spread": 0.05,
-     "opp": {
-      "res": "TIME",
-      "usd": 0.07,
-      "mae": 0.6,
-      "min": 180,
-      "entry": 77.066,
+      "entry": 77.885,
       "spread": 0.05
      }
     },
@@ -934,34 +694,34 @@
     }
    ],
    "all": {
-    "n": 5,
+    "n": 3,
     "win": 1,
     "sl": 0,
-    "time": 4,
-    "usd": 0.14
+    "time": 2,
+    "usd": 0.66
    },
    "buy": {
-    "n": 0,
+    "n": 1,
     "win": 0,
     "sl": 0,
-    "time": 0,
-    "usd": 0
+    "time": 1,
+    "usd": -0.13
    },
    "sell": {
-    "n": 5,
+    "n": 2,
     "win": 1,
     "sl": 0,
-    "time": 4,
-    "usd": 0.14
+    "time": 1,
+    "usd": 0.79
    },
    "opp": {
-    "n": 5,
-    "win": 1,
+    "n": 3,
+    "win": 0,
     "sl": 0,
-    "time": 4,
-    "usd": -1.01
+    "time": 3,
+    "usd": -1.29
    },
-   "avgMae": 0.38,
+   "avgMae": 0.32,
    "avgSpread": 0.05
   }
  }
