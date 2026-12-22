@@ -56,3 +56,6 @@ node research/ma-cross/htf.mjs --selftest
 node research/ma-cross/htf.mjs --h1 research/ma-cross/data/oil-h1-2014-01-01_2026-12-22-bid.csv.gz --out research/ma-cross
 ```
 `htf-results.json`: हर row में `tf` (h1/h4/d1), `way`, `ma`, `type`, `exit`, `filter` (none/htf), `spread`, और `all` (साल-वार `byYear`, `nights`, `breakEvenSwap`), `p1`, `p2`, `last2`.
+
+## अपडेट: असली swap जोड़ा (22 Dec 2026 शाम)
+Ankush के MT5 से USOILm swap (long 0, short −44.9 points, Friday ×3) जोड़कर ⭐ setting +$1,254 → **+$1,036** (swap −$218), DD $333 वही। पूरा हिसाब: `RESULTS-EMA-TP5.md`.
