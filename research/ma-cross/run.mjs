@@ -84,7 +84,7 @@ export function backtest(bars, cfg, pre = {}) {
   const ma = pre.ma || mafn(closes, cfg.ma);
   const ma20 = cfg.exit === 'ma20' ? (pre.ma20 || mafn(closes, 20)) : null;
   const at = cfg.exit === 'trail' ? (pre.atr || atr(bars, 14)) : null;
-  const flt = cfg.filter === 'm15' ? pre.m15 : cfg.filter === 'h1' ? pre.h1 : null;
+  const flt = cfg.filter === 'none' ? null : (pre.flt && pre.flt[cfg.filter]) || (cfg.filter === 'm15' ? pre.m15 : cfg.filter === 'h1' ? pre.h1 : null);
   const trades = []; let pos = null; // {dir, entry, i, best, stop}
   let eq = 0, peak = 0, maxDD = 0;
   const close = (i, px, why) => {

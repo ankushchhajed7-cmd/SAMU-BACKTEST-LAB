@@ -22,17 +22,26 @@ jobs:
         id: w
         run: node -e 'const r=require("./research/ma-cross/data-run.json");console.log(`from=${r.from}\nto=${r.to}`)' >> "$GITHUB_OUTPUT"
       - name: Download Dukascopy H1 US OIL (LIGHTCMDUSD bid)
+        id: dl
         run: |
           mkdir -p dl
-          for i in 1 2 3; do npx -y dukascopy-node@1.52.0 -i lightcmdusd -from ${{ steps.w.outputs.from }} -to ${{ steps.w.outputs.to }} -t h1 -p bid -f csv -dir dl -fn oil-h1-bid -r 10 -rp 2000 -bs 8 -bp 1500 && break; echo "retry $i"; sleep 20; done
+          # Dukascopy par instrument jis saal se ho — pehla chalne wala saal lo (data-run.json ka "from" sabse pehla)
+          F=${{ steps.w.outputs.from }}; Y=${F%%-*}; got=""
+          for y in $(seq $Y 2024); do
+            FROM=$y-${F#*-}; [ $y = $Y ] || FROM=$y-01-01
+            if npx -y dukascopy-node@1.52.0 -i lightcmdusd -from $FROM -to ${{ steps.w.outputs.to }} -t h1 -p bid -f csv -dir dl -fn oil-h1-bid -r 10 -rp 2000 -bs 8 -bp 1500 && [ -s dl/oil-h1-bid.csv ]; then got=$FROM; break; fi
+            echo "$FROM se nahi mila"
+          done
+          [ -n "$got" ] || exit 1
+          echo "from=$got" >> "$GITHUB_OUTPUT"
           wc -l dl/oil-h1-bid.csv; head -2 dl/oil-h1-bid.csv; tail -1 dl/oil-h1-bid.csv
       - name: Commit
         run: |
           D=research/ma-cross/data; mkdir -p $D
-          gzip -c dl/oil-h1-bid.csv > $D/oil-h1-${{ steps.w.outputs.from }}_${{ steps.w.outputs.to }}-bid.csv.gz
+          gzip -c dl/oil-h1-bid.csv > $D/oil-h1-${{ steps.dl.outputs.from }}_${{ steps.w.outputs.to }}-bid.csv.gz
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add $D
-          git commit -m "ma-cross: US OIL H1 data ${{ steps.w.outputs.from }} -> ${{ steps.w.outputs.to }}" || echo "nothing"
+          git commit -m "ma-cross: US OIL H1 data ${{ steps.dl.outputs.from }} -> ${{ steps.w.outputs.to }}" || echo "nothing"
           git pull --rebase origin ${{ github.ref_name }} || true
           git push origin HEAD:${{ github.ref_name }}
