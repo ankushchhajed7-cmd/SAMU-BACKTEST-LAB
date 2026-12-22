@@ -75,6 +75,21 @@ export function htfSide(m5, minutes, n, type, tf = 5) {
   return side;
 }
 
+// ---------- swap ----------
+// Exness USOILm (Ankush ki MT5 Specification, 22 Dec 2026): swap "In points", long 0, short -44.9, Mon–Thu ×1, Fri ×3.
+// Rollover = 22:00 UTC (server GMT+0, quotes 21:59–23:01 band). 0.01 lot = 10 bbl, point 0.001 → short −$0.449 / raat.
+export const SWAP_EXNESS = { long: 0, short: -44.9 * 0.001 * BBL };
+const HOUR_MS = 3600000, DAY_MS = 24 * HOUR_MS;
+export function rollovers(E, X) { // E < 22:00 < X waale rollover, Fri = 3, Sat/Sun = 0
+  let n = 0;
+  for (let r = Math.floor(E / DAY_MS) * DAY_MS + 22 * HOUR_MS; r < X; r += DAY_MS) {
+    if (r <= E) continue;
+    const wd = new Date(r).getUTCDay();
+    n += wd === 5 ? 3 : (wd === 0 || wd === 6) ? 0 : 1;
+  }
+  return n;
+}
+
 // ---------- engine ----------
 // cfg: { ma, type, spread, exit: 'cross'|'ma20'|'trail'|'tp5', filter: 'none'|'m15'|'h1' }
 // Bhaav = bid; ask = bid + spread. BUY ask par khule, bid par band. SELL bid par khule, ask par band.
@@ -87,9 +102,13 @@ export function backtest(bars, cfg, pre = {}) {
   const flt = cfg.filter === 'none' ? null : (pre.flt && pre.flt[cfg.filter]) || (cfg.filter === 'm15' ? pre.m15 : cfg.filter === 'h1' ? pre.h1 : null);
   const trades = []; let pos = null; // {dir, entry, i, best, stop}
   let eq = 0, peak = 0, maxDD = 0;
+  const sw = cfg.swap, tfMs = cfg.tfMs || 5 * 60000;
+  const swapOf = (X) => sw ? rollovers(bars[pos.i].t, X) * (pos.dir === 1 ? sw.long : sw.short) : 0;
   const close = (i, px, why) => {
-    const pnl = (pos.dir === 1 ? px - pos.entry : pos.entry - px) * BBL;
-    trades.push({ dir: pos.dir, t0: bars[pos.i].t, t1: bars[i].t, entry: pos.entry, exit: px, pnl, why, worst: pos.worst });
+    const X = (why === 'TP' || why === 'TRAIL') ? bars[i].t + tfMs / 2 : bars[i].t;
+    const swap = swapOf(X);
+    const pnl = (pos.dir === 1 ? px - pos.entry : pos.entry - px) * BBL + swap;
+    trades.push({ dir: pos.dir, t0: bars[pos.i].t, t1: X, entry: pos.entry, exit: px, pnl, swap, why, worst: pos.worst });
     eq += pnl; pos = null;
   };
   const side = i => (closes[i] > ma[i] ? 1 : closes[i] < ma[i] ? -1 : 0);
@@ -137,7 +156,7 @@ export function backtest(bars, cfg, pre = {}) {
     }
     // equity (floating samet) DD — bar band par
     const fl = pos ? (pos.dir === 1 ? b.c - pos.entry : pos.entry - (b.c + sp)) * BBL : 0;
-    const e = eq + (pos && pos.i <= i ? fl : 0);
+    const e = eq + (pos && pos.i <= i ? fl + swapOf(bars[i].t + tfMs) : 0);
     if (e > peak) peak = e;
     if (peak - e > maxDD) maxDD = peak - e;
   }
