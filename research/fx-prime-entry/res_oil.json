@@ -1,0 +1,1076 @@
+{
+ "sym": "oil",
+ "bars": 689325,
+ "agents": {
+  "Trend": {
+   "2025": {
+    "n": 17671,
+    "win": 73.3,
+    "lock": 4462,
+    "net": -5862.9,
+    "avg": -0.332,
+    "worst_month": -795.3,
+    "plus_months": 0,
+    "months": 12,
+    "maxdd": 5865.2,
+    "nofill": 0
+   },
+   "2026": {
+    "n": 37678,
+    "win": 72.8,
+    "lock": 10057,
+    "net": -13381.9,
+    "avg": -0.355,
+    "worst_month": -2070.3,
+    "plus_months": 0,
+    "months": 12,
+    "maxdd": 13382.1,
+    "nofill": 0
+   }
+  },
+  "Momentum": {
+   "2025": {
+    "n": 15956,
+    "win": 73.1,
+    "lock": 4055,
+    "net": -5368.6,
+    "avg": -0.336,
+    "worst_month": -739.4,
+    "plus_months": 0,
+    "months": 12,
+    "maxdd": 5368.6,
+    "nofill": 0
+   },
+   "2026": {
+    "n": 34650,
+    "win": 73.1,
+    "lock": 9157,
+    "net": -12116.6,
+    "avg": -0.35,
+    "worst_month": -1878.0,
+    "plus_months": 0,
+    "months": 12,
+    "maxdd": 12117.3,
+    "nofill": 0
+   }
+  },
+  "SmartMoney": {
+   "2025": {
+    "n": 7685,
+    "win": 72.8,
+    "lock": 1936,
+    "net": -2579.7,
+    "avg": -0.336,
+    "worst_month": -305.9,
+    "plus_months": 0,
+    "months": 12,
+    "maxdd": 2578.6,
+    "nofill": 0
+   },
+   "2026": {
+    "n": 11455,
+    "win": 72.7,
+    "lock": 3061,
+    "net": -4089.4,
+    "avg": -0.357,
+    "worst_month": -558.7,
+    "plus_months": 0,
+    "months": 12,
+    "maxdd": 4088.1,
+    "nofill": 0
+   }
+  },
+  "Trigger": {
+   "2025": {
+    "n": 16267,
+    "win": 73.0,
+    "lock": 4154,
+    "net": -5493.4,
+    "avg": -0.338,
+    "worst_month": -704.9,
+    "plus_months": 0,
+    "months": 12,
+    "maxdd": 5491.9,
+    "nofill": 0
+   },
+   "2026": {
+    "n": 31454,
+    "win": 72.0,
+    "lock": 8635,
+    "net": -11721.6,
+    "avg": -0.373,
+    "worst_month": -1692.4,
+    "plus_months": 0,
+    "months": 12,
+    "maxdd": 11723.1,
+    "nofill": 0
+   }
+  }
+ },
+ "corr": {
+  "Trend": {
+   "Trend": 1.0,
+   "Momentum": 0.11,
+   "SmartMoney": -0.05,
+   "Trigger": 0.03,
+   "Old5m": 0.29
+  },
+  "Momentum": {
+   "Trend": 0.11,
+   "Momentum": 1.0,
+   "SmartMoney": -0.12,
+   "Trigger": 0.17,
+   "Old5m": 0.58
+  },
+  "SmartMoney": {
+   "Trend": -0.05,
+   "Momentum": -0.12,
+   "SmartMoney": 1.0,
+   "Trigger": 0.28,
+   "Old5m": 0.04
+  },
+  "Trigger": {
+   "Trend": 0.03,
+   "Momentum": 0.17,
+   "SmartMoney": 0.28,
+   "Trigger": 1.0,
+   "Old5m": 0.28
+  },
+  "Old5m": {
+   "Trend": 0.29,
+   "Momentum": 0.58,
+   "SmartMoney": 0.04,
+   "Trigger": 0.28,
+   "Old5m": 1.0
+  }
+ },
+ "runs": [
+  {
+   "label": "NEW 3/3 + gate + order type",
+   "sp": 0.014,
+   "mode": "a",
+   "y2025": {
+    "n": 676,
+    "win": 80.8,
+    "lock": 120,
+    "net": -108.4,
+    "avg": -0.16,
+    "worst_month": -24.4,
+    "plus_months": 3,
+    "months": 12,
+    "maxdd": 111.1,
+    "nofill": 1358
+   },
+   "y2026": {
+    "n": 936,
+    "win": 77.5,
+    "lock": 202,
+    "net": -228.0,
+    "avg": -0.244,
+    "worst_month": -35.5,
+    "plus_months": 1,
+    "months": 12,
+    "maxdd": 233.6,
+    "nofill": 1757
+   },
+   "types2026": {
+    "L": 2340,
+    "M": 352,
+    "S": 1
+   }
+  },
+  {
+   "label": "NEW 3/3 + gate + order type",
+   "sp": 0.014,
+   "mode": "b",
+   "y2025": {
+    "n": 662,
+    "win": 78.1,
+    "lock": 134,
+    "net": -63.4,
+    "avg": -0.096,
+    "worst_month": -18.8,
+    "plus_months": 4,
+    "months": 12,
+    "maxdd": 68.7,
+    "nofill": 1336
+   },
+   "y2026": {
+    "n": 932,
+    "win": 74.8,
+    "lock": 226,
+    "net": -151.4,
+    "avg": -0.162,
+    "worst_month": -34.5,
+    "plus_months": 1,
+    "months": 12,
+    "maxdd": 166.6,
+    "nofill": 1747
+   },
+   "types2026": {
+    "L": 2329,
+    "M": 349,
+    "S": 1
+   }
+  },
+  {
+   "label": "NEW 3/3 + gate + order type",
+   "sp": 0.014,
+   "mode": "c",
+   "y2025": {
+    "n": 662,
+    "win": 78.1,
+    "lock": 134,
+    "net": 9.9,
+    "avg": 0.015,
+    "worst_month": -11.6,
+    "plus_months": 5,
+    "months": 12,
+    "maxdd": 35.7,
+    "nofill": 1326
+   },
+   "y2026": {
+    "n": 930,
+    "win": 73.2,
+    "lock": 240,
+    "net": 34.5,
+    "avg": 0.037,
+    "worst_month": -16.5,
+    "plus_months": 8,
+    "months": 12,
+    "maxdd": 41.5,
+    "nofill": 1735
+   },
+   "types2026": {
+    "L": 2315,
+    "M": 349,
+    "S": 1
+   }
+  },
+  {
+   "label": "NEW 3/3 + gate, sab MARKET",
+   "sp": 0.014,
+   "mode": "b",
+   "y2025": {
+    "n": 1923,
+    "win": 78.5,
+    "lock": 381,
+    "net": -171.1,
+    "avg": -0.089,
+    "worst_month": -36.3,
+    "plus_months": 1,
+    "months": 12,
+    "maxdd": 174.7,
+    "nofill": 0
+   },
+   "y2026": {
+    "n": 2742,
+    "win": 76.0,
+    "lock": 633,
+    "net": -377.5,
+    "avg": -0.138,
+    "worst_month": -65.7,
+    "plus_months": 0,
+    "months": 12,
+    "maxdd": 387.0,
+    "nofill": 0
+   },
+   "types2026": {
+    "M": 2742
+   }
+  },
+  {
+   "label": "NEW 3/3 bina gate",
+   "sp": 0.014,
+   "mode": "b",
+   "y2025": {
+    "n": 750,
+    "win": 78.3,
+    "lock": 144,
+    "net": -60.9,
+    "avg": -0.081,
+    "worst_month": -18.1,
+    "plus_months": 4,
+    "months": 12,
+    "maxdd": 67.8,
+    "nofill": 1544
+   },
+   "y2026": {
+    "n": 950,
+    "win": 74.6,
+    "lock": 232,
+    "net": -158.2,
+    "avg": -0.167,
+    "worst_month": -34.5,
+    "plus_months": 1,
+    "months": 12,
+    "maxdd": 175.5,
+    "nofill": 1775
+   },
+   "types2026": {
+    "L": 2371,
+    "M": 353,
+    "S": 1
+   }
+  },
+  {
+   "label": "NEW 2/3 + gate + order type",
+   "sp": 0.014,
+   "mode": "b",
+   "y2025": {
+    "n": 8942,
+    "win": 77.2,
+    "lock": 1901,
+    "net": -1106.9,
+    "avg": -0.124,
+    "worst_month": -144.3,
+    "plus_months": 0,
+    "months": 12,
+    "maxdd": 1114.4,
+    "nofill": 10049
+   },
+   "y2026": {
+    "n": 15776,
+    "win": 75.6,
+    "lock": 3744,
+    "net": -2323.7,
+    "avg": -0.147,
+    "worst_month": -435.3,
+    "plus_months": 0,
+    "months": 12,
+    "maxdd": 2340.0,
+    "nofill": 12985
+   },
+   "types2026": {
+    "L": 18014,
+    "M": 10172,
+    "S": 575
+   }
+  },
+  {
+   "label": "OLD 4/4 + 75% (⚡ card)",
+   "sp": 0.014,
+   "mode": "b",
+   "y2025": {
+    "n": 8174,
+    "win": 77.4,
+    "lock": 1677,
+    "net": -941.1,
+    "avg": -0.115,
+    "worst_month": -134.6,
+    "plus_months": 0,
+    "months": 12,
+    "maxdd": 946.3,
+    "nofill": 0
+   },
+   "y2026": {
+    "n": 10977,
+    "win": 75.6,
+    "lock": 2597,
+    "net": -1627.0,
+    "avg": -0.148,
+    "worst_month": -280.1,
+    "plus_months": 0,
+    "months": 12,
+    "maxdd": 1632.6,
+    "nofill": 0
+   },
+   "types2026": {
+    "M": 10977
+   }
+  },
+  {
+   "label": "OLD 4/4 + 75% ulta",
+   "sp": 0.014,
+   "mode": "b",
+   "y2025": {
+    "n": 7327,
+    "win": 78.6,
+    "lock": 1453,
+    "net": -685.2,
+    "avg": -0.094,
+    "worst_month": -92.7,
+    "plus_months": 0,
+    "months": 12,
+    "maxdd": 684.2,
+    "nofill": 0
+   },
+   "y2026": {
+    "n": 10473,
+    "win": 76.7,
+    "lock": 2395,
+    "net": -1307.4,
+    "avg": -0.125,
+    "worst_month": -301.6,
+    "plus_months": 0,
+    "months": 12,
+    "maxdd": 1308.0,
+    "nofill": 0
+   },
+   "types2026": {
+    "M": 10473
+   }
+  },
+  {
+   "label": "RANDOM (sikka, NEW wale samay)",
+   "sp": 0.014,
+   "mode": "b",
+   "y2025": {
+    "net_avg": -260.5
+   },
+   "y2026": {
+    "net_avg": -331.4,
+    "win_avg": 77.0
+   }
+  },
+  {
+   "label": "NEW ulta (opposite)",
+   "sp": 0.014,
+   "mode": "b",
+   "y2025": {
+    "n": 2032,
+    "win": 75.6,
+    "lock": 452,
+    "net": -316.1,
+    "avg": -0.156,
+    "worst_month": -42.4,
+    "plus_months": 0,
+    "months": 12,
+    "maxdd": 316.9,
+    "nofill": 0
+   },
+   "y2026": {
+    "n": 2882,
+    "win": 76.6,
+    "lock": 657,
+    "net": -379.7,
+    "avg": -0.132,
+    "worst_month": -58.7,
+    "plus_months": 1,
+    "months": 12,
+    "maxdd": 385.2,
+    "nofill": 0
+   },
+   "types2026": {
+    "M": 2882
+   }
+  },
+  {
+   "label": "NEW 3/3 + gate + order type",
+   "sp": 0.03,
+   "mode": "a",
+   "y2025": {
+    "n": 499,
+    "win": 72.1,
+    "lock": 134,
+    "net": -180.4,
+    "avg": -0.362,
+    "worst_month": -36.3,
+    "plus_months": 0,
+    "months": 12,
+    "maxdd": 182.2,
+    "nofill": 1166
+   },
+   "y2026": {
+    "n": 844,
+    "win": 72.3,
+    "lock": 227,
+    "net": -305.9,
+    "avg": -0.362,
+    "worst_month": -45.5,
+    "plus_months": 0,
+    "months": 12,
+    "maxdd": 307.1,
+    "nofill": 1764
+   },
+   "types2026": {
+    "L": 2269,
+    "M": 338,
+    "S": 1
+   }
+  },
+  {
+   "label": "NEW 3/3 + gate + order type",
+   "sp": 0.03,
+   "mode": "b",
+   "y2025": {
+    "n": 493,
+    "win": 69.4,
+    "lock": 146,
+    "net": -155.2,
+    "avg": -0.315,
+    "worst_month": -33.4,
+    "plus_months": 0,
+    "months": 12,
+    "maxdd": 157.6,
+    "nofill": 1155
+   },
+   "y2026": {
+    "n": 839,
+    "win": 68.3,
+    "lock": 258,
+    "net": -269.7,
+    "avg": -0.321,
+    "worst_month": -41.8,
+    "plus_months": 1,
+    "months": 12,
+    "maxdd": 276.9,
+    "nofill": 1751
+   },
+   "types2026": {
+    "L": 2255,
+    "M": 334,
+    "S": 1
+   }
+  },
+  {
+   "label": "NEW 3/3 + gate + order type",
+   "sp": 0.03,
+   "mode": "c",
+   "y2025": {
+    "n": 492,
+    "win": 69.3,
+    "lock": 146,
+    "net": -104.9,
+    "avg": -0.213,
+    "worst_month": -22.7,
+    "plus_months": 2,
+    "months": 12,
+    "maxdd": 107.2,
+    "nofill": 1145
+   },
+   "y2026": {
+    "n": 837,
+    "win": 66.5,
+    "lock": 272,
+    "net": -113.4,
+    "avg": -0.135,
+    "worst_month": -27.0,
+    "plus_months": 2,
+    "months": 12,
+    "maxdd": 131.7,
+    "nofill": 1738
+   },
+   "types2026": {
+    "L": 2240,
+    "M": 334,
+    "S": 1
+   }
+  },
+  {
+   "label": "NEW 3/3 + gate, sab MARKET",
+   "sp": 0.03,
+   "mode": "b",
+   "y2025": {
+    "n": 1560,
+    "win": 71.0,
+    "lock": 431,
+    "net": -412.2,
+    "avg": -0.264,
+    "worst_month": -74.7,
+    "plus_months": 0,
+    "months": 12,
+    "maxdd": 413.8,
+    "nofill": 0
+   },
+   "y2026": {
+    "n": 2637,
+    "win": 69.6,
+    "lock": 775,
+    "net": -760.1,
+    "avg": -0.288,
+    "worst_month": -95.9,
+    "plus_months": 0,
+    "months": 12,
+    "maxdd": 762.2,
+    "nofill": 0
+   },
+   "types2026": {
+    "M": 2637
+   }
+  },
+  {
+   "label": "NEW 3/3 bina gate",
+   "sp": 0.03,
+   "mode": "b",
+   "y2025": {
+    "n": 657,
+    "win": 70.6,
+    "lock": 176,
+    "net": -173.2,
+    "avg": -0.264,
+    "worst_month": -31.3,
+    "plus_months": 1,
+    "months": 12,
+    "maxdd": 174.5,
+    "nofill": 1628
+   },
+   "y2026": {
+    "n": 878,
+    "win": 68.0,
+    "lock": 270,
+    "net": -285.0,
+    "avg": -0.325,
+    "worst_month": -41.7,
+    "plus_months": 1,
+    "months": 12,
+    "maxdd": 294.8,
+    "nofill": 1833
+   },
+   "types2026": {
+    "L": 2362,
+    "M": 348,
+    "S": 1
+   }
+  },
+  {
+   "label": "NEW 2/3 + gate + order type",
+   "sp": 0.03,
+   "mode": "b",
+   "y2025": {
+    "n": 6920,
+    "win": 69.6,
+    "lock": 2026,
+    "net": -2111.0,
+    "avg": -0.305,
+    "worst_month": -266.7,
+    "plus_months": 0,
+    "months": 12,
+    "maxdd": 2112.6,
+    "nofill": 8794
+   },
+   "y2026": {
+    "n": 14313,
+    "win": 68.9,
+    "lock": 4345,
+    "net": -4372.6,
+    "avg": -0.305,
+    "worst_month": -715.6,
+    "plus_months": 0,
+    "months": 12,
+    "maxdd": 4379.8,
+    "nofill": 13017
+   },
+   "types2026": {
+    "L": 17275,
+    "M": 9545,
+    "S": 510
+   }
+  },
+  {
+   "label": "OLD 4/4 + 75% (⚡ card)",
+   "sp": 0.03,
+   "mode": "b",
+   "y2025": {
+    "n": 7530,
+    "win": 69.5,
+    "lock": 2110,
+    "net": -2189.5,
+    "avg": -0.291,
+    "worst_month": -241.9,
+    "plus_months": 0,
+    "months": 12,
+    "maxdd": 2193.9,
+    "nofill": 0
+   },
+   "y2026": {
+    "n": 10602,
+    "win": 67.6,
+    "lock": 3333,
+    "net": -3536.5,
+    "avg": -0.334,
+    "worst_month": -482.5,
+    "plus_months": 0,
+    "months": 12,
+    "maxdd": 3535.9,
+    "nofill": 0
+   },
+   "types2026": {
+    "M": 10602
+   }
+  },
+  {
+   "label": "OLD 4/4 + 75% ulta",
+   "sp": 0.03,
+   "mode": "b",
+   "y2025": {
+    "n": 6937,
+    "win": 71.0,
+    "lock": 1869,
+    "net": -1794.7,
+    "avg": -0.259,
+    "worst_month": -211.4,
+    "plus_months": 0,
+    "months": 12,
+    "maxdd": 1792.7,
+    "nofill": 0
+   },
+   "y2026": {
+    "n": 10175,
+    "win": 69.9,
+    "lock": 2995,
+    "net": -2876.3,
+    "avg": -0.283,
+    "worst_month": -447.4,
+    "plus_months": 0,
+    "months": 12,
+    "maxdd": 2876.7,
+    "nofill": 0
+   },
+   "types2026": {
+    "M": 10175
+   }
+  },
+  {
+   "label": "RANDOM (sikka, NEW wale samay)",
+   "sp": 0.03,
+   "mode": "b",
+   "y2025": {
+    "net_avg": -455.8
+   },
+   "y2026": {
+    "net_avg": -797.3,
+    "win_avg": 69.3
+   }
+  },
+  {
+   "label": "NEW ulta (opposite)",
+   "sp": 0.03,
+   "mode": "b",
+   "y2025": {
+    "n": 1650,
+    "win": 69.9,
+    "lock": 474,
+    "net": -489.9,
+    "avg": -0.297,
+    "worst_month": -61.2,
+    "plus_months": 0,
+    "months": 12,
+    "maxdd": 490.4,
+    "nofill": 0
+   },
+   "y2026": {
+    "n": 2723,
+    "win": 68.6,
+    "lock": 834,
+    "net": -862.4,
+    "avg": -0.317,
+    "worst_month": -102.6,
+    "plus_months": 0,
+    "months": 12,
+    "maxdd": 867.8,
+    "nofill": 0
+   },
+   "types2026": {
+    "M": 2723
+   }
+  },
+  {
+   "label": "NEW 3/3 + gate + order type",
+   "sp": 0.05,
+   "mode": "a",
+   "y2025": {
+    "n": 346,
+    "win": 64.2,
+    "lock": 122,
+    "net": -190.2,
+    "avg": -0.55,
+    "worst_month": -33.8,
+    "plus_months": 0,
+    "months": 12,
+    "maxdd": 191.2,
+    "nofill": 920
+   },
+   "y2026": {
+    "n": 717,
+    "win": 61.4,
+    "lock": 273,
+    "net": -439.4,
+    "avg": -0.613,
+    "worst_month": -64.8,
+    "plus_months": 0,
+    "months": 12,
+    "maxdd": 441.1,
+    "nofill": 1730
+   },
+   "types2026": {
+    "L": 2123,
+    "M": 324
+   }
+  },
+  {
+   "label": "NEW 3/3 + gate + order type",
+   "sp": 0.05,
+   "mode": "b",
+   "y2025": {
+    "n": 344,
+    "win": 60.8,
+    "lock": 133,
+    "net": -179.9,
+    "avg": -0.523,
+    "worst_month": -28.2,
+    "plus_months": 0,
+    "months": 12,
+    "maxdd": 181.3,
+    "nofill": 912
+   },
+   "y2026": {
+    "n": 717,
+    "win": 58.9,
+    "lock": 291,
+    "net": -402.0,
+    "avg": -0.561,
+    "worst_month": -60.8,
+    "plus_months": 0,
+    "months": 12,
+    "maxdd": 404.7,
+    "nofill": 1725
+   },
+   "types2026": {
+    "L": 2118,
+    "M": 324
+   }
+  },
+  {
+   "label": "NEW 3/3 + gate + order type",
+   "sp": 0.05,
+   "mode": "c",
+   "y2025": {
+    "n": 343,
+    "win": 60.6,
+    "lock": 133,
+    "net": -144.3,
+    "avg": -0.421,
+    "worst_month": -24.4,
+    "plus_months": 0,
+    "months": 12,
+    "maxdd": 146.0,
+    "nofill": 906
+   },
+   "y2026": {
+    "n": 716,
+    "win": 57.1,
+    "lock": 303,
+    "net": -298.2,
+    "avg": -0.416,
+    "worst_month": -55.4,
+    "plus_months": 1,
+    "months": 12,
+    "maxdd": 300.7,
+    "nofill": 1714
+   },
+   "types2026": {
+    "L": 2106,
+    "M": 324
+   }
+  },
+  {
+   "label": "NEW 3/3 + gate, sab MARKET",
+   "sp": 0.05,
+   "mode": "b",
+   "y2025": {
+    "n": 1233,
+    "win": 63.7,
+    "lock": 433,
+    "net": -552.2,
+    "avg": -0.448,
+    "worst_month": -79.1,
+    "plus_months": 0,
+    "months": 12,
+    "maxdd": 553.0,
+    "nofill": 0
+   },
+   "y2026": {
+    "n": 2480,
+    "win": 62.1,
+    "lock": 927,
+    "net": -1180.4,
+    "avg": -0.476,
+    "worst_month": -143.6,
+    "plus_months": 0,
+    "months": 12,
+    "maxdd": 1178.9,
+    "nofill": 0
+   },
+   "types2026": {
+    "M": 2480
+   }
+  },
+  {
+   "label": "NEW 3/3 bina gate",
+   "sp": 0.05,
+   "mode": "b",
+   "y2025": {
+    "n": 566,
+    "win": 62.0,
+    "lock": 195,
+    "net": -259.6,
+    "avg": -0.459,
+    "worst_month": -35.2,
+    "plus_months": 0,
+    "months": 12,
+    "maxdd": 260.4,
+    "nofill": 1721
+   },
+   "y2026": {
+    "n": 789,
+    "win": 58.7,
+    "lock": 316,
+    "net": -436.9,
+    "avg": -0.554,
+    "worst_month": -62.5,
+    "plus_months": 0,
+    "months": 12,
+    "maxdd": 441.3,
+    "nofill": 1925
+   },
+   "types2026": {
+    "L": 2360,
+    "M": 353,
+    "S": 1
+   }
+  },
+  {
+   "label": "NEW 2/3 + gate + order type",
+   "sp": 0.05,
+   "mode": "b",
+   "y2025": {
+    "n": 5246,
+    "win": 61.3,
+    "lock": 2001,
+    "net": -2689.2,
+    "avg": -0.513,
+    "worst_month": -381.1,
+    "plus_months": 0,
+    "months": 12,
+    "maxdd": 2690.6,
+    "nofill": 7127
+   },
+   "y2026": {
+    "n": 13053,
+    "win": 61.0,
+    "lock": 5012,
+    "net": -6553.6,
+    "avg": -0.502,
+    "worst_month": -1006.2,
+    "plus_months": 0,
+    "months": 12,
+    "maxdd": 6555.5,
+    "nofill": 12690
+   },
+   "types2026": {
+    "L": 16241,
+    "M": 9075,
+    "S": 427
+   }
+  },
+  {
+   "label": "OLD 4/4 + 75% (⚡ card)",
+   "sp": 0.05,
+   "mode": "b",
+   "y2025": {
+    "n": 7056,
+    "win": 61.2,
+    "lock": 2543,
+    "net": -3465.7,
+    "avg": -0.491,
+    "worst_month": -395.5,
+    "plus_months": 0,
+    "months": 12,
+    "maxdd": 3469.2,
+    "nofill": 0
+   },
+   "y2026": {
+    "n": 10271,
+    "win": 59.6,
+    "lock": 4064,
+    "net": -5473.6,
+    "avg": -0.533,
+    "worst_month": -669.9,
+    "plus_months": 0,
+    "months": 12,
+    "maxdd": 5472.9,
+    "nofill": 0
+   },
+   "types2026": {
+    "M": 10271
+   }
+  },
+  {
+   "label": "OLD 4/4 + 75% ulta",
+   "sp": 0.05,
+   "mode": "b",
+   "y2025": {
+    "n": 6720,
+    "win": 62.4,
+    "lock": 2353,
+    "net": -3109.9,
+    "avg": -0.463,
+    "worst_month": -364.3,
+    "plus_months": 0,
+    "months": 12,
+    "maxdd": 3107.9,
+    "nofill": 0
+   },
+   "y2026": {
+    "n": 10036,
+    "win": 62.0,
+    "lock": 3734,
+    "net": -4770.4,
+    "avg": -0.475,
+    "worst_month": -648.8,
+    "plus_months": 0,
+    "months": 12,
+    "maxdd": 4770.9,
+    "nofill": 0
+   },
+   "types2026": {
+    "M": 10036
+   }
+  },
+  {
+   "label": "RANDOM (sikka, NEW wale samay)",
+   "sp": 0.05,
+   "mode": "b",
+   "y2025": {
+    "net_avg": -583.4
+   },
+   "y2026": {
+    "net_avg": -1262.6,
+    "win_avg": 60.9
+   }
+  },
+  {
+   "label": "NEW ulta (opposite)",
+   "sp": 0.05,
+   "mode": "b",
+   "y2025": {
+    "n": 1265,
+    "win": 62.3,
+    "lock": 464,
+    "net": -608.9,
+    "avg": -0.481,
+    "worst_month": -87.2,
+    "plus_months": 0,
+    "months": 12,
+    "maxdd": 610.6,
+    "nofill": 0
+   },
+   "y2026": {
+    "n": 2536,
+    "win": 60.6,
+    "lock": 983,
+    "net": -1305.7,
+    "avg": -0.515,
+    "worst_month": -158.7,
+    "plus_months": 0,
+    "months": 12,
+    "maxdd": 1310.5,
+    "nofill": 0
+   },
+   "types2026": {
+    "M": 2536
+   }
+  }
+ ]
+}
