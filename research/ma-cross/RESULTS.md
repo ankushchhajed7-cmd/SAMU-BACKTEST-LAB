@@ -62,3 +62,6 @@ D=research/s6-recovery/data
 node research/ma-cross/run.mjs --bid $D/oil-2025-01-01_2026-12-22-bid.csv.gz $(ls $D/daily/*-bid.csv.gz | sed 's/^/--bid /') --out research/ma-cross
 ```
 `results.json`: `rows` (5m, सब setting), `zeroSpread` (5m बिना spread), `tf15`, `tf60` (15m / 1h, SMA, exit cross और tp5)। हर row में `all`, `p1` (≈2025), `p2` (≈2026)।
+
+## आगे: 1h / 4h / 1 दिन
+Ankush ने 5m छोड़ दिया। बड़े chart का 13 साल का नतीजा: `RESULTS-HTF.md` (सबसे अच्छा 4h, MA 50, तरीका A + 1 दिन filter + MA 20 exit)।
