@@ -1,0 +1,46 @@
+# SAMU Backtest Lab — SAMU FX PRIME scalping test ke liye US OIL TICK data (Ankush 23 Dec 2026: "$0.25 se $0.50 ki scalping entry chahiye")
+# Kyun: M1 candle ke andar $0.10 trailing sahi nahi naapi ja sakti (candle ke high tak trailing maan leta tha). Tick se asli kram milta hai.
+# Kaise: branch feature-fx-prime-* par research/fx-prime-scalp/ticks-run.json {"from","to","run"} badal kar push.
+# Nateeja usi branch par: research/fx-prime-scalp/ticks/<UTC din>.bin.gz (har tick: int32 ms-din-me, int32 mid*10000, int16 spread*10000)
+name: FX PRIME ticks
+on:
+  push:
+    branches: ['feature-fx-prime-*']
+    paths: ['research/fx-prime-scalp/ticks-run.json']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: fx-prime-ticks
+  cancel-in-progress: false
+jobs:
+  ticks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Download ticks (LIGHTCMDUSD)
+        run: |
+          npm i --no-save --prefix /tmp/dk dukascopy-node@1.52.0
+          FROM=$(node -p 'require("./research/fx-prime-scalp/ticks-run.json").from'); TO=$(node -p 'require("./research/fx-prime-scalp/ticks-run.json").to')
+          mkdir -p dl research/fx-prime-scalp/ticks; : > days.txt
+          d=$FROM; while [ "$(date -u -d $d +%s)" -lt "$(date -u -d $TO +%s)" ]; do [ "$(date -u -d $d +%u)" != 6 ] && echo $d >> days.txt; d=$(date -u -d "$d +1 day" +%F); done
+          cat > one.sh <<'S'
+          d=$1; n=$(date -u -d "$d +1 day" +%F)
+          for i in 1 2 3; do /tmp/dk/node_modules/.bin/dukascopy-node -i lightcmdusd -from $d -to $n -t tick -f csv -dir dl -fn $d -r 8 -rp 1500 -bs 6 -bp 800 > log-$d.txt 2>&1 && [ -s dl/$d.csv ] && break; sleep 10; done
+          [ -s dl/$d.csv ] && node research/fx-prime-scalp/pack.mjs dl/$d.csv $d research/fx-prime-scalp/ticks/$d.bin.gz || { echo "$d nahi mila"; tail -3 log-$d.txt; }
+          rm -f dl/$d.csv
+          S
+          xargs -P 4 -n 1 bash one.sh < days.txt
+          du -sh research/fx-prime-scalp/ticks
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add research/fx-prime-scalp/ticks
+          git commit -m "fx-prime-scalp: US OIL ticks" || exit 0
+          for i in 1 2 3; do git pull --rebase origin ${{ github.ref_name }} && git push origin HEAD:${{ github.ref_name }} && exit 0; sleep 8; done
+          exit 1

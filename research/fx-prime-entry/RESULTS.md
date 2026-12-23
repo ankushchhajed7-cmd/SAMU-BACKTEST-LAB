@@ -1,3 +1,5 @@
+> ⚠ **23 Dec 2026 sudhaar: neeche ke plus wale nateeje GALAT hain.** M1 candle ke andar $0.10 trailing ka hisaab bahut achha maan liya tha (sikka bhi plus aata tha). Asli tick par yahi niyam US OIL me 607 trade, 78% jeet, −$83.6. Sahi nateeja: `../fx-prime-scalp/REPORT.md`.
+
 # SAMU FX PRIME — Final entry नियम + backtest नतीजे (22 दिसंबर 2026)
 Data: Dukascopy M1, US OIL (LIGHTCMDUSD) Jan 2025 – 21 Dec 2026, XAUUSD Jan 2025 – 4 Dec 2026 (Backtest Lab का data, सिर्फ़ पढ़ा)।
 2025 = नियम बनाने का साल, 2026 = बिना बदले जाँच। 0.01 lot (oil 10 barrel: $0.10 भाव = $1; gold: $1 भाव = $1)।
