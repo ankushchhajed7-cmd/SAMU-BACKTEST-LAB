@@ -98,3 +98,29 @@ saari +$3 wali kamaai kha jaati hai. B me naye block aur hedge milkar basket kab
 - Dono pair par ek hi baat: bina hadd ke grid ek bade trend me phans jaata hai. Hadd (max level / loss cap) lagao to nateeja ≈ $0 ya minus.
 
 **Gold faisla:** GRID AI gold par bhi kaam nahi karta. A sabse khatarnak hai (khata khatam), aur B lock me phans kar trading band kar deta hai.
+
+---
+# GOLD par roop C aur v2 (23 Dec 2026, Ankush: "सिर्फ gold पे चेक करना")
+- **C (Ankush ka roop):** SuperTrend se pehla 0.01, $5 gap, 4 trade par **100% hedge** (0.04). Us block ke 4 trade ka
+  ek common TP: unka jod +$3 to wahi 4 band (hedge khula rehta). Hedge ke baad trend dekha: wahi trend to agle level se
+  same lot ka naya block; trend ulta to trend ki taraf turant naya block **dugne lot** (0.02, 0.04 ...). Poore basket ka jod +$3 = cycle band.
+- **v2 (sujhaav):** cycle sirf H1 ADX < 20 par shuru, ADX > 25 par naya level nahi, ATR H1 gap, max 6 level, hedge nahi,
+  doosre trade se basket +$3; 6 level bhare + H1 SuperTrend ulta = poori cycle band. Loss cap input.
+- Data: Dukascopy XAUUSD M1 2021-01-03 → 2026-12-04, spread 0.20, swap 0. Code `cv2.mjs gold`, nateeje `results-cv2-gold.json`.
+
+| Roop | Net | Max DD | Sabse bada khula lot | 2021–23 / 2024–26 |
+|---|---|---|---|---|
+| A (asli) | −$45,355 | $756,106 | 11.55 | +4,063 / −49,418 |
+| **C** | **−$1,335** | **$13,860** (28 Jan 2026) | 5.08 (ek block 0.64 tak) | +4,689 / −5,995 |
+| C + ATR H1 gap | −$1,810 | $18,419 | 21.72 (block 1.28) | +5,142 / −6,906 |
+| C + cap $1,000 | −$2,534 | $5,005 | 1.56 | +1,579 / −4,126 |
+| **v2** | **−$2,467** | **$2,878** | 0.06 | −709 / −1,756 |
+| v2 + cap $300 | −$2,331 | $2,916 | 0.06 | −709 / −1,620 |
+| v2 $5 gap + cap $300 | −$3,241 | $5,202 | 0.06 | +93 / −3,323 |
+- **C:** A se bahut surakshit (DD $756k → $13.9k), par lot har ulte trend par dugna hota hai: ek block 0.64 tak gaya
+  (0.01 → 0.02 → ... → 0.64), kul 5.08 lot khula. 2021–23 plus, 2024–26 minus; 23 Dec ko ek cycle −$6,645 par khuli.
+- **v2:** sabse chhota DD ($2,878), lot kabhi 0.06 se upar nahi. Par 172 baar "trend palta, cycle band" se −$20,948 gaya,
+  6,256 cycle ka +$3 usse kam pada. 6 saal me koi bhi saal mazboot plus nahi.
+
+**Gold faisla (C vs v2):** dono minus. C me DD sambhalne layak hai par dugna lot khatarnak hai; v2 sabse surakshit par dheere-dheere ghata.
+Abhi koi bhi EA banane layak nahi.

@@ -87,6 +87,21 @@ export function adxDir(H, n = 14, th = 20) { // ADX >= th: +DI>-DI = 1, ulta -1;
   return dir;
 }
 export function atrSeries(H, n = 14) { return rmaATR(H, n); }
+export function adxSeries(H, n = 14) { // ADX value per bar (NaN warmup)
+  const v = new Array(H.length).fill(NaN); let trS = 0, pS = 0, mS = 0, adx = NaN, dxSum = 0, cnt = 0;
+  for (let i = 1; i < H.length; i++) {
+    const up = H[i].h - H[i - 1].h, dn = H[i - 1].l - H[i].l;
+    const pdm = up > dn && up > 0 ? up : 0, mdm = dn > up && dn > 0 ? dn : 0;
+    const tr = Math.max(H[i].h - H[i].l, Math.abs(H[i].h - H[i - 1].c), Math.abs(H[i].l - H[i - 1].c));
+    if (i <= n) { trS += tr; pS += pdm; mS += mdm; if (i < n) continue; }
+    else { trS = trS - trS / n + tr; pS = pS - pS / n + pdm; mS = mS - mS / n + mdm; }
+    const pdi = trS ? 100 * pS / trS : 0, mdi = trS ? 100 * mS / trS : 0;
+    const dx = pdi + mdi ? 100 * Math.abs(pdi - mdi) / (pdi + mdi) : 0;
+    if (isNaN(adx)) { dxSum += dx; cnt++; if (cnt === n) { adx = dxSum / n; v[i] = adx; } continue; }
+    adx = (adx * (n - 1) + dx) / n; v[i] = adx;
+  }
+  return v;
+}
 
 // value at time t from the last CLOSED bar of tf series H (bar k closes at H[k].t + tfMs)
 export function makeLookup(H, vals, tfMs) {
@@ -110,6 +125,9 @@ export function simulate(bars, cfg) {
   const news = cfg.news || null; let ni = 0; // sorted [start,end] ms windows: is dauraan naya grid trade nahi
   const inNews = (t) => { if (!news) return false; while (ni < news.length && news[ni][1] < t) ni++; return ni < news.length && news[ni][0] <= t; };
   const targetNow = () => { if (!stepTP) return target; let mx = 0; for (const b of blocks) if (b.open > mx) mx = b.open; for (const [n, v] of stepTP) if (mx >= n) return v; return target; };
+  // v2 / C (23 Dec): startOk(t) cycle shuru kab, addOk(t) naya level kab, flipStop(t) H1 trend (poore level + ulta = cycle band),
+  // basketFrom2 = doosre trade se hi basket (alag TP sirf akele trade par)
+  const startOk = cfg.startOk || null, addOk = cfg.addOk || null, flipStop = cfg.flipStop || null, basketFrom2 = cfg.basketFrom2 === true;
   const EPS = 1e-9;
 
   let pos = [];           // {side, u, e, tp, blk, k, swap}
@@ -143,16 +161,18 @@ export function simulate(bars, cfg) {
   function openAt(bi, k, bid) {
     const b = blocks[bi];
     const e = b.side > 0 ? bid + s : bid;
-    const p = { side: b.side, u: 1, e, tp: null, blk: bi, k, swap: 0 };
+    const p = { side: b.side, u: b.lot, e, tp: null, blk: bi, k, swap: 0 };
     if (b.indTP) p.tp = b.side > 0 ? e + tpP : e - tpP; // sell TP on ask scale
     b.occ.set(k, p); b.open++; addPos(p);
+    if (basketFrom2 && b.indTP && b.open >= 2) { b.indTP = false; for (const q of b.occ.values()) q.tp = null; }
     if (b.open === hedgeEvery * (b.hedgeN + 1)) placeHedge(bi, bid);
   }
-  function newBlock(side, bid, t) {
-    const g = gapFn ? gapFn(t) : gapP0;
-    blocks.push({ side, A: bid, gap: g > 0 ? g : gapP0, occ: new Map(), open: 0, hedgeN: 0, hedge: null, frozen: false, indTP: blocks.length === 0 || bNewTP });
+  function newBlock(side, bid, t, lot = 1, immediate = true, gapOverride = 0) {
+    const g = gapOverride || (gapFn ? gapFn(t) : gapP0);
+    blocks.push({ side, A: bid, gap: g > 0 ? g : gapP0, occ: new Map(), open: 0, hedgeN: 0, hedge: null, frozen: false, indTP: blocks.length === 0 || bNewTP, lot, grp: false });
     if (blocks.length > cyc.blocks) cyc.blocks = blocks.length;
-    openAt(blocks.length - 1, 0, bid);
+    if (lot > cyc.maxBlockLot) cyc.maxBlockLot = lot;
+    if (immediate) openAt(blocks.length - 1, 0, bid);
   }
   let curT = 0;
   function placeHedge(bi, bid) {
@@ -160,12 +180,19 @@ export function simulate(bars, cfg) {
     b.hedgeN++; cyc.hedges++;
     if (b.indTP) { b.indTP = false; for (const p of b.occ.values()) p.tp = null; }
     if (b.hedge) closePos(b.hedge, bid);
-    const hs = -b.side, u = Math.max(1, Math.round(b.open * hedgeRatio));
+    const hs = -b.side, u = Math.max(1, Math.round(b.open * b.lot * hedgeRatio));
     const h = { side: hs, u, e: hs > 0 ? bid + s : bid, tp: null, blk: bi, k: -1, swap: 0 };
     b.hedge = h; addPos(h);
     if (variant === 'B') {
       const d = trend(curT);
       if (d && d !== b.side) { b.frozen = true; newBlock(d, bid, curT); }
+    } else if (variant === 'C') {
+      // C: block ruk jaata, uske trade ka common TP (group +$3), hedge rehta. Trend wahi -> agla level se naya block (same lot);
+      // trend ulta -> trend ki taraf turant naya block, lot dugna.
+      b.frozen = true; b.grp = true;
+      const d = trend(curT) || b.side;
+      if (d === b.side) { let kmax = 0; for (const k of b.occ.keys()) if (k > kmax) kmax = k; newBlock(b.side, b.A - b.side * (kmax + 1) * b.gap, curT, b.lot, false, b.gap); }
+      else newBlock(d, bid, curT, b.lot * 2, true);
     }
   }
   function endCycle(bid, t, why) {
@@ -184,7 +211,16 @@ export function simulate(bars, cfg) {
       if (f(cur) >= tg - EPS) { endCycle(cur, t, 'basket'); return true; }
       if (lossCap && f(cur) <= -lossCap + EPS) { endCycle(cur, t, 'cap'); cyc0.capped++; return true; }
       if (dir === 0) return false;
-      const newsNow = inNews(t);
+      const newsNow = inNews(t) || (addOk && !addOk(t));
+      // group TP (C): rukay block ke apne trade ka jod >= basketUsd
+      for (const B of blocks) {
+        if (!B.grp || B.open === 0) continue;
+        let K = 0, Cb = 0;
+        for (const p of B.occ.values()) { K += p.side * p.u; Cb += (p.side > 0 ? -UM * p.u * p.e : UM * p.u * (p.e - s)) + p.swap; }
+        K *= UM; B._K = K; B._C = Cb;
+        if (Cb + K * cur >= target - EPS) { for (const p of [...B.occ.values()]) closePos(p, cur); B._hit = true; }
+      }
+      if (blocks.some((B) => B._hit)) { for (const B of blocks) B._hit = false; continue; }
       let best = null, bt = null, bref = null;
       const better = (q) => best === null || (dir < 0 ? q > best : q < best);
       const inRange = (q) => dir < 0 ? (q <= cur + EPS && q >= bEnd - EPS) : (q >= cur - EPS && q <= bEnd + EPS);
@@ -211,6 +247,10 @@ export function simulate(bars, cfg) {
         if (p.side > 0 && dir > 0) { const q = p.tp; if (inRange(q) && better(q)) { best = q; bt = 'tp'; bref = p; } }
         else if (p.side < 0 && dir < 0) { const q = p.tp - s; if (inRange(q) && better(q)) { best = q; bt = 'tp'; bref = p; } }
       }
+      for (let bi = 0; bi < blocks.length; bi++) {
+        const B = blocks[bi]; if (!B.grp || B.open === 0 || !B._K) continue;
+        if ((dir > 0 && B._K > 0) || (dir < 0 && B._K < 0)) { const q = (target - B._C) / B._K; if (inRange(q) && better(q)) { best = q; bt = 'grp'; bref = B; } }
+      }
       // basket crossing
       const K = UM * (Ub - Us);
       if ((dir > 0 && K > 0) || (dir < 0 && K < 0)) {
@@ -223,6 +263,7 @@ export function simulate(bars, cfg) {
       cur = best; const ex = gapFill ? bEnd : cur; // gap me bhaav seedha open par: bharaai open par
       if (bt === 'lvl') { const B = blocks[bref[0]]; if (!B.frozen && !B.occ.has(bref[1])) openAt(bref[0], bref[1], ex); }
       else if (bt === 'tp') closePos(bref, ex);
+      else if (bt === 'grp') { for (const p of [...bref.occ.values()]) closePos(p, ex); }
       else if (bt === 'cap') { endCycle(ex, t, 'cap'); cyc0.capped++; return true; }
       else { endCycle(ex, t, 'basket'); return true; }
     }
@@ -249,12 +290,18 @@ export function simulate(bars, cfg) {
       if (n) for (const p of pos) { const sw = (p.side < 0 ? swS : swL) * p.u * n; if (sw) { p.swap += sw; C += sw; } }
     }
     lastT = B.t;
+    if (inCycle && flipStop) { // poore level + H1 trend ulta -> poori cycle band
+      const ft = flipStop(B.t);
+      for (const bk of blocks) if (!bk.frozen && bk.open >= maxLevels && ft === -bk.side) { endCycle(B.o, B.t, 'flip'); cyc0.flipped = (cyc0.flipped || 0) + 1; break; }
+      if (!inCycle) { prevC = B.c; mark(B.t, B.c); continue; }
+    }
     if (!inCycle) {
       if (cfg.from && B.t < cfg.from) continue;
+      if (startOk && !startOk(B.t)) { prevC = B.c; mark(B.t, B.c); continue; }
       const d = trend(B.t);
       if (d === 1 || d === -1) {
         inCycle = true;
-        cyc = { start: B.t, side: d, pl: 0, hedges: 0, blocks: 0, minFloat: 0, minAt: B.t, maxUnits: 0 };
+        cyc = { start: B.t, side: d, pl: 0, hedges: 0, blocks: 0, minFloat: 0, minAt: B.t, maxUnits: 0, maxBlockLot: 1 };
         newBlock(d, B.o, B.t);
       }
     }
@@ -275,7 +322,9 @@ export function simulate(bars, cfg) {
   const openCyc = inCycle ? { start: cyc.start, minFloat: cyc.minFloat, minAt: cyc.minAt, float: openFloat, hedges: cyc.hedges, maxUnits: cyc.maxUnits, days: (bars[bars.length - 1].t - cyc.start) / DAY } : null;
   if (openCyc && (!worst || openCyc.minFloat < worst.minFloat)) worst = { ...openCyc, open: true };
   return {
-    net: realized + openFloat, realized, openFloat, cycles: cl.length, capped: cyc0.capped,
+    net: realized + openFloat, realized, openFloat, cycles: cl.length, capped: cyc0.capped, flipped: cyc0.flipped || 0,
+    flipLoss: cl.filter((c) => c.why === 'flip').reduce((a, c) => a + c.pl, 0),
+    maxBlockLot: Math.max(0, ...cl.map((c) => c.maxBlockLot || 1), inCycle ? cyc.maxBlockLot : 0) / 100,
     capLoss: cl.filter((c) => c.why === 'cap').reduce((a, c) => a + c.pl, 0),
     hedgeCycles: R.hedgeCycles, maxDD, ddAt: ddPeakT, longestUnderDays: longestUnder / DAY, longestUnderAt,
     maxLot: R.maxUnits / 100, maxSideLot: R.maxSideUnits / 100, maxTrades: R.maxTrades, maxBlocks: R.maxBlocks,
