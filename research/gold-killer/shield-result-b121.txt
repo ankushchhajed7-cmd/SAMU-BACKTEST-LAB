@@ -1,0 +1,30 @@
+B121 MONKEY TEST — Dukascopy 2021-26 apna spread, 200 monkey
+6y kul net $               asli -30876 | monkey P05/P50/P95 -58518 / -32008 / -7127 | asli percentile 54
+6y sabse bura saal-DD $    asli 11286 | monkey P05/P50/P95 11222 / 12930 / 16122 | asli percentile 94
+6y hard ginti              asli 19 | monkey P05/P50/P95 15 / 21 / 26 | asli percentile 58
+6y blown ginti             asli 3 | monkey P05/P50/P95 1 / 3 / 5 | asli percentile 32
+6y sabse buri basket $     asli -4242 | monkey P05/P50/P95 -5714 / -4594 / -4249 | asli percentile 95
+6y sabse gehra level: asli 8 | monkey max 8
+saal 2021 net $            asli -3985 | monkey P05/P50/P95 -7047 / 354 / 5160 | asli percentile 14
+saal 2022 net $            asli 1039 | monkey P05/P50/P95 -9387 / -1989 / 6036 | asli percentile 58
+saal 2023 net $            asli -9419 | monkey P05/P50/P95 -14214 / -7815 / 657 | asli percentile 27
+saal 2024 net $            asli -7080 | monkey P05/P50/P95 -10654 / -1303 / 3922 | asli percentile 16
+saal 2025 net $            asli -22331 | monkey P05/P50/P95 -30075 / -10206 / 5549 | asli percentile 18
+saal 2026 net $            asli 10900 | monkey P05/P50/P95 -29271 / -9588 / 5331 | asli percentile 99
+saal 2021 maxDD $          asli 8514 | monkey P05/P50/P95 2078 / 5631 / 10545 | asli percentile 22
+saal 2022 maxDD $          asli 5673 | monkey P05/P50/P95 2150 / 5866 / 11749 | asli percentile 54
+saal 2023 maxDD $          asli 11129 | monkey P05/P50/P95 5159 / 10500 / 12567 | asli percentile 26
+saal 2024 maxDD $          asli 10425 | monkey P05/P50/P95 4191 / 7558 / 12474 | asli percentile 25
+saal 2025 maxDD $          asli 11286 | monkey P05/P50/P95 6443 / 11439 / 13597 | asli percentile 54
+saal 2026 maxDD $          asli 7518 | monkey P05/P50/P95 7497 / 11708 / 16122 | asli percentile 95
+STOP CARD (B118, asli): hard $4,000 = 40% of $10k | saal-wise hard/blown: 2021 2/0, 2022 1/0, 2023 3/1, 2024 3/0, 2025 8/2, 2026 2/0 | starts 620/620/618/626/623/576 | monkey starts P50 3569
+
+EXNESS 101 din, 400 monkey
+ALL net $                  asli 5659 | monkey P05/P50/P95 -7042 / 1075 / 5689 | asli percentile 94
+ALL max DD $               asli 3772 | monkey P05/P50/P95 1922 / 5079 / 10170 | asli percentile 77
+WF-1 (60%) net $           asli 3566 | monkey P05/P50/P95 -5318 / -441 / 3883 | asli percentile 89
+WF-1 (60%) max DD $        asli 3772 | monkey P05/P50/P95 1297 / 4361 / 8329 | asli percentile 63
+WF-2 (40%) net $           asli 2092 | monkey P05/P50/P95 -5608 / 1780 / 2307 | asli percentile 82
+WF-2 (40%) max DD $        asli 2781 | monkey P05/P50/P95 570 / 2166 / 7514 | asli percentile 42
+ALL hard ginti             asli 0 | monkey P05/P50/P95 0 / 1 / 3 | asli percentile 76
+EXNESS asli ALL {"net":5659,"maxDD":3772,"hard":0,"blown":0,"maxLv":8,"wb":-19,"starts":145}

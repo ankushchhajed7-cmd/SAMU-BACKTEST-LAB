@@ -623,3 +623,43 @@ Saal-wise CHUNA (apna, net / DD): 2021 +4,246 / 3,907 · 2022 +4,860 / 2,601 · 
 - **B131 sawaal ka jawab (process):** v1.13 koi "choti" (overfit peak) par NAHI — 2021–23 me wo 27 me 26th tha, phir bhi 2024–26 me 26 me se sirf 7 padosi net me behtar. IS → OOS rank corr 0.10 → is gold data par **parameter chunaav = shor**; kisi padosi ko "behtar" bolna 6 saal ke data se saabit nahi hota. Exness par gap ($0.64–0.96) aur TP ($24–36) ka pathaar hai; **lot guna 1.4 khai hai** (hard stop aa jaata) → v1.14 me guna kabhi 1.3 se upar nahi.
 - **Seekh (14 test ka saar):** sabse bura saal-DD har setting me ~$11k = hard $4,000 basket × 2–3. DD ki jad seedhi ki setting nahi, hard stop ka size + ek saal me kai hard. Agla DD-test hard / basket gehraai par hi ho (jaise B118 stop card, B24 MAE had), parameter tweak par nahi.
 - Dhyan: 27 × 6 saal × 2 spread = 324 run + Exness 81 → B101 / B51 overfit niyam: post-hoc best (g0.8 m1.3 tp24) ko score nahi diya; M1 OHLC path; news filter nahi; Dukascopy ≠ Exness feed.
+
+---
+
+# Test 15 — B121 monkey test: kya v1.13 ka START samay (09:00 + 22:30 IST) random START se behtar hai? (23 Dec 2026, Lab v0.9.55)
+
+**Data:** (1) Exness — INVESTOR-ID `data/m1/XAUUSDm_M1.csv.gz` 23 Dec 17:14 ko dobara li, md5 same `47b75359…` → **10 Aug 2026 20:26 → 19 Nov 2026 14:24** (naya data nahi). (2) Dukascopy XAUUSD M1 2021 → 2026-12-04 (har saal $10k se alag, apna spread). Raw: `shield-result-b121.txt` (`node b121.mjs`). Baseline pichhle test jaisa hi (6 saal −$30,876 / Exness $5,659 · DD $3,772) → `shield.mjs` badlaav (`sf` option) ne baseline nahi chheda.
+**Source:** Idea Bank B121 (Wetphrairot MQL5 blog 781535; Kevin Davey monkey test). **Process naap** — trading niyam nahi, isliye ⭐⭐⭐ ka sawaal nahi.
+**Niyam (`b121.mjs`, test se pehle tay):** monkey = har IST din ek random minute m1 + m2 = m1 + 13.5 ghante (asli jaisa antar, din me 2 START); baaki grid / SAFE EXIT / TP / hard $4,000 / deep L8 / NET $5 bilkul same. 6 saal 200 monkey, Exness 400 monkey (ALL + WF 60/40). Percentile = kitne % monkey asli se bure. Had: ≥ P95 = START samay me hunar · ≤ P80 = hunar nahi · beech = saaf nahi. (Same weekday + ghanta khiskana tester me bekaar — START roz same samay, isliye random minute.)
+
+## 6 saal (Dukascopy, apna spread) — 200 monkey
+| Naap | Asli v1.13 | Monkey P05 / P50 / P95 | Asli percentile |
+|---|---|---|---|
+| 6 saal kul net $ | **−30,876** | −58,518 / −32,008 / −7,127 | **P54** |
+| Sabse bura saal-DD $ | **11,286** | 11,222 / 12,930 / 16,122 | P94 |
+| Hard ginti | 19 | 15 / 21 / 26 | P58 |
+| Blown ginti | 3 | 1 / 3 / 5 | P32 |
+| Sabse buri basket $ | −4,242 | −5,714 / −4,594 / −4,249 | P95 |
+| Sabse gehra level | 8 | max 8 | — |
+
+**Saal-wise net percentile:** 2021 **P14** · 2022 P58 · 2023 P27 · 2024 **P16** · 2025 **P18** · 2026 **P99** (+$10,900 vs monkey P50 −$9,588).
+**Saal-wise max DD percentile:** 2021 P22 · 2022 P54 · 2023 P26 · 2024 P25 · 2025 P54 · 2026 **P95**.
+
+## Exness 101 din (10 Aug → 19 Nov 2026) — 400 monkey
+| Naap | Asli | Monkey P05 / P50 / P95 | Percentile |
+|---|---|---|---|
+| ALL net $ | **5,659** | −7,042 / 1,075 / 5,689 | P94 |
+| ALL max DD $ | 3,772 | 1,922 / 5,079 / 10,170 | P77 |
+| WF-1 (60%) net / DD | 3,566 / 3,772 | net P50 −441 | P89 / P63 |
+| WF-2 (40%) net / DD | 2,092 / 2,781 | net P50 1,780 | **P82 / P42** |
+| Hard ginti | 0 | 0 / 1 / 3 | P76 |
+
+## Stop card (B118, asli v1.13)
+Hard $4,000 = $10k ka **40%**. Saal-wise hard / blown: 2021 2/0 · 2022 1/0 · 2023 3/1 · 2024 3/0 · **2025 8/2** · 2026 2/0.
+
+## Faisla
+- **6 saal ka jawab: START samay me hunar SAABIT NAHI.** Kul net P54 (pehle se tay had ≤ P80) — 09:00 + 22:30 IST random samay jitna hi kama / gawa raha. 2021, 2023, 2024, 2025 me asli random ke median se **bura** (P14–P27).
+- **2026 / Exness hi chamakta hai:** 2026 net P99, DD P95; Exness ALL net P94. Par Exness WF-2 (aakhri 40%) net sirf P82 aur DD P42 (aam). Matlab samay ki chamak lagbhag poori ussi daur me hai jisme v1.13 ki setting dekhi-parkhi gayi — **in-sample / kismat ka khatra**, edge ka saboot nahi.
+- **Saal-DD P94 / sabse buri basket P95:** asli ka sabse bura saal ($11,286, 2025) monkey ke median ($12,930) se thoda kam — par ye 2026 ke achhe saal + hard $4,000 chhat ki wajah se; hard ginti (P58) / blown (P32) me koi farak nahi.
+- **Matlab (v1.14 ke liye):** START-side gate (B116 / B117 / B120 / B144 type) par mehnat ka phal kam lagta hai; DD ki jad hard $4,000 basket (2025 me 8) hai → agla test risk-side (hard size / seedhi gehraai) par. Live account par 2026 jaisa nateeja aage bhi aayega, iska saboot nahi.
+- Dhyan: monkey ke START ~3% kam (3,569 vs 3,683 — random minute market band samay par gire); random minute raat / rollover ke chaude spread par bhi gire (monkey ko nuksaan — phir bhi asli P54); M1 OHLC path; news filter nahi; Dukascopy ≠ Exness feed; Exness sirf 101 din.

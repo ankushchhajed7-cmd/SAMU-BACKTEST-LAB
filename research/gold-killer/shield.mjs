@@ -45,6 +45,8 @@
 //    kal ke din-ant ki equity (balance + floating) se EMA_N update; bin: equity < EMA -> s = 0.5, warna 1; cps: s = clip((equity - EMA) / C0, 0.5, 1)
 //    (Chen-Tian CPS: risk ~ gaddi). Nayi basket ka har level lot = max(0.01, round2(lot x s)), deep lot = round2(0.20 x s), s basket shuru par lock
 //    (B73 vt jaisa, scalar kabhi 1 se upar nahi). EMA shuru = balance; blown -> EMA = balance. Driver: b126.mjs.
+//  - Test 15 B121 monkey test (23 Dec 2026): sf = (t, m) => bool (b121.mjs) -> START samay C.starts (09:00 / 22:30 IST) ki jagah ye function tay karta
+//    (har din random minute). Baaki grid / SAFE EXIT / TP / hard same. Driver: b121.mjs.
 //  --dk : Dukascopy XAUUSD M1 2021-2026 (Lab data/dukascopy, bid + ask, UTC) par lamba check — baseline vs B38 mukhya, saal-dar-saal; --dk --b53 = baseline vs B53 a/b/c.
 // Usage: node shield.mjs [XAUUSDm_M1.csv.gz]       (default: ./data/XAUUSDm_M1.csv.gz = Exness XAUUSDm M1, INVESTOR-ID data/m1 ki copy, 4 Dec 2026)
 //        node shield.mjs --selftest                 (synthetic data par sirf code check — score ke liye NAHI)
@@ -56,7 +58,7 @@ export const BASE = {
   D: 0.80, gap: 0.80, step: 0.05, lot0: 0.01, mult: 1.3, tp: 30, maxLv: 22, balance: 10000, path: 'auto',
   starts: [540, 1350], win: 60, maxTP: 2, safe5: 8, safe15: 12, safeLv: 6, netClose: 5,
   deep: { fromLv: 8, lot: 0.2, D: 2, gap: 2, max: 2, tp: 15, hard: 4000 },
-  ae: null, bstop: 0, rf: null, lin: null, sw: null, ex: null, jf: null, vt: null, dg: null, tg: null, mf: null, pb: null, ef: null, restart: true
+  ae: null, bstop: 0, rf: null, lin: null, sw: null, ex: null, jf: null, vt: null, dg: null, tg: null, mf: null, pb: null, ef: null, sf: null, restart: true
 };
 
 // B55 (10 Dec 2026): M15 fractal swing (n-n). Har M1 bar i par: sabse naya PAKKA swing Low / High (n M15 bar baad band hone par pakka)
@@ -194,11 +196,12 @@ export function runShield(M, cfg, from = 0, to = M.n) {
           EF.s = C.ef.mode === 'cps' ? Math.min(1, Math.max(0.5, g / C.ef.C0)) : (g < 0 ? 0.5 : 1); }
         EF.day = dd; EF.days++; if (EF.s < 1) EF.half++; EF.sSum += EF.s; }
       vs = EF.s; }
-    if (C.vt && vs < C.vt.min && C.starts.includes(m)) vtOff.add(Math.floor(t / 86400));
+    const isStart = C.sf ? C.sf(t, m) : C.starts.includes(m);
+    if (C.vt && vs < C.vt.min && isStart) vtOff.add(Math.floor(t / 86400));
     const exStop = d => exDir !== 0 && (C.ex.mode === 'both' || d === -exDir);
     if (C.jf) while (jfP < C.jf.ev.length && C.jf.ev[jfP].t <= t) { const e = C.jf.ev[jfP++]; if (e.t + C.jf.f2 * 60 < t) continue;
       const k = String(-e.d); jfz[k] = e.t + (jfz[k] > e.t ? C.jf.f2 : C.jf.f1) * 60; if (C.jf.start) jfStart = Math.max(jfStart, e.t + C.jf.f1 * 60); if (e.t >= M.t[from]) jfN++; }
-    if (!armed && C.starts.includes(m) && Math.floor(t / 60) !== lastArm) { armed = true; lastArm = Math.floor(t / 60); armT0 = t; armPx = o; armEnd = t + C.win * 60; armTP = 0; starts++; }
+    if (!armed && isStart && Math.floor(t / 60) !== lastArm) { armed = true; lastArm = Math.floor(t / 60); armT0 = t; armPx = o; armEnd = t + C.win * 60; armTP = 0; starts++; }
     if (armed && t >= armEnd) armed = false;
     // 5 min range: START ke baad wale pichhle bar
     let hi5 = -1e9, lo5 = 1e9;
