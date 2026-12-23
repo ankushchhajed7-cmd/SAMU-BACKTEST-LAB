@@ -7,9 +7,11 @@ function load() {
   for (const d of ['2026-12-22', '2026-12-23']) { const f = path.join(DATA, 'daily', d + '-bid.csv.gz'); if (fs.existsSync(f)) files.push(f); }
   const m = new Map();
   for (const f of files) { const t = zlib.gunzipSync(fs.readFileSync(f)).toString().split('\n'); for (let i = 1; i < t.length; i++) { const p = t[i].split(','); if (p.length < 5) continue; const h = +p[2], l = +p[3]; if (h > l) m.set(+p[0], [+p[1], h, l, +p[4]]); } }
-  const ts = [...m.keys()].sort((a, b) => a - b); return { ts, r: ts.map(t => m.get(t)) };
+  const VF = path.join(DATA, 'oil-2025-01-01_2026-12-23-bidvol.csv.gz'); const vm = new Map();
+  if (fs.existsSync(VF)) { const t = zlib.gunzipSync(fs.readFileSync(VF)).toString().split('\n'); for (let i = 1; i < t.length; i++) { const p = t[i].split(','); if (p.length >= 6) vm.set(+p[0], +p[5]); } }
+  const ts = [...m.keys()].sort((a, b) => a - b); return { ts, r: ts.map(t => m.get(t)), vol: vm.size ? ts.map(t => vm.get(t) ?? 0) : null };
 }
-const { ts, r } = load(); const n = ts.length;
+const { ts, r, vol } = load(); const n = ts.length; if (vol) console.error('volume bars', vol.filter(x => x > 0).length);
 // 15m / 1h / 4h(16x15m) indicators sirf band bars se
 const b15 = [], b1h = []; let cur15 = null, cur1h = null;
 const j15 = new Int32Array(n), j1h = new Int32Array(n);
@@ -31,6 +33,11 @@ for (let i = 0; i < n; i++) { const k = Math.floor(ts[i] / 3e5), [o, hi, lo, c] 
 function card(i) { const j = j5[i]; if (j < 4 || i < 3) return 0; const cu = b5[j]; const c = r[i][3];
   const s1 = Math.sign(c - cu.o), s2 = Math.sign(c - r[i - 3][3]); let s3 = 0; for (let q = j - 3; q < j; q++) s3 += Math.sign(b5[q].c - b5[q].o); s3 = s3 >= 2 ? 1 : s3 <= -2 ? -1 : 0; const s4 = Math.sign(b5[j - 1].c - b5[j - 1].e20);
   return (s1 === s2 && s2 === s3 && s3 === s4) ? s1 : 0; }
+// volume: M1 aur 5m ka pichhla ausat (sirf band bars)
+let vavg60 = null, v5 = null;
+if (vol) { vavg60 = new Float64Array(n); let sum = 0; for (let i = 0; i < n; i++) { vavg60[i] = i >= 60 ? sum / 60 : 0; sum += vol[i]; if (i >= 60) sum -= vol[i - 60]; }
+  v5 = b5.map(() => 0); for (let i = 0; i < n; i++) v5[j5[i]] += vol[i]; }
+function v5avg(j) { let s = 0; for (let q = j - 20; q < j; q++) s += v5[q]; return s / 20; }
 const ind = (i) => { const a = b15[j15[i]], b = b1h[j1h[i]], b3 = b1h[j1h[i] - 3]; if (!a || !b || !b3) return null; return { a, up1h: b.c > b.e50 && b.e50 > b3.e50, dn1h: b.c < b.e50 && b.e50 < b3.e50 }; };
 
 // first touch: entry bar i close par, dir d, TP / SL bhaav-doori (bid ke hisaab, spread s)
@@ -72,6 +79,13 @@ const RULES = {
   'R8 5m card 4/4 (1m + 5m)': (i) => { for (let q = i + 1; q < Math.min(n, i + 1440); q++) { const d = card(q); if (d) return { i: q, d }; } return null; },
   'R9 5m card 4/4 + 1h EMA50 saath': (i) => { for (let q = i + 1; q < Math.min(n, i + 1440); q++) { const d = card(q); if (!d) continue; const x = ind(q); if (x && ((d > 0 && x.up1h) || (d < 0 && x.dn1h))) return { i: q, d }; } return null; },
 };
+if (vol) Object.assign(RULES, {
+  'V1 1m volume ≥ 2x (pichhle 60 ka ausat), usi candle ki disha': (i) => { for (let q = i + 1; q < Math.min(n, i + 1440); q++) { if (vavg60[q] > 0 && vol[q] >= 2 * vavg60[q]) { const d = Math.sign(r[q][3] - r[q][0]); if (d) return { i: q, d }; } } return null; },
+  'V2 5m volume ≥ 2x (pichhle 20 ka ausat), usi 5m candle ki disha': (i) => { for (let q = i + 1; q < Math.min(n, i + 1440); q++) { if ((ts[q] + 6e4) % 3e5 !== 0) continue; const j = j5[q]; if (j < 21) continue; const a = v5avg(j); if (a > 0 && v5[j] >= 2 * a) { const d = Math.sign(b5[j].c - b5[j].o); if (d) return { i: q, d }; } } return null; },
+  'V3 5m volume ≥ 2x + 1h EMA50 saath': (i) => { for (let q = i + 1; q < Math.min(n, i + 1440); q++) { if ((ts[q] + 6e4) % 3e5 !== 0) continue; const j = j5[q]; if (j < 21) continue; const a = v5avg(j); if (a > 0 && v5[j] >= 2 * a) { const d = Math.sign(b5[j].c - b5[j].o); const x = ind(q); if (d && x && ((d > 0 && x.up1h) || (d < 0 && x.dn1h))) return { i: q, d }; } } return null; },
+  'V4 5m card 4/4 + 5m volume ≥ 1.5x': (i) => { for (let q = i + 1; q < Math.min(n, i + 1440); q++) { const d = card(q); if (!d) continue; const j = j5[q]; if (j < 21) continue; const a = v5avg(j); if (a > 0 && v5[j - 1] >= 1.5 * a) return { i: q, d }; } return null; },
+  'V5 5m volume ≥ 3x, candle body ≥ 60%, usi disha': (i) => { for (let q = i + 1; q < Math.min(n, i + 1440); q++) { if ((ts[q] + 6e4) % 3e5 !== 0) continue; const j = j5[q]; if (j < 21) continue; const a = v5avg(j); if (a > 0 && v5[j] >= 3 * a) { let hi = -1e9, lo = 1e9; for (let k = q; k >= 0 && j5[k] === j; k--) { hi = Math.max(hi, r[k][1]); lo = Math.min(lo, r[k][2]); } const body = Math.abs(b5[j].c - b5[j].o); if (hi > lo && body >= 0.6 * (hi - lo)) return { i: q, d: Math.sign(b5[j].c - b5[j].o) }; } } return null; },
+});
 // (lot, TP bhaav-doori jisse lock ka -$2.14 + $1 = $3.14 nikle) x (SL $ total)
 const PLANS = [
   { lot: 0.01, tp: 0.314, sls: [2, 3] }, { lot: 0.01, tp: 0.035, sls: [1, 2], small: true },
