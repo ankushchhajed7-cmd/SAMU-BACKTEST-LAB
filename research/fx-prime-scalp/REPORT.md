@@ -25,4 +25,4 @@ Ankush: "24 आवर में एक भी एंट्री आई नह�
 Dukascopy ka mid bhaav + tay spread; Exness ki candle thodi alag ho sakti. News, Binance order flow aur Volume is test me nahi (purana data nahi). −$2 par ulta trade (user khud) nahi gina.
 
 ## Chalana
-`python3 research/fx-prime-scalp/scalp.py <ticks folder>` — tick data (64 MB) main me nahi, in branch par: `feature-fx-prime-scalp-20261223` (1 Oct–23 Dec), `feature-fx-prime-ticks-oos` (1 Jun–30 Sep). Naya data: `ticks-run.json` badal kar `feature-fx-prime-*` branch par push (workflow "FX PRIME ticks").
+`python3 research/fx-prime-scalp/scalp.py <ticks folder>` — tick data (64 MB) main me nahi, in branch par: `feature-fx-prime-scalp-20261223` (1 Oct–23 Dec), `feature-fx-prime-ticks-oos` (1 Jun–30 Sep). Naya data: `ticks-run.json` badal kar `feature-fx-prime-ticks-*` branch par push (workflow "FX PRIME ticks").

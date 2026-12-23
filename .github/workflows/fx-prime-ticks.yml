@@ -1,11 +1,11 @@
 # SAMU Backtest Lab — SAMU FX PRIME scalping test ke liye US OIL TICK data (Ankush 23 Dec 2026: "$0.25 se $0.50 ki scalping entry chahiye")
 # Kyun: M1 candle ke andar $0.10 trailing sahi nahi naapi ja sakti (candle ke high tak trailing maan leta tha). Tick se asli kram milta hai.
-# Kaise: branch feature-fx-prime-* par research/fx-prime-scalp/ticks-run.json {"from","to","run"} badal kar push.
+# Kaise: branch feature-fx-prime-ticks-* par research/fx-prime-scalp/ticks-run.json {"from","to","run"} badal kar push.
 # Nateeja usi branch par: research/fx-prime-scalp/ticks/<UTC din>.bin.gz (har tick: int32 ms-din-me, int32 mid*10000, int16 spread*10000)
 name: FX PRIME ticks
 on:
   push:
-    branches: ['feature-fx-prime-*']
+    branches: ['feature-fx-prime-ticks-*']
     paths: ['research/fx-prime-scalp/ticks-run.json']
   workflow_dispatch:
 permissions:
