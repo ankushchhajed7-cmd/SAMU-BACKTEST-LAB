@@ -121,11 +121,11 @@
    "ask": "research/s6-recovery/data/daily/2026-12-22-ask.csv.gz"
   },
   "2026-12-23": {
-   "bars": 540,
-   "movingBars": 536,
-   "askBars": 540,
+   "bars": 854,
+   "movingBars": 850,
+   "askBars": 854,
    "first": "2026-12-23T00:00:00.000Z",
-   "last": "2026-12-23T08:59:00.000Z",
+   "last": "2026-12-23T14:13:00.000Z",
    "complete": false,
    "bid": "research/s6-recovery/data/daily/2026-12-23-bid.csv.gz",
    "ask": "research/s6-recovery/data/daily/2026-12-23-ask.csv.gz"
@@ -134,8 +134,8 @@
  "symbol": "LIGHTCMDUSD (Dukascopy US OIL / WTI CFD), M1, timestamp ms UTC",
  "broker": "USOILm: 0.01 lot = 10 bbl, $0.10 chaal = $1",
  "rawBase": "https://raw.githubusercontent.com/ankushchhajed7-cmd/samu-backtest-lab/main/",
- "updatedUtc": "2026-12-23T09:00Z",
- "lastBarUtc": "2026-12-23T08:59:00.000Z",
+ "updatedUtc": "2026-12-23T14:14Z",
+ "lastBarUtc": "2026-12-23T14:13:00.000Z",
  "reports": [
   "research/s6-recovery/out/daily/2026-12-12/REPORT.md",
   "research/s6-recovery/out/daily/2026-12-14/REPORT.md",
