@@ -1,0 +1,85 @@
+# SAMU Backtest Lab — GRID 30 (Ankush 23 Dec 2026: roz 4 grid idea, 30 din) ke liye range wale pair ka data
+# Branch data-grid30-fx par push -> Dukascopy M5 bid 2021-2026 -> data/dukascopy-fx/<PAIR>_M5.csv.gz
+name: GRID30 FX data
+on:
+  push:
+    branches: [data-grid30-fx]
+    paths: ['.github/workflows/grid30-fx-data.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: grid30-fx-data
+  cancel-in-progress: true
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        pair: [audcad, audnzd, nzdcad, eurgbp, eurchf]
+        year: [2021, 2022, 2023, 2024, 2025, 2026]
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Download
+        run: |
+          Y=${{ matrix.year }}; P=${{ matrix.pair }}
+          TO="$((Y+1))-01-01"; if [ "$Y" = "2026" ]; then TO="2026-12-23"; fi
+          for i in 1 2 3; do
+            npx -y dukascopy-node@1.52.0 -i $P -from "$Y-01-01" -to "$TO" -t m5 -p bid -f csv -dir out -fn "$P-$Y" -r 10 -rp 2000 -bs 8 -bp 1200 && break
+            echo "retry $i"; sleep 30
+          done
+          wc -l out/*.csv; head -2 out/*.csv; tail -1 out/*.csv
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fx-${{ matrix.pair }}-${{ matrix.year }}
+          path: out/*.csv
+          retention-days: 3
+  merge:
+    needs: fetch
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: raw
+          merge-multiple: true
+      - name: Merge years
+        run: |
+          mkdir -p data/dukascopy-fx
+          python3 - <<'PY'
+          import csv, glob, gzip, json, datetime as dt
+          S = {}
+          for p in ['audcad','audnzd','nzdcad','eurgbp','eurchf']:
+              rows = {}; years = {}
+              for y in range(2021, 2027):
+                  fs = glob.glob(f'raw/{p}-{y}*.csv')
+                  if not fs: years[y] = 'MISSING'; continue
+                  n = 0
+                  for r in csv.reader(open(fs[0])):
+                      if len(r) < 5 or not r[0].isdigit(): continue
+                      rows[int(r[0])//1000] = r[1:5]; n += 1
+                  years[y] = n
+              prev = None; out = ['time,o,h,l,c']; flat = 0
+              for t in sorted(rows):
+                  o, h, l, c = rows[t]
+                  if h == l and o == c and c == prev: flat += 1; continue   # bazaar band / bina chaal
+                  out.append(','.join([str(t), o, h, l, c])); prev = c
+              with gzip.GzipFile(f'data/dukascopy-fx/{p.upper()}_M5.csv.gz', 'wb', mtime=0) as f: f.write('\n'.join(out).encode())
+              ts = sorted(rows)
+              S[p.upper()] = dict(rows=len(out)-1, flatRemoved=flat, years=years, first=str(dt.datetime.utcfromtimestamp(ts[0])) if ts else None, last=str(dt.datetime.utcfromtimestamp(ts[-1])) if ts else None)
+          json.dump(S, open('data/dukascopy-fx/summary.json','w'), indent=1); print(json.dumps(S, indent=1))
+          PY
+          ls -la data/dukascopy-fx
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/dukascopy-fx
+          git commit -m "data: Dukascopy range pairs M5 bid (2021-2026) for GRID 30" || echo "nothing"
+          git push origin HEAD:data-grid30-fx
