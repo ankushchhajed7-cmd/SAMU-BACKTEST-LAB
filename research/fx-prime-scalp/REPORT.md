@@ -18,7 +18,7 @@ Ankush: "24 आवर में एक भी एंट्री आई नह�
 
 - 148 trading din, 1.67 crore tick. Oct–Dec par shortlist kiya, Jun–Sep bina badle jaancha.
 - Exit badalne se bhi nahi: TP $0.25, TP $0.50, SL $1, dheemi trailing — Jun–Sep me sab minus. Spread aadha (0.007) ho tab bhi 3/3 Jun–Sep me −$56.7.
-- **Wajah:** spread 0.014 = $0.14 har trade, yaani $0.25 ke target ka aadhe se zyada. 78% jeet par bhi ek −$2 lagbhag 5–8 chhoti jeet kha jaata hai.
+- **Wajah:** spread 0.014 = $0.14 har trade, yaani $0.25 ke target ka aadhe se zyada. App ke niyam me ausat jeet $0.36, isliye har −$2 ke liye 5–6 jeet chahiye; milti sirf lagbhag 4 hain.
 - M1 (2 saal) par 45 entry idea (breakout, ulta, RSI, Bollinger, badi candle, sweep…) ki agli 5–60 min ki chaal dekhi: roz milne wale ideas me spread jitna bhi fayda dono saal nahi. Kuch NY-samay wale upar dikhe, par trade banakar jaancha to sab minus.
 
 ## Seema
