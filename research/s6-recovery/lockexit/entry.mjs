@@ -24,6 +24,13 @@ let e = null; for (const b of b15) { e = e === null ? b.c : e + (b.c - e) * 2 / 
 for (let j = 0; j < b15.length; j++) { let hh = -1e9, ll = 1e9; for (let q = Math.max(0, j - 15); q <= j; q++) { hh = Math.max(hh, b15[q].h); ll = Math.min(ll, b15[q].l); } b15[j].hi16 = hh; b15[j].lo16 = ll;
   let h96 = -1e9, l96 = 1e9; for (let q = Math.max(0, j - 95); q <= j; q++) { h96 = Math.max(h96, b15[q].h); l96 = Math.min(l96, b15[q].l); } b15[j].hi96 = h96; b15[j].lo96 = l96; }
 e = null; for (const b of b1h) { e = e === null ? b.c : e + (b.c - e) * 2 / 51; b.e50 = e; }
+// 5m card (SAMU FX PRIME jaisa, order flow ke bina): chalti 5m candle, 1-min dabav (aakhri 3 M1), aakhri 3 band 5m candle, 5m EMA20 — chaaron ek disha
+const b5 = []; let cur5 = null; const j5 = new Int32Array(n);
+for (let i = 0; i < n; i++) { const k = Math.floor(ts[i] / 3e5), [o, hi, lo, c] = r[i]; if (!cur5 || cur5.k !== k) { cur5 = { k, o, c }; b5.push(cur5); } else cur5.c = c; j5[i] = b5.length - 1; }
+{ let e5 = null; for (const b of b5) { e5 = e5 === null ? b.c : e5 + (b.c - e5) * 2 / 21; b.e20 = e5; } }
+function card(i) { const j = j5[i]; if (j < 4 || i < 3) return 0; const cu = b5[j]; const c = r[i][3];
+  const s1 = Math.sign(c - cu.o), s2 = Math.sign(c - r[i - 3][3]); let s3 = 0; for (let q = j - 3; q < j; q++) s3 += Math.sign(b5[q].c - b5[q].o); s3 = s3 >= 2 ? 1 : s3 <= -2 ? -1 : 0; const s4 = Math.sign(b5[j - 1].c - b5[j - 1].e20);
+  return (s1 === s2 && s2 === s3 && s3 === s4) ? s1 : 0; }
 const ind = (i) => { const a = b15[j15[i]], b = b1h[j1h[i]], b3 = b1h[j1h[i] - 3]; if (!a || !b || !b3) return null; return { a, up1h: b.c > b.e50 && b.e50 > b3.e50, dn1h: b.c < b.e50 && b.e50 < b3.e50 }; };
 
 // first touch: entry bar i close par, dir d, TP / SL bhaav-doori (bid ke hisaab, spread s)
@@ -62,10 +69,13 @@ const RULES = {
   'R5 sabse mazboot: 24h breakout + 1h EMA50 + 15m EMA20': (i) => { for (let q = i + 1; q < Math.min(n, i + 1440); q++) { const x = ind(q); if (!x) continue; const c = r[q][3]; if (c > x.a.hi96 && x.up1h && x.a.c > x.a.e20) return { i: q, d: 1 }; if (c < x.a.lo96 && x.dn1h && x.a.c < x.a.e20) return { i: q, d: -1 }; } return null; },
   'R6 1h EMA50 trend ki taraf, turant': (i) => { const x = ind(i); if (!x) return null; if (x.up1h) return { i, d: 1 }; if (x.dn1h) return { i, d: -1 }; return null; },
   'R7 4h breakout (trend filter nahi)': (i) => { for (let q = i + 1; q < Math.min(n, i + 1440); q++) { const x = ind(q); if (!x) continue; const c = r[q][3]; if (c > x.a.hi16) return { i: q, d: 1 }; if (c < x.a.lo16) return { i: q, d: -1 }; } return null; },
+  'R8 5m card 4/4 (1m + 5m)': (i) => { for (let q = i + 1; q < Math.min(n, i + 1440); q++) { const d = card(q); if (d) return { i: q, d }; } return null; },
+  'R9 5m card 4/4 + 1h EMA50 saath': (i) => { for (let q = i + 1; q < Math.min(n, i + 1440); q++) { const d = card(q); if (!d) continue; const x = ind(q); if (x && ((d > 0 && x.up1h) || (d < 0 && x.dn1h))) return { i: q, d }; } return null; },
 };
 // (lot, TP bhaav-doori jisse lock ka -$2.14 + $1 = $3.14 nikle) x (SL $ total)
 const PLANS = [
   { lot: 0.01, tp: 0.314, sls: [2, 3] }, { lot: 0.01, tp: 0.035, sls: [1, 2], small: true },
+  { lot: 0.01, tp: 0.010, sls: [1, 2], small: 0.10 }, { lot: 0.01, tp: 0.020, sls: [1, 2], small: 0.20 }, { lot: 0.01, tp: 0.025, sls: [1, 2], small: 0.25 },
   { lot: 0.02, tp: 0.157, sls: [2, 3, 4] }, { lot: 0.03, tp: 0.105, sls: [3, 6] }, { lot: 0.05, tp: 0.063, sls: [5, 10] },
 ];
 const W12 = Date.UTC(2026, 8, 28);
@@ -76,7 +86,7 @@ for (const s of [0.014, 0.03]) {
     const slDist = sl$ / (P.lot * 1000); // $ -> bhaav (0.01 lot: $1 = 0.10)
     let N = 0, W = 0, Lo = 0, U = 0, n12 = 0, w12 = 0, l12 = 0, k = 0;
     for (const [q, ld] of L) { const en = fn(q, ld, k++); if (!en) continue; const o = touch(en.i, en.d, s, P.tp, slDist); N++; if (o > 0) W++; else if (o < 0) Lo++; else U++; if (ts[q] >= W12) { n12++; if (o > 0) w12++; else if (o < 0) l12++; } }
-    const win$ = P.small ? 0.35 : 3.14; const ev = N ? (W * win$ - Lo * sl$) / N : 0;
+    const win$ = P.small === true ? 0.35 : P.small ? P.small : 3.14; const ev = N ? (W * win$ - Lo * sl$) / N : 0;
     res.push({ s, rule: name, lot: P.lot, tp$: win$, sl$, N, winPct: N ? +(100 * W / N).toFixed(1) : 0, lossPct: N ? +(100 * Lo / N).toFixed(1) : 0, open: U, ev: +ev.toFixed(2), w12Pct: n12 ? +(100 * w12 / n12).toFixed(1) : 0, n12, ev12: n12 ? +((w12 * win$ - l12 * sl$) / n12).toFixed(2) : 0, needPct: +(100 * sl$ / (sl$ + win$)).toFixed(1) });
   }
 }
