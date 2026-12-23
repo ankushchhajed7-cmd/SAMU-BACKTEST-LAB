@@ -124,3 +124,32 @@ saari +$3 wali kamaai kha jaati hai. B me naye block aur hedge milkar basket kab
 
 **Gold faisla (C vs v2):** dono minus. C me DD sambhalne layak hai par dugna lot khatarnak hai; v2 sabse surakshit par dheere-dheere ghata.
 Abhi koi bhi EA banane layak nahi.
+
+---
+# GOLD par roop D: Strategy 1 (sirf BUY grid) + Strategy 2 (recovery SELL) (23 Dec 2026)
+- **Strategy 1:** sirf BUY, har $5 neeche 0.01, har BUY ka alag TP $3, TP ke baad wahi level fir khulta. Max 10 BUY khule.
+  Koi BUY na bache to bhaav par naya BUY (nayi jagah se grid).
+- **Strategy 2:** 4+ BUY khule (sabse upar wala ghate me) aur H1 SuperTrend (10, 3) SELL ho to chaalu: turant ek SELL 0.01,
+  fir har $5 neeche ek SELL (max 10), har SELL ka alag TP $3. SELL ka munafa "recovery bank" me; jab bank >= sabse upar
+  wale BUY ka ghata, wo BUY band aur bank se ghata kat jaata. H1 trend BUY ho jaaye (ya koi BUY na bache) to naye SELL band,
+  khule SELL apne TP par ya barabari (ask <= entry) par band. SL kisi par nahi.
+- DD cap (input): khate ka jod peak se itna gire to sab band, 1 din ruko. Data Dukascopy XAUUSD M1 2021-01-03 → 2026-12-04,
+  spread 0.20, **swap 0** (Lab me Exness gold swap nahi). Code `d.mjs`, nateeje `results-d-gold.json`.
+
+| Roop | Net | Max DD | Abhi khula | BUY bank se kate | 2021–23 / 2024–26 |
+|---|---|---|---|---|---|
+| S1 akela (recovery nahi) | **+$4,452** | $21,416 | 10 BUY, −$17,809 | 0 | +612 / +3,685 |
+| **D (S1 + S2)** | **−$14,467** | $14,982 | 10 BUY + 10 SELL, −$38,864 | 23 | −818 / −13,645 |
+| D + DD cap $1,000 | −$22,693 | $23,054 | — | 902 | 56 cap, −$108,791 |
+| D + DD cap $2,000 | −$28,990 | $29,420 | — | 295 | 21 cap, −$87,883 |
+| D bank 50% par kaate | −$14,627 | $15,445 | 10 + 10 | 105 | −939 / −13,675 |
+| D trigger 6 BUY | −$14,467 | $14,982 | same | 23 | same |
+| D ATR H1 gap | −$16,943 | $19,581 | 10 + 10 | 20 | −681 / −16,256 |
+- Sabse bada khula lot sirf 0.20 (10 BUY + 10 SELL) — lot kabhi dugna nahi hota, yeh C se achha hai.
+- **Par Strategy 2 ulta nuksaan karti hai:** gold ki chhoti giravat me SELL khulte hain, fir gold wapas upar jaata hai
+  (2024–25 ki tezi) aur SELL bina SL ke ghate me atak jaate hain. Bank se 6 saal me sirf 23 BUY kate.
+- DD cap lagane se nuksaan aur badha: har cap par atka ghata pakka ho jaata hai.
+- S1 akela (sirf BUY + 10 level hadd) 6 saal me +$4,452, par DD $21,416 aur aaj 10 BUY −$17,809 par atke (gold 5,597 se gira).
+
+**D faisla:** Strategy 2 is roop me loss cover nahi karti, balki badhati hai. Is sab me sabse kam bura S1 akela hai, par uska DD bhi
+bada hai. Koi bhi roop abhi EA banane layak nahi.
