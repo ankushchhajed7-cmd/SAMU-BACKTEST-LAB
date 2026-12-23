@@ -99,7 +99,9 @@ export function makeLookup(H, vals, tfMs) {
 
 // ---------- simulator ----------
 export function simulate(bars, cfg) {
-  const s = cfg.spread, gapP0 = cfg.gapUsd / UNIT_BBL, tpP = cfg.tpUsd / UNIT_BBL, target = cfg.basketUsd;
+  const UM = cfg.unitMult || UNIT_BBL; // $ per 0.01 lot per 1.0 bhaav chaal (US OIL 10, gold 1)
+  const s = cfg.spread, gapP0 = cfg.gapUsd / UM, tpP = cfg.tpUsd / UM, target = cfg.basketUsd;
+  const swS = cfg.swapShort ?? SWAP_SHORT, swL = cfg.swapLong ?? 0;
   const swapOn = cfg.swap !== false, variant = cfg.variant || 'A', hedgeEvery = cfg.hedgeEvery || 4;
   const trend = cfg.trend, gapFn = cfg.gapFn; // trend(t) -> 1/-1/0 ; gapFn(t) -> price gap or undefined
   const hedgeRatio = cfg.hedgeRatio || 0.5, maxLevels = cfg.maxLevels || Infinity, lossCap = cfg.lossCap || 0;
@@ -119,10 +121,10 @@ export function simulate(bars, cfg) {
   let peak = 0, maxDD = 0, ddPeakT = null, underStart = null, longestUnder = 0, longestUnderAt = null;
   const yearly = {};
 
-  const f = (bid) => C + 10 * (Ub - Us) * bid;
+  const f = (bid) => C + UM * (Ub - Us) * bid;
   function addPos(p) {
     pos.push(p);
-    if (p.side > 0) { Ub += p.u; C += -10 * p.u * p.e; } else { Us += p.u; C += 10 * p.u * (p.e - s); }
+    if (p.side > 0) { Ub += p.u; C += -UM * p.u * p.e; } else { Us += p.u; C += UM * p.u * (p.e - s); }
     C += p.swap;
     let tu = 0, bu = 0, su = 0; for (const q of pos) { tu += q.u; if (q.side > 0) bu += q.u; else su += q.u; }
     if (tu > R.maxUnits) R.maxUnits = tu;
@@ -131,9 +133,9 @@ export function simulate(bars, cfg) {
     if (tu > cyc.maxUnits) cyc.maxUnits = tu;
   }
   function closePos(p, bid) {
-    const pl = p.side > 0 ? 10 * p.u * (bid - p.e) : 10 * p.u * (p.e - bid - s);
+    const pl = p.side > 0 ? UM * p.u * (bid - p.e) : UM * p.u * (p.e - bid - s);
     realized += pl + p.swap; cyc.pl += pl + p.swap;
-    if (p.side > 0) { Ub -= p.u; C -= -10 * p.u * p.e; } else { Us -= p.u; C -= 10 * p.u * (p.e - s); }
+    if (p.side > 0) { Ub -= p.u; C -= -UM * p.u * p.e; } else { Us -= p.u; C -= UM * p.u * (p.e - s); }
     C -= p.swap;
     pos.splice(pos.indexOf(p), 1);
     if (p.k >= 0) { const b = blocks[p.blk]; b.occ.delete(p.k); b.open--; }
@@ -210,7 +212,7 @@ export function simulate(bars, cfg) {
         else if (p.side < 0 && dir < 0) { const q = p.tp - s; if (inRange(q) && better(q)) { best = q; bt = 'tp'; bref = p; } }
       }
       // basket crossing
-      const K = 10 * (Ub - Us);
+      const K = UM * (Ub - Us);
       if ((dir > 0 && K > 0) || (dir < 0 && K < 0)) {
         const q = (tg - C) / K; if (inRange(q) && better(q)) { best = q; bt = 'bsk'; bref = null; }
       }
@@ -244,7 +246,7 @@ export function simulate(bars, cfg) {
     const B = bars[i]; curT = B.t;
     if (lastT !== null && swapOn && pos.length) {
       const n = rolloversBetween(lastT, B.t);
-      if (n) for (const p of pos) if (p.side < 0) { const sw = SWAP_SHORT * p.u * n; p.swap += sw; C += sw; }
+      if (n) for (const p of pos) { const sw = (p.side < 0 ? swS : swL) * p.u * n; if (sw) { p.swap += sw; C += sw; } }
     }
     lastT = B.t;
     if (!inCycle) {

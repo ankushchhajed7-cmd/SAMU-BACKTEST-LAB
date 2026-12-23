@@ -72,3 +72,29 @@ saari +$3 wali kamaai kha jaati hai. B me naye block aur hedge milkar basket kab
 - **A, B se behtar hai, par dono roop US OIL par swap ke saath paisa nahi banate**, aur DD $20k+ (0.01 base lot par) hai.
 - DD ki hadd chahiye to max level (12) ya loss cap zaroori; ATR gap DD sabse zyada ghataata hai. In sab ke saath bhi nateeja
   ≈ $0 (+$396 sabse achha), aur 2025 / 2026 ek jaisa nahi. EA banane layak nateeja nahi; banaana ho to sirf DEMO par.
+
+---
+# GOLD (XAUUSD) par wahi test (23 Dec 2026, Ankush: "एक बार इसको गोल्ड पे चेक करना")
+- Data: Dukascopy XAUUSD M1 **3 Jan 2021 → 4 Dec 2026** (6 saal, `data/dukascopy`). 0.01 lot = 1 oz → $5 gap = bhaav $5, TP $3 = $3.
+- Spread 0.20 (Exness XAUUSDm) aur 0.40 (Dukascopy ausat). Swap 0 maana (Lab me Exness gold swap ka number nahi; stress: dono taraf −$0.5/raat).
+- Code: `gold.mjs` (engine same, `unitMult: 1`), nateeje `results-gold.json`. Hisse: 2021–23 / 2024–26.
+
+| Roop (spread 0.20) | Net | Max DD | Sabse buri cycle | Note |
+|---|---|---|---|---|
+| **A** | −$45,355 | **$756,106** | −$1,478,723 (28 Jan 2026), 772 trade, 11.55 lot | Dec 2022 ki SELL cycle (gold ~1,800) aaj tak khuli, gold 5,597 tak gaya |
+| A + ATR H1 gap | +$51,848 | $467,021 | −$917,827 | wahi phansi cycle |
+| A + max 12 level | −$10,235 | $23,212 | −$23,227 (khuli) | |
+| A + ATR H1 + cap $1,000 | −$13,458 | $16,441 | | 68 baar cap, −$47,835 |
+| **B** | −$1,376 | $4,082 | −$4,157 (khuli) | Oct 2022 ki cycle 1,515 din se khuli |
+| B + ATR H1 gap | +$1,702 | $2,095 | | sabse lambi cycle 731 din |
+| B + cap $1,000 | +$225 | $1,084 | | Nov 2022 se BUY = SELL lock, 4 saal koi trade nahi |
+- **B ka chhota DD dhokha hai:** naye grid aur hedge milkar BUY aur SELL barabar ho jaate hain (lock). Basket na +$3 tak jaata,
+  na neeche; EA saalon tak bina trade ke ek khuli cycle me baitha rehta hai. Kamaai nahi, sirf paisa band.
+- Indicator (ST H1, EMA200) se bhi koi roop theek nahi hua. Spread 0.40 par lagbhag same.
+
+## US OIL se tulna
+- **A:** gold par aur bura. Gold ka 2023–26 ka lagatar upar jaana ek SELL cycle ko 772 level gehra le gaya (US OIL par 100 level).
+- **B:** gold par number chhote, par wajah lock hai, munafa nahi. US OIL par B sabse bura tha (−$19,673).
+- Dono pair par ek hi baat: bina hadd ke grid ek bade trend me phans jaata hai. Hadd (max level / loss cap) lagao to nateeja ≈ $0 ya minus.
+
+**Gold faisla:** GRID AI gold par bhi kaam nahi karta. A sabse khatarnak hai (khata khatam), aur B lock me phans kar trading band kar deta hai.
