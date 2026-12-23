@@ -1,0 +1,2780 @@
+{
+ "A st_m15 s0.014": {
+  "cfg": {
+   "trend": "st_m15",
+   "spread": 0.014,
+   "swap": true,
+   "variant": "A"
+  },
+  "net": -9003.515000000101,
+  "realized": 9882.747000000214,
+  "openFloat": -18886.262000000315,
+  "cycles": 111,
+  "capped": 0,
+  "capLoss": 0,
+  "hedgeCycles": 17,
+  "maxDD": 22390.201999999994,
+  "ddAt": 1782991980000,
+  "longestUnderDays": 274.88680555555555,
+  "longestUnderAt": [
+   1749782580000,
+   1773532800000
+  ],
+  "maxLot": 1.47,
+  "maxSideLot": 0.99,
+  "maxTrades": 100,
+  "maxBlocks": 1,
+  "worst": {
+   "start": 1773031560000,
+   "minFloat": -23945.44399999993,
+   "minAt": 1782991980000,
+   "open": true,
+   "maxLot": 1.47
+  },
+  "longestCycleDays": 414.56875,
+  "openCycle": {
+   "start": 1773031560000,
+   "minFloat": -23945.44399999993,
+   "minAt": 1782991980000,
+   "float": -18886.262000000315,
+   "hedges": 24,
+   "maxUnits": 147,
+   "days": 288.80069444444445
+  },
+  "yearly": {
+   "2025": {
+    "startEq": 0,
+    "endEq": -6069.899000000245,
+    "peak": 1589.176999999956,
+    "dd": 8112.646000000206
+   },
+   "2026": {
+    "startEq": -6043.353000000243,
+    "endEq": -9003.515000000101,
+    "peak": 8327.505000000278,
+    "dd": 22390.201999999994
+   }
+  }
+ },
+ "A st_m15 s0.03": {
+  "cfg": {
+   "trend": "st_m15",
+   "spread": 0.03,
+   "swap": true,
+   "variant": "A"
+  },
+  "net": -9159.015000000196,
+  "realized": 9750.767000000247,
+  "openFloat": -18909.782000000443,
+  "cycles": 108,
+  "capped": 0,
+  "capLoss": 0,
+  "hedgeCycles": 17,
+  "maxDD": 22422.042000000045,
+  "ddAt": 1782991980000,
+  "longestUnderDays": 274.88680555555555,
+  "longestUnderAt": [
+   1749782580000,
+   1773532800000
+  ],
+  "maxLot": 1.47,
+  "maxSideLot": 0.99,
+  "maxTrades": 100,
+  "maxBlocks": 1,
+  "worst": {
+   "start": 1773031560000,
+   "minFloat": -23968.964000000058,
+   "minAt": 1782991980000,
+   "open": true,
+   "maxLot": 1.47
+  },
+  "longestCycleDays": 414.56875,
+  "openCycle": {
+   "start": 1773031560000,
+   "minFloat": -23968.964000000058,
+   "minAt": 1782991980000,
+   "float": -18909.782000000443,
+   "hedges": 24,
+   "maxUnits": 147,
+   "days": 288.80069444444445
+  },
+  "yearly": {
+   "2025": {
+    "startEq": 0,
+    "endEq": -6111.629000000272,
+    "peak": 1551.766999999928,
+    "dd": 8116.966000000205
+   },
+   "2026": {
+    "startEq": -6085.08300000027,
+    "endEq": -9159.015000000196,
+    "peak": 8203.845000000234,
+    "dd": 22422.042000000045
+   }
+  }
+ },
+ "A st_m15 s0.05": {
+  "cfg": {
+   "trend": "st_m15",
+   "spread": 0.05,
+   "swap": true,
+   "variant": "A"
+  },
+  "net": -7270.640999999976,
+  "realized": 11668.541000000396,
+  "openFloat": -18939.18200000037,
+  "cycles": 78,
+  "capped": 0,
+  "capLoss": 0,
+  "hedgeCycles": 14,
+  "maxDD": 22461.842000000004,
+  "ddAt": 1782991980000,
+  "longestUnderDays": 266.4770833333333,
+  "longestUnderAt": [
+   1749782580000,
+   1772806200000
+  ],
+  "maxLot": 1.47,
+  "maxSideLot": 0.99,
+  "maxTrades": 100,
+  "maxBlocks": 1,
+  "worst": {
+   "start": 1773031560000,
+   "minFloat": -23998.363999999987,
+   "minAt": 1782991980000,
+   "open": true,
+   "maxLot": 1.47
+  },
+  "longestCycleDays": 414.89444444444445,
+  "openCycle": {
+   "start": 1773031560000,
+   "minFloat": -23998.363999999987,
+   "minAt": 1782991980000,
+   "float": -18939.18200000037,
+   "hedges": 24,
+   "maxUnits": 147,
+   "days": 288.80069444444445
+  },
+  "yearly": {
+   "2025": {
+    "startEq": 0,
+    "endEq": -6089.431000000313,
+    "peak": 1528.3849999999152,
+    "dd": 8109.036000000209
+   },
+   "2026": {
+    "startEq": -6060.5170000003145,
+    "endEq": -7270.640999999976,
+    "peak": 10132.019000000413,
+    "dd": 22461.842000000004
+   }
+  }
+ },
+ "A st_m15 s0.014 noswap": {
+  "cfg": {
+   "trend": "st_m15",
+   "spread": 0.014,
+   "swap": false,
+   "variant": "A"
+  },
+  "net": 20101.15000000009,
+  "realized": 25898.36000000009,
+  "openFloat": -5797.210000000003,
+  "cycles": 153,
+  "capped": 0,
+  "capLoss": 0,
+  "hedgeCycles": 22,
+  "maxDD": 13090.070000000003,
+  "ddAt": 1777523580000,
+  "longestUnderDays": 265.5263888888889,
+  "longestUnderAt": [
+   1749782580000,
+   1772724060000
+  ],
+  "maxLot": 1.21,
+  "maxSideLot": 0.81,
+  "maxTrades": 82,
+  "maxBlocks": 1,
+  "worst": {
+   "start": 1773163380000,
+   "minFloat": -16146.73000000004,
+   "minAt": 1775574600000,
+   "open": false,
+   "maxLot": 1.21
+  },
+  "longestCycleDays": 413.93402777777777,
+  "openCycle": {
+   "start": 1782991380000,
+   "minFloat": -14982.850000000002,
+   "minAt": 1789493220000,
+   "float": -5797.210000000003,
+   "hedges": 19,
+   "maxUnits": 117,
+   "days": 173.525
+  },
+  "yearly": {
+   "2025": {
+    "startEq": 0,
+    "endEq": -2764.799999999978,
+    "peak": 2714.830000000021,
+    "dd": 6108.309999999998
+   },
+   "2026": {
+    "startEq": -2726.5799999999767,
+    "endEq": 20101.15000000009,
+    "peak": 23689.470000000092,
+    "dd": 13090.070000000003
+   }
+  }
+ },
+ "A st_h1 s0.014": {
+  "cfg": {
+   "trend": "st_h1",
+   "spread": 0.014,
+   "swap": true,
+   "variant": "A"
+  },
+  "net": -9003.956000000104,
+  "realized": 9882.306000000211,
+  "openFloat": -18886.262000000315,
+  "cycles": 108,
+  "capped": 0,
+  "capLoss": 0,
+  "hedgeCycles": 17,
+  "maxDD": 22390.201999999997,
+  "ddAt": 1782991980000,
+  "longestUnderDays": 274.88680555555555,
+  "longestUnderAt": [
+   1749782580000,
+   1773532800000
+  ],
+  "maxLot": 1.47,
+  "maxSideLot": 0.99,
+  "maxTrades": 100,
+  "maxBlocks": 1,
+  "worst": {
+   "start": 1773031560000,
+   "minFloat": -23945.44399999993,
+   "minAt": 1782991980000,
+   "open": true,
+   "maxLot": 1.47
+  },
+  "longestCycleDays": 414.56875,
+  "openCycle": {
+   "start": 1773031560000,
+   "minFloat": -23945.44399999993,
+   "minAt": 1782991980000,
+   "float": -18886.262000000315,
+   "hedges": 24,
+   "maxUnits": 147,
+   "days": 288.80069444444445
+  },
+  "yearly": {
+   "2025": {
+    "startEq": 0,
+    "endEq": -6070.340000000245,
+    "peak": 1588.7359999999562,
+    "dd": 8112.646000000206
+   },
+   "2026": {
+    "startEq": -6043.794000000243,
+    "endEq": -9003.956000000104,
+    "peak": 8327.064000000277,
+    "dd": 22390.201999999997
+   }
+  }
+ },
+ "A ema50_h1 s0.014": {
+  "cfg": {
+   "trend": "ema50_h1",
+   "spread": 0.014,
+   "swap": true,
+   "variant": "A"
+  },
+  "net": -9024.966000000102,
+  "realized": 9861.296000000213,
+  "openFloat": -18886.262000000315,
+  "cycles": 102,
+  "capped": 0,
+  "capLoss": 0,
+  "hedgeCycles": 17,
+  "maxDD": 22390.201999999994,
+  "ddAt": 1782991980000,
+  "longestUnderDays": 274.88680555555555,
+  "longestUnderAt": [
+   1749782580000,
+   1773532800000
+  ],
+  "maxLot": 1.47,
+  "maxSideLot": 0.99,
+  "maxTrades": 100,
+  "maxBlocks": 1,
+  "worst": {
+   "start": 1773031560000,
+   "minFloat": -23945.44399999993,
+   "minAt": 1782991980000,
+   "open": true,
+   "maxLot": 1.47
+  },
+  "longestCycleDays": 414.56875,
+  "openCycle": {
+   "start": 1773031560000,
+   "minFloat": -23945.44399999993,
+   "minAt": 1782991980000,
+   "float": -18886.262000000315,
+   "hedges": 24,
+   "maxUnits": 147,
+   "days": 288.80069444444445
+  },
+  "yearly": {
+   "2025": {
+    "startEq": 0,
+    "endEq": -6091.350000000245,
+    "peak": 1567.725999999956,
+    "dd": 8112.646000000206
+   },
+   "2026": {
+    "startEq": -6064.804000000243,
+    "endEq": -9024.966000000102,
+    "peak": 8306.054000000277,
+    "dd": 22390.201999999994
+   }
+  }
+ },
+ "A ema200_h1 s0.014": {
+  "cfg": {
+   "trend": "ema200_h1",
+   "spread": 0.014,
+   "swap": true,
+   "variant": "A"
+  },
+  "net": -5405.102000000308,
+  "realized": 13481.160000000007,
+  "openFloat": -18886.262000000315,
+  "cycles": 54,
+  "capped": 0,
+  "capLoss": 0,
+  "hedgeCycles": 10,
+  "maxDD": 22390.201999999994,
+  "ddAt": 1782991980000,
+  "longestUnderDays": 266.49652777777777,
+  "longestUnderAt": [
+   1749782580000,
+   1772807880000
+  ],
+  "maxLot": 1.47,
+  "maxSideLot": 0.99,
+  "maxTrades": 100,
+  "maxBlocks": 1,
+  "worst": {
+   "start": 1773031560000,
+   "minFloat": -23945.44399999993,
+   "minAt": 1782991980000,
+   "open": true,
+   "maxLot": 1.47
+  },
+  "longestCycleDays": 416.1590277777778,
+  "openCycle": {
+   "start": 1773031560000,
+   "minFloat": -23945.44399999993,
+   "minAt": 1782991980000,
+   "float": -18886.262000000315,
+   "hedges": 24,
+   "maxUnits": 147,
+   "days": 288.80069444444445
+  },
+  "yearly": {
+   "2025": {
+    "startEq": 0,
+    "endEq": -6497.673999999886,
+    "peak": 1098.7200000000316,
+    "dd": 8049.9639999999235
+   },
+   "2026": {
+    "startEq": -6471.127999999884,
+    "endEq": -5405.102000000308,
+    "peak": 11925.91800000007,
+    "dd": 22390.201999999994
+   }
+  }
+ },
+ "A adx_h1 s0.014": {
+  "cfg": {
+   "trend": "adx_h1",
+   "spread": 0.014,
+   "swap": true,
+   "variant": "A"
+  },
+  "net": -5317.996000000308,
+  "realized": 13568.266000000007,
+  "openFloat": -18886.262000000315,
+  "cycles": 72,
+  "capped": 0,
+  "capLoss": 0,
+  "hedgeCycles": 14,
+  "maxDD": 22390.201999999994,
+  "ddAt": 1782991980000,
+  "longestUnderDays": 266.49652777777777,
+  "longestUnderAt": [
+   1749782580000,
+   1772807880000
+  ],
+  "maxLot": 1.47,
+  "maxSideLot": 0.99,
+  "maxTrades": 100,
+  "maxBlocks": 1,
+  "worst": {
+   "start": 1773031560000,
+   "minFloat": -23945.44399999993,
+   "minAt": 1782991980000,
+   "open": true,
+   "maxLot": 1.47
+  },
+  "longestCycleDays": 416.1590277777778,
+  "openCycle": {
+   "start": 1773031560000,
+   "minFloat": -23945.44399999993,
+   "minAt": 1782991980000,
+   "float": -18886.262000000315,
+   "hedges": 24,
+   "maxUnits": 147,
+   "days": 288.80069444444445
+  },
+  "yearly": {
+   "2025": {
+    "startEq": 0,
+    "endEq": -6410.567999999888,
+    "peak": 1185.8260000000305,
+    "dd": 8049.9639999999235
+   },
+   "2026": {
+    "startEq": -6384.021999999886,
+    "endEq": -5317.996000000308,
+    "peak": 12013.02400000007,
+    "dd": 22390.201999999994
+   }
+  }
+ },
+ "A st_m15 gap atr_m15x1": {
+  "cfg": {
+   "trend": "st_m15",
+   "spread": 0.014,
+   "swap": true,
+   "variant": "A",
+   "gap": {
+    "atr": "atr_m15",
+    "mult": 1
+   }
+  },
+  "net": 1106.5473172377224,
+  "realized": 11719.683790365396,
+  "openFloat": -10613.136473127674,
+  "cycles": 133,
+  "capped": 0,
+  "capLoss": 0,
+  "hedgeCycles": 16,
+  "maxDD": 15620.19600000047,
+  "ddAt": 1767745200000,
+  "longestUnderDays": 266.49444444444447,
+  "longestUnderAt": [
+   1749782580000,
+   1772807700000
+  ],
+  "maxLot": 1.47,
+  "maxSideLot": 0.99,
+  "maxTrades": 100,
+  "maxBlocks": 1,
+  "worst": {
+   "start": 1737425640000,
+   "minFloat": -16131.383368618954,
+   "minAt": 1767745200000,
+   "open": false,
+   "maxLot": 1.47
+  },
+  "longestCycleDays": 409.61041666666665,
+  "openCycle": {
+   "start": 1775574660000,
+   "minFloat": -13072.840473127748,
+   "minAt": 1782991980000,
+   "float": -10613.136473127674,
+   "hedges": 13,
+   "maxUnits": 78,
+   "days": 259.3666666666667
+  },
+  "yearly": {
+   "2025": {
+    "startEq": 0,
+    "endEq": -10556.977281528796,
+    "peak": 4072.894718471658,
+    "dd": 15539.77200000042
+   },
+   "2026": {
+    "startEq": -10503.559281528802,
+    "endEq": 1106.5473172377224,
+    "peak": 8456.111704021008,
+    "dd": 9809.26838678336
+   }
+  }
+ },
+ "A st_m15 gap atr_m15x2": {
+  "cfg": {
+   "trend": "st_m15",
+   "spread": 0.014,
+   "swap": true,
+   "variant": "A",
+   "gap": {
+    "atr": "atr_m15",
+    "mult": 2
+   }
+  },
+  "net": 1415.0916881066469,
+  "realized": 6055.589865419232,
+  "openFloat": -4640.4981773125855,
+  "cycles": 121,
+  "capped": 0,
+  "capLoss": 0,
+  "hedgeCycles": 11,
+  "maxDD": 6235.43999999991,
+  "ddAt": 1767745200000,
+  "longestUnderDays": 266.49652777777777,
+  "longestUnderAt": [
+   1749782580000,
+   1772807880000
+  ],
+  "maxLot": 0.6,
+  "maxSideLot": 0.4,
+  "maxTrades": 41,
+  "maxBlocks": 1,
+  "worst": {
+   "start": 1736971860000,
+   "minFloat": -7456.939999999906,
+   "minAt": 1767745200000,
+   "open": false,
+   "maxLot": 0.6
+  },
+  "longestCycleDays": 416.1590277777778,
+  "openCycle": {
+   "start": 1775574660000,
+   "minFloat": -6121.206177312501,
+   "minAt": 1782991980000,
+   "float": -4640.4981773125855,
+   "hedges": 6,
+   "maxUnits": 38,
+   "days": 259.3666666666667
+  },
+  "yearly": {
+   "2025": {
+    "startEq": 0,
+    "endEq": -4861.32805872381,
+    "peak": 982.0519412761023,
+    "dd": 6192.279999999919
+   },
+   "2026": {
+    "startEq": -4840.9080587238095,
+    "endEq": 1415.0916881066469,
+    "peak": 5085.06368810669,
+    "dd": 4951.5509729069645
+   }
+  }
+ },
+ "A st_m15 gap atr_h1x1": {
+  "cfg": {
+   "trend": "st_m15",
+   "spread": 0.014,
+   "swap": true,
+   "variant": "A",
+   "gap": {
+    "atr": "atr_h1",
+    "mult": 1
+   }
+  },
+  "net": 8132.482512779368,
+  "realized": 11783.395948732692,
+  "openFloat": -3650.9134359533236,
+  "cycles": 190,
+  "capped": 0,
+  "capLoss": 0,
+  "hedgeCycles": 26,
+  "maxDD": 8106.071999999915,
+  "ddAt": 1767745200000,
+  "longestUnderDays": 266.49652777777777,
+  "longestUnderAt": [
+   1749782580000,
+   1772807880000
+  ],
+  "maxLot": 0.78,
+  "maxSideLot": 0.52,
+  "maxTrades": 53,
+  "maxBlocks": 1,
+  "worst": {
+   "start": 1736971860000,
+   "minFloat": -9694.021999999883,
+   "minAt": 1767745200000,
+   "open": false,
+   "maxLot": 0.78
+  },
+  "longestCycleDays": 416.1590277777778,
+  "openCycle": {
+   "start": 1793379540000,
+   "minFloat": -5336.657435953333,
+   "minAt": 1797360180000,
+   "float": -3650.9134359533236,
+   "hedges": 9,
+   "maxUnits": 56,
+   "days": 53.291666666666664
+  },
+  "yearly": {
+   "2025": {
+    "startEq": 0,
+    "endEq": -6293.657416846019,
+    "peak": 1302.7365831538996,
+    "dd": 8049.9639999999235
+   },
+   "2026": {
+    "startEq": -6267.111416846017,
+    "endEq": 8132.482512779368,
+    "peak": 9809.28557973669,
+    "dd": 3362.5470669573315
+   }
+  }
+ },
+ "A st_m15 gap atr_h1x1.5": {
+  "cfg": {
+   "trend": "st_m15",
+   "spread": 0.014,
+   "swap": true,
+   "variant": "A",
+   "gap": {
+    "atr": "atr_h1",
+    "mult": 1.5
+   }
+  },
+  "net": 67.74241793519923,
+  "realized": 4170.457147218468,
+  "openFloat": -4102.714729283269,
+  "cycles": 96,
+  "capped": 0,
+  "capLoss": 0,
+  "hedgeCycles": 6,
+  "maxDD": 5425.111999999906,
+  "ddAt": 1767745200000,
+  "longestUnderDays": 266.4770833333333,
+  "longestUnderAt": [
+   1749782580000,
+   1772806200000
+  ],
+  "maxLot": 0.5,
+  "maxSideLot": 0.34,
+  "maxTrades": 35,
+  "maxBlocks": 1,
+  "worst": {
+   "start": 1736971260000,
+   "minFloat": -5933.279060830098,
+   "minAt": 1767745200000,
+   "open": false,
+   "maxLot": 0.5
+  },
+  "longestCycleDays": 414.8930555555556,
+  "openCycle": {
+   "start": 1775574660000,
+   "minFloat": -5048.754729283308,
+   "minAt": 1782991980000,
+   "float": -4102.714729283269,
+   "hedges": 5,
+   "maxUnits": 30,
+   "days": 259.3666666666667
+  },
+  "yearly": {
+   "2025": {
+    "startEq": 0,
+    "endEq": -4042.4983935373148,
+    "peak": 1036.0456064625944,
+    "dd": 5406.023999999916
+   },
+   "2026": {
+    "startEq": -4023.222393537315,
+    "endEq": 67.74241793519923,
+    "peak": 3053.5693055800616,
+    "dd": 3931.8668876449015
+   }
+  }
+ },
+ "A hedge75": {
+  "cfg": {
+   "trend": "st_m15",
+   "spread": 0.014,
+   "swap": true,
+   "variant": "A",
+   "hedgeRatio": 0.75
+  },
+  "net": -8511.186000000147,
+  "realized": 3461.365999999999,
+  "openFloat": -11972.552000000147,
+  "cycles": 24,
+  "capped": 0,
+  "capLoss": 0,
+  "hedgeCycles": 2,
+  "maxDD": 10247.264000000043,
+  "ddAt": 1797360180000,
+  "longestUnderDays": 417.2361111111111,
+  "longestUnderAt": [
+   1736971860000,
+   1773021060000
+  ],
+  "maxLot": 0.85,
+  "maxSideLot": 0.49,
+  "maxTrades": 50,
+  "maxBlocks": 1,
+  "worst": {
+   "start": 1736846220000,
+   "minFloat": -12981.000000000147,
+   "minAt": 1797360180000,
+   "open": true,
+   "maxLot": 0.85
+  },
+  "longestCycleDays": 3.767361111111111,
+  "openCycle": {
+   "start": 1736846220000,
+   "minFloat": -12981.000000000147,
+   "minAt": 1797360180000,
+   "float": -11972.552000000147,
+   "hedges": 12,
+   "maxUnits": 85,
+   "days": 707.6125
+  },
+  "yearly": {
+   "2025": {
+    "startEq": 0,
+    "endEq": -6239.328000000095,
+    "peak": 101.73399999999901,
+    "dd": 6416.1060000000925
+   },
+   "2026": {
+    "startEq": -6236.382000000095,
+    "endEq": -8511.186000000147,
+    "peak": 727.6299999998964,
+    "dd": 10247.264000000043
+   }
+  }
+ },
+ "A hedge100": {
+  "cfg": {
+   "trend": "st_m15",
+   "spread": 0.014,
+   "swap": true,
+   "variant": "A",
+   "hedgeRatio": 1
+  },
+  "net": -15336.357999999964,
+  "realized": -6.3419999999941865,
+  "openFloat": -15330.01599999997,
+  "cycles": 14,
+  "capped": 0,
+  "capLoss": 0,
+  "hedgeCycles": 2,
+  "maxDD": 15389.827999999963,
+  "ddAt": 1797976800000,
+  "longestUnderDays": 706.1583333333333,
+  "longestUnderAt": [
+   1736971860000,
+   1797983940000
+  ],
+  "maxLot": 1.04,
+  "maxSideLot": 0.52,
+  "maxTrades": 53,
+  "maxBlocks": 1,
+  "worst": {
+   "start": 1736971260000,
+   "minFloat": -15330.01599999997,
+   "minAt": 1797976800000,
+   "open": true,
+   "maxLot": 1.04
+  },
+  "longestCycleDays": 5.151388888888889,
+  "openCycle": {
+   "start": 1736971260000,
+   "minFloat": -15330.01599999997,
+   "minAt": 1797976800000,
+   "float": -15330.01599999997,
+   "hedges": 13,
+   "maxUnits": 104,
+   "days": 706.1652777777778
+  },
+  "yearly": {
+   "2025": {
+    "startEq": 0,
+    "endEq": -7001.12199999998,
+    "peak": 53.4699999999998,
+    "dd": 7054.5919999999805
+   },
+   "2026": {
+    "startEq": -7024.46999999998,
+    "endEq": -15336.357999999964,
+    "peak": -7024.46999999998,
+    "dd": 8311.887999999984
+   }
+  }
+ },
+ "A maxLevels12": {
+  "cfg": {
+   "trend": "st_m15",
+   "spread": 0.014,
+   "swap": true,
+   "variant": "A",
+   "maxLevels": 12
+  },
+  "net": -2069.099000000081,
+  "realized": 778.6270000000002,
+  "openFloat": -2847.7260000000815,
+  "cycles": 81,
+  "capped": 0,
+  "capLoss": 0,
+  "hedgeCycles": 13,
+  "maxDD": 3296.190000000033,
+  "ddAt": 1782991980000,
+  "longestUnderDays": 416.1590277777778,
+  "longestUnderAt": [
+   1736971860000,
+   1772928000000
+  ],
+  "maxLot": 0.18,
+  "maxSideLot": 0.12,
+  "maxTrades": 13,
+  "maxBlocks": 1,
+  "worst": {
+   "start": 1773023640000,
+   "minFloat": -3415.3500000000327,
+   "minAt": 1782991980000,
+   "open": true,
+   "maxLot": 0.18
+  },
+  "longestCycleDays": 416.1659722222222,
+  "openCycle": {
+   "start": 1773023640000,
+   "minFloat": -3415.3500000000327,
+   "minAt": 1782991980000,
+   "float": -2847.7260000000815,
+   "hedges": 3,
+   "maxUnits": 18,
+   "days": 288.8923611111111
+  },
+  "yearly": {
+   "2025": {
+    "startEq": 0,
+    "endEq": -2049.081000000097,
+    "peak": 153.0069999999981,
+    "dd": 2306.7580000000908
+   },
+   "2026": {
+    "startEq": -2042.9550000000972,
+    "endEq": -2069.099000000081,
+    "peak": 659.4670000000001,
+    "dd": 3296.190000000033
+   }
+  }
+ },
+ "A maxLevels16": {
+  "cfg": {
+   "trend": "st_m15",
+   "spread": 0.014,
+   "swap": true,
+   "variant": "A",
+   "maxLevels": 16
+  },
+  "net": -2431.329000000086,
+  "realized": 1186.4389999999923,
+  "openFloat": -3617.7680000000782,
+  "cycles": 82,
+  "capped": 0,
+  "capLoss": 0,
+  "hedgeCycles": 14,
+  "maxDD": 4355.072000000026,
+  "ddAt": 1782991980000,
+  "longestUnderDays": 416.1590277777778,
+  "longestUnderAt": [
+   1736971860000,
+   1772928000000
+  ],
+  "maxLot": 0.24,
+  "maxSideLot": 0.16,
+  "maxTrades": 17,
+  "maxBlocks": 1,
+  "worst": {
+   "start": 1773031560000,
+   "minFloat": -4374.600000000028,
+   "minAt": 1782991980000,
+   "open": true,
+   "maxLot": 0.24
+  },
+  "longestCycleDays": 416.1659722222222,
+  "openCycle": {
+   "start": 1773031560000,
+   "minFloat": -4374.600000000028,
+   "minAt": 1782991980000,
+   "float": -3617.7680000000782,
+   "hedges": 4,
+   "maxUnits": 24,
+   "days": 288.80069444444445
+  },
+  "yearly": {
+   "2025": {
+    "startEq": 0,
+    "endEq": -2696.264999999924,
+    "peak": 153.0069999999981,
+    "dd": 2988.8319999999253
+   },
+   "2026": {
+    "startEq": -2688.0969999999243,
+    "endEq": -2431.329000000086,
+    "peak": 1166.9109999999903,
+    "dd": 4355.072000000026
+   }
+  }
+ },
+ "A lossCap200": {
+  "cfg": {
+   "trend": "st_m15",
+   "spread": 0.014,
+   "swap": true,
+   "variant": "A",
+   "lossCap": 200
+  },
+  "net": -6142.964000000156,
+  "realized": -6134.404000000157,
+  "openFloat": -8.559999999999945,
+  "cycles": 2542,
+  "capped": 133,
+  "capLoss": -20985.649000000038,
+  "hedgeCycles": 463,
+  "maxDD": 6690.110000000157,
+  "ddAt": 1796633940000,
+  "longestUnderDays": 557.8854166666666,
+  "longestUnderAt": [
+   1749782640000,
+   1797983940000
+  ],
+  "maxLot": 0.15,
+  "maxSideLot": 0.11,
+  "maxTrades": 12,
+  "maxBlocks": 1,
+  "worst": {
+   "start": 1774875660000,
+   "minFloat": -199.98000000000047,
+   "minAt": 1774902120000,
+   "open": false,
+   "maxLot": 0.14
+  },
+  "longestCycleDays": 27.650694444444444,
+  "openCycle": {
+   "start": 1797947580000,
+   "minFloat": -22.499999999999545,
+   "minAt": 1797950280000,
+   "float": -8.559999999999945,
+   "hedges": 0,
+   "maxUnits": 3,
+   "days": 0.42083333333333334
+  },
+  "yearly": {
+   "2025": {
+    "startEq": 0,
+    "endEq": -767.1950000000023,
+    "peak": 394.23500000000286,
+    "dd": 1223.5800000000077
+   },
+   "2026": {
+    "startEq": -776.6670000000025,
+    "endEq": -6142.964000000156,
+    "peak": -692.6859999999897,
+    "dd": 5603.189000000165
+   }
+  }
+ },
+ "A lossCap500": {
+  "cfg": {
+   "trend": "st_m15",
+   "spread": 0.014,
+   "swap": true,
+   "variant": "A",
+   "lossCap": 500
+  },
+  "net": -1037.2300000001808,
+  "realized": -1028.6700000001808,
+  "openFloat": -8.559999999999945,
+  "cycles": 1786,
+  "capped": 46,
+  "capLoss": -16784.561999999994,
+  "hedgeCycles": 334,
+  "maxDD": 2982.3550000000287,
+  "ddAt": 1778158140000,
+  "longestUnderDays": 316.31041666666664,
+  "longestUnderAt": [
+   1745820780000,
+   1773150000000
+  ],
+  "maxLot": 0.24,
+  "maxSideLot": 0.16,
+  "maxTrades": 17,
+  "maxBlocks": 1,
+  "worst": {
+   "start": 1796199240000,
+   "minFloat": -499.9980000000014,
+   "minAt": 1796955240000,
+   "open": false,
+   "maxLot": 0.21
+  },
+  "longestCycleDays": 77.04097222222222,
+  "openCycle": {
+   "start": 1797947580000,
+   "minFloat": -22.499999999999545,
+   "minAt": 1797950280000,
+   "float": -8.559999999999945,
+   "hedges": 0,
+   "maxUnits": 3,
+   "days": 0.42083333333333334
+  },
+  "yearly": {
+   "2025": {
+    "startEq": 0,
+    "endEq": -1075.188000000045,
+    "peak": 574.9960000000017,
+    "dd": 1780.1620000000034
+   },
+   "2026": {
+    "startEq": -1091.3150000000453,
+    "endEq": -1037.2300000001808,
+    "peak": 1366.7490000000014,
+    "dd": 2982.3550000000287
+   }
+  }
+ },
+ "A lossCap1000": {
+  "cfg": {
+   "trend": "st_m15",
+   "spread": 0.014,
+   "swap": true,
+   "variant": "A",
+   "lossCap": 1000
+  },
+  "net": -2720.3540000001976,
+  "realized": -1967.2070000002022,
+  "openFloat": -753.1469999999954,
+  "cycles": 1409,
+  "capped": 27,
+  "capLoss": -16859.036999999982,
+  "hedgeCycles": 258,
+  "maxDD": 5262.4790000000485,
+  "ddAt": 1778681400000,
+  "longestUnderDays": 274.3652777777778,
+  "longestUnderAt": [
+   1774278780000,
+   1797983940000
+  ],
+  "maxLot": 0.36,
+  "maxSideLot": 0.24,
+  "maxTrades": 25,
+  "maxBlocks": 1,
+  "worst": {
+   "start": 1773253800000,
+   "minFloat": -999.9460000000017,
+   "minAt": 1773328800000,
+   "open": false,
+   "maxLot": 0.3
+  },
+  "longestCycleDays": 100.01666666666667,
+  "openCycle": {
+   "start": 1797360180000,
+   "minFloat": -825.9059999999845,
+   "minAt": 1797947700000,
+   "float": -753.1469999999954,
+   "hedges": 4,
+   "maxUnits": 27,
+   "days": 7.219444444444444
+  },
+  "yearly": {
+   "2025": {
+    "startEq": 0,
+    "endEq": -336.43400000007955,
+    "peak": 1054.0919999999996,
+    "dd": 1471.1660000000786
+   },
+   "2026": {
+    "startEq": -352.56100000007996,
+    "endEq": -2720.3540000001976,
+    "peak": 1313.950000000039,
+    "dd": 5262.4790000000485
+   }
+  }
+ },
+ "A news": {
+  "cfg": {
+   "trend": "st_m15",
+   "spread": 0.014,
+   "swap": true,
+   "variant": "A",
+   "news": true
+  },
+  "net": -9030.515000000098,
+  "realized": 9855.747000000218,
+  "openFloat": -18886.262000000315,
+  "cycles": 109,
+  "capped": 0,
+  "capLoss": 0,
+  "hedgeCycles": 16,
+  "maxDD": 22390.201999999994,
+  "ddAt": 1782991980000,
+  "longestUnderDays": 274.88680555555555,
+  "longestUnderAt": [
+   1749782580000,
+   1773532800000
+  ],
+  "maxLot": 1.47,
+  "maxSideLot": 0.99,
+  "maxTrades": 100,
+  "maxBlocks": 1,
+  "worst": {
+   "start": 1773031560000,
+   "minFloat": -23945.44399999993,
+   "minAt": 1782991980000,
+   "open": true,
+   "maxLot": 1.47
+  },
+  "longestCycleDays": 414.56875,
+  "openCycle": {
+   "start": 1773031560000,
+   "minFloat": -23945.44399999993,
+   "minAt": 1782991980000,
+   "float": -18886.262000000315,
+   "hedges": 24,
+   "maxUnits": 147,
+   "days": 288.80069444444445
+  },
+  "yearly": {
+   "2025": {
+    "startEq": 0,
+    "endEq": -6081.709000000243,
+    "peak": 1577.3669999999584,
+    "dd": 8112.646000000206
+   },
+   "2026": {
+    "startEq": -6055.163000000241,
+    "endEq": -9030.515000000098,
+    "peak": 8300.505000000281,
+    "dd": 22390.201999999994
+   }
+  }
+ },
+ "A stepTP 8:$1 12:$0": {
+  "cfg": {
+   "trend": "st_m15",
+   "spread": 0.014,
+   "swap": true,
+   "variant": "A",
+   "stepTP": [
+    [
+     12,
+     0
+    ],
+    [
+     8,
+     1
+    ]
+   ]
+  },
+  "net": -9013.515000000109,
+  "realized": 9872.747000000207,
+  "openFloat": -18886.262000000315,
+  "cycles": 111,
+  "capped": 0,
+  "capLoss": 0,
+  "hedgeCycles": 17,
+  "maxDD": 22390.201999999997,
+  "ddAt": 1782991980000,
+  "longestUnderDays": 274.88680555555555,
+  "longestUnderAt": [
+   1749782580000,
+   1773532800000
+  ],
+  "maxLot": 1.47,
+  "maxSideLot": 0.99,
+  "maxTrades": 100,
+  "maxBlocks": 1,
+  "worst": {
+   "start": 1773031560000,
+   "minFloat": -23945.44399999993,
+   "minAt": 1782991980000,
+   "open": true,
+   "maxLot": 1.47
+  },
+  "longestCycleDays": 414.56875,
+  "openCycle": {
+   "start": 1773031560000,
+   "minFloat": -23945.44399999993,
+   "minAt": 1782991980000,
+   "float": -18886.262000000315,
+   "hedges": 24,
+   "maxUnits": 147,
+   "days": 288.80069444444445
+  },
+  "yearly": {
+   "2025": {
+    "startEq": 0,
+    "endEq": -6069.899000000245,
+    "peak": 1589.176999999956,
+    "dd": 8112.646000000206
+   },
+   "2026": {
+    "startEq": -6043.353000000243,
+    "endEq": -9013.515000000109,
+    "peak": 8317.505000000272,
+    "dd": 22390.201999999997
+   }
+  }
+ },
+ "B st_m15 s0.014": {
+  "cfg": {
+   "trend": "st_m15",
+   "spread": 0.014,
+   "swap": true,
+   "variant": "B"
+  },
+  "net": -19673.13500000749,
+  "realized": 60.92400000000006,
+  "openFloat": -19734.059000007488,
+  "cycles": 9,
+  "capped": 0,
+  "capLoss": 0,
+  "hedgeCycles": 0,
+  "maxDD": 20390.535000007294,
+  "ddAt": 1797380040000,
+  "longestUnderDays": 715.3680555555555,
+  "longestUnderAt": [
+   1736176140000,
+   1797983940000
+  ],
+  "maxLot": 1.71,
+  "maxSideLot": 0.91,
+  "maxTrades": 137,
+  "maxBlocks": 23,
+  "worst": {
+   "start": 1736175120000,
+   "minFloat": -20417.839000007294,
+   "minAt": 1797380040000,
+   "open": true,
+   "maxLot": 1.71
+  },
+  "longestCycleDays": 2.341666666666667,
+  "openCycle": {
+   "start": 1736175120000,
+   "minFloat": -20417.839000007294,
+   "minAt": 1797380040000,
+   "float": -19734.059000007488,
+   "hedges": 28,
+   "maxUnits": 171,
+   "days": 715.3798611111112
+  },
+  "yearly": {
+   "2025": {
+    "startEq": 0,
+    "endEq": -9016.87899999932,
+    "peak": 33.620000000000005,
+    "dd": 9052.578999999321
+   },
+   "2026": {
+    "startEq": -9045.491999999338,
+    "endEq": -19673.13500000749,
+    "peak": -7234.233999999947,
+    "dd": 13122.68100000735
+   }
+  }
+ },
+ "B st_m15 s0.03": {
+  "cfg": {
+   "trend": "st_m15",
+   "spread": 0.03,
+   "swap": true,
+   "variant": "B"
+  },
+  "net": -19703.385000007474,
+  "realized": 58.033999999999764,
+  "openFloat": -19761.419000007474,
+  "cycles": 8,
+  "capped": 0,
+  "capLoss": 0,
+  "hedgeCycles": 0,
+  "maxDD": 20420.61500000728,
+  "ddAt": 1797380040000,
+  "longestUnderDays": 715.3680555555555,
+  "longestUnderAt": [
+   1736176140000,
+   1797983940000
+  ],
+  "maxLot": 1.71,
+  "maxSideLot": 0.91,
+  "maxTrades": 137,
+  "maxBlocks": 23,
+  "worst": {
+   "start": 1736175120000,
+   "minFloat": -20445.19900000728,
+   "minAt": 1797380040000,
+   "open": true,
+   "maxLot": 1.71
+  },
+  "longestCycleDays": 2.8055555555555554,
+  "openCycle": {
+   "start": 1736175120000,
+   "minFloat": -20445.19900000728,
+   "minAt": 1797380040000,
+   "float": -19761.419000007474,
+   "hedges": 28,
+   "maxUnits": 171,
+   "days": 715.3798611111112
+  },
+  "yearly": {
+   "2025": {
+    "startEq": 0,
+    "endEq": -9039.44899999931,
+    "peak": 33.44999999999973,
+    "dd": 9074.978999999308
+   },
+   "2026": {
+    "startEq": -9068.061999999327,
+    "endEq": -19703.385000007474,
+    "peak": -7261.123999999932,
+    "dd": 13126.04100000735
+   }
+  }
+ },
+ "B st_m15 s0.05": {
+  "cfg": {
+   "trend": "st_m15",
+   "spread": 0.05,
+   "swap": true,
+   "variant": "B"
+  },
+  "net": -19740.765000007454,
+  "realized": 54.433999999999855,
+  "openFloat": -19795.199000007455,
+  "cycles": 8,
+  "capped": 0,
+  "capLoss": 0,
+  "hedgeCycles": 0,
+  "maxDD": 20457.94500000726,
+  "ddAt": 1797380040000,
+  "longestUnderDays": 715.3680555555555,
+  "longestUnderAt": [
+   1736176140000,
+   1797983940000
+  ],
+  "maxLot": 1.71,
+  "maxSideLot": 0.91,
+  "maxTrades": 137,
+  "maxBlocks": 23,
+  "worst": {
+   "start": 1736175660000,
+   "minFloat": -20478.97900000726,
+   "minAt": 1797380040000,
+   "open": true,
+   "maxLot": 1.71
+  },
+  "longestCycleDays": 2.7930555555555556,
+  "openCycle": {
+   "start": 1736175660000,
+   "minFloat": -20478.97900000726,
+   "minAt": 1797380040000,
+   "float": -19795.199000007455,
+   "hedges": 28,
+   "maxUnits": 171,
+   "days": 715.3736111111111
+  },
+  "yearly": {
+   "2025": {
+    "startEq": 0,
+    "endEq": -9067.228999999274,
+    "peak": 33.39999999999978,
+    "dd": 9102.708999999273
+   },
+   "2026": {
+    "startEq": -9095.841999999291,
+    "endEq": -19740.765000007454,
+    "peak": -7294.303999999905,
+    "dd": 13130.241000007354
+   }
+  }
+ },
+ "B st_m15 s0.014 noswap": {
+  "cfg": {
+   "trend": "st_m15",
+   "spread": 0.014,
+   "swap": false,
+   "variant": "B"
+  },
+  "net": -1955.9499999999703,
+  "realized": 1559.2799999999957,
+  "openFloat": -3515.229999999966,
+  "cycles": 59,
+  "capped": 0,
+  "capLoss": 0,
+  "hedgeCycles": 11,
+  "maxDD": 4753.079999999987,
+  "ddAt": 1782991980000,
+  "longestUnderDays": 422.96527777777777,
+  "longestUnderAt": [
+   1736176140000,
+   1772720340000
+  ],
+  "maxLot": 1.56,
+  "maxSideLot": 0.82,
+  "maxTrades": 125,
+  "maxBlocks": 21,
+  "worst": {
+   "start": 1773031560000,
+   "minFloat": -5069.7999999999665,
+   "minAt": 1782991980000,
+   "open": true,
+   "maxLot": 0.91
+  },
+  "longestCycleDays": 423.1777777777778,
+  "openCycle": {
+   "start": 1773031560000,
+   "minFloat": -5069.7999999999665,
+   "minAt": 1782991980000,
+   "float": -3515.229999999966,
+   "hedges": 15,
+   "maxUnits": 91,
+   "days": 288.80069444444445
+  },
+  "yearly": {
+   "2025": {
+    "startEq": 0,
+    "endEq": -516.8599999999906,
+    "peak": 33.620000000000005,
+    "dd": 610.0099999999941
+   },
+   "2026": {
+    "startEq": -515.3899999999907,
+    "endEq": -1955.9499999999703,
+    "peak": 1242.560000000016,
+    "dd": 4753.079999999987
+   }
+  }
+ },
+ "B st_h1 s0.014": {
+  "cfg": {
+   "trend": "st_h1",
+   "spread": 0.014,
+   "swap": true,
+   "variant": "B"
+  },
+  "net": -11072.667000003963,
+  "realized": 2300.465999999992,
+  "openFloat": -13373.133000003956,
+  "cycles": 52,
+  "capped": 0,
+  "capLoss": 0,
+  "hedgeCycles": 12,
+  "maxDD": 12374.397000003803,
+  "ddAt": 1797380040000,
+  "longestUnderDays": 417.08125,
+  "longestUnderAt": [
+   1736971860000,
+   1773007680000
+  ],
+  "maxLot": 1.51,
+  "maxSideLot": 0.8,
+  "maxTrades": 109,
+  "maxBlocks": 8,
+  "worst": {
+   "start": 1773031560000,
+   "minFloat": -13915.16000000382,
+   "minAt": 1797380040000,
+   "open": true,
+   "maxLot": 1.51
+  },
+  "longestCycleDays": 417.08819444444447,
+  "openCycle": {
+   "start": 1773031560000,
+   "minFloat": -13915.16000000382,
+   "minAt": 1797380040000,
+   "float": -13373.133000003956,
+   "hedges": 25,
+   "maxUnits": 151,
+   "days": 288.80069444444445
+  },
+  "yearly": {
+   "2025": {
+    "startEq": 0,
+    "endEq": -604.9240000000012,
+    "peak": 50.4599999999987,
+    "dd": 655.3839999999999
+   },
+   "2026": {
+    "startEq": -606.7200000000012,
+    "endEq": -11072.667000003963,
+    "peak": 759.7029999999768,
+    "dd": 12374.397000003803
+   }
+  }
+ },
+ "B ema50_h1 s0.014": {
+  "cfg": {
+   "trend": "ema50_h1",
+   "spread": 0.014,
+   "swap": true,
+   "variant": "B"
+  },
+  "net": -12481.796000003145,
+  "realized": 1566.3380000000004,
+  "openFloat": -14048.134000003145,
+  "cycles": 6,
+  "capped": 0,
+  "capLoss": 0,
+  "hedgeCycles": 2,
+  "maxDD": 12758.868000002834,
+  "ddAt": 1797380040000,
+  "longestUnderDays": 416.81597222222223,
+  "longestUnderAt": [
+   1737009780000,
+   1773022680000
+  ],
+  "maxLot": 2.43,
+  "maxSideLot": 1.25,
+  "maxTrades": 180,
+  "maxBlocks": 17,
+  "worst": {
+   "start": 1736971680000,
+   "minFloat": -14272.400000002855,
+   "minAt": 1797380040000,
+   "open": true,
+   "maxLot": 2.43
+  },
+  "longestCycleDays": 7.465972222222222,
+  "openCycle": {
+   "start": 1736971680000,
+   "minFloat": -14272.400000002855,
+   "minAt": 1797380040000,
+   "float": -14048.134000003145,
+   "hedges": 40,
+   "maxUnits": 243,
+   "days": 706.1604166666667
+  },
+  "yearly": {
+   "2025": {
+    "startEq": 0,
+    "endEq": -1403.6300000000194,
+    "peak": 27.219999999998123,
+    "dd": 1439.4940000000174
+   },
+   "2026": {
+    "startEq": -1403.3840000000196,
+    "endEq": -12481.796000003145,
+    "peak": 52.80599999997824,
+    "dd": 12758.868000002834
+   }
+  }
+ },
+ "B ema200_h1 s0.014": {
+  "cfg": {
+   "trend": "ema200_h1",
+   "spread": 0.014,
+   "swap": true,
+   "variant": "B"
+  },
+  "net": -11821.239000000483,
+  "realized": 7702.570000001322,
+  "openFloat": -19523.809000001806,
+  "cycles": 47,
+  "capped": 0,
+  "capLoss": 0,
+  "hedgeCycles": 10,
+  "maxDD": 23261.58700000176,
+  "ddAt": 1797360180000,
+  "longestUnderDays": 416.7597222222222,
+  "longestUnderAt": [
+   1736999220000,
+   1773007260000
+  ],
+  "maxLot": 1.82,
+  "maxSideLot": 1.1,
+  "maxTrades": 128,
+  "maxBlocks": 9,
+  "worst": {
+   "start": 1773031560000,
+   "minFloat": -22533.099000001697,
+   "minAt": 1797360180000,
+   "open": true,
+   "maxLot": 1.82
+  },
+  "longestCycleDays": 417.08125,
+  "openCycle": {
+   "start": 1773031560000,
+   "minFloat": -22533.099000001697,
+   "minAt": 1797360180000,
+   "float": -19523.809000001806,
+   "hedges": 30,
+   "maxUnits": 182,
+   "days": 288.80069444444445
+  },
+  "yearly": {
+   "2025": {
+    "startEq": 0,
+    "endEq": -6526.454000000895,
+    "peak": 42.51999999999981,
+    "dd": 6600.016000000823
+   },
+   "2026": {
+    "startEq": -6526.651000000904,
+    "endEq": -11821.239000000483,
+    "peak": 8431.058000001385,
+    "dd": 23261.58700000176
+   }
+  }
+ },
+ "B adx_h1 s0.014": {
+  "cfg": {
+   "trend": "adx_h1",
+   "spread": 0.014,
+   "swap": true,
+   "variant": "B"
+  },
+  "net": -20038.45600000907,
+  "realized": 4197.576000000003,
+  "openFloat": -24236.032000009076,
+  "cycles": 22,
+  "capped": 0,
+  "capLoss": 0,
+  "hedgeCycles": 4,
+  "maxDD": 20585.73900000899,
+  "ddAt": 1797911100000,
+  "longestUnderDays": 417.2909722222222,
+  "longestUnderAt": [
+   1737108360000,
+   1773162300000
+  ],
+  "maxLot": 3.67,
+  "maxSideLot": 1.85,
+  "maxTrades": 265,
+  "maxBlocks": 21,
+  "worst": {
+   "start": 1737042660000,
+   "minFloat": -24248.514000009007,
+   "minAt": 1797911100000,
+   "open": true,
+   "maxLot": 3.67
+  },
+  "longestCycleDays": 2.9368055555555554,
+  "openCycle": {
+   "start": 1737042660000,
+   "minFloat": -24248.514000009007,
+   "minAt": 1797911100000,
+   "float": -24236.032000009076,
+   "hedges": 61,
+   "maxUnits": 367,
+   "days": 705.3388888888888
+  },
+  "yearly": {
+   "2025": {
+    "startEq": 0,
+    "endEq": -562.1699999999946,
+    "peak": 132.7259999999988,
+    "dd": 699.2179999999937
+   },
+   "2026": {
+    "startEq": -562.0469999999948,
+    "endEq": -20038.45600000907,
+    "peak": 534.8009999999888,
+    "dd": 20585.73900000899
+   }
+  }
+ },
+ "B st_m15 gap atr_m15x1": {
+  "cfg": {
+   "trend": "st_m15",
+   "spread": 0.014,
+   "swap": true,
+   "variant": "B",
+   "gap": {
+    "atr": "atr_m15",
+    "mult": 1
+   }
+  },
+  "net": -13727.76873487682,
+  "realized": 842.2501227498681,
+  "openFloat": -14570.018857626688,
+  "cycles": 24,
+  "capped": 0,
+  "capLoss": 0,
+  "hedgeCycles": 5,
+  "maxDD": 13871.26611401501,
+  "ddAt": 1797976800000,
+  "longestUnderDays": 705.8416666666667,
+  "longestUnderAt": [
+   1736999220000,
+   1797983940000
+  ],
+  "maxLot": 2.12,
+  "maxSideLot": 1.08,
+  "maxTrades": 166,
+  "maxBlocks": 24,
+  "worst": {
+   "start": 1736971560000,
+   "minFloat": -14577.938857626688,
+   "minAt": 1797976800000,
+   "open": true,
+   "maxLot": 2.12
+  },
+  "longestCycleDays": 5.249305555555556,
+  "openCycle": {
+   "start": 1736971560000,
+   "minFloat": -14577.938857626688,
+   "minAt": 1797976800000,
+   "float": -14570.018857626688,
+   "hedges": 35,
+   "maxUnits": 212,
+   "days": 706.1618055555556
+  },
+  "yearly": {
+   "2025": {
+    "startEq": 0,
+    "endEq": -512.0530933756613,
+    "peak": 135.57737913819122,
+    "dd": 647.6304725138525
+   },
+   "2026": {
+    "startEq": -513.8490933756613,
+    "endEq": -13727.76873487682,
+    "peak": -502.67509388300084,
+    "dd": 13233.013640993819
+   }
+  }
+ },
+ "B st_m15 gap atr_m15x2": {
+  "cfg": {
+   "trend": "st_m15",
+   "spread": 0.014,
+   "swap": true,
+   "variant": "B",
+   "gap": {
+    "atr": "atr_m15",
+    "mult": 2
+   }
+  },
+  "net": -12558.919874534684,
+  "realized": 117.36239160123955,
+  "openFloat": -12676.282266135924,
+  "cycles": 8,
+  "capped": 0,
+  "capLoss": 0,
+  "hedgeCycles": 0,
+  "maxDD": 12740.486401694487,
+  "ddAt": 1797380040000,
+  "longestUnderDays": 715.9451388888889,
+  "longestUnderAt": [
+   1736126280000,
+   1797983940000
+  ],
+  "maxLot": 1.28,
+  "maxSideLot": 0.66,
+  "maxTrades": 106,
+  "maxBlocks": 21,
+  "worst": {
+   "start": 1736126040000,
+   "minFloat": -12821.49626613588,
+   "minAt": 1797380040000,
+   "open": true,
+   "maxLot": 1.28
+  },
+  "longestCycleDays": 2.341666666666667,
+  "openCycle": {
+   "start": 1736126040000,
+   "minFloat": -12821.49626613588,
+   "minAt": 1797380040000,
+   "float": -12676.282266135924,
+   "hedges": 21,
+   "maxUnits": 128,
+   "days": 715.9479166666666
+  },
+  "yearly": {
+   "2025": {
+    "startEq": 0,
+    "endEq": -4814.911031608604,
+    "peak": 36.352527159846915,
+    "dd": 4853.343558768452
+   },
+   "2026": {
+    "startEq": -4828.258031608597,
+    "endEq": -12558.919874534684,
+    "peak": -4828.258031608597,
+    "dd": 7875.875842926043
+   }
+  }
+ },
+ "B st_m15 gap atr_h1x1": {
+  "cfg": {
+   "trend": "st_m15",
+   "spread": 0.014,
+   "swap": true,
+   "variant": "B",
+   "gap": {
+    "atr": "atr_h1",
+    "mult": 1
+   }
+  },
+  "net": -9334.00837877563,
+  "realized": 13.97326040077867,
+  "openFloat": -9347.981639176409,
+  "cycles": 11,
+  "capped": 0,
+  "capLoss": 0,
+  "hedgeCycles": 0,
+  "maxDD": 9577.006378775597,
+  "ddAt": 1797380040000,
+  "longestUnderDays": 715.3680555555555,
+  "longestUnderAt": [
+   1736176140000,
+   1797983940000
+  ],
+  "maxLot": 0.92,
+  "maxSideLot": 0.48,
+  "maxTrades": 76,
+  "maxBlocks": 15,
+  "worst": {
+   "start": 1736174760000,
+   "minFloat": -9549.769639176377,
+   "minAt": 1797380040000,
+   "open": true,
+   "maxLot": 0.92
+  },
+  "longestCycleDays": 2.75625,
+  "openCycle": {
+   "start": 1736174760000,
+   "minFloat": -9549.769639176377,
+   "minAt": 1797380040000,
+   "float": -9347.981639176409,
+   "hedges": 15,
+   "maxUnits": 92,
+   "days": 715.3840277777778
+  },
+  "yearly": {
+   "2025": {
+    "startEq": 0,
+    "endEq": -3857.7633263472876,
+    "peak": 41.209999999999525,
+    "dd": 3901.053326347287
+   },
+   "2026": {
+    "startEq": -3868.4163263472815,
+    "endEq": -9334.00837877563,
+    "peak": -2738.5723897303264,
+    "dd": 6797.223989045271
+   }
+  }
+ },
+ "B st_m15 gap atr_h1x1.5": {
+  "cfg": {
+   "trend": "st_m15",
+   "spread": 0.014,
+   "swap": true,
+   "variant": "B",
+   "gap": {
+    "atr": "atr_h1",
+    "mult": 1.5
+   }
+  },
+  "net": -9940.448353822328,
+  "realized": 119.05012381061383,
+  "openFloat": -10059.498477632942,
+  "cycles": 9,
+  "capped": 0,
+  "capLoss": 0,
+  "hedgeCycles": 0,
+  "maxDD": 9983.06835382233,
+  "ddAt": 1797976800000,
+  "longestUnderDays": 715.3680555555555,
+  "longestUnderAt": [
+   1736176140000,
+   1797983940000
+  ],
+  "maxLot": 1.16,
+  "maxSideLot": 0.58,
+  "maxTrades": 96,
+  "maxBlocks": 19,
+  "worst": {
+   "start": 1736175120000,
+   "minFloat": -10059.498477632942,
+   "minAt": 1797976800000,
+   "open": true,
+   "maxLot": 1.16
+  },
+  "longestCycleDays": 2.341666666666667,
+  "openCycle": {
+   "start": 1736175120000,
+   "minFloat": -10059.498477632942,
+   "minAt": 1797976800000,
+   "float": -10059.498477632942,
+   "hedges": 19,
+   "maxUnits": 116,
+   "days": 715.3798611111112
+  },
+  "yearly": {
+   "2025": {
+    "startEq": 0,
+    "endEq": -3082.856804552833,
+    "peak": 42.61999999999992,
+    "dd": 3136.996804552833
+   },
+   "2026": {
+    "startEq": -3094.6538045528346,
+    "endEq": -9940.448353822328,
+    "peak": -3094.6538045528346,
+    "dd": 6845.794549269494
+   }
+  }
+ },
+ "B hedge75": {
+  "cfg": {
+   "trend": "st_m15",
+   "spread": 0.014,
+   "swap": true,
+   "variant": "B",
+   "hedgeRatio": 0.75
+  },
+  "net": -24308.922000009075,
+  "realized": 74.88100000000031,
+  "openFloat": -24383.803000009077,
+  "cycles": 9,
+  "capped": 0,
+  "capLoss": 0,
+  "hedgeCycles": 0,
+  "maxDD": 24635.95400000885,
+  "ddAt": 1797380040000,
+  "longestUnderDays": 715.3680555555555,
+  "longestUnderAt": [
+   1736176140000,
+   1797983940000
+  ],
+  "maxLot": 1.99,
+  "maxSideLot": 1.03,
+  "maxTrades": 137,
+  "maxBlocks": 23,
+  "worst": {
+   "start": 1736175120000,
+   "minFloat": -24677.21500000885,
+   "minAt": 1797380040000,
+   "open": true,
+   "maxLot": 1.99
+  },
+  "longestCycleDays": 2.341666666666667,
+  "openCycle": {
+   "start": 1736175120000,
+   "minFloat": -24677.21500000885,
+   "minAt": 1797380040000,
+   "float": -24383.803000009077,
+   "hedges": 28,
+   "maxUnits": 199,
+   "days": 715.3798611111112
+  },
+  "yearly": {
+   "2025": {
+    "startEq": 0,
+    "endEq": -10405.451999999512,
+    "peak": 33.620000000000005,
+    "dd": 10450.591999999513
+   },
+   "2026": {
+    "startEq": -10442.39299999953,
+    "endEq": -24308.922000009075,
+    "peak": -10442.39299999953,
+    "dd": 14159.94100000932
+   }
+  }
+ },
+ "B hedge100": {
+  "cfg": {
+   "trend": "st_m15",
+   "spread": 0.014,
+   "swap": true,
+   "variant": "B",
+   "hedgeRatio": 1
+  },
+  "net": -28944.70900000568,
+  "realized": 88.83800000000025,
+  "openFloat": -29033.54700000568,
+  "cycles": 9,
+  "capped": 0,
+  "capLoss": 0,
+  "hedgeCycles": 0,
+  "maxDD": 29022.241000005666,
+  "ddAt": 1797911100000,
+  "longestUnderDays": 715.3680555555555,
+  "longestUnderAt": [
+   1736176140000,
+   1797983940000
+  ],
+  "maxLot": 2.27,
+  "maxSideLot": 1.15,
+  "maxTrades": 137,
+  "maxBlocks": 23,
+  "worst": {
+   "start": 1736175120000,
+   "minFloat": -29077.459000005667,
+   "minAt": 1797911100000,
+   "open": true,
+   "maxLot": 2.27
+  },
+  "longestCycleDays": 2.341666666666667,
+  "openCycle": {
+   "start": 1736175120000,
+   "minFloat": -29077.459000005667,
+   "minAt": 1797911100000,
+   "float": -29033.54700000568,
+   "hedges": 28,
+   "maxUnits": 227,
+   "days": 715.3798611111112
+  },
+  "yearly": {
+   "2025": {
+    "startEq": 0,
+    "endEq": -11794.02499999988,
+    "peak": 33.620000000000005,
+    "dd": 11862.20499999988
+   },
+   "2026": {
+    "startEq": -11839.293999999905,
+    "endEq": -28944.70900000568,
+    "peak": -11839.293999999905,
+    "dd": 17149.32700000576
+   }
+  }
+ },
+ "B maxLevels12": {
+  "cfg": {
+   "trend": "st_m15",
+   "spread": 0.014,
+   "swap": true,
+   "variant": "B",
+   "maxLevels": 12
+  },
+  "net": -19647.268000006952,
+  "realized": 270.43199999999996,
+  "openFloat": -19917.700000006953,
+  "cycles": 9,
+  "capped": 0,
+  "capLoss": 0,
+  "hedgeCycles": 0,
+  "maxDD": 20128.466000006778,
+  "ddAt": 1797380040000,
+  "longestUnderDays": 715.3680555555555,
+  "longestUnderAt": [
+   1736176140000,
+   1797983940000
+  ],
+  "maxLot": 1.56,
+  "maxSideLot": 0.82,
+  "maxTrades": 125,
+  "maxBlocks": 21,
+  "worst": {
+   "start": 1736175120000,
+   "minFloat": -20365.27800000678,
+   "minAt": 1797380040000,
+   "open": true,
+   "maxLot": 1.56
+  },
+  "longestCycleDays": 2.341666666666667,
+  "openCycle": {
+   "start": 1736175120000,
+   "minFloat": -20365.27800000678,
+   "minAt": 1797380040000,
+   "float": -19917.700000006953,
+   "hedges": 26,
+   "maxUnits": 156,
+   "days": 715.3798611111112
+  },
+  "yearly": {
+   "2025": {
+    "startEq": 0,
+    "endEq": -9016.87899999932,
+    "peak": 33.620000000000005,
+    "dd": 9052.578999999321
+   },
+   "2026": {
+    "startEq": -9045.491999999338,
+    "endEq": -19647.268000006952,
+    "peak": -7234.233999999947,
+    "dd": 12860.612000006833
+   }
+  }
+ },
+ "B maxLevels16": {
+  "cfg": {
+   "trend": "st_m15",
+   "spread": 0.014,
+   "swap": true,
+   "variant": "B",
+   "maxLevels": 16
+  },
+  "net": -19673.13500000749,
+  "realized": 60.92400000000006,
+  "openFloat": -19734.059000007488,
+  "cycles": 9,
+  "capped": 0,
+  "capLoss": 0,
+  "hedgeCycles": 0,
+  "maxDD": 20390.535000007294,
+  "ddAt": 1797380040000,
+  "longestUnderDays": 715.3680555555555,
+  "longestUnderAt": [
+   1736176140000,
+   1797983940000
+  ],
+  "maxLot": 1.71,
+  "maxSideLot": 0.91,
+  "maxTrades": 137,
+  "maxBlocks": 23,
+  "worst": {
+   "start": 1736175120000,
+   "minFloat": -20417.839000007294,
+   "minAt": 1797380040000,
+   "open": true,
+   "maxLot": 1.71
+  },
+  "longestCycleDays": 2.341666666666667,
+  "openCycle": {
+   "start": 1736175120000,
+   "minFloat": -20417.839000007294,
+   "minAt": 1797380040000,
+   "float": -19734.059000007488,
+   "hedges": 28,
+   "maxUnits": 171,
+   "days": 715.3798611111112
+  },
+  "yearly": {
+   "2025": {
+    "startEq": 0,
+    "endEq": -9016.87899999932,
+    "peak": 33.620000000000005,
+    "dd": 9052.578999999321
+   },
+   "2026": {
+    "startEq": -9045.491999999338,
+    "endEq": -19673.13500000749,
+    "peak": -7234.233999999947,
+    "dd": 13122.68100000735
+   }
+  }
+ },
+ "B lossCap200": {
+  "cfg": {
+   "trend": "st_m15",
+   "spread": 0.014,
+   "swap": true,
+   "variant": "B",
+   "lossCap": 200
+  },
+  "net": -1716.7650000000333,
+  "realized": -1708.2050000000334,
+  "openFloat": -8.559999999999945,
+  "cycles": 394,
+  "capped": 23,
+  "capLoss": -4061.0760000000046,
+  "hedgeCycles": 70,
+  "maxDD": 2238.512000000019,
+  "ddAt": 1789411380000,
+  "longestUnderDays": 715.3680555555555,
+  "longestUnderAt": [
+   1736176140000,
+   1797983940000
+  ],
+  "maxLot": 0.38,
+  "maxSideLot": 0.2,
+  "maxTrades": 30,
+  "maxBlocks": 6,
+  "worst": {
+   "start": 1760438580000,
+   "minFloat": -199.9060000000003,
+   "minAt": 1763557140000,
+   "open": false,
+   "maxLot": 0.21
+  },
+  "longestCycleDays": 107.27569444444444,
+  "openCycle": {
+   "start": 1797947580000,
+   "minFloat": -22.499999999999545,
+   "minAt": 1797950280000,
+   "float": -8.559999999999945,
+   "hedges": 0,
+   "maxUnits": 3,
+   "days": 0.42083333333333334
+  },
+  "yearly": {
+   "2025": {
+    "startEq": 0,
+    "endEq": -1501.5130000000079,
+    "peak": 33.620000000000005,
+    "dd": 1538.6330000000075
+   },
+   "2026": {
+    "startEq": -1501.8390000000077,
+    "endEq": -1716.7650000000333,
+    "peak": -1430.4210000000303,
+    "dd": 708.957000000011
+   }
+  }
+ },
+ "B lossCap500": {
+  "cfg": {
+   "trend": "st_m15",
+   "spread": 0.014,
+   "swap": true,
+   "variant": "B",
+   "lossCap": 500
+  },
+  "net": -4527.4040000000805,
+  "realized": -4061.1700000000224,
+  "openFloat": -466.2340000000586,
+  "cycles": 510,
+  "capped": 20,
+  "capLoss": -8226.999999999985,
+  "hedgeCycles": 94,
+  "maxDD": 4573.7650000000785,
+  "ddAt": 1797947700000,
+  "longestUnderDays": 715.3680555555555,
+  "longestUnderAt": [
+   1736176140000,
+   1797983940000
+  ],
+  "maxLot": 0.72,
+  "maxSideLot": 0.38,
+  "maxTrades": 56,
+  "maxBlocks": 12,
+  "worst": {
+   "start": 1775150160000,
+   "minFloat": -499.8049999999917,
+   "minAt": 1777447380000,
+   "open": false,
+   "maxLot": 0.49
+  },
+  "longestCycleDays": 100.29652777777778,
+  "openCycle": {
+   "start": 1791522180000,
+   "minFloat": -478.97500000005675,
+   "minAt": 1797947700000,
+   "float": -466.2340000000586,
+   "hedges": 6,
+   "maxUnits": 39,
+   "days": 74.78888888888889
+  },
+  "yearly": {
+   "2025": {
+    "startEq": 0,
+    "endEq": -2478.0660000000125,
+    "peak": 33.620000000000005,
+    "dd": 2546.246000000013
+   },
+   "2026": {
+    "startEq": -2486.5170000000135,
+    "endEq": -4527.4040000000805,
+    "peak": -1505.9970000000035,
+    "dd": 3034.148000000075
+   }
+  }
+ },
+ "B lossCap1000": {
+  "cfg": {
+   "trend": "st_m15",
+   "spread": 0.014,
+   "swap": true,
+   "variant": "B",
+   "lossCap": 1000
+  },
+  "net": -4197.047999999975,
+  "realized": -4022.4509999999755,
+  "openFloat": -174.59699999999964,
+  "cycles": 158,
+  "capped": 5,
+  "capLoss": -4862.847999999948,
+  "hedgeCycles": 29,
+  "maxDD": 4566.9729999999545,
+  "ddAt": 1794817800000,
+  "longestUnderDays": 715.3680555555555,
+  "longestUnderAt": [
+   1736176140000,
+   1797983940000
+  ],
+  "maxLot": 0.85,
+  "maxSideLot": 0.44,
+  "maxTrades": 70,
+  "maxBlocks": 14,
+  "worst": {
+   "start": 1752487260000,
+   "minFloat": -999.7900000000009,
+   "minAt": 1772415900000,
+   "open": false,
+   "maxLot": 0.33
+  },
+  "longestCycleDays": 230.6611111111111,
+  "openCycle": {
+   "start": 1795593000000,
+   "minFloat": -174.59699999999964,
+   "minAt": 1797976800000,
+   "float": -174.59699999999964,
+   "hedges": 5,
+   "maxUnits": 32,
+   "days": 27.672916666666666
+  },
+  "yearly": {
+   "2025": {
+    "startEq": 0,
+    "endEq": -2622.562999999965,
+    "peak": 33.620000000000005,
+    "dd": 2658.2629999999654
+   },
+   "2026": {
+    "startEq": -2625.1339999999655,
+    "endEq": -4197.047999999975,
+    "peak": -2625.1339999999655,
+    "dd": 1908.2189999999891
+   }
+  }
+ },
+ "B news": {
+  "cfg": {
+   "trend": "st_m15",
+   "spread": 0.014,
+   "swap": true,
+   "variant": "B",
+   "news": true
+  },
+  "net": -19672.686000007496,
+  "realized": 60.92400000000006,
+  "openFloat": -19733.610000007495,
+  "cycles": 9,
+  "capped": 0,
+  "capLoss": 0,
+  "hedgeCycles": 0,
+  "maxDD": 20390.0860000073,
+  "ddAt": 1797380040000,
+  "longestUnderDays": 715.3680555555555,
+  "longestUnderAt": [
+   1736176140000,
+   1797983940000
+  ],
+  "maxLot": 1.71,
+  "maxSideLot": 0.91,
+  "maxTrades": 137,
+  "maxBlocks": 23,
+  "worst": {
+   "start": 1736175120000,
+   "minFloat": -20417.3900000073,
+   "minAt": 1797380040000,
+   "open": true,
+   "maxLot": 1.71
+  },
+  "longestCycleDays": 2.341666666666667,
+  "openCycle": {
+   "start": 1736175120000,
+   "minFloat": -20417.3900000073,
+   "minAt": 1797380040000,
+   "float": -19733.610000007495,
+   "hedges": 28,
+   "maxUnits": 171,
+   "days": 715.3798611111112
+  },
+  "yearly": {
+   "2025": {
+    "startEq": 0,
+    "endEq": -9016.429999999329,
+    "peak": 33.620000000000005,
+    "dd": 9052.12999999933
+   },
+   "2026": {
+    "startEq": -9045.042999999347,
+    "endEq": -19672.686000007496,
+    "peak": -7233.7849999999535,
+    "dd": 13122.68100000735
+   }
+  }
+ },
+ "B stepTP 8:$1 12:$0": {
+  "cfg": {
+   "trend": "st_m15",
+   "spread": 0.014,
+   "swap": true,
+   "variant": "B",
+   "stepTP": [
+    [
+     12,
+     0
+    ],
+    [
+     8,
+     1
+    ]
+   ]
+  },
+  "net": -19673.13500000749,
+  "realized": 60.92400000000006,
+  "openFloat": -19734.059000007488,
+  "cycles": 9,
+  "capped": 0,
+  "capLoss": 0,
+  "hedgeCycles": 0,
+  "maxDD": 20390.535000007294,
+  "ddAt": 1797380040000,
+  "longestUnderDays": 715.3680555555555,
+  "longestUnderAt": [
+   1736176140000,
+   1797983940000
+  ],
+  "maxLot": 1.71,
+  "maxSideLot": 0.91,
+  "maxTrades": 137,
+  "maxBlocks": 23,
+  "worst": {
+   "start": 1736175120000,
+   "minFloat": -20417.839000007294,
+   "minAt": 1797380040000,
+   "open": true,
+   "maxLot": 1.71
+  },
+  "longestCycleDays": 2.341666666666667,
+  "openCycle": {
+   "start": 1736175120000,
+   "minFloat": -20417.839000007294,
+   "minAt": 1797380040000,
+   "float": -19734.059000007488,
+   "hedges": 28,
+   "maxUnits": 171,
+   "days": 715.3798611111112
+  },
+  "yearly": {
+   "2025": {
+    "startEq": 0,
+    "endEq": -9016.87899999932,
+    "peak": 33.620000000000005,
+    "dd": 9052.578999999321
+   },
+   "2026": {
+    "startEq": -9045.491999999338,
+    "endEq": -19673.13500000749,
+    "peak": -7234.233999999947,
+    "dd": 13122.68100000735
+   }
+  }
+ },
+ "B purana-padhna (naye block alag TP)": {
+  "cfg": {
+   "trend": "st_m15",
+   "spread": 0.014,
+   "swap": true,
+   "variant": "B",
+   "bNewTP": true
+  },
+  "net": -11788.726000002109,
+  "realized": 360.1799999999963,
+  "openFloat": -12148.906000002105,
+  "cycles": 9,
+  "capped": 0,
+  "capLoss": 0,
+  "hedgeCycles": 0,
+  "maxDD": 12326.498000001988,
+  "ddAt": 1797380040000,
+  "longestUnderDays": 715.3680555555555,
+  "longestUnderAt": [
+   1736176140000,
+   1797983940000
+  ],
+  "maxLot": 1.23,
+  "maxSideLot": 0.67,
+  "maxTrades": 97,
+  "maxBlocks": 15,
+  "worst": {
+   "start": 1736175120000,
+   "minFloat": -12653.058000001984,
+   "minAt": 1797380040000,
+   "open": true,
+   "maxLot": 1.23
+  },
+  "longestCycleDays": 2.341666666666667,
+  "openCycle": {
+   "start": 1736175120000,
+   "minFloat": -12653.058000001984,
+   "minAt": 1797380040000,
+   "float": -12148.906000002105,
+   "hedges": 20,
+   "maxUnits": 123,
+   "days": 715.3798611111112
+  },
+  "yearly": {
+   "2025": {
+    "startEq": 0,
+    "endEq": -5164.298999999046,
+    "peak": 33.620000000000005,
+    "dd": 5206.2389999990455
+   },
+   "2026": {
+    "startEq": -5176.378999999038,
+    "endEq": -11788.726000002109,
+    "peak": -2040.128999999186,
+    "dd": 10252.749000002801
+   }
+  }
+ },
+ "A combo h1atr + max16 + step": {
+  "cfg": {
+   "trend": "st_m15",
+   "spread": 0.014,
+   "swap": true,
+   "variant": "A",
+   "gap": {
+    "atr": "atr_h1",
+    "mult": 1
+   },
+   "maxLevels": 16,
+   "stepTP": [
+    [
+     12,
+     0
+    ],
+    [
+     8,
+     1
+    ]
+   ]
+  },
+  "net": -1129.3145914417528,
+  "realized": 2443.31310776198,
+  "openFloat": -3572.627699203733,
+  "cycles": 90,
+  "capped": 0,
+  "capLoss": 0,
+  "hedgeCycles": 8,
+  "maxDD": 3735.656000000019,
+  "ddAt": 1782991980000,
+  "longestUnderDays": 415.84236111111113,
+  "longestUnderAt": [
+   1736999220000,
+   1772928000000
+  ],
+  "maxLot": 0.24,
+  "maxSideLot": 0.16,
+  "maxTrades": 17,
+  "maxBlocks": 1,
+  "worst": {
+   "start": 1775574660000,
+   "minFloat": -4329.459699203682,
+   "minAt": 1782991980000,
+   "open": true,
+   "maxLot": 0.24
+  },
+  "longestCycleDays": 416.1590277777778,
+  "openCycle": {
+   "start": 1775574660000,
+   "minFloat": -4329.459699203682,
+   "minAt": 1782991980000,
+   "float": -3572.627699203733,
+   "hedges": 4,
+   "maxUnits": 24,
+   "days": 259.3666666666667
+  },
+  "yearly": {
+   "2025": {
+    "startEq": 0,
+    "endEq": -2662.599703633691,
+    "peak": 207.67370004849212,
+    "dd": 3009.8334036821866
+   },
+   "2026": {
+    "startEq": -2654.4317036336915,
+    "endEq": -1129.3145914417528,
+    "peak": 1849.5094085583169,
+    "dd": 3735.656000000019
+   }
+  }
+ },
+ "A combo h1atr + cap500": {
+  "cfg": {
+   "trend": "st_m15",
+   "spread": 0.014,
+   "swap": true,
+   "variant": "A",
+   "gap": {
+    "atr": "atr_h1",
+    "mult": 1
+   },
+   "lossCap": 500
+  },
+  "net": -2863.504342386308,
+  "realized": -2854.803718905547,
+  "openFloat": -8.700623480760896,
+  "cycles": 1227,
+  "capped": 31,
+  "capLoss": -11180.027964976862,
+  "hedgeCycles": 169,
+  "maxDD": 3096.3992893963223,
+  "ddAt": 1797950280000,
+  "longestUnderDays": 705.8416666666667,
+  "longestUnderAt": [
+   1736999220000,
+   1797983940000
+  ],
+  "maxLot": 0.3,
+  "maxSideLot": 0.2,
+  "maxTrades": 21,
+  "maxBlocks": 1,
+  "worst": {
+   "start": 1745791260000,
+   "minFloat": -499.9200000000019,
+   "minAt": 1746088140000,
+   "open": false,
+   "maxLot": 0.24
+  },
+  "longestCycleDays": 52.72847222222222,
+  "openCycle": {
+   "start": 1797947580000,
+   "minFloat": -22.921870442283307,
+   "minAt": 1797950280000,
+   "float": -8.700623480760896,
+   "hedges": 0,
+   "maxUnits": 3,
+   "days": 0.42083333333333334
+  },
+  "yearly": {
+   "2025": {
+    "startEq": 0,
+    "endEq": -481.7568080274287,
+    "peak": 209.673700048492,
+    "dd": 1476.854163868582
+   },
+   "2026": {
+    "startEq": -483.67580802742856,
+    "endEq": -2863.504342386308,
+    "peak": -421.1151426500375,
+    "dd": 2465.610446697793
+   }
+  }
+ },
+ "A combo h1atr + cap1000": {
+  "cfg": {
+   "trend": "st_m15",
+   "spread": 0.014,
+   "swap": true,
+   "variant": "A",
+   "gap": {
+    "atr": "atr_h1",
+    "mult": 1
+   },
+   "lossCap": 1000
+  },
+  "net": 395.57816383052887,
+  "realized": 945.1226362781581,
+  "openFloat": -549.5444724476292,
+  "cycles": 957,
+  "capped": 11,
+  "capLoss": -7501.053004194867,
+  "hedgeCycles": 132,
+  "maxDD": 2111.3572044173097,
+  "ddAt": 1793936100000,
+  "longestUnderDays": 215.94791666666666,
+  "longestUnderAt": [
+   1749728280000,
+   1768386180000
+  ],
+  "maxLot": 0.42,
+  "maxSideLot": 0.28,
+  "maxTrades": 29,
+  "maxBlocks": 1,
+  "worst": {
+   "start": 1736971860000,
+   "minFloat": -999.8999999999978,
+   "minAt": 1738678500000,
+   "open": false,
+   "maxLot": 0.3
+  },
+  "longestCycleDays": 96.48333333333333,
+  "openCycle": {
+   "start": 1797001620000,
+   "minFloat": -595.4374724476338,
+   "minAt": 1797947700000,
+   "float": -549.5444724476292,
+   "hedges": 3,
+   "maxUnits": 19,
+   "days": 11.369444444444444
+  },
+  "yearly": {
+   "2025": {
+    "startEq": 0,
+    "endEq": 358.255439859151,
+    "peak": 755.3627771682437,
+    "dd": 1096.6099959527849
+   },
+   "2026": {
+    "startEq": 369.9354398591513,
+    "endEq": 395.57816383052887,
+    "peak": 2277.2369817129875,
+    "dd": 2111.3572044173097
+   }
+  }
+ },
+ "A combo h1atr + hedge100": {
+  "cfg": {
+   "trend": "st_m15",
+   "spread": 0.014,
+   "swap": true,
+   "variant": "A",
+   "gap": {
+    "atr": "atr_h1",
+    "mult": 1
+   },
+   "hedgeRatio": 1
+  },
+  "net": -22306.858364707736,
+  "realized": 6180.431595352503,
+  "openFloat": -28487.28996006024,
+  "cycles": 13,
+  "capped": 0,
+  "capLoss": 0,
+  "hedgeCycles": 1,
+  "maxDD": 22370.86895987793,
+  "ddAt": 1797981480000,
+  "longestUnderDays": 706.1583333333333,
+  "longestUnderAt": [
+   1736971860000,
+   1797983940000
+  ],
+  "maxLot": 1.53,
+  "maxSideLot": 0.77,
+  "maxTrades": 78,
+  "maxBlocks": 1,
+  "worst": {
+   "start": 1736325300000,
+   "minFloat": -28488.26996006024,
+   "minAt": 1797981480000,
+   "open": true,
+   "maxLot": 1.53
+  },
+  "longestCycleDays": 2.75625,
+  "openCycle": {
+   "start": 1736325300000,
+   "minFloat": -28488.26996006024,
+   "minAt": 1797981480000,
+   "float": -28487.28996006024,
+   "hedges": 19,
+   "maxUnits": 153,
+   "days": 713.6416666666667
+  },
+  "yearly": {
+   "2025": {
+    "startEq": 0,
+    "endEq": -10393.720364707806,
+    "peak": 63.030595170195895,
+    "dd": 10458.830959878003
+   },
+   "2026": {
+    "startEq": -10426.374364707808,
+    "endEq": -22306.858364707736,
+    "peak": -10426.374364707808,
+    "dd": 11881.463999999927
+   }
+  }
+ }
+}
