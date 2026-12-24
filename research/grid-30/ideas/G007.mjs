@@ -10,6 +10,7 @@ export default {
     'Profit': 'डिब्बे के किनारे से 2 चौड़ाई दूर सब बंद',
     'Loss की हद': 'पहले trade का SL डिब्बे का बीच (आधी चौड़ाई)। हर नए level पर सबका SL एक level पीछे; 3 level भरने पर loss लगभग शून्य',
     'Time stop': '7 दिन में target न आए तो सब बंद; order 3 दिन पुराने हों तो cancel' },
+  sabak: '254 में से 222 basket SL पर कटीं (−$4,614), पूरा target सिर्फ़ 15 बार मिला (+$3,661)। Win सिर्फ़ 11%, सिकुड़न के बाद की ज़्यादातर टूट झूठी निकली।',
   params: { len: 20, look: 120, q: 0.2, gapW: 0.5, levels: 3, tpW: 2, days: 7, life: 3 }, vary: ['len', 'look', 'q', 'gapW', 'tpW', 'days'],
   make(P) { let H4, SQ, HI, LO, side = 0, t0 = 0, tP = 0, last = -1; const n = Math.round(P.len), L = Math.round(P.look); return {
     init(x) { H4 = resample(x.B, 240); const M = sma(H4.c, n), S = stdev(H4.c, n); HI = highest(H4.h, n); LO = lowest(H4.l, n); SQ = new Uint8Array(H4.n);
