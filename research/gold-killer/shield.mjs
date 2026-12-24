@@ -47,6 +47,9 @@
 //    (B73 vt jaisa, scalar kabhi 1 se upar nahi). EMA shuru = balance; blown -> EMA = balance. Driver: b126.mjs.
 //  - Test 15 B121 monkey test (23 Dec 2026): sf = (t, m) => bool (b121.mjs) -> START samay C.starts (09:00 / 22:30 IST) ki jagah ye function tay karta
 //    (har din random minute). Baaki grid / SAFE EXIT / TP / hard same. Driver: b121.mjs.
+//  - Test 16 B140 side-wise downside semivariance lot (24 Dec 2026): sv = { map: Map(UTC din -> [sBUY, sSELL]) } (b140.mjs) -> NAYI basket ka
+//    lot scalar us side ka s (din ka, kal ke data se), basket shuru par lock; har level lot = max(0.01, round2(lot x s)), deep lot = round2(0.20 x s).
+//    START mana nahi (sirf lot), scalar kabhi 1 se upar nahi. Driver: b140.mjs.
 //  --dk : Dukascopy XAUUSD M1 2021-2026 (Lab data/dukascopy, bid + ask, UTC) par lamba check — baseline vs B38 mukhya, saal-dar-saal; --dk --b53 = baseline vs B53 a/b/c.
 // Usage: node shield.mjs [XAUUSDm_M1.csv.gz]       (default: ./data/XAUUSDm_M1.csv.gz = Exness XAUUSDm M1, INVESTOR-ID data/m1 ki copy, 4 Dec 2026)
 //        node shield.mjs --selftest                 (synthetic data par sirf code check — score ke liye NAHI)
@@ -58,7 +61,7 @@ export const BASE = {
   D: 0.80, gap: 0.80, step: 0.05, lot0: 0.01, mult: 1.3, tp: 30, maxLv: 22, balance: 10000, path: 'auto',
   starts: [540, 1350], win: 60, maxTP: 2, safe5: 8, safe15: 12, safeLv: 6, netClose: 5,
   deep: { fromLv: 8, lot: 0.2, D: 2, gap: 2, max: 2, tp: 15, hard: 4000 },
-  ae: null, bstop: 0, rf: null, lin: null, sw: null, ex: null, jf: null, vt: null, dg: null, tg: null, mf: null, pb: null, ef: null, sf: null, restart: true
+  ae: null, bstop: 0, rf: null, lin: null, sw: null, ex: null, jf: null, vt: null, dg: null, tg: null, mf: null, pb: null, ef: null, sf: null, sv: null, restart: true
 };
 
 // B55 (10 Dec 2026): M15 fractal swing (n-n). Har M1 bar i par: sabse naya PAKKA swing Low / High (n M15 bar baad band hone par pakka)
@@ -238,7 +241,8 @@ export function runShield(M, cfg, from = 0, to = M.n) {
         if (deep && SW) { if (!swOk(S, b, i)) { if (S.pend) swBlock++; S.pend = null; continue; } swAllow++; }
         const k = n + 1;
         const dist = deep ? C.deep.D : C.D * (C.dg && C.dg.d ? C.dg.F[i] : 1), gap = deep ? C.deep.gap : gapAt(k, i), lot0 = deep ? C.deep.lot : lotAt(k);
-        const sc = (C.vt || EF) ? (n ? S.vs : vs) : 1, lot = (C.vt || EF) ? Math.max(0.01, r2(lot0 * sc)) : lot0;
+        const svS = C.sv ? ((C.sv.map.get(Math.floor(t / 86400)) || [1, 1])[S.d > 0 ? 0 : 1]) : 1;
+        const sc = (C.vt || EF || C.sv) ? (n ? S.vs : (C.sv ? svS : vs)) : 1, lot = (C.vt || EF || C.sv) ? Math.max(0.01, r2(lot0 * sc)) : lot0;
         const want = S.d > 0 ? a + dist : b - dist;
         const ext = n ? (S.d > 0 ? Math.min(...S.pos.map(p => p.e)) : Math.max(...S.pos.map(p => p.e))) : null;
         const gapOk = w => ext === null || (S.d > 0 ? w <= ext - gap + 1e-9 : w >= ext + gap - 1e-9);
