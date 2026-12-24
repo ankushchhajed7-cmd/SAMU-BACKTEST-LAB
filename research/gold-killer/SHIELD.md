@@ -663,3 +663,47 @@ Hard $4,000 = $10k ka **40%**. Saal-wise hard / blown: 2021 2/0 · 2022 1/0 · 2
 - **Saal-DD P94 / sabse buri basket P95:** asli ka sabse bura saal ($11,286, 2025) monkey ke median ($12,930) se thoda kam — par ye 2026 ke achhe saal + hard $4,000 chhat ki wajah se; hard ginti (P58) / blown (P32) me koi farak nahi.
 - **Matlab (v1.14 ke liye):** START-side gate (B116 / B117 / B120 / B144 type) par mehnat ka phal kam lagta hai; DD ki jad hard $4,000 basket (2025 me 8) hai → agla test risk-side (hard size / seedhi gehraai) par. Live account par 2026 jaisa nateeja aage bhi aayega, iska saboot nahi.
 - Dhyan: monkey ke START ~3% kam (3,569 vs 3,683 — random minute market band samay par gire); random minute raat / rollover ke chaude spread par bhi gire (monkey ko nuksaan — phir bhi asli P54); M1 OHLC path; news filter nahi; Dukascopy ≠ Exness feed; Exness sirf 101 din.
+
+---
+
+# Test 16 — B140 side-wise downside semivariance lot: kya sirf basket ke khilaaf wali chaal ki vol se lot chhota karna DD ghataata hai bina kamai khaaye? (24 Dec 2026, Lab v0.9.61)
+
+**Data:** (1) Exness — INVESTOR-ID `data/m1/XAUUSDm_M1.csv.gz` 24 Dec 17:15 ko dobara li, md5 same `47b75359…` → **10 Aug 2026 20:26 → 19 Nov 2026 14:24** (naya data nahi). (2) Dukascopy XAUUSD M1 2021-01-03 → 2026-12-04 (σ poore 6 saal lagaatar; GK har saal $10k se alag). Raw: `shield-result-b140.txt` (`node b140.mjs`, ~50 sec). Baseline pichhle test jaisa (6 saal −$30,876 / Exness $5,659 · DD $3,772) → `sv` option ne baseline nahi chheda.
+**Source:** Idea Bank B140 (Wang & Yan, JBF 131, 2021 — downside vol-managed portfolios; Test 8 B73 FAIL ka sudhra roop).
+**Niyam (`b140.mjs`, test se pehle tay, koi optimize nahi):** M5 **log** chaal (Test 8 ki "$ σ = keemat ka level" galti se bachne ko), EWMA half-life 5 din (5 × 276 M5). σ_neeche = √EWMA(r²·[r<0]), σ_upar = √EWMA(r²·[r>0]), σ_kul = √EWMA(r²). Kal ke σ se aaj ka scalar, ref = 6 saal ka median (neeche 3.47e-4, upar 3.45e-4, kul 4.88e-4).
+- **B140 (mukhya):** s_BUY = min(1, ref_neeche ÷ σ_neeche), s_SELL = min(1, ref_upar ÷ σ_upar). Nayi basket ke har level ka lot × s (min 0.01), deep 0.20 × s, basket shuru par lock. **START mana nahi** (sirf lot).
+- **KUL-σ:** dono side s = min(1, ref_kul ÷ σ_kul) (same dhaancha — sirf "side" ka farak naapne ko).
+- **ULTA:** s_BUY upar-σ se, s_SELL neeche-σ se (side ki jaankari ulti).
+- **PLACEBO:** B140 ke din-wise [s_BUY, s_SELL] har saal ke andar shuffle (seed 140) — same lot-kaat, galat din.
+
+**Scalar (hafte ke din, ausat s_BUY / s_SELL):** 2021 0.94 / 0.96 · 2022 0.94 / 0.93 · 2023 0.98 / 0.97 · 2024 0.96 / 0.97 · 2025 0.85 / 0.86 · **2026 0.59 / 0.59** · Exness 101 din 0.70 / 0.70. Neeche aur upar ka σ lagbhag saath chalta (ULTA ≈ B140 ≈ KUL).
+
+## Exness 101 din, $10k
+| Variant | Net $ | Max DD $ | Ulcer | WF-1 net / DD | WF-2 net / DD |
+|---|---|---|---|---|---|
+| **v1.13** | **5,659** | 3,772 (34.2%) | 2.58 | 3,566 / 3,772 | 2,092 / 2,781 |
+| B140 side-semi | 4,363 | **2,645 (24.1%)** | 1.92 | 2,677 / 2,645 | 1,686 / 2,258 |
+| KUL-σ | 4,380 | 2,469 (22.6%) | 1.84 | 2,786 / 2,469 | 1,594 / 2,258 |
+| ULTA | 4,334 | 2,469 (22.7%) | 1.85 | 2,741 / 2,469 | 1,593 / 2,258 |
+| Placebo | 3,940 | 2,757 (25.4%) | 1.66 | 2,569 / 2,757 | 1,370 / 398 |
+- B140: DD −30% par net −23% (WF-1 net −25%, WF-2 net −19%) → "net kam na ho" shart toot-ti. Lot ~0.7× = DD aur kamai lagbhag saath ghate (len-den).
+
+## 6 saal (Dukascopy, $10k har saal alag) — net $ (max DD $, hard / blown)
+| Saal | v1.13 | B140 | KUL-σ | ULTA | Placebo |
+|---|---|---|---|---|---|
+| 2021 | −3,985 (8,514, 2/0) | −224 (7,139, 1/0) | −135 | −124 | −4,106 |
+| 2022 | +1,039 (5,673) | +1,036 (5,570) | +1,121 | +1,091 | +969 |
+| 2023 | −9,419 (11,129, 3/1) | −9,426 (11,097) | −9,393 | −9,387 | −9,391 |
+| 2024 | −7,080 (10,425, 3/0) | −2,938 (7,864, 2/0) | −3,021 | −3,035 | −2,902 |
+| 2025 | −22,331 (11,286, 8/2) | −22,256 (**12,071**, 7/2) | −32,757 (3 blown) | −32,504 | −25,130 |
+| 2026 (→4 Dec) | **+10,900** (7,518, 2/0) | **−2,436** (6,764, 4/0) | −2,792 | −2,642 | −3,182 |
+| **Kul (apna spread)** | **−30,876** · saal-DD 11,286 · hard 19 | −36,244 · 12,071 · 18 | −46,977 · 11,662 · 20 | −46,601 · 11,698 · 20 | −43,742 · 11,149 · 20 |
+| **Kul, spread $0.26** | **−8,448** · 11,296 · 14 | −11,676 · 11,298 · 12 | −11,342 · 11,310 · 12 | −8,362 · 11,290 · 12 | −29,760 · 11,301 · 16 |
+- Sabse gehra level sab me 8 (deep bounce L8 ke baad hard); sabse buri basket −$4,242 (same).
+
+## Faisla
+- **B140 FAIL.** Exness par DD kam ($3,772 → $2,645) par net −23%, dono WF hisse me net kam; 6 saal apne spread par kul −$36,244 vs −$30,876 aur sabse bura saal-DD **badha** ($12,071 vs $11,286); $0.26 par −$11,676 vs −$8,448. Score ⭐⭐ hi rahega (⭐⭐⭐ ki shart: DD kam + net kam nahi — dono jagah nahi).
+- **"Side" ki jaankari saabit nahi:** ULTA (galat side) aur KUL-σ lagbhag B140 jitne hi (Exness net $4,334 / $4,380 vs $4,363; $0.26 par ULTA −$8,362 to B140 se *behtar*). Gold me neeche aur upar ka 5-din σ saath chalta → Wang-Yan ka "return timing" GK ke grid me nahi dikha.
+- **Vol ka samay kuch batata hai, par kamai ki keemat par:** Placebo (same lot-kaat, galat din) sabse bura ($0.26 −$29,760) → bade-vol din par lot chhota karna random din se behtar; lekin v1.13 (lot poora) se nahi. 2021 / 2024 me fayda (net +$3.7–4.1k), 2026 me 0.59× lot ne +$10,900 → −$2,436 kar diya. Test 8 / 13 jaisa hi: **lot ghataana = DD ↔ kamai ka len-den, edge nahi.**
+- **Matlab (v1.14):** lot-scalar parivaar (B17 / B73 / B126 / B140) ab 3 baar FAIL — aage isme mehnat nahi. DD ki jad hard $4,000 basket (2025: 7–9) hai; agla risk-side test hard ki *gehraai / samay* par (B132 basket umar samay-stop, B149 ruin-poonji card), lot par nahi.
+- Dhyan: ref median poore 6 saal se (level lookahead, log me chhota); Exness ke liye Dukascopy ka din-map; M1 OHLC path; news filter nahi; Dukascopy ≠ Exness feed; Exness sirf 101 din.
