@@ -17,6 +17,8 @@ for y in range(2021,2027):
             o,h,l,c=map(float,p[1:5])
             if h==l and o==c and c==pc: continue
             bars.append((t,o,h,l,c)); pc=c
+# Nakli candle (bazaar band, 00:00 UTC, sapaat, aage 6 ghante khaali) hatao: 25 Dec 2026 se official data
+nraw=len(bars); bars=[b for i,b in enumerate(bars) if not (i+1<nraw and b[2]==b[3] and (b[0]%86400)//3600==0 and bars[i+1][0]-b[0]>21600)]
 def run(spread=0.2,risk=150,n1=20,trail=3,cool=5,maxu=10,hour=7,longonly=False,shortonly=False,always=False):
     # daily candles, day starts 22:00 UTC
     days=[]; cur=None
@@ -87,7 +89,7 @@ if __name__=='__main__':
     T=[('G012 (wahi niyam)',{}),('Hamesha BUY, wahi lot aur SL',dict(always=True)),('Hamesha BUY, wahi lot, SL nahi',dict(always=True,trail=999)),('Sirf BUY vote',dict(longonly=True)),('Sirf SELL vote',dict(shortonly=True)),
        ('Faisla 03 UTC',dict(hour=3)),('Faisla 10 UTC',dict(hour=10)),('Faisla 13 UTC',dict(hour=13)),('Faisla 16 UTC',dict(hour=16)),('Faisla 19 UTC',dict(hour=19)),
        ('Risk $112.5',dict(risk=112.5)),('Risk $187.5',dict(risk=187.5)),('Max 0.05 lot',dict(maxu=5)),('Spread 0.60',dict(spread=0.6))]
-    out={}
+    print('nakli candle hati:',nraw-len(bars)); out={}
     for n,k in T:
         out[n]=run(**k); r=out[n]; print(f"{n:32s} net {r['net']:9.0f}  21-23 {r['IS']:7.0f}  24-26 {r['OOS']:7.0f}  DD {r['dd']:6.0f}  buy {r['buy']:.0f} sell {r['sell']:.0f}  baskets {r['baskets']}")
     json.dump(out,open(os.path.join(HERE,'results/G012-check.json'),'w'),indent=1)

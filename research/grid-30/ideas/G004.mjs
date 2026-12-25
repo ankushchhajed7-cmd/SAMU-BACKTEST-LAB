@@ -10,7 +10,7 @@ export default {
     'Profit': 'हर trade का TP = पिंजरे का बीच',
     'Loss की हद': 'पिंजरे से चौथाई चौड़ाई बाहर सबका SL',
     'नया पिंजरा': 'रोज़ सुबह, जब कोई trade खुला न हो' },
-  sabak: 'Gold में 5 दिन का दायरा टिकता नहीं: 127 बार पिंजरा टूटा और उस loss ने 167 जीत की कमाई खा ली।',
+  sabak: 'Gold में 5 दिन का दायरा टिकता नहीं: 113 बार पिंजरा टूटा (−$6,381) और उस loss ने 126 जीत की कमाई (+$4,792) खा ली।',
   params: { box: 5, adxMax: 20, zone: 0.25, levels: 3, slBox: 0.25 }, vary: ['box', 'adxMax', 'zone', 'slBox'],
   make(P) { let D, H4, X, HI, LO, last = -1; return {
     init(x) { D = resample(x.B, 1440); H4 = resample(x.B, 240); X = adx(H4, 14); HI = highest(D.h, Math.round(P.box)); LO = lowest(D.l, Math.round(P.box)); },

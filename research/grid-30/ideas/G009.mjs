@@ -10,7 +10,7 @@ export default {
     'Profit': 'कोई fixed TP नहीं; सबका SL = सबसे अच्छा भाव − 2 ATR, साथ-साथ चलता है',
     'Loss की हद': 'पहले trade का SL टूटी लाइन से सिर्फ़ 1 ATR (G003 में 2 ATR था)',
     'Weekend': 'शुक्रवार की आख़िरी candle का signal छोड़ देते हैं' },
-  sabak: 'G003 की कमी सुधरी: 2021–23 −$211 से +$253 हो गया। पर profit $2,767 से घटकर $1,797 रहा और DD $1,256 है, यानी G003 ($1,161) से छोटा नहीं हुआ।',
+  sabak: 'G003 की कमी सुधरी: 2021–23 −$354 से +$536 हो गया। पर profit $2,559 से घटकर $1,904 रहा और DD $1,264 है, यानी G003 ($1,151) से छोटा नहीं हुआ।',
   params: { don: 20, emaD: 50, sl: 1, step: 1, adds: 4, trail: 2, life: 3 }, vary: ['don', 'emaD', 'sl', 'step', 'trail', 'life'],
   make(P) { let H4, D, E, A, HI, LO, side = 0, a = 0, best = 0, last = -1, tP = 0; return {
     init(x) { H4 = resample(x.B, 240); D = resample(x.B, 1440); E = ema(D.c, Math.round(P.emaD)); A = atr(H4, 14); HI = highest(H4.h, Math.round(P.don)); LO = lowest(H4.l, Math.round(P.don)); },

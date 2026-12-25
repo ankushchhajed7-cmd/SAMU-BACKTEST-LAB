@@ -10,7 +10,7 @@ export default {
     'Loss की हद': 'आख़िरी level से 1.5 gap नीचे सबका SL (पहले trade से 0.7 ATR)',
     'हफ़्ते की हद': 'हफ़्ते का loss 1 D1 ATR जितना हो जाए → सोमवार तक कोई नया trade नहीं',
     'Swap': 'रात में कोई trade खुला नहीं रहता, swap शून्य' },
-  sabak: '58% basket जीतीं, फिर भी कमाई लगभग शून्य ($34): 63 बार लगे SL (−$4,619) ने बाक़ी 1,187 दिनों की कमाई (+$4,653) खा ली। Spread दुगना हो तो −$457।',
+  sabak: '58% basket जीतीं, पर कमाई छोटी है ($664, PF 1.08): 34 बार लगे SL (−$3,184) ने बाक़ी 1,269 दिनों की कमाई (+$3,848) का बड़ा हिस्सा खा लिया। DD $1,136 कुल कमाई से भी बड़ा।',
   params: { startH: 0, hold: 7, gapAtr: 0.2, levels: 3, slGap: 1.5, weekCap: 1 }, vary: ['hold', 'gapAtr', 'slGap', 'weekCap'],
   make(P) { let D, A, dayDone = -1, end = 0, wk = -1, lossW = 0; const H = 36e5; return {
     init(x) { D = resample(x.B, 1440); A = atr(D, 14); },
