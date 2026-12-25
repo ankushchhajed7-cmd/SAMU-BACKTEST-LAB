@@ -1,0 +1,39 @@
+# SAMU Backtest Lab — SETUP 12 (Ankush 25 Dec 2026): BTC lamba data (1:2 setup jaanch ke liye)
+# Kaise: branch feature-setup12-* par research/setup-12/btc-run.json {"from":"YYYY-MM","to":"YYYY-MM","run":N} badal kar push
+# Nateeja usi branch par: research/setup-12/data/btc-m5-<from>_<to>.csv.gz (Binance BTCUSDT 5m, sec UTC, o,h,l,c)
+name: SETUP12 BTC data
+on:
+  push:
+    branches: ['feature-setup12-*']
+    paths: ['research/setup-12/btc-run.json']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  btc:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download data.binance.vision BTCUSDT 5m monthly
+        run: |
+          F=$(jq -r .from research/setup-12/btc-run.json); T=$(jq -r .to research/setup-12/btc-run.json)
+          mkdir -p dl out; d="$F-01"
+          while [ "$(date -d "$d" +%Y-%m)" \< "$T" ] || [ "$(date -d "$d" +%Y-%m)" = "$T" ]; do
+            m=$(date -d "$d" +%Y-%m)
+            curl -sfL -o dl/$m.zip "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-$m.zip" && echo "ok $m" || echo "miss $m"
+            d=$(date -d "$d +1 month" +%Y-%m-01)
+          done
+          for z in dl/*.zip; do unzip -p "$z"; done | awk -F, '$1 ~ /^[0-9]+$/ { t=$1; if (t>1e14) t=int(t/1e6); else t=int(t/1000); print t","$2","$3","$4","$5 }' | sort -t, -k1,1n -u > out/btc.csv
+          wc -l out/btc.csv; head -2 out/btc.csv; tail -1 out/btc.csv
+          echo "F=$F" >> $GITHUB_ENV; echo "T=$T" >> $GITHUB_ENV
+      - name: Commit
+        run: |
+          D=research/setup-12/data; mkdir -p $D
+          gzip -c out/btc.csv > $D/btc-m5-${F}_${T}.csv.gz
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add $D
+          git commit -m "setup-12: BTC M5 data $F -> $T" || echo nothing
+          git pull --rebase origin ${{ github.ref_name }} || true
+          git push origin HEAD:${{ github.ref_name }}
