@@ -27,6 +27,12 @@ export function simulate(bars, cfg) {
   const swL = cfg.swapLong || 0, swS = cfg.swapShort || 0, triple = cfg.tripleDay ?? 5;
   const variant = cfg.variant || 'A', maxTrades = cfg.maxTrades || Infinity, lossCap = cfg.lossCap || 0;
   const from = cfg.from || 0, to = cfg.to || Infinity;
+  // Roop C (Ankush 25 Dec, doosra badlaav): pehla SELL pehle BUY se sellGap kadam neeche (3 = $3), phir har kadam.
+  // SELL shuru hone ke baad (agar tab tak koi aur BUY nahi) BUY ki seedhi pehle BUY se buyBack kadam neeche se: 99, 100, 101…
+  // buyReuse = false: 100 wala level pehle BUY ka maana, yaani 99 ke baad seedha 101.
+  const sellGap = cfg.sellGap ?? 3, buyBack = cfg.buyBack ?? 1, buyReuse = cfg.buyReuse ?? true;
+  const ladder = variant === 'A' || variant === 'C';
+  let anchor = 0, backPending = false;
   const EPS = 1e-9;
 
   let realized = 0;
@@ -55,7 +61,8 @@ export function simulate(bars, cfg) {
   function startCycle(p, t) {
     inCycle = true; armed = false; peak = -Infinity; K = 0; Cst = 0; nB = 0; nS = 0;
     cyc = { start: t, startP: p, minFloat: 0, minAt: t, maxTrades: 0 };
-    hiLvl = p; loLvl = p; lastLvl = p;
+    hiLvl = p; loLvl = p; lastLvl = p; anchor = p; backPending = false;
+    if (variant === 'C') loLvl = p - (sellGap - 1) * step;
     open(1, p, p, t);
   }
   function endCycle(p, t, why, value) {
@@ -104,13 +111,17 @@ export function simulate(bars, cfg) {
     return null;
   }
   function nextLevels() {
-    if (variant === 'A') return { up: hiLvl + step, dn: loLvl - step };
+    if (ladder) return { up: hiLvl + step, dn: loLvl - step };
     return { up: lastLvl + step, dn: lastLvl - step };
   }
   // ek level: trade kholo (hadd bhari ho to sirf level aage badhao)
   function hitLevel(dir, L, fillBid, t) {
     open(dir, L, fillBid, t);
-    if (variant === 'A') { if (dir > 0) hiLvl = L; else loLvl = L; }
+    if (ladder) { if (dir > 0) hiLvl = L; else loLvl = L; }
+    if (variant === 'C') {
+      if (dir < 0 && nS === 1 && hiLvl === anchor) { hiLvl = anchor - (buyBack + 1) * step; backPending = !buyReuse; }
+      else if (dir > 0 && backPending && L >= anchor - buyBack * step - 1e-9) { backPending = false; if (hiLvl < anchor) hiLvl = anchor; }
+    }
     lastLvl = L;
   }
   // bhaav a se b tak chalna (gap = true: beech ke sab level b par bhare)

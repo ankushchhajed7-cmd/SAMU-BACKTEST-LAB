@@ -47,5 +47,22 @@ ok(r.closed === 1 && Math.abs(r.realized - 0.5) < 1e-6, `oil: 60.064 par TP $0.5
 const bars = [{ t: Date.UTC(2026, 0, 5, 21, 0), o: 60, h: 60, l: 60, c: 60 }, { t: Date.UTC(2026, 0, 5, 21, 1), o: 59.9, h: 59.9, l: 59.9, c: 59.9 }, { t: Date.UTC(2026, 0, 5, 23, 0), o: 59.9, h: 59.9, l: 59.9, c: 59.9 }];
 r = simulate(bars, { ...base, unit: 10, step: 0.1, spread: 0, swapShort: -0.449, tripleDay: 5 });
 ok(Math.abs(r.openFloat - (-1 + 0 - 0.449)) < 1e-6, `swap: SELL ki ek raat -0.449 (kul ${r.openFloat.toFixed(3)})`);
+// 12) roop C: pehla SELL 97 par (99, 98 par nahi)
+const C = { ...base, variant: 'C' };
+r = simulate(mk([100, 99, 98, 97.5]), C);
+ok(r.openCycle.sells === 0 && r.openCycle.buys === 1, 'roop C: 97.5 tak koi SELL nahi');
+r = simulate(mk([100, 99, 98, 97, 96.5]), C);
+ok(r.openCycle.sells === 1, 'roop C: 97 par pehla SELL');
+// 13) roop C misaal: 100 B, 97 S, upar 99 B, 100 B, 101 B
+r = simulate(mk([100, 97, 99]), C);
+ok(r.openCycle && r.openCycle.buys === 2 && r.openCycle.sells === 1, `roop C: 97 ke baad 99 par BUY (B${r.openCycle?.buys}/S${r.openCycle?.sells})`);
+// 100→97→100: kul = buy100(0) + buy99(1) + sell97(-3) = -2 → band nahi; 101: +1+2-4 = -1 + buy100(0)... ginti jaanch
+r = simulate(mk([100, 97, 99, 100]), C);
+ok(r.openCycle && r.openCycle.buys === 3, `roop C: 100 par doosra BUY (buyReuse) (B${r.openCycle?.buys})`);
+r = simulate(mk([100, 97, 99, 100.5]), { ...C, buyReuse: false });
+ok(r.openCycle && r.openCycle.buys === 2, `roop C buyReuse=false: 100 par BUY nahi (B${r.openCycle?.buys})`);
+// 14) roop C: pehle upar 101, 102 BUY, phir neeche: SELL 97 par
+r = simulate(mk([100, 101, 102, 101.5]), C);
+ok(r.openCycle && r.openCycle.buys >= 1, 'roop C: upar BUY seedhi same (ya band)');
 console.log(fail ? `${fail} FAIL` : 'SAB PASS');
 process.exit(fail ? 1 : 0);
