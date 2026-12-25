@@ -1,0 +1,2212 @@
+{
+ "meta": {
+  "made": "2026-12-25T08:06:00.466Z"
+ },
+ "gold": {
+  "A 6 saal": {
+   "cfg": {
+    "unit": 1,
+    "step": 1,
+    "spread": 0.2,
+    "tripleDay": 3,
+    "variant": "A"
+   },
+   "net": 79933.95699441647,
+   "realized": 79933.91599441647,
+   "openFloat": 0.04099999999925785,
+   "closed": 158019,
+   "wins": 157942,
+   "winPct": 99.95127168251919,
+   "capCount": 0,
+   "capLoss": 0,
+   "maxDD": 22000.062000002268,
+   "ddPeakT": 1727206080000,
+   "ddTroughT": 1740754800000,
+   "worstEq": -16292.197395873376,
+   "longestUnderDays": 264.1069444444444,
+   "maxTrades": 424,
+   "maxLot": 4.24,
+   "maxNetLot": 1.76,
+   "maxBuys": 300,
+   "maxSells": 145,
+   "worst": {
+    "start": 1727206080000,
+    "minFloat": -21999.96200000227,
+    "minAt": 1740754800000,
+    "open": false,
+    "maxTrades": 424
+   },
+   "longestCycleDays": 264.1069444444444,
+   "longestStart": 1623933180000,
+   "stuck7": 26,
+   "stuck30": 6,
+   "medianCycleMin": 0,
+   "avgWin": 0.5062512921097033,
+   "openCycle": {
+    "start": 1796421300000,
+    "minFloat": -2.749499999999898,
+    "minAt": 1796421420000,
+    "float": 0.04099999999925785,
+    "trades": 4,
+    "buys": 1,
+    "sells": 3,
+    "days": 0.002777777777777778,
+    "open": true
+   },
+   "yearly": {
+    "2021": {
+     "pl": -10781.43,
+     "dd": 12426.02
+    },
+    "2022": {
+     "pl": 12489.1,
+     "dd": 7620.34
+    },
+    "2023": {
+     "pl": 2492.32,
+     "dd": 1336.66
+    },
+    "2024": {
+     "pl": -14446.69,
+     "dd": 16931.78
+    },
+    "2025": {
+     "pl": 29868.18,
+     "dd": 21255.76
+    },
+    "2026": {
+     "pl": 60215.19,
+     "dd": 7476.17
+    }
+   }
+  },
+  "A 2 saal (Dec24→Dec26)": {
+   "cfg": {
+    "unit": 1,
+    "step": 1,
+    "spread": 0.2,
+    "tripleDay": 3,
+    "variant": "A",
+    "from": 1733270400000
+   },
+   "net": 74173.84922076976,
+   "realized": 74173.80822076976,
+   "openFloat": 0.04099999999925785,
+   "closed": 145005,
+   "wins": 144933,
+   "winPct": 99.95034653977449,
+   "capCount": 0,
+   "capLoss": 0,
+   "maxDD": 9461.989000000194,
+   "ddPeakT": 1751411040000,
+   "ddTroughT": 1753904220000,
+   "worstEq": -7911.023470705347,
+   "longestUnderDays": 62.66736111111111,
+   "maxTrades": 284,
+   "maxLot": 2.84,
+   "maxNetLot": 1.18,
+   "maxBuys": 201,
+   "maxSells": 145,
+   "worst": {
+    "start": 1751410860000,
+    "minFloat": -9461.925000000192,
+    "minAt": 1753904220000,
+    "open": false,
+    "maxTrades": 246
+   },
+   "longestCycleDays": 62.669444444444444,
+   "longestStart": 1751410860000,
+   "stuck7": 6,
+   "stuck30": 2,
+   "medianCycleMin": 0,
+   "avgWin": 0.5119459794393089,
+   "openCycle": {
+    "start": 1796421300000,
+    "minFloat": -2.749499999999898,
+    "minAt": 1796421420000,
+    "float": 0.04099999999925785,
+    "trades": 4,
+    "buys": 1,
+    "sells": 3,
+    "days": 0.002777777777777778,
+    "open": true
+   },
+   "yearly": {
+    "2021": {
+     "pl": 0,
+     "dd": 0
+    },
+    "2022": {
+     "pl": 0,
+     "dd": 0
+    },
+    "2023": {
+     "pl": 0,
+     "dd": 0
+    },
+    "2024": {
+     "pl": 98.75,
+     "dd": 1363.77
+    },
+    "2025": {
+     "pl": 13803.59,
+     "dd": 9461.99
+    },
+    "2026": {
+     "pl": 60215.19,
+     "dd": 7476.17
+    }
+   }
+  },
+  "B 6 saal": {
+   "cfg": {
+    "unit": 1,
+    "step": 1,
+    "spread": 0.2,
+    "tripleDay": 3,
+    "variant": "B"
+   },
+   "net": 129763.04193654117,
+   "realized": 129840.3269365411,
+   "openFloat": -77.28499999993073,
+   "closed": 260631,
+   "wins": 260476,
+   "winPct": 99.94052894705541,
+   "capCount": 0,
+   "capLoss": 0,
+   "maxDD": 23754.363888754713,
+   "ddPeakT": 1779070740000,
+   "ddTroughT": 1780580700000,
+   "worstEq": -13932.274817369513,
+   "longestUnderDays": 189.06527777777777,
+   "maxTrades": 35693,
+   "maxLot": 356.93,
+   "maxNetLot": 2.31,
+   "maxBuys": 17731,
+   "maxSells": 17962,
+   "worst": {
+    "start": 1779070740000,
+    "minFloat": -23754.362110976916,
+    "minAt": 1780580700000,
+    "open": false,
+    "maxTrades": 35693
+   },
+   "longestCycleDays": 189.06527777777777,
+   "longestStart": 1629362640000,
+   "stuck7": 35,
+   "stuck30": 12,
+   "medianCycleMin": 0,
+   "avgWin": 0.49916911120661633,
+   "openCycle": {
+    "start": 1796415000000,
+    "minFloat": -93.14166666660822,
+    "minAt": 1796420820000,
+    "float": -77.28499999993073,
+    "trades": 167,
+    "buys": 88,
+    "sells": 79,
+    "days": 0.07569444444444444,
+    "open": true
+   },
+   "yearly": {
+    "2021": {
+     "pl": -10352.16,
+     "dd": 11746.27
+    },
+    "2022": {
+     "pl": 9303.65,
+     "dd": 11432.1
+    },
+    "2023": {
+     "pl": 3911.39,
+     "dd": 4508.61
+    },
+    "2024": {
+     "pl": 1357.75,
+     "dd": 7597.68
+    },
+    "2025": {
+     "pl": 20022.17,
+     "dd": 17326.21
+    },
+    "2026": {
+     "pl": 105278.71,
+     "dd": 23754.36
+    }
+   }
+  },
+  "B 2 saal": {
+   "cfg": {
+    "unit": 1,
+    "step": 1,
+    "spread": 0.2,
+    "tripleDay": 3,
+    "variant": "B",
+    "from": 1733270400000
+   },
+   "net": 124331.09380383666,
+   "realized": 124408.37880383659,
+   "openFloat": -77.28499999993073,
+   "closed": 249307,
+   "wins": 249153,
+   "winPct": 99.93822877015086,
+   "capCount": 0,
+   "capLoss": 0,
+   "maxDD": 23754.363888754713,
+   "ddPeakT": 1779070740000,
+   "ddTroughT": 1780580700000,
+   "worstEq": -12281.196365047974,
+   "longestUnderDays": 64.07708333333333,
+   "maxTrades": 35693,
+   "maxLot": 356.93,
+   "maxNetLot": 2.31,
+   "maxBuys": 17731,
+   "maxSells": 17962,
+   "worst": {
+    "start": 1779070740000,
+    "minFloat": -23754.362110976916,
+    "minAt": 1780580700000,
+    "open": false,
+    "maxTrades": 35693
+   },
+   "longestCycleDays": 64.07777777777778,
+   "longestStart": 1751367840000,
+   "stuck7": 11,
+   "stuck30": 1,
+   "medianCycleMin": 0,
+   "avgWin": 0.5000472612328571,
+   "openCycle": {
+    "start": 1796415000000,
+    "minFloat": -93.14166666660822,
+    "minAt": 1796420820000,
+    "float": -77.28499999993073,
+    "trades": 167,
+    "buys": 88,
+    "sells": 79,
+    "days": 0.07569444444444444,
+    "open": true
+   },
+   "yearly": {
+    "2021": {
+     "pl": 0,
+     "dd": 0
+    },
+    "2022": {
+     "pl": 0,
+     "dd": 0
+    },
+    "2023": {
+     "pl": 0,
+     "dd": 0
+    },
+    "2024": {
+     "pl": -994.98,
+     "dd": 1298.45
+    },
+    "2025": {
+     "pl": 20022.17,
+     "dd": 17326.21
+    },
+    "2026": {
+     "pl": 105278.71,
+     "dd": 23754.36
+    }
+   }
+  },
+  "A spread 0.40": {
+   "cfg": {
+    "unit": 1,
+    "step": 1,
+    "spread": 0.4,
+    "tripleDay": 3,
+    "variant": "A"
+   },
+   "net": 41771.02643774766,
+   "realized": 41771.497271080996,
+   "openFloat": -0.47083333333375776,
+   "closed": 80947,
+   "wins": 80874,
+   "winPct": 99.90981753493027,
+   "capCount": 0,
+   "capLoss": 0,
+   "maxDD": 33692.24444444373,
+   "ddPeakT": 1761138300000,
+   "ddTroughT": 1765557600000,
+   "worstEq": -25751.330886693602,
+   "longestUnderDays": 259.40416666666664,
+   "maxTrades": 585,
+   "maxLot": 5.85,
+   "maxNetLot": 2.43,
+   "maxBuys": 414,
+   "maxSells": 320,
+   "worst": {
+    "start": 1761138300000,
+    "minFloat": -33692.24444444373,
+    "minAt": 1765557600000,
+    "open": false,
+    "maxTrades": 585
+   },
+   "longestCycleDays": 259.4034722222222,
+   "longestStart": 1624339500000,
+   "stuck7": 36,
+   "stuck30": 9,
+   "medianCycleMin": 0,
+   "avgWin": 0.5172440236762421,
+   "openCycle": {
+    "start": 1796421300000,
+    "minFloat": -3.205416666666679,
+    "minAt": 1796421420000,
+    "float": -0.47083333333375776,
+    "trades": 4,
+    "buys": 1,
+    "sells": 3,
+    "days": 0.002777777777777778,
+    "open": true
+   },
+   "yearly": {
+    "2021": {
+     "pl": -11175.54,
+     "dd": 12291.24
+    },
+    "2022": {
+     "pl": 11511.83,
+     "dd": 8573.12
+    },
+    "2023": {
+     "pl": 1632.52,
+     "dd": 2567.41
+    },
+    "2024": {
+     "pl": -15725.1,
+     "dd": 16982.09
+    },
+    "2025": {
+     "pl": 21809.77,
+     "dd": 33692.24
+    },
+    "2026": {
+     "pl": 33757.76,
+     "dd": 21615.94
+    }
+   }
+  },
+  "A swap -0.30/raat": {
+   "cfg": {
+    "unit": 1,
+    "step": 1,
+    "spread": 0.2,
+    "tripleDay": 3,
+    "variant": "A",
+    "swapLong": -0.3,
+    "swapShort": -0.3
+   },
+   "net": 74135.89621628656,
+   "realized": 74135.85521628657,
+   "openFloat": 0.04099999999925785,
+   "closed": 145880,
+   "wins": 145798,
+   "winPct": 99.94378941595832,
+   "capCount": 0,
+   "capLoss": 0,
+   "maxDD": 146413.93399999876,
+   "ddPeakT": 1624022880000,
+   "ddTroughT": 1707923460000,
+   "worstEq": -145575.15205566495,
+   "longestUnderDays": 1159.0020833333333,
+   "maxTrades": 916,
+   "maxLot": 9.16,
+   "maxNetLot": 5.96,
+   "maxBuys": 756,
+   "maxSells": 214,
+   "worst": {
+    "start": 1624022880000,
+    "minFloat": -146413.93066666543,
+    "minAt": 1707923460000,
+    "open": false,
+    "maxTrades": 916
+   },
+   "longestCycleDays": 1159.0020833333333,
+   "longestStart": 1624022880000,
+   "stuck7": 18,
+   "stuck30": 2,
+   "medianCycleMin": 0,
+   "avgWin": 0.5086686301991363,
+   "openCycle": {
+    "start": 1796421300000,
+    "minFloat": -2.749499999999898,
+    "minAt": 1796421420000,
+    "float": 0.04099999999925785,
+    "trades": 4,
+    "buys": 1,
+    "sells": 3,
+    "days": 0.002777777777777778,
+    "open": true
+   },
+   "yearly": {
+    "2021": {
+     "pl": -18771.79,
+     "dd": 19611.97
+    },
+    "2022": {
+     "pl": -81131.76,
+     "dd": 115452.62
+    },
+    "2023": {
+     "pl": -22150.61,
+     "dd": 60698.55
+    },
+    "2024": {
+     "pl": 122771.16,
+     "dd": 89876.82
+    },
+    "2025": {
+     "pl": 14103.9,
+     "dd": 7197.59
+    },
+    "2026": {
+     "pl": 58901.77,
+     "dd": 13981.69
+    }
+   }
+  },
+  "A max 10 trade": {
+   "cfg": {
+    "unit": 1,
+    "step": 1,
+    "spread": 0.2,
+    "tripleDay": 3,
+    "variant": "A",
+    "maxTrades": 10
+   },
+   "net": 0.8829999999986313,
+   "realized": 27.882999999999086,
+   "openFloat": -27.000000000000455,
+   "closed": 60,
+   "wins": 60,
+   "winPct": 100,
+   "capCount": 0,
+   "capLoss": 0,
+   "maxDD": 27.630000000002156,
+   "ddPeakT": 1609725060000,
+   "ddTroughT": 1609737780000,
+   "worstEq": -21.11200000000281,
+   "longestUnderDays": 2160.320138888889,
+   "maxTrades": 10,
+   "maxLot": 0.1,
+   "maxNetLot": 0.05,
+   "maxBuys": 7,
+   "maxSells": 6,
+   "worst": {
+    "start": 1609725060000,
+    "minFloat": -27.61200000000281,
+    "minAt": 1609737780000,
+    "open": false,
+    "maxTrades": 10
+   },
+   "longestCycleDays": 2160.320138888889,
+   "longestStart": 1609769880000,
+   "stuck7": 1,
+   "stuck30": 1,
+   "medianCycleMin": 1,
+   "avgWin": 0.46471666666665146,
+   "openCycle": {
+    "start": 1609769880000,
+    "minFloat": -27.000000000000455,
+    "minAt": 1609772940000,
+    "float": -27.000000000000455,
+    "trades": 10,
+    "buys": 5,
+    "sells": 5,
+    "days": 2160.320138888889,
+    "open": true
+   },
+   "yearly": {
+    "2021": {
+     "pl": 1.08,
+     "dd": 27.63
+    },
+    "2022": {
+     "pl": 0,
+     "dd": 0
+    },
+    "2023": {
+     "pl": 0,
+     "dd": 0
+    },
+    "2024": {
+     "pl": 0,
+     "dd": 0
+    },
+    "2025": {
+     "pl": 0,
+     "dd": 0
+    },
+    "2026": {
+     "pl": 0,
+     "dd": 0
+    }
+   }
+  },
+  "A max 20 trade": {
+   "cfg": {
+    "unit": 1,
+    "step": 1,
+    "spread": 0.2,
+    "tripleDay": 3,
+    "variant": "A",
+    "maxTrades": 20
+   },
+   "net": -3058.453094444437,
+   "realized": 567.2469055555639,
+   "openFloat": -3625.7000000000007,
+   "closed": 1246,
+   "wins": 1246,
+   "winPct": 100,
+   "capCount": 0,
+   "capLoss": 0,
+   "maxDD": 7233.380000000001,
+   "ddPeakT": 1704727980000,
+   "ddTroughT": 1769643540000,
+   "worstEq": -6666.133094444437,
+   "longestUnderDays": 1061.2680555555555,
+   "maxTrades": 20,
+   "maxLot": 0.2,
+   "maxNetLot": 0.08,
+   "maxBuys": 13,
+   "maxSells": 14,
+   "worst": {
+    "start": 1704727980000,
+    "minFloat": -7233.380000000001,
+    "minAt": 1769643540000,
+    "open": true,
+    "maxTrades": 20
+   },
+   "longestCycleDays": 1061.2680555555555,
+   "longestStart": 1704727980000,
+   "stuck7": 3,
+   "stuck30": 3,
+   "medianCycleMin": 1,
+   "avgWin": 0.45525433832709783,
+   "openCycle": {
+    "start": 1704727980000,
+    "minFloat": -7233.380000000001,
+    "minAt": 1769643540000,
+    "float": -3625.7000000000007,
+    "trades": 20,
+    "buys": 9,
+    "sells": 11,
+    "days": 1061.2680555555555,
+    "open": true
+   },
+   "yearly": {
+    "2021": {
+     "pl": -327.57,
+     "dd": 659.4
+    },
+    "2022": {
+     "pl": -89.99,
+     "dd": 994.56
+    },
+    "2023": {
+     "pl": 874.87,
+     "dd": 538.98
+    },
+    "2024": {
+     "pl": -1191.58,
+     "dd": 1619.78
+    },
+    "2025": {
+     "pl": -3387.26,
+     "dd": 3870.7
+    },
+    "2026": {
+     "pl": 1070.47,
+     "dd": 2574.37
+    }
+   }
+  },
+  "A cap $10": {
+   "cfg": {
+    "unit": 1,
+    "step": 1,
+    "spread": 0.2,
+    "tripleDay": 3,
+    "variant": "A",
+    "lossCap": 10
+   },
+   "net": -44055.56890843183,
+   "realized": -44050.76890843183,
+   "openFloat": -4.799999999999272,
+   "closed": 487260,
+   "wins": 461079,
+   "winPct": 94.6268932397488,
+   "capCount": 25977,
+   "capLoss": -261746.73988888832,
+   "maxDD": 46087.82773676285,
+   "ddPeakT": 1609714860000,
+   "ddTroughT": 1769610660000,
+   "worstEq": -46081.849736762844,
+   "longestUnderDays": 2160.9569444444446,
+   "maxTrades": 45,
+   "maxLot": 0.45,
+   "maxNetLot": 0.43,
+   "maxBuys": 33,
+   "maxSells": 44,
+   "worst": {
+    "start": 1774565580000,
+    "minFloat": -11.628999999993539,
+    "minAt": 1774565640000,
+    "open": false,
+    "maxTrades": 10
+   },
+   "longestCycleDays": 3.2215277777777778,
+   "longestStart": 1703882400000,
+   "stuck7": 0,
+   "stuck30": 0,
+   "medianCycleMin": 0,
+   "avgWin": 0.47290781183093683,
+   "openCycle": {
+    "start": 1796421240000,
+    "minFloat": -4.799999999999272,
+    "minAt": 1796421540000,
+    "float": -4.799999999999272,
+    "trades": 4,
+    "buys": 2,
+    "sells": 2,
+    "days": 0.003472222222222222,
+    "open": true
+   },
+   "yearly": {
+    "2021": {
+     "pl": -5230.24,
+     "dd": 5238.52
+    },
+    "2022": {
+     "pl": -5083.45,
+     "dd": 5096.56
+    },
+    "2023": {
+     "pl": -5037.52,
+     "dd": 5047.21
+    },
+    "2024": {
+     "pl": -8994.12,
+     "dd": 9005.15
+    },
+    "2025": {
+     "pl": -19669.14,
+     "dd": 19697.63
+    },
+    "2026": {
+     "pl": -55.9,
+     "dd": 20367.88
+    }
+   }
+  },
+  "A cap $25": {
+   "cfg": {
+    "unit": 1,
+    "step": 1,
+    "spread": 0.2,
+    "tripleDay": 3,
+    "variant": "A",
+    "lossCap": 25
+   },
+   "net": -32082.15546881822,
+   "realized": -32066.72546881822,
+   "openFloat": -15.429999999999382,
+   "closed": 365351,
+   "wins": 357165,
+   "winPct": 97.75941491880411,
+   "capCount": 7994,
+   "capLoss": -202365.50404166622,
+   "maxDD": 35694.957112690376,
+   "ddPeakT": 1609724760000,
+   "ddTroughT": 1769453340000,
+   "worstEq": -35688.877112690374,
+   "longestUnderDays": 2160.842361111111,
+   "maxTrades": 45,
+   "maxLot": 0.45,
+   "maxNetLot": 0.42,
+   "maxBuys": 42,
+   "maxSells": 43,
+   "worst": {
+    "start": 1628463480000,
+    "minFloat": -28.02204166667798,
+    "minAt": 1628463780000,
+    "open": false,
+    "maxTrades": 23
+   },
+   "longestCycleDays": 3.629166666666667,
+   "longestStart": 1703861280000,
+   "stuck7": 0,
+   "stuck30": 0,
+   "medianCycleMin": 0,
+   "avgWin": 0.47707029367243015,
+   "openCycle": {
+    "start": 1796420160000,
+    "minFloat": -15.429999999999382,
+    "minAt": 1796421540000,
+    "float": -15.429999999999382,
+    "trades": 8,
+    "buys": 5,
+    "sells": 3,
+    "days": 0.01597222222222222,
+    "open": true
+   },
+   "yearly": {
+    "2021": {
+     "pl": -3946.74,
+     "dd": 3954.07
+    },
+    "2022": {
+     "pl": -4603.35,
+     "dd": 4637.02
+    },
+    "2023": {
+     "pl": -3226.98,
+     "dd": 3287.9
+    },
+    "2024": {
+     "pl": -7070.67,
+     "dd": 7095.59
+    },
+    "2025": {
+     "pl": -15270.99,
+     "dd": 15302.14
+    },
+    "2026": {
+     "pl": 2027.21,
+     "dd": 17131.65
+    }
+   }
+  },
+  "A cap $50": {
+   "cfg": {
+    "unit": 1,
+    "step": 1,
+    "spread": 0.2,
+    "tripleDay": 3,
+    "variant": "A",
+    "lossCap": 50
+   },
+   "net": -23987.178332778734,
+   "realized": -23987.21933277873,
+   "openFloat": 0.04099999999925785,
+   "closed": 306420,
+   "wins": 302895,
+   "winPct": 98.84961817113765,
+   "capCount": 3374,
+   "capLoss": -171191.65180952344,
+   "maxDD": 29388.092803873722,
+   "ddPeakT": 1609748640000,
+   "ddTroughT": 1769147160000,
+   "worstEq": -29380.796803873724,
+   "longestUnderDays": 2160.565972222222,
+   "maxTrades": 45,
+   "maxLot": 0.45,
+   "maxNetLot": 0.42,
+   "maxBuys": 42,
+   "maxSells": 43,
+   "worst": {
+    "start": 1777625460000,
+    "minFloat": -49.99499999999989,
+    "minAt": 1777630980000,
+    "open": false,
+    "maxTrades": 13
+   },
+   "longestCycleDays": 4.706944444444445,
+   "longestStart": 1617285060000,
+   "stuck7": 0,
+   "stuck30": 0,
+   "medianCycleMin": 0,
+   "avgWin": 0.48627513355372665,
+   "openCycle": {
+    "start": 1796421300000,
+    "minFloat": -2.749499999999898,
+    "minAt": 1796421420000,
+    "float": 0.04099999999925785,
+    "trades": 4,
+    "buys": 1,
+    "sells": 3,
+    "days": 0.002777777777777778,
+    "open": true
+   },
+   "yearly": {
+    "2021": {
+     "pl": -3254.4,
+     "dd": 3298.13
+    },
+    "2022": {
+     "pl": -4041.23,
+     "dd": 4153.34
+    },
+    "2023": {
+     "pl": -2764.82,
+     "dd": 2982.19
+    },
+    "2024": {
+     "pl": -5577.08,
+     "dd": 5631.12
+    },
+    "2025": {
+     "pl": -11934.89,
+     "dd": 11993.68
+    },
+    "2026": {
+     "pl": 3573,
+     "dd": 16972.16
+    }
+   }
+  },
+  "A cap $100": {
+   "cfg": {
+    "unit": 1,
+    "step": 1,
+    "spread": 0.2,
+    "tripleDay": 3,
+    "variant": "A",
+    "lossCap": 100
+   },
+   "net": -18855.758419871265,
+   "realized": -18855.799419871262,
+   "openFloat": 0.04099999999925785,
+   "closed": 261424,
+   "wins": 259824,
+   "winPct": 99.38796743986781,
+   "capCount": 1473,
+   "capLoss": -145849.22422222217,
+   "maxDD": 26264.271088596186,
+   "ddPeakT": 1609748640000,
+   "ddTroughT": 1769434260000,
+   "worstEq": -26256.975088596188,
+   "longestUnderDays": 2160.565972222222,
+   "maxTrades": 82,
+   "maxLot": 0.82,
+   "maxNetLot": 0.74,
+   "maxBuys": 42,
+   "maxSells": 78,
+   "worst": {
+    "start": 1775853060000,
+    "minFloat": -107.02300000010291,
+    "minAt": 1775952000000,
+    "open": false,
+    "maxTrades": 82
+   },
+   "longestCycleDays": 6.095138888888889,
+   "longestStart": 1693398660000,
+   "stuck7": 0,
+   "stuck30": 0,
+   "medianCycleMin": 0,
+   "avgWin": 0.49856100618343946,
+   "openCycle": {
+    "start": 1796421300000,
+    "minFloat": -2.749499999999898,
+    "minAt": 1796421420000,
+    "float": 0.04099999999925785,
+    "trades": 4,
+    "buys": 1,
+    "sells": 3,
+    "days": 0.002777777777777778,
+    "open": true
+   },
+   "yearly": {
+    "2021": {
+     "pl": -3467.46,
+     "dd": 3512.03
+    },
+    "2022": {
+     "pl": -2673.94,
+     "dd": 2839.08
+    },
+    "2023": {
+     "pl": -2754.53,
+     "dd": 2828.34
+    },
+    "2024": {
+     "pl": -5032.45,
+     "dd": 5212.97
+    },
+    "2025": {
+     "pl": -10671.01,
+     "dd": 10761.11
+    },
+    "2026": {
+     "pl": 5727.77,
+     "dd": 14508.91
+    }
+   }
+  },
+  "A max 10 + cap $25": {
+   "cfg": {
+    "unit": 1,
+    "step": 1,
+    "spread": 0.2,
+    "tripleDay": 3,
+    "variant": "A",
+    "maxTrades": 10,
+    "lossCap": 25
+   },
+   "net": -27014.39292937168,
+   "realized": -26998.96292937168,
+   "openFloat": -15.429999999999382,
+   "closed": 352829,
+   "wins": 345040,
+   "winPct": 97.79241502257467,
+   "capCount": 7607,
+   "capLoss": -191310.76863888884,
+   "maxDD": 31711.570000125346,
+   "ddPeakT": 1609725060000,
+   "ddTroughT": 1769452260000,
+   "worstEq": -31705.052000125346,
+   "longestUnderDays": 2160.838888888889,
+   "maxTrades": 10,
+   "maxLot": 0.1,
+   "maxNetLot": 0.08,
+   "maxBuys": 9,
+   "maxSells": 9,
+   "worst": {
+    "start": 1628463480000,
+    "minFloat": -25.99397222222433,
+    "minAt": 1628463780000,
+    "open": false,
+    "maxTrades": 10
+   },
+   "longestCycleDays": 4.197222222222222,
+   "longestStart": 1695348960000,
+   "stuck7": 0,
+   "stuck30": 0,
+   "medianCycleMin": 0,
+   "avgWin": 0.47647127483146945,
+   "openCycle": {
+    "start": 1796420160000,
+    "minFloat": -15.429999999999382,
+    "minAt": 1796421540000,
+    "float": -15.429999999999382,
+    "trades": 8,
+    "buys": 5,
+    "sells": 3,
+    "days": 0.01597222222222222,
+    "open": true
+   },
+   "yearly": {
+    "2021": {
+     "pl": -3674.08,
+     "dd": 3681.85
+    },
+    "2022": {
+     "pl": -3882.43,
+     "dd": 3899.77
+    },
+    "2023": {
+     "pl": -2709.48,
+     "dd": 2741.48
+    },
+    "2024": {
+     "pl": -6082.27,
+     "dd": 6127.91
+    },
+    "2025": {
+     "pl": -13909.49,
+     "dd": 13940.39
+    },
+    "2026": {
+     "pl": 3233.99,
+     "dd": 15421.66
+    }
+   }
+  },
+  "B cap $25": {
+   "cfg": {
+    "unit": 1,
+    "step": 1,
+    "spread": 0.2,
+    "tripleDay": 3,
+    "variant": "B",
+    "lossCap": 25
+   },
+   "net": -5170.6388773367335,
+   "realized": -5147.968877336735,
+   "openFloat": -22.669999999998254,
+   "closed": 452263,
+   "wins": 443455,
+   "winPct": 98.05246062578632,
+   "capCount": 8603,
+   "capLoss": -217194.39060734052,
+   "maxDD": 66015.54662538377,
+   "ddPeakT": 1609714860000,
+   "ddTroughT": 1760006580000,
+   "worstEq": -66009.56862538376,
+   "longestUnderDays": 2160.9569444444446,
+   "maxTrades": 59,
+   "maxLot": 0.59,
+   "maxNetLot": 0.5,
+   "maxBuys": 52,
+   "maxSells": 44,
+   "worst": {
+    "start": 1628463480000,
+    "minFloat": -28.36918750001496,
+    "minAt": 1628463780000,
+    "open": false,
+    "maxTrades": 25
+   },
+   "longestCycleDays": 3.379861111111111,
+   "longestStart": 1617310200000,
+   "stuck7": 0,
+   "stuck30": 0,
+   "medianCycleMin": 0,
+   "avgWin": 0.4784505372415186,
+   "openCycle": {
+    "start": 1796420160000,
+    "minFloat": -22.669999999998254,
+    "minAt": 1796421540000,
+    "float": -22.669999999998254,
+    "trades": 35,
+    "buys": 19,
+    "sells": 16,
+    "days": 0.01597222222222222,
+    "open": true
+   },
+   "yearly": {
+    "2021": {
+     "pl": -10299.05,
+     "dd": 10309.7
+    },
+    "2022": {
+     "pl": -11601.52,
+     "dd": 11630.72
+    },
+    "2023": {
+     "pl": -8390.8,
+     "dd": 8437.76
+    },
+    "2024": {
+     "pl": -16064.32,
+     "dd": 16066.9
+    },
+    "2025": {
+     "pl": -18425.97,
+     "dd": 19658.4
+    },
+    "2026": {
+     "pl": 59578.85,
+     "dd": 7273.91
+    }
+   }
+  },
+  "A ulta candle kram (jaanch)": {
+   "cfg": {
+    "unit": 1,
+    "step": 1,
+    "spread": 0.2,
+    "tripleDay": 3,
+    "variant": "A",
+    "path": "rev"
+   },
+   "net": 101175.21641687978,
+   "realized": 101250.89975021311,
+   "openFloat": -75.68333333333067,
+   "closed": 196455,
+   "wins": 196354,
+   "winPct": 99.94858873533379,
+   "capCount": 0,
+   "capLoss": 0,
+   "maxDD": 29886.37784313797,
+   "ddPeakT": 1770945600000,
+   "ddTroughT": 1771942380000,
+   "worstEq": -16493.410123020512,
+   "longestUnderDays": 264.11597222222224,
+   "maxTrades": 440,
+   "maxLot": 4.4,
+   "maxNetLot": 1.74,
+   "maxBuys": 307,
+   "maxSells": 235,
+   "worst": {
+    "start": 1770945600000,
+    "minFloat": -29886.191803922295,
+    "minAt": 1771942380000,
+    "open": false,
+    "maxTrades": 440
+   },
+   "longestCycleDays": 264.11597222222224,
+   "longestStart": 1623932400000,
+   "stuck7": 38,
+   "stuck30": 6,
+   "medianCycleMin": 0,
+   "avgWin": 0.5158743835554,
+   "openCycle": {
+    "start": 1796411400000,
+    "minFloat": -76.49333333333107,
+    "minAt": 1796420820000,
+    "float": -75.68333333333067,
+    "trades": 21,
+    "buys": 13,
+    "sells": 8,
+    "days": 0.11736111111111111,
+    "open": true
+   },
+   "yearly": {
+    "2021": {
+     "pl": -11008.8,
+     "dd": 12439.97
+    },
+    "2022": {
+     "pl": 12700.83,
+     "dd": 8574.27
+    },
+    "2023": {
+     "pl": 1429.49,
+     "dd": 755.79
+    },
+    "2024": {
+     "pl": 2045.13,
+     "dd": 2553.45
+    },
+    "2025": {
+     "pl": 12238.28,
+     "dd": 8638.97
+    },
+    "2026": {
+     "pl": 84276.06,
+     "dd": 29886.38
+    }
+   }
+  },
+  "A seedha TP 0.25 (jaanch)": {
+   "cfg": {
+    "unit": 1,
+    "step": 1,
+    "spread": 0.2,
+    "tripleDay": 3,
+    "variant": "A",
+    "lockUsd": 0.25,
+    "tpUsd": 0.25
+   },
+   "net": 52879.025404841996,
+   "realized": 52919.052430482945,
+   "openFloat": -40.02702564094943,
+   "closed": 194147,
+   "wins": 194147,
+   "winPct": 100,
+   "capCount": 0,
+   "capLoss": 0,
+   "maxDD": 34812.04848930985,
+   "ddPeakT": 1761138720000,
+   "ddTroughT": 1765557600000,
+   "worstEq": -23109.434224741963,
+   "longestUnderDays": 109.01597222222222,
+   "maxTrades": 595,
+   "maxLot": 5.95,
+   "maxNetLot": 2.47,
+   "maxBuys": 421,
+   "maxSells": 194,
+   "worst": {
+    "start": 1761138720000,
+    "minFloat": -34812.04848930985,
+    "minAt": 1765557600000,
+    "open": false,
+    "maxTrades": 595
+   },
+   "longestCycleDays": 109.01597222222222,
+   "longestStart": 1647610980000,
+   "stuck7": 43,
+   "stuck30": 7,
+   "medianCycleMin": 0,
+   "avgWin": 0.27257208419642304,
+   "openCycle": {
+    "start": 1796414580000,
+    "minFloat": -53.284683760633925,
+    "minAt": 1796420820000,
+    "float": -40.02702564094943,
+    "trades": 18,
+    "buys": 12,
+    "sells": 6,
+    "days": 0.08055555555555556,
+    "open": true
+   },
+   "yearly": {
+    "2021": {
+     "pl": 392.42,
+     "dd": 2569.17
+    },
+    "2022": {
+     "pl": 768.53,
+     "dd": 8602.65
+    },
+    "2023": {
+     "pl": 1875.63,
+     "dd": 721.18
+    },
+    "2024": {
+     "pl": 1136.17,
+     "dd": 2672.53
+    },
+    "2025": {
+     "pl": 7962.32,
+     "dd": 34812.05
+    },
+    "2026": {
+     "pl": 40785.41,
+     "dd": 10916
+    }
+   }
+  }
+ },
+ "oil": {
+  "A $1 = 0.10 bhaav": {
+   "cfg": {
+    "unit": 10,
+    "spread": 0.014,
+    "swapLong": 0,
+    "swapShort": -0.449,
+    "tripleDay": 5,
+    "step": 0.1,
+    "variant": "A"
+   },
+   "net": -84332.1695072364,
+   "realized": 3792.667492759847,
+   "openFloat": -88124.83699999625,
+   "closed": 6697,
+   "wins": 6693,
+   "winPct": 99.94027176347619,
+   "capCount": 0,
+   "capLoss": 0,
+   "maxDD": 91925.68899999623,
+   "ddPeakT": 1773665160000,
+   "ddTroughT": 1793325240000,
+   "worstEq": -88132.97150723639,
+   "longestUnderDays": 335.8236111111111,
+   "maxTrades": 505,
+   "maxLot": 5.05,
+   "maxNetLot": 1.63,
+   "maxBuys": 227,
+   "maxSells": 278,
+   "worst": {
+    "start": 1773665100000,
+    "minFloat": -91925.63899999624,
+    "minAt": 1793325240000,
+    "open": true,
+    "maxTrades": 505
+   },
+   "longestCycleDays": 335.8236111111111,
+   "longestStart": 1743774780000,
+   "stuck7": 4,
+   "stuck30": 3,
+   "medianCycleMin": 0,
+   "avgWin": 0.5667730489420846,
+   "openCycle": {
+    "start": 1773665100000,
+    "minFloat": -91925.63899999624,
+    "minAt": 1793325240000,
+    "float": -88124.83699999625,
+    "trades": 505,
+    "buys": 227,
+    "sells": 278,
+    "days": 281.46805555555557,
+    "open": true
+   },
+   "yearly": {
+    "2025": {
+     "pl": -26478.97,
+     "dd": 28683.04
+    },
+    "2026": {
+     "pl": -57971.77,
+     "dd": 91925.69
+    }
+   }
+  },
+  "A $1 = 1.00 bhaav": {
+   "cfg": {
+    "unit": 10,
+    "spread": 0.014,
+    "swapLong": 0,
+    "swapShort": -0.449,
+    "tripleDay": 5,
+    "step": 1,
+    "variant": "A"
+   },
+   "net": -8169.37272089941,
+   "realized": 451.7032791005549,
+   "openFloat": -8621.075999999965,
+   "closed": 842,
+   "wins": 841,
+   "winPct": 99.8812351543943,
+   "capCount": 0,
+   "capLoss": 0,
+   "maxDD": 9182.347999999962,
+   "ddPeakT": 1773674220000,
+   "ddTroughT": 1793325240000,
+   "worstEq": -8730.624720899406,
+   "longestUnderDays": 369.45625,
+   "maxTrades": 51,
+   "maxLot": 0.51,
+   "maxNetLot": 0.27,
+   "maxBuys": 39,
+   "maxSells": 28,
+   "worst": {
+    "start": 1773674220000,
+    "minFloat": -9182.327999999961,
+    "minAt": 1793325240000,
+    "open": true,
+    "maxTrades": 50
+   },
+   "longestCycleDays": 369.45625,
+   "longestStart": 1741086660000,
+   "stuck7": 4,
+   "stuck30": 3,
+   "medianCycleMin": 0,
+   "avgWin": 0.537146189972914,
+   "openCycle": {
+    "start": 1773674220000,
+    "minFloat": -9182.327999999961,
+    "minAt": 1793325240000,
+    "float": -8621.075999999965,
+    "trades": 50,
+    "buys": 22,
+    "sells": 28,
+    "days": 281.3625,
+    "open": true
+   },
+   "yearly": {
+    "2025": {
+     "pl": -2468.78,
+     "dd": 2523.03
+    },
+    "2026": {
+     "pl": -5692.12,
+     "dd": 9182.35
+    }
+   }
+  },
+  "B $1 = 0.10 bhaav": {
+   "cfg": {
+    "unit": 10,
+    "spread": 0.014,
+    "swapLong": 0,
+    "swapShort": -0.449,
+    "tripleDay": 5,
+    "step": 0.1,
+    "variant": "B"
+   },
+   "net": -12949713.28792761,
+   "realized": 23.33004945055181,
+   "openFloat": -12949736.617977062,
+   "closed": 56,
+   "wins": 56,
+   "winPct": 100,
+   "capCount": 0,
+   "capLoss": 0,
+   "maxDD": 12949795.837977063,
+   "ddPeakT": 1736727180000,
+   "ddTroughT": 1797981480000,
+   "worstEq": -12949772.507927611,
+   "longestUnderDays": 708.9902777777778,
+   "maxTrades": 216880,
+   "maxLot": 2168.8,
+   "maxNetLot": 4.12,
+   "maxBuys": 108471,
+   "maxSells": 108409,
+   "worst": {
+    "start": 1736727180000,
+    "minFloat": -12949795.837977063,
+    "minAt": 1797981480000,
+    "open": true,
+    "maxTrades": 216880
+   },
+   "longestCycleDays": 708.9902777777778,
+   "longestStart": 1736727180000,
+   "stuck7": 2,
+   "stuck30": 1,
+   "medianCycleMin": 2,
+   "avgWin": 0.4166080259027109,
+   "openCycle": {
+    "start": 1736727180000,
+    "minFloat": -12949795.837977063,
+    "minAt": 1797981480000,
+    "float": -12949736.617977062,
+    "trades": 216880,
+    "buys": 108471,
+    "sells": 108409,
+    "days": 708.9902777777778,
+    "open": true
+   },
+   "yearly": {
+    "2025": {
+     "pl": -1654578.92,
+     "dd": 1656906.8
+    },
+    "2026": {
+     "pl": -11286685.98,
+     "dd": 11286745.2
+    }
+   }
+  },
+  "B $1 = 1.00 bhaav": {
+   "cfg": {
+    "unit": 10,
+    "spread": 0.014,
+    "swapLong": 0,
+    "swapShort": -0.449,
+    "tripleDay": 5,
+    "step": 1,
+    "variant": "B"
+   },
+   "net": -112902.74406281971,
+   "realized": 709.5779371795245,
+   "openFloat": -113612.32199999923,
+   "closed": 1482,
+   "wins": 1481,
+   "winPct": 99.93252361673414,
+   "capCount": 0,
+   "capLoss": 0,
+   "maxDD": 113616.29199999924,
+   "ddPeakT": 1773085380000,
+   "ddTroughT": 1797976800000,
+   "worstEq": -112906.70406281971,
+   "longestUnderDays": 288.1777777777778,
+   "maxTrades": 2248,
+   "maxLot": 22.48,
+   "maxNetLot": 0.39,
+   "maxBuys": 1123,
+   "maxSells": 1125,
+   "worst": {
+    "start": 1773085380000,
+    "minFloat": -113616.28199999924,
+    "minAt": 1797976800000,
+    "open": true,
+    "maxTrades": 2248
+   },
+   "longestCycleDays": 288.1777777777778,
+   "longestStart": 1773085380000,
+   "stuck7": 7,
+   "stuck30": 4,
+   "medianCycleMin": 0,
+   "avgWin": 0.47928287453040125,
+   "openCycle": {
+    "start": 1773085380000,
+    "minFloat": -113616.28199999924,
+    "minAt": 1797976800000,
+    "float": -113612.32199999923,
+    "trades": 2248,
+    "buys": 1123,
+    "sells": 1125,
+    "days": 288.1777777777778,
+    "open": true
+   },
+   "yearly": {
+    "2025": {
+     "pl": -3121.79,
+     "dd": 3446.95
+    },
+    "2026": {
+     "pl": -109739.87,
+     "dd": 113616.29
+    }
+   }
+  },
+  "A 0.10 bina swap": {
+   "cfg": {
+    "unit": 10,
+    "spread": 0.014,
+    "swapLong": 0,
+    "swapShort": 0,
+    "tripleDay": 5,
+    "step": 0.1,
+    "variant": "A"
+   },
+   "net": -53778.31868316504,
+   "realized": 5447.531316830983,
+   "openFloat": -59225.84999999602,
+   "closed": 8545,
+   "wins": 8536,
+   "winPct": 99.89467524868344,
+   "capCount": 0,
+   "capLoss": 0,
+   "maxDD": 70651.93999999602,
+   "ddPeakT": 1773665160000,
+   "ddTroughT": 1789493220000,
+   "worstEq": -65204.35868316503,
+   "longestUnderDays": 281.46736111111113,
+   "maxTrades": 505,
+   "maxLot": 5.05,
+   "maxNetLot": 1.3,
+   "maxBuys": 227,
+   "maxSells": 278,
+   "worst": {
+    "start": 1773665100000,
+    "minFloat": -70651.88999999601,
+    "minAt": 1789493220000,
+    "open": true,
+    "maxTrades": 505
+   },
+   "longestCycleDays": 281.46805555555557,
+   "longestStart": 1773665100000,
+   "stuck7": 9,
+   "stuck30": 3,
+   "medianCycleMin": 0,
+   "avgWin": 0.638352661296976,
+   "openCycle": {
+    "start": 1773665100000,
+    "minFloat": -70651.88999999601,
+    "minAt": 1789493220000,
+    "float": -59225.84999999602,
+    "trades": 505,
+    "buys": 227,
+    "sells": 278,
+    "days": 281.46805555555557,
+    "open": true
+   },
+   "yearly": {
+    "2025": {
+     "pl": -723.78,
+     "dd": 4114.51
+    },
+    "2026": {
+     "pl": -53072.04,
+     "dd": 70651.94
+    }
+   }
+  },
+  "A 0.10 spread 0.03": {
+   "cfg": {
+    "unit": 10,
+    "spread": 0.03,
+    "swapLong": 0,
+    "swapShort": -0.449,
+    "tripleDay": 5,
+    "step": 0.1,
+    "variant": "A"
+   },
+   "net": -86263.62776351933,
+   "realized": 2399.922236477837,
+   "openFloat": -88663.54999999717,
+   "closed": 4002,
+   "wins": 3995,
+   "winPct": 99.82508745627186,
+   "capCount": 0,
+   "capLoss": 0,
+   "maxDD": 92646.79599999712,
+   "ddPeakT": 1773330300000,
+   "ddTroughT": 1793325240000,
+   "worstEq": -90246.87376351928,
+   "longestUnderDays": 328.65277777777777,
+   "maxTrades": 506,
+   "maxLot": 5.06,
+   "maxNetLot": 1.65,
+   "maxBuys": 232,
+   "maxSells": 279,
+   "worst": {
+    "start": 1773330300000,
+    "minFloat": -92646.79599999712,
+    "minAt": 1793325240000,
+    "open": true,
+    "maxTrades": 506
+   },
+   "longestCycleDays": 328.65277777777777,
+   "longestStart": 1744395180000,
+   "stuck7": 4,
+   "stuck30": 3,
+   "medianCycleMin": 0,
+   "avgWin": 0.6014342269030895,
+   "openCycle": {
+    "start": 1773330300000,
+    "minFloat": -92646.79599999712,
+    "minAt": 1793325240000,
+    "float": -88663.54999999717,
+    "trades": 506,
+    "buys": 227,
+    "sells": 279,
+    "days": 285.34305555555557,
+    "open": true
+   },
+   "yearly": {
+    "2025": {
+     "pl": -25624.95,
+     "dd": 27703.57
+    },
+    "2026": {
+     "pl": -60743.54,
+     "dd": 92646.8
+    }
+   }
+  },
+  "A 0.10 max 10 trade": {
+   "cfg": {
+    "unit": 10,
+    "spread": 0.014,
+    "swapLong": 0,
+    "swapShort": -0.449,
+    "tripleDay": 5,
+    "step": 0.1,
+    "variant": "A",
+    "maxTrades": 10
+   },
+   "net": -1614.5936666666428,
+   "realized": 20.573333333336652,
+   "openFloat": -1635.1669999999795,
+   "closed": 59,
+   "wins": 59,
+   "winPct": 100,
+   "capCount": 0,
+   "capLoss": 0,
+   "maxDD": 1635.2869999999793,
+   "ddPeakT": 1735931280000,
+   "ddTroughT": 1797976800000,
+   "worstEq": -1614.5936666666428,
+   "longestUnderDays": 718.2020833333333,
+   "maxTrades": 10,
+   "maxLot": 0.1,
+   "maxNetLot": 0.03,
+   "maxBuys": 5,
+   "maxSells": 5,
+   "worst": {
+    "start": 1735931100000,
+    "minFloat": -1635.1669999999795,
+    "minAt": 1797976800000,
+    "open": true,
+    "maxTrades": 10
+   },
+   "longestCycleDays": 718.2041666666667,
+   "longestStart": 1735931100000,
+   "stuck7": 1,
+   "stuck30": 1,
+   "medianCycleMin": 4,
+   "avgWin": 0.3487005649718077,
+   "openCycle": {
+    "start": 1735931100000,
+    "minFloat": -1635.1669999999795,
+    "minAt": 1797976800000,
+    "float": -1635.1669999999795,
+    "trades": 10,
+    "buys": 5,
+    "sells": 5,
+    "days": 718.2041666666667,
+    "open": true
+   },
+   "yearly": {
+    "2025": {
+     "pl": -812.99,
+     "dd": 833.82
+    },
+    "2026": {
+     "pl": -799.22,
+     "dd": 799.22
+    }
+   }
+  },
+  "A 0.10 max 20 trade": {
+   "cfg": {
+    "unit": 10,
+    "spread": 0.014,
+    "swapLong": 0,
+    "swapShort": -0.449,
+    "tripleDay": 5,
+    "step": 0.1,
+    "variant": "A",
+    "maxTrades": 20
+   },
+   "net": -2771.940666666711,
+   "realized": 20.573333333336652,
+   "openFloat": -2792.5140000000474,
+   "closed": 59,
+   "wins": 59,
+   "winPct": 100,
+   "capCount": 0,
+   "capLoss": 0,
+   "maxDD": 2935.3460000000473,
+   "ddPeakT": 1735931280000,
+   "ddTroughT": 1797360180000,
+   "worstEq": -2914.6526666667105,
+   "longestUnderDays": 718.2020833333333,
+   "maxTrades": 20,
+   "maxLot": 0.2,
+   "maxNetLot": 0.05,
+   "maxBuys": 11,
+   "maxSells": 9,
+   "worst": {
+    "start": 1735931100000,
+    "minFloat": -2935.226000000047,
+    "minAt": 1797360180000,
+    "open": true,
+    "maxTrades": 20
+   },
+   "longestCycleDays": 718.2041666666667,
+   "longestStart": 1735931100000,
+   "stuck7": 1,
+   "stuck30": 1,
+   "medianCycleMin": 4,
+   "avgWin": 0.3487005649718077,
+   "openCycle": {
+    "start": 1735931100000,
+    "minFloat": -2935.226000000047,
+    "minAt": 1797360180000,
+    "float": -2792.5140000000474,
+    "trades": 20,
+    "buys": 11,
+    "sells": 9,
+    "days": 718.2041666666667,
+    "open": true
+   },
+   "yearly": {
+    "2025": {
+     "pl": -1867.42,
+     "dd": 1892.42
+    },
+    "2026": {
+     "pl": -903.28,
+     "dd": 2013.24
+    }
+   }
+  },
+  "A 0.10 cap $10": {
+   "cfg": {
+    "unit": 10,
+    "spread": 0.014,
+    "swapLong": 0,
+    "swapShort": -0.449,
+    "tripleDay": 5,
+    "step": 0.1,
+    "variant": "A",
+    "lossCap": 10
+   },
+   "net": -7830.022804186769,
+   "realized": -7825.013804186769,
+   "openFloat": -5.00899999999956,
+   "closed": 67536,
+   "wins": 63923,
+   "winPct": 94.65026060175313,
+   "capCount": 3544,
+   "capLoss": -37610.63308888857,
+   "maxDD": 7866.648804186776,
+   "ddPeakT": 1735931280000,
+   "ddTroughT": 1797943020000,
+   "worstEq": -7845.95547085344,
+   "longestUnderDays": 718.2020833333333,
+   "maxTrades": 88,
+   "maxLot": 0.88,
+   "maxNetLot": 0.86,
+   "maxBuys": 87,
+   "maxSells": 47,
+   "worst": {
+    "start": 1775854440000,
+    "minFloat": -14.666999999928521,
+    "minAt": 1775952000000,
+    "open": false,
+    "maxTrades": 88
+   },
+   "longestCycleDays": 3.0631944444444446,
+   "longestStart": 1775161740000,
+   "stuck7": 0,
+   "stuck30": 0,
+   "medianCycleMin": 1,
+   "avgWin": 0.4664897118622129,
+   "openCycle": {
+    "start": 1797967680000,
+    "minFloat": -5.00899999999956,
+    "minAt": 1797981480000,
+    "float": -5.00899999999956,
+    "trades": 4,
+    "buys": 2,
+    "sells": 2,
+    "days": 0.18819444444444444,
+    "open": true
+   },
+   "yearly": {
+    "2025": {
+     "pl": -2381.05,
+     "dd": 2408.31
+    },
+    "2026": {
+     "pl": -5449.86,
+     "dd": 6049.51
+    }
+   }
+  },
+  "A 0.10 cap $25": {
+   "cfg": {
+    "unit": 10,
+    "spread": 0.014,
+    "swapLong": 0,
+    "swapShort": -0.449,
+    "tripleDay": 5,
+    "step": 0.1,
+    "variant": "A",
+    "lossCap": 25
+   },
+   "net": -10759.088711457107,
+   "realized": -10740.172711457108,
+   "openFloat": -18.91599999999864,
+   "closed": 50552,
+   "wins": 49339,
+   "winPct": 97.60049058395316,
+   "capCount": 1162,
+   "capLoss": -33927.834999999795,
+   "maxDD": 10833.02210034606,
+   "ddPeakT": 1735931280000,
+   "ddTroughT": 1795661400000,
+   "worstEq": -10812.328767012723,
+   "longestUnderDays": 718.2020833333333,
+   "maxTrades": 99,
+   "maxLot": 0.99,
+   "maxNetLot": 0.97,
+   "maxBuys": 98,
+   "maxSells": 70,
+   "worst": {
+    "start": 1771516080000,
+    "minFloat": -26.611666666665087,
+    "minAt": 1771538400000,
+    "open": false,
+    "maxTrades": 9
+   },
+   "longestCycleDays": 3.23125,
+   "longestStart": 1740165120000,
+   "stuck7": 0,
+   "stuck30": 0,
+   "medianCycleMin": 1,
+   "avgWin": 0.4701251376460865,
+   "openCycle": {
+    "start": 1797957960000,
+    "minFloat": -18.91599999999864,
+    "minAt": 1797976800000,
+    "float": -18.91599999999864,
+    "trades": 8,
+    "buys": 4,
+    "sells": 4,
+    "days": 0.30069444444444443,
+    "open": true
+   },
+   "yearly": {
+    "2025": {
+     "pl": -2398.72,
+     "dd": 2429.4
+    },
+    "2026": {
+     "pl": -8361.11,
+     "dd": 8419.1
+    }
+   }
+  },
+  "A 0.10 cap $50": {
+   "cfg": {
+    "unit": 10,
+    "spread": 0.014,
+    "swapLong": 0,
+    "swapShort": -0.449,
+    "tripleDay": 5,
+    "step": 0.1,
+    "variant": "A",
+    "lossCap": 50
+   },
+   "net": -7745.811854663539,
+   "realized": -7726.89585466354,
+   "openFloat": -18.91599999999864,
+   "closed": 41883,
+   "wins": 41354,
+   "winPct": 98.73695771554091,
+   "capCount": 488,
+   "capLoss": -27716.18666666642,
+   "maxDD": 7943.301005854082,
+   "ddPeakT": 1735931280000,
+   "ddTroughT": 1794253080000,
+   "worstEq": -7922.607672520746,
+   "longestUnderDays": 718.2020833333333,
+   "maxTrades": 99,
+   "maxLot": 0.99,
+   "maxNetLot": 0.97,
+   "maxBuys": 98,
+   "maxSells": 45,
+   "worst": {
+    "start": 1789673040000,
+    "minFloat": -54.87900000000809,
+    "minAt": 1789682400000,
+    "open": false,
+    "maxTrades": 47
+   },
+   "longestCycleDays": 4.0625,
+   "longestStart": 1748009520000,
+   "stuck7": 0,
+   "stuck30": 0,
+   "medianCycleMin": 1,
+   "avgWin": 0.48354623025705895,
+   "openCycle": {
+    "start": 1797957960000,
+    "minFloat": -18.91599999999864,
+    "minAt": 1797976800000,
+    "float": -18.91599999999864,
+    "trades": 8,
+    "buys": 4,
+    "sells": 4,
+    "days": 0.30069444444444443,
+    "open": true
+   },
+   "yearly": {
+    "2025": {
+     "pl": -1779.52,
+     "dd": 1867.62
+    },
+    "2026": {
+     "pl": -5958.15,
+     "dd": 6135.49
+    }
+   }
+  },
+  "A 0.10 cap $100": {
+   "cfg": {
+    "unit": 10,
+    "spread": 0.014,
+    "swapLong": 0,
+    "swapShort": -0.449,
+    "tripleDay": 5,
+    "step": 0.1,
+    "variant": "A",
+    "lossCap": 100
+   },
+   "net": -7550.927584237835,
+   "realized": -7532.011584237836,
+   "openFloat": -18.91599999999864,
+   "closed": 36234,
+   "wins": 35972,
+   "winPct": 99.2769222277419,
+   "capCount": 228,
+   "capLoss": -25669.088833333248,
+   "maxDD": 7754.13918052217,
+   "ddPeakT": 1735931280000,
+   "ddTroughT": 1794252660000,
+   "worstEq": -7733.445847188834,
+   "longestUnderDays": 718.2020833333333,
+   "maxTrades": 80,
+   "maxLot": 0.8,
+   "maxNetLot": 0.78,
+   "maxBuys": 29,
+   "maxSells": 79,
+   "worst": {
+    "start": 1771510680000,
+    "minFloat": -99.99199999999337,
+    "minAt": 1771864680000,
+    "open": false,
+    "maxTrades": 19
+   },
+   "longestCycleDays": 7.1097222222222225,
+   "longestStart": 1755502200000,
+   "stuck7": 1,
+   "stuck30": 0,
+   "medianCycleMin": 1,
+   "avgWin": 0.5044042309644007,
+   "openCycle": {
+    "start": 1797957960000,
+    "minFloat": -18.91599999999864,
+    "minAt": 1797976800000,
+    "float": -18.91599999999864,
+    "trades": 8,
+    "buys": 4,
+    "sells": 4,
+    "days": 0.30069444444444443,
+    "open": true
+   },
+   "yearly": {
+    "2025": {
+     "pl": -2816.41,
+     "dd": 2890.35
+    },
+    "2026": {
+     "pl": -4726.38,
+     "dd": 6922.74
+    }
+   }
+  },
+  "A 0.10 max 10 + cap $25": {
+   "cfg": {
+    "unit": 10,
+    "spread": 0.014,
+    "swapLong": 0,
+    "swapShort": -0.449,
+    "tripleDay": 5,
+    "step": 0.1,
+    "variant": "A",
+    "maxTrades": 10,
+    "lossCap": 25
+   },
+   "net": -6776.047474072847,
+   "realized": -6757.1314740728485,
+   "openFloat": -18.91599999999864,
+   "closed": 49073,
+   "wins": 47885,
+   "winPct": 97.57911682595318,
+   "capCount": 1136,
+   "capLoss": -29342.59999999994,
+   "maxDD": 6869.712168517365,
+   "ddPeakT": 1735931280000,
+   "ddTroughT": 1794295980000,
+   "worstEq": -6849.018835184029,
+   "longestUnderDays": 718.2020833333333,
+   "maxTrades": 10,
+   "maxLot": 0.1,
+   "maxNetLot": 0.08,
+   "maxBuys": 9,
+   "maxSells": 9,
+   "worst": {
+    "start": 1770047040000,
+    "minFloat": -26.345000000000937,
+    "minAt": 1770069600000,
+    "open": false,
+    "maxTrades": 8
+   },
+   "longestCycleDays": 4.001388888888889,
+   "longestStart": 1765533900000,
+   "stuck7": 0,
+   "stuck30": 0,
+   "medianCycleMin": 1,
+   "avgWin": 0.4718343664412247,
+   "openCycle": {
+    "start": 1797957960000,
+    "minFloat": -18.91599999999864,
+    "minAt": 1797976800000,
+    "float": -18.91599999999864,
+    "trades": 8,
+    "buys": 4,
+    "sells": 4,
+    "days": 0.30069444444444443,
+    "open": true
+   },
+   "yearly": {
+    "2025": {
+     "pl": -2596.31,
+     "dd": 2627.82
+    },
+    "2026": {
+     "pl": -4180.61,
+     "dd": 4588.16
+    }
+   }
+  },
+  "A 1.00 cap $25": {
+   "cfg": {
+    "unit": 10,
+    "spread": 0.014,
+    "swapLong": 0,
+    "swapShort": -0.449,
+    "tripleDay": 5,
+    "step": 1,
+    "variant": "A",
+    "lossCap": 25
+   },
+   "net": -2152.8983666660815,
+   "realized": -2142.1693666660817,
+   "openFloat": -10.728999999999973,
+   "closed": 12906,
+   "wins": 12589,
+   "winPct": 97.54377808771115,
+   "capCount": 309,
+   "capLoss": -8068.395499999998,
+   "maxDD": 2184.133866666085,
+   "ddPeakT": 1735835100000,
+   "ddTroughT": 1797929880000,
+   "worstEq": -2170.3238666660827,
+   "longestUnderDays": 719.3152777777777,
+   "maxTrades": 9,
+   "maxLot": 0.09,
+   "maxNetLot": 0.07,
+   "maxBuys": 8,
+   "maxSells": 6,
+   "worst": {
+    "start": 1735835100000,
+    "minFloat": -24.996999999999957,
+    "minAt": 1736187540000,
+    "open": false,
+    "maxTrades": 3
+   },
+   "longestCycleDays": 15.327083333333333,
+   "longestStart": 1741853880000,
+   "stuck7": 13,
+   "stuck30": 0,
+   "medianCycleMin": 1,
+   "avgWin": 0.47084956178679016,
+   "openCycle": {
+    "start": 1797947700000,
+    "minFloat": -10.728999999999973,
+    "minAt": 1797976800000,
+    "float": -10.728999999999973,
+    "trades": 2,
+    "buys": 1,
+    "sells": 1,
+    "days": 0.41944444444444445,
+    "open": true
+   },
+   "yearly": {
+    "2025": {
+     "pl": -459.09,
+     "dd": 473.04
+    },
+    "2026": {
+     "pl": -1693.22,
+     "dd": 1741.83
+    }
+   }
+  },
+  "A 1.00 cap $100": {
+   "cfg": {
+    "unit": 10,
+    "spread": 0.014,
+    "swapLong": 0,
+    "swapShort": -0.449,
+    "tripleDay": 5,
+    "step": 1,
+    "variant": "A",
+    "lossCap": 100
+   },
+   "net": -2271.695116666401,
+   "realized": -2260.9661166664014,
+   "openFloat": -10.728999999999973,
+   "closed": 6411,
+   "wins": 6351,
+   "winPct": 99.06410856340665,
+   "capCount": 53,
+   "capLoss": -5425.326,
+   "maxDD": 2371.0709499997406,
+   "ddPeakT": 1736519640000,
+   "ddTroughT": 1797586140000,
+   "worstEq": -2342.5874499997362,
+   "longestUnderDays": 711.3923611111111,
+   "maxTrades": 10,
+   "maxLot": 0.1,
+   "maxNetLot": 0.06,
+   "maxBuys": 7,
+   "maxSells": 7,
+   "worst": {
+    "start": 1773899100000,
+    "minFloat": -99.97999999999979,
+    "minAt": 1773939000000,
+    "open": false,
+    "maxTrades": 6
+   },
+   "longestCycleDays": 45.420833333333334,
+   "longestStart": 1755216900000,
+   "stuck7": 19,
+   "stuck30": 2,
+   "medianCycleMin": 0,
+   "avgWin": 0.49846458038108427,
+   "openCycle": {
+    "start": 1797947700000,
+    "minFloat": -10.728999999999973,
+    "minAt": 1797976800000,
+    "float": -10.728999999999973,
+    "trades": 2,
+    "buys": 1,
+    "sells": 1,
+    "days": 0.41944444444444445,
+    "open": true
+   },
+   "yearly": {
+    "2025": {
+     "pl": -455.7,
+     "dd": 549.99
+    },
+    "2026": {
+     "pl": -1818.35,
+     "dd": 1955.8
+    }
+   }
+  }
+ }
+}
