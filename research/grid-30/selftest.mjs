@@ -1,5 +1,5 @@
 // node research/grid-30/selftest.mjs — engine ka haath se nikala hisaab + lookahead jaanch
-import { simulate, resample, ema, loadBars, SYMS, metrics, HOUR, MIN, DAY } from './engine.mjs';
+import { simulate, resample, ema, loadBars, isFake, SYMS, metrics, HOUR, MIN, DAY } from './engine.mjs';
 let bad = 0; const ok = (n, a, b, e = 1e-6) => { const g = typeof b === 'number' ? Math.abs(a - b) < e : a === b; if (!g) bad++; console.log((g ? 'PASS ' : 'FAIL ') + n + (g ? '' : `  mila ${a}, chahiye ${b}`)); };
 const S = { uv: 1, spread: 0.2, stress: 0.4, swL: -0.3, swS: -0.5, triple: 3, split: 0, lock: 9e15 };
 const mk = (rows, t0 = Date.UTC(2024, 0, 1, 10), step = MIN) => { const B = { n: rows.length, t: [], o: [], h: [], l: [], c: [] }; rows.forEach((r, i) => { B.t.push(r[4] ?? t0 + i * step); B.o.push(r[0]); B.h.push(r[1]); B.l.push(r[2]); B.c.push(r[3]); }); return B; };
@@ -32,4 +32,12 @@ const strat = () => { let H, E; return { init(x) { H = resample(x.B, 60); E = em
 const cut = (n) => ({ sym: 'XAUUSD', n, t: B.t.slice(0, n), o: B.o.slice(0, n), h: B.h.slice(0, n), l: B.l.slice(0, n), c: B.c.slice(0, n) });
 const a = simulate(cut(400000), SX, strat()), b = simulate(cut(300000), SX, strat()), m = b.recs.length - 1; ok('Lookahead nahi (pehle ' + m + ' trade same)', a.recs.slice(0, m).every((q, i) => q.pl === b.recs[i].pl && q.start === b.recs[i].start), true);
 ok('Trade ka jod = net', a.recs.reduce((q, c) => q + c.pl, 0) + a.openFloat, a.net, 1e-3); ok('IS + OOS = net', metrics(a, SX).is + metrics(a, SX).oos, metrics(a, SX).net, 0.02);
+// 12. nakli candle (bazaar band, 00:00 UTC, sapaat): asli candle kabhi na hate, nakli ek bhi na bache
+const T0 = Date.UTC(2024, 0, 7); ok('Nakli: sapaat 00:00 + 22 ghante khaali', isFake(T0, 5, 5, T0 + 22 * HOUR), true); ok('Asli: sapaat 00:00 par agli candle 1 min baad', isFake(T0, 5, 5, T0 + MIN), false);
+ok('Asli: 00:00 par hilti candle', isFake(T0, 6, 5, T0 + 22 * HOUR), false); ok('Asli: Shukravaar ki aakhri sapaat candle', isFake(T0 - 27 * HOUR, 5, 5, T0 + 22 * HOUR), false);
+const RAW = loadBars('XAUUSD', { raw: true }); ok('Gold me 291 nakli candle hati', RAW.n - B.n, 291); ok('Gold D1 candle 1418 (hafte ki 5)', resample(B, 1440).n, 1418);
+for (const s of Object.keys(SYMS)) { const q = loadBars(s); let c = 0; for (let i = 0; i + 1 < q.n; i++) if (isFake(q.t[i], q.h[i], q.l[i], q.t[i + 1])) c++; ok(s + ' me nakli candle 0', c, 0); }
+// 13. purana data + G003 = purana nateeja: simulator khud nahi badla
+const G3 = (await import('./ideas/G003.mjs')).default, g3 = metrics(simulate(RAW, SX, G3.make(G3.params)), SX); ok('Purane data par G003 $2767.48', g3.net, 2767.48); ok('Purane data par G003 287 basket', g3.baskets, 287);
+const g4 = metrics(simulate(B, SX, G3.make(G3.params)), SX); ok('Saaf data par G003 $2559.34 (naya pakka ank)', g4.net, 2559.34); ok('Saaf data par G003 270 basket', g4.baskets, 270);
 console.log(bad ? `\n${bad} FAIL` : '\nSab PASS'); process.exit(bad ? 1 : 0);

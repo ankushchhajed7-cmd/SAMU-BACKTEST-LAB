@@ -10,7 +10,7 @@ export default {
     'Profit': 'भाव 10 दिन के औसत पर लौटे → पूरी basket बंद',
     'Loss की हद': 'आख़िरी level से 1.5 gap आगे सबका SL। 10 दिन में न लौटे तो भी बंद',
     'SL के बाद': '3 दिन कोई नई grid नहीं' },
-  sabak: 'Gold पर उल्टी दिशा की grid फँसती है: 32 SL ने 99 जीत का profit खा लिया। यही नियम AUDCAD पर अच्छा चला।',
+  sabak: 'Gold पर उल्टी दिशा की grid फँसती है: 21 SL (−$7,719) ने target पर मिली 101 जीत (+$5,833) का profit खा लिया। यही नियम AUDCAD पर अच्छा चला।',
   params: { len: 60, z: 2, adxMax: 25, gapAtr: 0.5, levels: 5, slGap: 1.5, days: 10, rest: 3 }, vary: ['len', 'z', 'adxMax', 'gapAtr', 'slGap', 'days'],
   make(P) { let H4, D, M, SD, A, X, side = 0, t0 = 0, wait = 0; return {
     init(x) { H4 = resample(x.B, 240); D = resample(x.B, 1440); M = sma(H4.c, Math.round(P.len)); SD = stdev(H4.c, Math.round(P.len)); A = atr(D, 14); X = adx(H4, 14); },

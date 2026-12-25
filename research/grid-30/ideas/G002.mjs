@@ -9,7 +9,7 @@ export default {
     'Profit': 'सब trade के औसत भाव से 1 ATR आगे → पूरी basket बंद',
     'Loss की हद': 'आख़िरी level से 1 ATR आगे सबका SL',
     'Trend पलटे': 'D1 EMA50 की दूसरी तरफ़ बंद हो → basket तुरंत बंद' },
-  sabak: 'Trend की तरफ़ grid भी 2021–24 में हर साल घाटे में रही, 77% जीत के बाद भी। Win % देखकर धोखा मत खाना।',
+  sabak: 'Trend की तरफ़ grid भी 2021–24 में हर साल घाटे में रही, 78% जीत के बाद भी। Win % देखकर धोखा मत खाना।',
   params: { emaD: 50, rsiLo: 40, gapAtr: 1, levels: 4, tpAtr: 1, slAtr: 1 }, vary: ['emaD', 'rsiLo', 'gapAtr', 'tpAtr', 'slAtr'],
   make(P) { let H1, H4, D, E, A, R, side = 0, a = 0, last = -1;
     const tp = (x) => { const b = x.basket(); b.tp = b.u * x.S.uv * a * P.tpAtr; };

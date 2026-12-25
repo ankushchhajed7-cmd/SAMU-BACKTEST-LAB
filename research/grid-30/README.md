@@ -10,13 +10,13 @@ Usi raat: "ग्रिड ये सिर्फ गोल्ड के लि�
 ## Files
 | File | Kaam |
 |---|---|
-| `engine.mjs` | simulator + indicator (upar comment me niyam). Badlo to `selftest.mjs` pass hona zaroori, aur purane idea ke number same rehne chahiye |
+| `engine.mjs` | simulator + indicator (upar comment me niyam). Badlo to `selftest.mjs` pass hona zaroori, aur purane idea ke number same rehne chahiye (G003 = $2,559.34, 270 basket) |
 | `ideas/G0XX.mjs` | ek idea = ek file: `id, day, name, symbol, others, soch, plan, sabak, params, vary, make(P)` |
 | `run.mjs G0XX` | backtest → `results/G0XX.json` |
 | `build-report.mjs` | `index.html` + `TRACKER.md` (haath se number kabhi nahi) |
 | `selftest.mjs` | engine ka haath se nikala hisaab + lookahead jaanch |
 | `check-g012.py` | G012 ki alag Python ginti + hamesha BUY se tulna → `results/G012-check.json` |
-| `check-data.mjs` | sirf jaanch: nakli Ravivaar candle hata kar wahi 6 jaanch (results/ nahi badalta) |
+| `check-data.mjs` | sirf jaanch: purana data (nakli candle ke saath) vs saaf data (results/ nahi badalta) |
 
 ## Pakke niyam (23 Dec 2026, badalna mana)
 1. **6 jaanch** (`judge` in run.mjs): dono hisse plus · dugne spread par plus · PF ≥ 1.15 · saal ÷ DD ≥ 0.5 · 60%+ saal plus · ±25% setting me 70%+ plus. 6/6 = PASS, pehli + kul 4 = WATCH, baaki FAIL.
@@ -28,42 +28,43 @@ Usi raat: "ग्रिड ये सिर्फ गोल्ड के लि�
 ## Maanyataaein
 Gold 0.01 lot = 1 oz, spread 0.20 (stress 0.40), swap −$0.30 / raat dono taraf (andaza; Exness swap-free ho to nateeja thoda behtar). US OIL Exness swap. Forex pair (Dukascopy M5, `data/dukascopy-fx/`) ka spread, swap aur $ value andaza hai. Slippage aur news ke samay ka bada spread nahi gina.
 
-## Doosri jaanch
-23 Dec: G001 (AUDCAD, EURCHF) aur G003 (gold) ko alag Python code se dobara ginaa: G001 bilkul same ($471.68, 194 basket; −$528.53, 173), G003 $2,763 vs $2,767 (287 basket same).
+## Saaf data (Ankush "Yes", 25 Dec 2026)
+Dukascopy bazaar band hone par bhi 00:00 UTC par ek sapaat candle deta hai (har Ravivaar + chhuttiyan). Gold me 291, US OIL me 93, har forex pair me ~285. Isse D1 me hafte ki 6 candle ban jaati thi (gold 1,709, ab 1,418), yaani D1 ATR / EMA / high-low galat.
+Ab `loadBars` inhe **saaton pair se** hatata hai (`isFake`: sapaat + 00 UTC + aage 6 ghante khaali) aur G001–G012 unhi niyamon se dobara gine gaye. Koi niyam / setting nahi badli.
 
-24 Dec (Day 2): G006 (gold) alag Python code se: bilkul same ($33.83, 1,250 basket, DD $1,054.84).
+**Engine ka pakka ank ab: G003 saaf data par $2,559.34, 270 basket.** Purana ank $2,767.48 / 287 basket (jo roz ke task ke prompt me bhi likha hai) ab `loadBars('XAUUSD', { raw: true })` par hi aata hai. Dono `selftest.mjs` me jaanche jaate hain. Is farq ko bug samajhkar engine wapas mat badalna.
 
-25 Dec (Day 3): G012 (gold) alag Python code se (`check-g012.py` → `results/G012-check.json`): bilkul same ($10,749.52, 108 basket, DD $1,865.30, 21–23 $1,269.24).
-Usi file me sawaal "kamai idea ki hai ya gold ki tezi ki?":
-
-| Gold 2021 → Jun 2026 | Net | 21–23 | 24–26 | Max DD |
-|---|---|---|---|---|
-| G012 | $10,750 | $1,269 | $9,480 | $1,865 |
-| Hamesha BUY, wahi lot aur SL (vote nahi) | $9,525 | −$590 | $10,116 | $4,071 |
-| Hamesha BUY, wahi lot, SL nahi | $8,004 | −$1,247 | $9,251 | $3,559 |
-| Sirf BUY vote | $9,563 | $747 | $8,816 | $1,638 |
-| Sirf SELL vote | $992 | $388 | $604 | $1,322 |
-
-Yaani profit ka bada hissa gold ki tezi ka hai; vote ka asli fayda DD aadha karna hai. Gold lambi mandi me jaaye to yeh kamai nahi dohraayegi. Faisle ka samay 03–19 UTC badalne par net $10,222–$11,274, DD $1,714–$2,330. Max 0.05 lot par $9,278, DD $1,333 (yeh sirf naap hai; aage alag ID se hi). G012 ka lot 0.10 tak jaata hai (G003 0.05 tak), isliye $ ki seedhi tulna nahi, Ratio dekho.
-
-**Dhyan (Day 3 research):** padhe gaye do web page (gold ORB, trade management) ke kul ank Jul 2026 ke baad tak ke the. Unka koi ank ya setting yahan nahi liya gaya, sirf G010 ki disha ka vichaar.
-
-## Khula sawaal: gold data ki nakli candle (Day 2, 24 Dec 2026 ko mili)
-Dukascopy M1 me bazaar band hone par bhi 00:00 UTC par ek sapaat candle hai: har Ravivaar + chhuttiyan, kul 291. Isse D1 me hafte ki 6 candle ban jaati hain (1,709 ki jagah 1,418 honi chahiye), yaani D1 ATR / EMA / high-low thode galat. G001–G008 sab is data par bane hain.
-`node research/grid-30/check-data.mjs` (wahi niyam, candle hata kar):
-
-| ID | Official | Saaf data |
+| ID | Purana data: jaanch, net (21–23), DD | Saaf data (official) |
 |---|---|---|
-| G003 | 4/6, $2,767 (21–23 −$211), DD $1,161 | 4/6, $2,559 (21–23 −$354), DD $1,151 |
-| G005 | 3/6, $800 (−$486), DD $763 | 3/6, $1,082 (−$438), DD $556 |
-| **G006** | **FAIL 0/6, $34 (−$73), DD $1,055** | **WATCH 4/6, $664 (+$150), DD $1,136, PF 1.08** |
-| G007 | 1/6, −$319 (−$127), DD $1,683 | 1/6, $271 (−$264), DD $1,667 |
-| G008 | 2/6, $1,213 (−$746), DD $1,492 | 2/6, $873 (−$363), DD $1,627 |
-| G009 | 5/6, $1,797 (+$253), DD $1,256 | 5/6, $1,904 (+$536), DD $1,264 |
-| G010 | 5/6, $1,083 (+$596), DD $906 | 5/6, $1,310 (+$650), DD $760 |
-| G011 | 2/6, $385 (−$432), DD $1,676 | 2/6, $146 (−$172), DD $2,133 |
-| **G012** | **PASS 6/6, $10,750 (+$1,269), DD $1,865** | **PASS 6/6, $6,658 (+$325), DD $1,782** |
+| G001 | 0/6, −$2,326 (−$1,229), $3,953 | 0/6, −$4,031 (−$188), $4,368 |
+| G002 | 1/6, $272 (−$787), $2,249 | 1/6, $462 (−$1,084), $2,252 |
+| G003 | 4/6, $2,767 (−$211), $1,161 | 4/6, $2,559 (−$354), $1,151 |
+| G004 | 0/6, −$990 (−$306), $1,274 | 0/6, −$1,589 (−$773), $1,966 |
+| G005 | 3/6, $800 (−$486), $763 | 3/6, $1,082 (−$438), $556 |
+| **G006** | **FAIL 0/6, $34 (−$73), $1,055** | **WATCH 4/6, $664 (+$150), $1,136** |
+| G007 | 1/6, −$319 (−$127), $1,683 | 1/6, $271 (−$264), $1,667 |
+| G008 | 2/6, $1,213 (−$746), $1,492 | 2/6, $873 (−$363), $1,627 |
+| G009 | 5/6, $1,797 (+$253), $1,256 | 5/6, $1,904 (+$536), $1,264 |
+| G010 | 5/6, $1,083 (+$596), $906 | 5/6, $1,310 (+$650), $760 |
+| G011 | 2/6, $385 (−$432), $1,676 | 2/6, $146 (−$172), $2,133 |
+| **G012** | **PASS 6/6, $10,750 (+$1,269), $1,865** | **PASS 6/6, $6,658 (+$325), $1,782** |
 
-G001 (0/6), G002 (1/6), G004 (0/6) ka score same. Saaf G006 bhi Python se same ($664.31, 1,303 basket); dugne spread par uska 2021–23 −$65.
-**Engine abhi nahi badla** (pakka niyam: G003 ka nateeja same rahe). Ankush "haan" kahe tabhi `loadBars` me candle hatao aur G001 se saare idea dobara chalao; tab tak official ank purane data ke hain. FINAL se pehle yeh faisla zaroori.
-G008 ke 10 chhutti wale hafte me Shukravaar 20:00 UTC ka data nahi tha, wo basket agle hafte ke khulne par band hui (+$759).
+Tulna dobara: `node research/grid-30/check-data.mjs [G0XX]`. G008 me 10 chhutti wale hafte: Shukravaar 20:00 UTC ka data nahi, basket agle hafte ke khulne par band.
+
+## Doosri jaanch (engine ke bina, alag Python code)
+Purane data par: G001 (AUDCAD, EURCHF) same · G003 $2,763 vs $2,767 (287 basket) · G006 same ($33.83). Saaf data par: G006 same ($664.31, 1,303 basket) · **G012 same ($6,658.49, 91 basket, DD $1,782.34)**.
+
+`check-g012.py` → `results/G012-check.json`, sawaal "G012 ki kamai idea ki hai ya gold ki tezi ki?" (saaf data, 2021 → Jun 2026):
+
+| | Net | 21–23 | 24–26 | Max DD |
+|---|---|---|---|---|
+| G012 | $6,658 | $325 | $6,334 | $1,782 |
+| Hamesha BUY, wahi lot aur SL (vote nahi) | **$9,452** | $1,027 | $8,425 | $2,778 |
+| Hamesha BUY, wahi lot, SL nahi | $8,532 | $26 | $8,507 | $2,987 |
+| Sirf BUY vote | $6,606 | $179 | $6,427 | $1,360 |
+| Sirf SELL vote | −$360 | −$260 | −$100 | $1,076 |
+| Faisla 16 UTC / 19 UTC | $5,075 / $4,904 | −$1,112 / −$1,166 | $6,187 / $6,070 | $2,110 / $2,273 |
+
+**G012 ka PASS kamzor hai:** (1) hamesha BUY zyada kamata hai, vote sirf DD ghatata hai (aur profit bhi); (2) 21–23 ka +$325 naazuk hai: 6 me se 3 padosi setting (n1 15 / 25, trail 3.75) aur faisla 16 / 19 UTC par yeh hissa minus; (3) SELL side minus. 25 Dec ki pehli report me "vote DD aadha karta hai" purane data ($4,071 vs $1,865) ka tha; saaf data par sahi nahi. Judge ki 6 shartein phir bhi nahi badli (pakka niyam); FINAL me G012 ko "hamesha BUY" se zaroor tolna.
+
+**Dhyan (Day 3 research):** padhe gaye do web page (gold ORB, trade management) ke kul ank Jul 2026 ke baad tak ke the. Unka koi ank ya setting nahi liya gaya, sirf G010 ki disha ka vichaar.

@@ -9,7 +9,7 @@ export default {
     'Profit': 'कोई fixed TP नहीं; trailing SL ही profit लॉक करता है',
     'Loss की हद': 'पहले trade का SL 2 ATR। हर नए trade पर सबका SL = सबसे अच्छा भाव − 2 ATR',
     'जोखिम': 'एक बार में ज़्यादा से ज़्यादा 1 trade जितना (2 ATR) शुरुआती loss' },
-  sabak: 'Profit में trade जोड़ना gold पर अब तक का सबसे अच्छा तरीका। कमी: 2021–23 में कमाई नहीं और DD अभी भी बड़ा।',
+  sabak: 'Profit में trade जोड़ना gold पर काम करता है (+$2,559, PF 1.49)। कमी: 2021–23 में −$354, और DD $1,151 अभी भी बड़ा।',
   params: { don: 20, emaD: 50, step: 1, adds: 4, trail: 2 }, vary: ['don', 'emaD', 'step', 'trail'],
   make(P) { let H4, D, E, A, HI, LO, side = 0, a = 0, best = 0, last = -1; return {
     init(x) { H4 = resample(x.B, 240); D = resample(x.B, 1440); E = ema(D.c, Math.round(P.emaD)); A = atr(H4, 14); HI = highest(H4.h, Math.round(P.don)); LO = lowest(H4.l, Math.round(P.don)); },

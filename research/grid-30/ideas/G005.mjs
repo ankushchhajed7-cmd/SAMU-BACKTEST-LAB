@@ -9,7 +9,7 @@ export default {
     'Lot / Level': 'हर trade 0.01। कितने level, यह $100 का risk budget तय करता है: $100 ÷ (2 ATR का $)। शांत gold में 5 तक, बहुत तेज़ gold में सिर्फ़ 1-2',
     'Profit': 'कोई fixed TP नहीं; trailing SL ही profit लॉक करता है',
     'Loss की हद': 'पहले trade का SL 2 ATR। उसके बाद सबका SL = सबसे अच्छा भाव − 2 ATR' },
-  sabak: 'DD $1,161 (G003) से घटकर $763 हुआ, पर profit भी $2,767 से घटकर $800 रह गया। असली कमी वैसी ही रही: 2021–23 में −$486, यानी G003 से भी कमज़ोर।',
+  sabak: 'DD $1,151 (G003) से घटकर $556 हुआ, पर profit भी $2,559 से घटकर $1,082 रह गया। असली कमी वैसी ही रही: 2021–23 में −$438, यानी G003 से भी कमज़ोर।',
   params: { don: 20, emaD: 50, er: 0.3, step: 1, trail: 2, budget: 100, adds: 4 }, vary: ['don', 'emaD', 'er', 'step', 'trail', 'budget'],
   make(P) { let H4, D, E, A, HI, LO, ER, side = 0, a = 0, best = 0, last = -1; const N = 20; return {
     init(x) { H4 = resample(x.B, 240); D = resample(x.B, 1440); E = ema(D.c, Math.round(P.emaD)); A = atr(H4, 14); HI = highest(H4.h, Math.round(P.don)); LO = lowest(H4.l, Math.round(P.don));

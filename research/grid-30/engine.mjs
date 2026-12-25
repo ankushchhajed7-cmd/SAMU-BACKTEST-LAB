@@ -24,14 +24,18 @@ export const SYMS = {
 };
 
 const cache = new Map();
-export function loadBars(sym, { final = false } = {}) {
-  const key = sym + final; if (cache.has(key)) return cache.get(key);
+// NAKLI CANDLE (Ankush "Yes", 25 Dec 2026): Dukascopy bazaar band hone par bhi 00:00 UTC par 1 sapaat candle deta hai (Ravivaar + chhutti). Ab har symbol se hatti hai.
+// Pehchaan: high = low, ghanta 00 UTC, aur agli candle 6 ghante se zyada door. raw: true = purana data (sirf tulna: check-data.mjs)
+export const isFake = (t, h, l, tNext) => h === l && new Date(t).getUTCHours() === 0 && tNext - t > 6 * HOUR;
+export function loadBars(sym, { final = false, raw = false } = {}) {
+  const key = sym + final + raw; if (cache.has(key)) return cache.get(key);
   const T = [], O = [], H = [], L = [], C = []; let prev = NaN;
   const push = (t, o, h, l, c) => { if (h === l && o === c && c === prev) return; T.push(t); O.push(o); H.push(h); L.push(l); C.push(c); prev = c; };
   const lines = (f) => gunzipSync(readFileSync(join(ROOT, f))).toString().split('\n');
   if (sym === 'XAUUSD') for (let y = 2021; y <= 2026; y++) { const a = lines(`data/dukascopy/XAUUSD_M1_${y}.csv.gz`); for (let i = 1; i < a.length; i++) { const p = a[i].split('\t'); if (p.length > 4) push(+p[0] * 1000, +p[1], +p[2], +p[3], +p[4]); } }
   else if (sym === 'USOIL' || sym === 'USOIL_H1') { const a = lines(sym === 'USOIL' ? 'research/s6-recovery/data/oil-2025-01-01_2026-12-23-bid.csv.gz' : 'research/ma-cross/data/oil-h1-2014-01-01_2026-12-22-bid.csv.gz'); for (let i = 1; i < a.length; i++) { const p = a[i].split(','); if (p.length > 4) push(+p[0], +p[1], +p[2], +p[3], +p[4]); } }
   else { const a = lines(`data/dukascopy-fx/${sym}_M5.csv.gz`); for (let i = 1; i < a.length; i++) { const p = a[i].split(','); if (p.length > 4) push(+p[0] * 1000, +p[1], +p[2], +p[3], +p[4]); } }
+  if (!raw) { let w = 0; for (let i = 0; i < T.length; i++) { if (i + 1 < T.length && isFake(T[i], H[i], L[i], T[i + 1])) continue; T[w] = T[i]; O[w] = O[i]; H[w] = H[i]; L[w] = L[i]; C[w] = C[i]; w++; } for (const a of [T, O, H, L, C]) a.length = w; }
   let n = T.length; if (!final) while (n > 0 && T[n - 1] >= SYMS[sym].lock) n--;
   const B = { sym, n, t: Float64Array.from(T.slice(0, n)), o: Float64Array.from(O.slice(0, n)), h: Float64Array.from(H.slice(0, n)), l: Float64Array.from(L.slice(0, n)), c: Float64Array.from(C.slice(0, n)) };
   cache.set(key, B); return B;
