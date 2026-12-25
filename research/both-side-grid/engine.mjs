@@ -31,44 +31,49 @@ export function simulate(bars, cfg) {
   // SELL shuru hone ke baad (agar tab tak koi aur BUY nahi) BUY ki seedhi pehle BUY se buyBack kadam neeche se: 99, 100, 101…
   // buyReuse = false: 100 wala level pehle BUY ka maana, yaani 99 ke baad seedha 101.
   const sellGap = cfg.sellGap ?? 3, buyBack = cfg.buyBack ?? 1, buyReuse = cfg.buyReuse ?? true;
-  const ladder = variant === 'A' || variant === 'C';
+  const ladder = variant === 'A' || variant === 'C' || variant === 'D';
+  // Roop D (Ankush 25 Dec, teesra): seedhi roop A jaisi (SELL pehle BUY se sellGap neeche se), par har naye level par lot =
+  // max(0.01, doosri taraf ka kul − is taraf ka kul) → palatne ka pehla trade dono taraf barabar kar deta hai, phir 0.01.
+  const maxLotU = cfg.maxLot ? Math.round(cfg.maxLot * 100) : 0;
   let anchor = 0, backPending = false;
   const EPS = 1e-9;
 
   let realized = 0;
-  let K = 0, Cst = 0, nB = 0, nS = 0;  // basket(p) = K*M*p + Cst  (Cst me swap bhi)
+  let K = 0, Cst = 0, nB = 0, nS = 0, nT = 0;  // nB / nS = 0.01 ki ikaai, nT = trade ginti  // basket(p) = K*M*p + Cst  (Cst me swap bhi)
   let hiLvl = 0, loLvl = 0, lastLvl = 0;
   let inCycle = false, armed = false, peak = -Infinity;
   let cyc = null;
   const cycles = [];
   let eqPeak = 0, maxDD = 0, ddPeakT = 0, ddTroughT = 0, worstEq = 0, under = null, longestUnder = 0;
-  let maxTrades_ = 0, maxNet = 0, maxBuys = 0, maxSells = 0;
+  let maxTrades_ = 0, maxGross = 0, maxNet = 0, maxBuys = 0, maxSells = 0;
   const yearly = {};
   const bk = (p) => K * M * p + Cst;
 
-  function open(side, lvl, fillBid, t) {
-    if (nB + nS >= maxTrades) return false;
-    if (side > 0) { K += 1; Cst -= M * (fillBid + s); nB++; }
-    else { K -= 1; Cst += M * (fillBid - s); nS++; }   // close at ask = p + s
-    lastLvl = lvl;
-    const n = nB + nS;
+  function open(side, lvl, fillBid, t, u = 1) {
+    if (nT >= maxTrades || (maxLotU && nB + nS + u > maxLotU)) return false;
+    if (side > 0) { K += u; Cst -= M * u * (fillBid + s); nB += u; }
+    else { K -= u; Cst += M * u * (fillBid - s); nS += u; }   // close at ask = p + s
+    lastLvl = lvl; nT++;
+    const n = nT;
     if (n > maxTrades_) maxTrades_ = n;
+    if (nB + nS > maxGross) maxGross = nB + nS;
+    if (nB + nS > cyc.maxGross) cyc.maxGross = nB + nS;
     if (Math.abs(K) > maxNet) maxNet = Math.abs(K);
     if (nB > maxBuys) maxBuys = nB; if (nS > maxSells) maxSells = nS;
     if (n > cyc.maxTrades) cyc.maxTrades = n;
     return true;
   }
   function startCycle(p, t) {
-    inCycle = true; armed = false; peak = -Infinity; K = 0; Cst = 0; nB = 0; nS = 0;
-    cyc = { start: t, startP: p, minFloat: 0, minAt: t, maxTrades: 0 };
+    inCycle = true; armed = false; peak = -Infinity; K = 0; Cst = 0; nB = 0; nS = 0; nT = 0;
+    cyc = { start: t, startP: p, minFloat: 0, minAt: t, maxTrades: 0, maxGross: 0 };
     hiLvl = p; loLvl = p; lastLvl = p; anchor = p; backPending = false;
-    if (variant === 'C') loLvl = p - (sellGap - 1) * step;
+    if (variant === 'C' || variant === 'D') loLvl = p - (sellGap - 1) * step;
     open(1, p, p, t);
   }
   function endCycle(p, t, why, value) {
     const v = value ?? bk(p);
     realized += v;
-    cycles.push({ start: cyc.start, end: t, pl: v, why, minFloat: cyc.minFloat, minAt: cyc.minAt, maxTrades: cyc.maxTrades });
+    cycles.push({ start: cyc.start, end: t, pl: v, why, minFloat: cyc.minFloat, minAt: cyc.minAt, maxTrades: cyc.maxTrades, maxGross: cyc.maxGross });
     inCycle = false;
   }
   function mark(t, p) {
@@ -116,7 +121,8 @@ export function simulate(bars, cfg) {
   }
   // ek level: trade kholo (hadd bhari ho to sirf level aage badhao)
   function hitLevel(dir, L, fillBid, t) {
-    open(dir, L, fillBid, t);
+    const u = variant === 'D' ? Math.max(1, dir > 0 ? nS - nB : nB - nS) : 1;
+    open(dir, L, fillBid, t, u);
     if (ladder) { if (dir > 0) hiLvl = L; else loLvl = L; }
     if (variant === 'C') {
       if (dir < 0 && nS === 1 && hiLvl === anchor) { hiLvl = anchor - (buyBack + 1) * step; backPending = !buyReuse; }
@@ -177,7 +183,7 @@ export function simulate(bars, cfg) {
   const closed = cycles.length, wins = cycles.filter((c) => c.pl > 0).length;
   let worst = null, longest = null;
   for (const c of cycles) { if (!worst || c.minFloat < worst.minFloat) worst = c; if (!longest || c.end - c.start > longest.end - longest.start) longest = c; }
-  const openCyc = inCycle ? { start: cyc.start, minFloat: cyc.minFloat, minAt: cyc.minAt, float: openFloat, trades: nB + nS, buys: nB, sells: nS, days: (endT - cyc.start) / DAY, open: true } : null;
+  const openCyc = inCycle ? { start: cyc.start, minFloat: cyc.minFloat, minAt: cyc.minAt, float: openFloat, trades: nT, buys: nB, sells: nS, maxGross: cyc.maxGross, days: (endT - cyc.start) / DAY, open: true } : null;
   if (openCyc && (!worst || openCyc.minFloat < worst.minFloat)) worst = openCyc;
   const longestDays = Math.max(longest ? (longest.end - longest.start) / DAY : 0, openCyc ? openCyc.days : 0);
   const capCycles = cycles.filter((c) => c.why === 'cap');
@@ -187,8 +193,8 @@ export function simulate(bars, cfg) {
     net: realized + openFloat, realized, openFloat, closed, wins, winPct: closed ? 100 * wins / closed : 0,
     capCount: capCycles.length, capLoss: capCycles.reduce((a, c) => a + c.pl, 0),
     maxDD, ddPeakT, ddTroughT, worstEq, longestUnderDays: longestUnder / DAY,
-    maxTrades: maxTrades_, maxLot: maxTrades_ / 100, maxNetLot: maxNet / 100, maxBuys, maxSells,
-    worst: worst && { start: worst.start, minFloat: worst.minFloat, minAt: worst.minAt, open: !!worst.open, maxTrades: worst.maxTrades ?? worst.trades },
+    maxTrades: maxTrades_, maxLot: maxGross / 100, maxNetLot: maxNet / 100, maxBuys, maxSells,
+    worst: worst && { start: worst.start, minFloat: worst.minFloat, minAt: worst.minAt, open: !!worst.open, maxTrades: worst.maxTrades ?? worst.trades, maxLot: (worst.maxGross ?? (worst.buys + worst.sells)) / 100 },
     longestCycleDays: longestDays, longestStart: longestDays === (openCyc ? openCyc.days : -1) ? openCyc.start : longest?.start,
     stuck7: stuck(7), stuck30: stuck(30),
     medianCycleMin: closed ? cycles.map((c) => (c.end - c.start) / 60000).sort((a, b) => a - b)[Math.floor(closed / 2)] : 0,

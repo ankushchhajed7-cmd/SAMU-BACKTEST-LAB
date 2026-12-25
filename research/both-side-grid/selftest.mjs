@@ -64,5 +64,23 @@ ok(r.openCycle && r.openCycle.buys === 2, `roop C buyReuse=false: 100 par BUY na
 // 14) roop C: pehle upar 101, 102 BUY, phir neeche: SELL 97 par
 r = simulate(mk([100, 101, 102, 101.5]), C);
 ok(r.openCycle && r.openCycle.buys >= 1, 'roop C: upar BUY seedhi same (ya band)');
+// 15) roop D (Ankush ki misaal): 100 B 0.01, 97 S 0.01 (lock), 96/95/94 S 0.01, phir neeche → 93.83 par +0.50
+const D = { ...base, variant: 'D' };
+r = simulate(mk([100, 97, 96, 95, 94, 93.9]), D);
+ok(r.openCycle && r.openCycle.buys === 1 && r.openCycle.sells === 4 && Math.abs(r.openFloat - 0.3) < 1e-6, `roop D: B 0.01 / S 0.04, 93.9 par kul +0.30 (B${r.openCycle?.buys}/S${r.openCycle?.sells} ${r.openFloat?.toFixed(2)})`);
+r = simulate(mk([100, 97, 94, 93]), D);
+ok(r.closed === 1 && Math.abs(r.realized - 0.5) < 1e-6, `roop D: neeche 93.83 par +0.50 (${r.realized.toFixed(2)})`);
+// 16) upar lautna: 101 par BUY 0.03 (barabar), 102/103/104 par 0.01 → B 0.07 / S 0.04
+r = simulate(mk([100, 97, 94, 101, 104.5]), D);
+ok(r.openCycle && r.openCycle.buys === 7 && r.openCycle.sells === 4 && r.maxTrades === 9, `roop D: 101 par 0.03, phir 0.01 → B0.07 S0.04, 9 trade (B${r.openCycle?.buys}/S${r.openCycle?.sells} t${r.maxTrades})`);
+// kul at 104.5: buys (4.5 + 3*3.5 + 2.5 + 1.5 + 0.5) = 19.5; sells (97+96+95+94 - 4*104.5) = -36 → -16.5
+ok(Math.abs(r.openFloat + 16.5) < 1e-6, `roop D: 104.5 par kul -16.5 (${r.openFloat?.toFixed(2)})`);
+// 17) phir neeche: beech me kuch nahi, 93 par SELL 0.03 (barabar), 92 par 0.01
+r = simulate(mk([100, 97, 94, 101, 104.5, 95, 93.5]), D);
+ok(r.openCycle && r.openCycle.sells === 4 && r.openCycle.buys === 7, 'roop D: 104 → 93.5 beech me koi trade nahi');
+r = simulate(mk([100, 97, 94, 101, 104.5, 92.5]), D);
+ok(r.openCycle && r.openCycle.sells === 7 && r.openCycle.buys === 7 && r.maxLot === 0.14, `roop D: 93 par SELL 0.03 → S0.07, kul lot 0.14 (S${r.openCycle?.sells} lot ${r.maxLot})`);
+r = simulate(mk([100, 97, 94, 101, 104.5, 91.5]), D);
+ok(r.openCycle && r.openCycle.sells === 8, `roop D: 92 par 0.01 (S${r.openCycle?.sells})`);
 console.log(fail ? `${fail} FAIL` : 'SAB PASS');
 process.exit(fail ? 1 : 0);

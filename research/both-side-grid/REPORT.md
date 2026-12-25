@@ -120,3 +120,54 @@ Ankush: "बाय का ट्रेड लगने के बाद $3 क�
 - $3 ka gap SELL der se kholta hai, isliye shuru me chhoti chaal par nuksaan kam, par jab bada ulta-pulta aata hai to dono seedhi aur door
   ho jaati hain aur nuksaan bahut bada (gold −$438k, 0.01 lot par).
 - **Gold aur US OIL dono par C, A se bhi zyada jokhim wala hai.** Har suraksha (cap / max trade) lagane par minus. **EA banane layak nahi.**
+
+---
+# ROOP D — palatne par dono taraf barabar (25 Dec 2026, teesra roop)
+Ankush: "100 पे बाय, 97 पे सेल ... हेज ... 96, 95, 94 ... सेल ... ऊपर ... 101 पे 0.03 का ... फिर 102 पे 0.01, 103, 104 ... नीचे आ गया तो ...
+अभी कुछ नहीं करेगा ... 105 पे पहले वो कवर करेगा सेल साइड का लॉट और 106 से फिर 0.01" + "हाँ, 93 पर बराबर".
+
+## Niyam jaise chalaya
+- Pehla BUY 100 (0.01). SELL seedhi 97 se (lock), phir 96, 95, 94… BUY seedhi 101, 102… Har level cycle me ek baar (roop A jaisi seedhi).
+- **Har naye level par lot = doosri taraf ka kul lot − is taraf ka kul lot, kam se kam 0.01.** Isse palatne ka pehla trade dono taraf barabar
+  kar deta hai (101 par 0.03, 93 par 0.03, 105 par jitna kam ho), aur uske baad 0.01. 97 wala lock bhi isi niyam se (shuru me 0.01; agar pehle
+  101, 102 par BUY khul chuke to 97 par utna hi SELL).
+- Beech me (sabse upar BUY aur sabse neeche SELL ke beech) koi trade nahi. Kul +$0.25 par lock, trailing, +$0.50 par sab band. Koi SL nahi.
+- Selftest me Ankush ki poori misaal: 104 par B 0.07 / S 0.04 (kul −$16.5), 93 par SELL 0.03 → S 0.07, 92 par 0.01.
+- Code: `engine.mjs` (variant 'D', lot ab 0.01 ki ikaai me, `maxLot` hadd), `selftest.mjs` (28 PASS), `run-d.mjs`, `results-d.json`, `run-d-output.txt`.
+
+## GOLD (spread 0.20, swap 0)
+| Roop | Net | Max DD | Sabse bada kul lot (B / S) | Max trade | Sabse lambi cycle | Saal |
+|---|---|---|---|---|---|---|
+| A 6 saal | +$79,934 | $22,000 | 4.24 | 424 | 264 din | 2021 −10.8k · 24 −14.4k · 25 +29.9k · 26 +60.2k |
+| C 6 saal | +$45,026 | $438,371 | 13.60 | 1,360 | 179 din | |
+| **D 6 saal** | **+$64,790** | **$58,488** (28 Apr → 29 May 2026) | **7.92** (3.85 / 5.32) | 544 | 262 din (Jun 2021 se) | 2021 −13.7k · 22 +14.4k · 23 +2.5k · 24 +3.6k · 25 +14.4k · 26 +43.2k |
+| D 2 saal (Dec 2024 →) | +$58,036 | $58,488 | 7.92 | 544 | 42 din | |
+| D spread 0.40 | +$46,483 | $31,980 | 6.44 | 445 | 263 din | |
+| D swap −$0.30 | +$55,479 | **$325,277** (2021 → Jun 2024) | **18.48** | 1,413 | **1,369 din** | 2022 −140.6k · 2023 −112.8k |
+| D ulta candle kram (jaanch) | +$74,286 | $58,310 | 8.19 | 558 | | |
+| D seedha TP 0.25 (jaanch) | +$47,706 | $58,490 | 7.96 | 544 | | |
+| D cap $25 / $100 / $500 | −$61,495 / −$47,278 / −$30,993 | $61.5k / $47.4k / $31.4k | | | | har saal minus |
+| D max kul lot 0.50 | +$1,257 | $3,457 | 0.50 | 39 | 1,278 din | Jun 2023 se cycle jam, 2024–26 $0 |
+| D max kul lot 1.00 | −$9,412 | $16,880 | 1.00 | 69 | 2,116 din | Feb 2021 se jam |
+- D ka DD A se lagbhag 2.7 guna ($58k vs $22k) aur kul lot ~2 guna (7.92 vs 4.24); C jaisa $438k nahi gaya.
+- Barabar karne wala trade ek hi baar me kai 0.01 jitna lot leta hai, isliye palatne ke baad ulti chaal me nuksaan tez badhta hai.
+- Lot ki hadd lagao to cycle saalon ke liye jam ho jaati hai; nuksaan ki hadd lagao to har jagah minus.
+
+## US OIL (2 saal, spread 0.014, short swap −0.449)
+| Roop | Net | Max DD | Sabse bada kul lot | Sabse lambi cycle |
+|---|---|---|---|---|
+| A $1 = 0.10 | −$84,332 | $91,926 | 5.05 | 336 din |
+| C $1 = 0.10 | −$59,325 | $93,731 | 4.38 | 256 din |
+| **D $1 = 0.10** | **−$20,415** (khuli −$26,447) | **$45,668** (Jun 2025 → Mar 2026) | **7.37** (B 5.25 / S 2.83) | 268 din |
+| D $1 = 1.00 | −$10,465 | $13,852 | 0.70 | 285 din (khuli) |
+| D 0.10 bina swap | −$11,296 | $23,028 | 4.54 | 119 din |
+| D 0.10 spread 0.03 | −$22,257 | $45,759 | 7.37 | |
+| D 0.10 cap $25 / $100 / $500 | −$9,950 / −$9,352 / −$13,722 | $10.0k / $9.6k / $15.3k | | |
+| D 0.10 max kul lot 0.50 | −$8,275 | $8,558 | 0.50 | 678 din (Feb 2025 se jam) |
+| D 1.00 cap $100 | −$1,224 | $1,433 | 0.08 | 56 din |
+- Saal (D 0.10): 2025 −$12,301, 2026 −$7,830. Teeno roop me D oil par sabse kam bura, par phir bhi har roop minus.
+
+## Faisla (roop D)
+- **Gold:** bina hadd +$64,790, par DD $58,488 aur ek saath 7.92 lot (0.01 shuruaat par). Chhote swap se DD $325k aur 18 lot. Hadd lagate hi minus ya jam.
+- **US OIL:** har roop minus (−$1.2k se −$22k).
+- **Teeno roop (A, C, D) me se koi EA banane layak nahi.** D gold par A se zyada DD aur zyada lot leta hai.
