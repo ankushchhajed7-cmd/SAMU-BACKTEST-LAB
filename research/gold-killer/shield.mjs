@@ -50,6 +50,9 @@
 //  - Test 16 B140 side-wise downside semivariance lot (24 Dec 2026): sv = { map: Map(UTC din -> [sBUY, sSELL]) } (b140.mjs) -> NAYI basket ka
 //    lot scalar us side ka s (din ka, kal ke data se), basket shuru par lock; har level lot = max(0.01, round2(lot x s)), deep lot = round2(0.20 x s).
 //    START mana nahi (sirf lot), scalar kabhi 1 se upar nahi. Driver: b140.mjs.
+//  - Test 17 B154 khilaaf-streak gap (25 Dec 2026): sg = { map: Map(UTC din -> { dir, len }), from: 5, g: 2, min: 3 } (b154.mjs) -> us din
+//    streak (kal tak ke pakke D1 close) basket ke KHILAAF (dir -1 = lagaatar neeche = BUY ke khilaaf) aur len >= min ho to us side ke normal level
+//    k >= from ka gap x g (deep bounce / STOP doori / TP / hard same). Pending order naye gap se dobara. Driver: b154.mjs.
 //  --dk : Dukascopy XAUUSD M1 2021-2026 (Lab data/dukascopy, bid + ask, UTC) par lamba check — baseline vs B38 mukhya, saal-dar-saal; --dk --b53 = baseline vs B53 a/b/c.
 // Usage: node shield.mjs [XAUUSDm_M1.csv.gz]       (default: ./data/XAUUSDm_M1.csv.gz = Exness XAUUSDm M1, INVESTOR-ID data/m1 ki copy, 4 Dec 2026)
 //        node shield.mjs --selftest                 (synthetic data par sirf code check — score ke liye NAHI)
@@ -61,7 +64,7 @@ export const BASE = {
   D: 0.80, gap: 0.80, step: 0.05, lot0: 0.01, mult: 1.3, tp: 30, maxLv: 22, balance: 10000, path: 'auto',
   starts: [540, 1350], win: 60, maxTP: 2, safe5: 8, safe15: 12, safeLv: 6, netClose: 5,
   deep: { fromLv: 8, lot: 0.2, D: 2, gap: 2, max: 2, tp: 15, hard: 4000 },
-  ae: null, bstop: 0, rf: null, lin: null, sw: null, ex: null, jf: null, vt: null, dg: null, tg: null, mf: null, pb: null, ef: null, sf: null, sv: null, restart: true
+  ae: null, bstop: 0, rf: null, lin: null, sw: null, ex: null, jf: null, vt: null, dg: null, tg: null, mf: null, pb: null, ef: null, sf: null, sv: null, sg: null, restart: true
 };
 
 // B55 (10 Dec 2026): M15 fractal swing (n-n). Har M1 bar i par: sabse naya PAKKA swing Low / High (n M15 bar baad band hone par pakka)
@@ -182,6 +185,7 @@ export function runShield(M, cfg, from = 0, to = M.n) {
     baskets.push({ d: S.d, lv: S.lv, deep: S.nb, pl, mae: Math.min(S.mae + S.cut, pl), min: Math.round((t - S.t0) / 60), why, t, t0: S.t0, t5: S.t5 || 0, cut: S.cut });
     S.pos = []; S.pend = null; S.nb = 0; S.mae = 0; S.lv = 0; S.t5 = 0; S.cut = 0; S.bank = 0;
   };
+  const sgAgainst = (d, t) => { const g = C.sg.map.get(Math.floor(t / 86400)); return !!g && g.len >= (C.sg.min ?? 3) && d === -g.dir; };
   const countTP = () => { if (!armed) return; armTP++; if (armTP >= C.maxTP) armed = false; };
   let exBlock = 0, exDays = new Set();
   const jfz = { '1': 0, '-1': 0 }; let jfStart = 0, jfP = 0, jfN = 0, jfBlock = 0;
@@ -240,13 +244,13 @@ export function runShield(M, cfg, from = 0, to = M.n) {
         if (n === 0 && C.tg) { const g = C.tg.map.get(Math.floor(t / 86400)); if (g && (g.both || S.d === -g.dir)) { if (S.pend) tgBlock++; S.pend = null; continue; } }
         if (deep && SW) { if (!swOk(S, b, i)) { if (S.pend) swBlock++; S.pend = null; continue; } swAllow++; }
         const k = n + 1;
-        const dist = deep ? C.deep.D : C.D * (C.dg && C.dg.d ? C.dg.F[i] : 1), gap = deep ? C.deep.gap : gapAt(k, i), lot0 = deep ? C.deep.lot : lotAt(k);
+        const dist = deep ? C.deep.D : C.D * (C.dg && C.dg.d ? C.dg.F[i] : 1), gap = deep ? C.deep.gap : gapAt(k, i) * (C.sg && k >= C.sg.from && sgAgainst(S.d, t) ? C.sg.g : 1), lot0 = deep ? C.deep.lot : lotAt(k);
         const svS = C.sv ? ((C.sv.map.get(Math.floor(t / 86400)) || [1, 1])[S.d > 0 ? 0 : 1]) : 1;
         const sc = (C.vt || EF || C.sv) ? (n ? S.vs : (C.sv ? svS : vs)) : 1, lot = (C.vt || EF || C.sv) ? Math.max(0.01, r2(lot0 * sc)) : lot0;
         const want = S.d > 0 ? a + dist : b - dist;
         const ext = n ? (S.d > 0 ? Math.min(...S.pos.map(p => p.e)) : Math.max(...S.pos.map(p => p.e))) : null;
         const gapOk = w => ext === null || (S.d > 0 ? w <= ext - gap + 1e-9 : w >= ext + gap - 1e-9);
-        if (S.pend && (S.pend.k !== k || S.pend.lot !== lot || (C.dg && S.pend.g !== gap + dist))) S.pend = null;
+        if (S.pend && (S.pend.k !== k || S.pend.lot !== lot || ((C.dg || C.sg) && S.pend.g !== gap + dist))) S.pend = null;
         if (!S.pend) { if (gapOk(want)) S.pend = { px: want, k, lot, g: gap + dist }; }
         else if ((S.d > 0 ? want <= S.pend.px - C.step + 1e-9 : want >= S.pend.px + C.step - 1e-9) && gapOk(want)) S.pend.px = want;
         if (S.pend && (S.d > 0 ? a >= S.pend.px : b <= S.pend.px)) {

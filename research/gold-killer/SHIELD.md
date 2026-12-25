@@ -707,3 +707,53 @@ Hard $4,000 = $10k ka **40%**. Saal-wise hard / blown: 2021 2/0 · 2022 1/0 · 2
 - **Vol ka samay kuch batata hai, par kamai ki keemat par:** Placebo (same lot-kaat, galat din) sabse bura ($0.26 −$29,760) → bade-vol din par lot chhota karna random din se behtar; lekin v1.13 (lot poora) se nahi. 2021 / 2024 me fayda (net +$3.7–4.1k), 2026 me 0.59× lot ne +$10,900 → −$2,436 kar diya. Test 8 / 13 jaisa hi: **lot ghataana = DD ↔ kamai ka len-den, edge nahi.**
 - **Matlab (v1.14):** lot-scalar parivaar (B17 / B73 / B126 / B140) ab 3 baar FAIL — aage isme mehnat nahi. DD ki jad hard $4,000 basket (2025: 7–9) hai; agla risk-side test hard ki *gehraai / samay* par (B132 basket umar samay-stop, B149 ruin-poonji card), lot par nahi.
 - Dhyan: ref median poore 6 saal se (level lookahead, log me chhota); Exness ke liye Dukascopy ka din-map; M1 OHLC path; news filter nahi; Dukascopy ≠ Exness feed; Exness sirf 101 din.
+
+---
+
+# Test 17 — B154 streak (lagaatar D1 close) + B146 shock card + B153 weekend-khidki naap: kya basket ke khilaaf 3+ din ki daud hard basket pehchaanti hai? (25 Dec 2026, Lab v0.9.66)
+
+**Data:** (1) Exness — INVESTOR-ID `data/m1/XAUUSDm_M1.csv.gz` 25 Dec 17:14 ko dobara li, md5 same `47b75359…` → **10 Aug 2026 20:26 → 19 Nov 2026 14:24** (naya data nahi). (2) Dukascopy XAUUSD M1 2021-01-03 → 2026-12-04 (D1 = UTC din, Ravivaar Somvaar me; 1,538 din). Raw: `shield-result-b154.txt` (`node b154.mjs`, ~75 sec). Baseline pichhle test jaisa (6 saal −$30,876 / Exness $5,659 · DD $3,772) → `sg` option ne baseline nahi chheda.
+**Source:** Idea Bank B154 (Baraja MQL5 785836 / 785673 — gold 2 neeche din ke baad 60.4%, 4–5 din streak me palat ka bonus nahi), B146 (Kaufman price shock), B153 (Mijatović-Pistorius-Mata gap-hazard; yahan sirf weekend-khidki ka sasta roop). Ankush ki maang: RSI / ADX nahi — sirf D1 close ka kram.
+**Niyam (`b154.mjs`, test se pehle tay, koi optimize nahi):** din d ka streak = kal tak ke pakke D1 close (aaj ka adhoora din nahi). "Khilaaf streak" = basket ki ulti disha (BUY + lagaatar neeche, SELL + lagaatar upar).
+- **S1 (mukhya) B154 L5+ gap 2×:** khilaaf streak ≥ 3 → us side ke normal level L5+ ka gap 2× (deep / TP / hard same). B121 ne START samay random jaisa dikhaya, isliye mukhya niyam basket ke beech ka.
+- **S2 B154 START mana:** khilaaf streak ≥ 3 → us side nayi basket nahi.
+- **RANDOM control (B104):** har saal utne hi (din, side) jhande (2021 60 · 2022 40 · 2023 64 · 2024 60 · 2025 73 · 2026 53) random din + random side par, 3 seed, S1 aur S2 dono roop me.
+- **Shock din (B146):** range > 3 × ATR20, ya |High / Low − pichhla close| > 3 × ATR20 → 6 saal me **12 din** (2021 1 · 2022 1 · 2023 3 · 2024 2 · 2025 2 · 2026 3). Shuffle control 500 baar.
+
+## Naap pehle (v1.13 baseline, apna spread) — khilaaf streak bin → basket
+| Bin | 2021–23: n · TP % · hard+blown · ausat $ | 2024–26: n · TP % · hard+blown · ausat $ |
+|---|---|---|
+| 0 (saath / koi nahi) | 1,234 · 3.2% · 4 · −6 | 1,467 · 18.2% · 7 · −5 |
+| 1 | 638 · 5.5% · 4 · −13 | 743 · 18.6% · 6 · −21 |
+| 2 | 332 · 4.5% · 0 · +7 | 368 · 17.1% · 3 · +1 |
+| 3 | 142 · 6.3% · **0** · +6 | 187 · 17.6% · **0** · +13 |
+| 4+ | 114 · 2.6% · **0** · +5 | 170 · 23.5% · **0** · +12 |
+- **24 hard + blown basket: khilaaf streak 0 → 11, 1 → 10, 2 → 3, 3+ → 0.** Dono aadhe me same: 3+ din ki khilaaf daud ke baad shuru hui basket kabhi hard nahi hui, ausat plus. Hard basket wahan shuru hoti jahan daud abhi shuru hi hui (0–1 din) — yaani gold ki asli ek-taraf chaal basket ke khulne ke **baad** banti, pehle se dikhti nahi. B154 ka "lambi streak = khatra" GK ke liye ulta.
+- **Shock (B146):** hard + blown me se sirf **1 / 24 (4.2%)** kisi shock din ke dauraan khuli (saari basket 0.9%); shuffle P50 0%, **P95 8.3%** → shock-hissa random se alag nahi. GK ke hard **dheemi ek-taraf chaal** se, ek-din jhatke se nahi → shock variant nahi chalaya (pehle se tay shart).
+- **Weekend (B153 sasta roop):** hard + blown me **41.7% (10 / 24)** Shanivaar paar khuli, saari basket me sirf 3.5%. Par hard basket lambi chalti (median 46.6 ghante, max 416) → weekend-paar hona zyaadatar **umar** ki wajah se (B132), kaaran saabit nahi.
+
+## Exness 101 din, $10k
+| Variant | Net $ | Max DD $ | WF-1 net / DD | WF-2 net / DD |
+|---|---|---|---|---|
+| **v1.13** | **5,659** | 3,772 | 3,566 / 3,772 | 2,092 / 2,781 |
+| S1 L5+ gap 2× | 5,464 | 3,772 | 3,560 / 3,772 | 1,904 / 2,781 |
+| S2 START mana | 5,344 | 3,772 | 3,450 / 3,772 | 1,894 / 2,781 |
+| RAND gap 2× (3 seed) | 5,519 – 5,892 | 3,750 – 3,772 | — | — |
+| RAND START mana (3 seed) | 5,138 – 5,446 | 2,781 – 3,772 | — | — |
+- Exness par 0 hard; streak 3+ wali 25 basket ausat +$10–19 → inhe rokna sirf kamai ghataata.
+
+## 6 saal (Dukascopy, $10k har saal alag)
+| Variant | Kul net (apna) | Saal-DD | hard / blown | Kul net ($0.26) | Saal-DD ($0.26) |
+|---|---|---|---|---|---|
+| **v1.13** | **−30,876** | **11,286** | 19 / 3 | **−8,448** | 11,296 |
+| S1 L5+ gap 2× | −38,520 | 11,827 | 20 / 5 | −8,330 | 11,294 |
+| S2 START mana | −37,336 | 11,254 | 19 / 3 | −19,554 | 11,375 |
+| RAND gap 2× | −21,572 / −30,134 / −31,146 | 11,274 – 11,523 | 17–19 | −8,547 … −11,445 | 11,303 – 11,322 |
+| RAND START mana | −21,368 / −28,277 / −25,681 | 11,329 – 11,585 | 16–17 | −10,596 … −12,475 | 11,315 – 11,386 |
+- S1 saal-wise (apna): 2021 −9,279 (v1.13 −3,985), 2024 −9,503 (−7,080), 2025 −21,908 (−22,331), 2026 +10,642 (+10,900).
+
+## Faisla
+- **B154 FAIL (S1 aur S2 dono).** Exness net kam ($5,464 / $5,344 vs $5,659), DD same; 6 saal apne spread par kul bura (−$38,520 / −$37,336 vs −$30,876), S1 ka saal-DD badha ($11,827), blown 3 → 5; random control S1 / S2 se behtar ya barabar. $0.26 par S1 −$8,330 (≈ v1.13, $118 farak = shor). Score ⭐ hi.
+- **Naya saboot (kaam ka):** (1) khilaaf streak ≥ 3 par GK ki basket *sabse surakshit* bin (0 hard, 6 saal, dono aadhe) → "3 din girne ke baad BUY mat" jaisa niyam GK ke liye galat. (2) Hard basket shock-din se nahi (1 / 24, shuffle P95 ke andar) → B146 / B50 jaisa jhatka-gate GK ka DD nahi ghatayega. (3) Hard basket ki pehchaan basket **khulne ke baad** ki chaal me hai (B132 umar / B119 drawdown-daud), START se pehle ke din-kram me nahi — test 10 / 15 ke saath teesra saboot.
+- **Matlab (v1.14):** START-side aur shock-side gate ki priority aur neeche. Agla sasta naap B153 ka asli roop: "Shukravaar 20:00 UTC par L ≥ 6 wali basket band" (weekend-khidki exit) + count-matched random-exit control — kyunki 10 / 24 hard weekend paar gayi; dhyan: basket kaatna pehle kamai kha gaya (B37 / test 12 FREE).
+- Dhyan: D1 = UTC din (broker ka D1 alag ho sakta); Exness ke liye Dukascopy ka D1; M1 OHLC path; news filter nahi; Dukascopy ≠ Exness feed; Exness sirf 101 din.

@@ -1,0 +1,161 @@
+DUKASCOPY all 2601878 bars 2021-01-03T00:00 -> 2026-12-04T21:59 | D1 din 1538 | shock din 12
+streak >= 3 jhande (trading din) saal-wise {"2021":60,"2022":40,"2023":64,"2024":60,"2025":73,"2026":53}
+EXNESS 100000 bars 2026-08-10T20:26 -> 2026-11-19T14:24 | WF cut 2026-10-09
+v1.13 baseline       ALL {"net":5659,"maxDD":3772,"maxDDpct":34.2,"worstFloat":-3803,"blown":0,"maxLv":8,"worstBasket":-19,"hard":0,"baskets":308,"bstop":0,"bstopLoss":0,"tp":93,"worstMAE":-3803,"balDD":19,"ddRatio":203.7,"ageP95":96,"worstBasketLv":3,"deepBounce":48,"starts":145,"safeExit":122,"UI":2.58,"martin":21.97}
+                     WF-1 {"net":3566,"maxDD":3772,"maxDDpct":34.2,"worstFloat":-3803,"blown":0,"maxLv":8,"worstBasket":-19,"hard":0,"baskets":183,"bstop":0,"bstopLoss":0,"tp":53,"worstMAE":-3803,"balDD":19,"ddRatio":203.7,"ageP95":96,"worstBasketLv":3,"deepBounce":28,"starts":87,"safeExit":75,"UI":2.89,"martin":12.32} | WF-2 {"net":2092,"maxDD":2781,"maxDDpct":27.7,"worstFloat":-2816,"blown":0,"maxLv":8,"worstBasket":-15,"hard":0,"baskets":125,"bstop":0,"bstopLoss":0,"tp":40,"worstMAE":-2816,"balDD":15,"ddRatio":190.6,"ageP95":93,"worstBasketLv":2,"deepBounce":20,"starts":58,"safeExit":47,"UI":2.72,"martin":7.71}
+                     NAAP streak bin (Exness) {"0":{"n":157,"tpPct":30.6,"bad":0,"badPer100":0,"avg":20,"sum":3145},"1":{"n":82,"tpPct":28,"bad":0,"badPer100":0,"avg":16,"sum":1313},"2":{"n":44,"tpPct":31.8,"bad":0,"badPer100":0,"avg":18,"sum":777},"3":{"n":19,"tpPct":36.8,"bad":0,"badPer100":0,"avg":19,"sum":360},"4+":{"n":6,"tpPct":16.7,"bad":0,"badPer100":0,"avg":10,"sum":63}}
+S1 B154 L5+ gap 2x   ALL {"net":5464,"maxDD":3772,"maxDDpct":34.2,"worstFloat":-3803,"blown":0,"maxLv":8,"worstBasket":-19,"hard":0,"baskets":308,"bstop":0,"bstopLoss":0,"tp":90,"worstMAE":-3803,"balDD":19,"ddRatio":203.7,"ageP95":96,"worstBasketLv":3,"deepBounce":47,"starts":145,"safeExit":121,"UI":2.58,"martin":21.21}
+                     WF-1 {"net":3560,"maxDD":3772,"maxDDpct":34.2,"worstFloat":-3803,"blown":0,"maxLv":8,"worstBasket":-19,"hard":0,"baskets":183,"bstop":0,"bstopLoss":0,"tp":53,"worstMAE":-3803,"balDD":19,"ddRatio":203.7,"ageP95":96,"worstBasketLv":3,"deepBounce":28,"starts":87,"safeExit":75,"UI":2.89,"martin":12.3} | WF-2 {"net":1904,"maxDD":2781,"maxDDpct":27.7,"worstFloat":-2816,"blown":0,"maxLv":8,"worstBasket":-18,"hard":0,"baskets":125,"bstop":0,"bstopLoss":0,"tp":37,"worstMAE":-2816,"balDD":18,"ddRatio":155.9,"ageP95":93,"worstBasketLv":4,"deepBounce":19,"starts":58,"safeExit":46,"UI":2.72,"martin":7.01}
+S2 B154 START mana   ALL {"net":5344,"maxDD":3772,"maxDDpct":34.1,"worstFloat":-3803,"blown":0,"maxLv":8,"worstBasket":-19,"hard":0,"baskets":283,"bstop":0,"bstopLoss":0,"tp":86,"worstMAE":-3803,"balDD":19,"ddRatio":203.7,"ageP95":99,"worstBasketLv":3,"deepBounce":47,"starts":145,"safeExit":119,"UI":2.58,"martin":20.74}
+                     WF-1 {"net":3450,"maxDD":3772,"maxDDpct":34.1,"worstFloat":-3803,"blown":0,"maxLv":8,"worstBasket":-19,"hard":0,"baskets":165,"bstop":0,"bstopLoss":0,"tp":49,"worstMAE":-3803,"balDD":19,"ddRatio":203.7,"ageP95":99,"worstBasketLv":3,"deepBounce":28,"starts":87,"safeExit":73,"UI":2.89,"martin":11.94} | WF-2 {"net":1894,"maxDD":2781,"maxDDpct":27.7,"worstFloat":-2816,"blown":0,"maxLv":8,"worstBasket":-15,"hard":0,"baskets":118,"bstop":0,"bstopLoss":0,"tp":37,"worstMAE":-2816,"balDD":15,"ddRatio":190.6,"ageP95":93,"worstBasketLv":2,"deepBounce":19,"starts":58,"safeExit":46,"UI":2.72,"martin":6.98}
+RAND1 gap 2x         ALL {"net":5698,"maxDD":3750,"maxDDpct":34.2,"worstFloat":-3781,"blown":0,"maxLv":8,"worstBasket":-19,"hard":0,"baskets":307,"bstop":0,"bstopLoss":0,"tp":95,"worstMAE":-3781,"balDD":19,"ddRatio":202.5,"ageP95":99,"worstBasketLv":3,"deepBounce":48,"starts":145,"safeExit":121,"UI":2.77,"martin":20.61}
+                     WF-1 {"net":3559,"maxDD":3750,"maxDDpct":34.2,"worstFloat":-3781,"blown":0,"maxLv":8,"worstBasket":-19,"hard":0,"baskets":181,"bstop":0,"bstopLoss":0,"tp":53,"worstMAE":-3781,"balDD":19,"ddRatio":202.5,"ageP95":99,"worstBasketLv":3,"deepBounce":28,"starts":87,"safeExit":75,"UI":3.17,"martin":11.22} | WF-2 {"net":2140,"maxDD":2781,"maxDDpct":27.7,"worstFloat":-2816,"blown":0,"maxLv":8,"worstBasket":-15,"hard":0,"baskets":126,"bstop":0,"bstopLoss":0,"tp":42,"worstMAE":-2816,"balDD":15,"ddRatio":190.6,"ageP95":93,"worstBasketLv":2,"deepBounce":20,"starts":58,"safeExit":46,"UI":2.72,"martin":7.88}
+RAND2 gap 2x         ALL {"net":5519,"maxDD":3772,"maxDDpct":34.1,"worstFloat":-3803,"blown":0,"maxLv":8,"worstBasket":-19,"hard":0,"baskets":308,"bstop":0,"bstopLoss":0,"tp":92,"worstMAE":-3803,"balDD":19,"ddRatio":203.7,"ageP95":97,"worstBasketLv":3,"deepBounce":45,"starts":145,"safeExit":120,"UI":2.57,"martin":21.44}
+                     WF-1 {"net":3554,"maxDD":3772,"maxDDpct":34.1,"worstFloat":-3803,"blown":0,"maxLv":8,"worstBasket":-19,"hard":0,"baskets":183,"bstop":0,"bstopLoss":0,"tp":53,"worstMAE":-3803,"balDD":19,"ddRatio":203.7,"ageP95":96,"worstBasketLv":3,"deepBounce":27,"starts":87,"safeExit":74,"UI":2.89,"martin":12.29} | WF-2 {"net":1966,"maxDD":2781,"maxDDpct":27.7,"worstFloat":-2816,"blown":0,"maxLv":8,"worstBasket":-15,"hard":0,"baskets":125,"bstop":0,"bstopLoss":0,"tp":39,"worstMAE":-2816,"balDD":15,"ddRatio":190.6,"ageP95":96,"worstBasketLv":2,"deepBounce":18,"starts":58,"safeExit":46,"UI":2.72,"martin":7.24}
+RAND3 gap 2x         ALL {"net":5892,"maxDD":3772,"maxDDpct":34.4,"worstFloat":-3803,"blown":0,"maxLv":8,"worstBasket":-19,"hard":0,"baskets":307,"bstop":0,"bstopLoss":0,"tp":95,"worstMAE":-3803,"balDD":19,"ddRatio":203.7,"ageP95":99,"worstBasketLv":3,"deepBounce":48,"starts":145,"safeExit":120,"UI":2.93,"martin":20.14}
+                     WF-1 {"net":3731,"maxDD":3772,"maxDDpct":34.4,"worstFloat":-3803,"blown":0,"maxLv":8,"worstBasket":-19,"hard":0,"baskets":182,"bstop":0,"bstopLoss":0,"tp":54,"worstMAE":-3803,"balDD":19,"ddRatio":203.7,"ageP95":99,"worstBasketLv":3,"deepBounce":30,"starts":87,"safeExit":74,"UI":3.41,"martin":10.93} | WF-2 {"net":2161,"maxDD":2781,"maxDDpct":27.7,"worstFloat":-2816,"blown":0,"maxLv":8,"worstBasket":-15,"hard":0,"baskets":125,"bstop":0,"bstopLoss":0,"tp":41,"worstMAE":-2816,"balDD":15,"ddRatio":190.6,"ageP95":91,"worstBasketLv":2,"deepBounce":18,"starts":58,"safeExit":46,"UI":2.71,"martin":7.96}
+RAND1 START mana     ALL {"net":5446,"maxDD":2781,"maxDDpct":20.8,"worstFloat":-2816,"blown":0,"maxLv":8,"worstBasket":-19,"hard":0,"baskets":281,"bstop":0,"bstopLoss":0,"tp":88,"worstMAE":-2816,"balDD":19,"ddRatio":150.2,"ageP95":99,"worstBasketLv":3,"deepBounce":46,"starts":145,"safeExit":112,"UI":1.3,"martin":41.91}
+                     WF-1 {"net":3339,"maxDD":582,"maxDDpct":5.8,"worstFloat":-582,"blown":0,"maxLv":8,"worstBasket":-19,"hard":0,"baskets":167,"bstop":0,"bstopLoss":0,"tp":48,"worstMAE":-600,"balDD":19,"ddRatio":31.4,"ageP95":95,"worstBasketLv":3,"deepBounce":24,"starts":87,"safeExit":70,"UI":0.22,"martin":152.33} | WF-2 {"net":2106,"maxDD":2781,"maxDDpct":27.7,"worstFloat":-2816,"blown":0,"maxLv":8,"worstBasket":-15,"hard":0,"baskets":114,"bstop":0,"bstopLoss":0,"tp":40,"worstMAE":-2816,"balDD":15,"ddRatio":190.6,"ageP95":107,"worstBasketLv":2,"deepBounce":22,"starts":58,"safeExit":42,"UI":2.72,"martin":7.76}
+RAND2 START mana     ALL {"net":5138,"maxDD":3772,"maxDDpct":34.8,"worstFloat":-3803,"blown":0,"maxLv":8,"worstBasket":-11,"hard":0,"baskets":271,"bstop":0,"bstopLoss":0,"tp":83,"worstMAE":-3803,"balDD":11,"ddRatio":352.8,"ageP95":96,"worstBasketLv":1,"deepBounce":45,"starts":145,"safeExit":117,"UI":2.63,"martin":19.56}
+                     WF-1 {"net":3270,"maxDD":3772,"maxDDpct":34.8,"worstFloat":-3803,"blown":0,"maxLv":8,"worstBasket":-11,"hard":0,"baskets":166,"bstop":0,"bstopLoss":0,"tp":47,"worstMAE":-3803,"balDD":11,"ddRatio":352.8,"ageP95":95,"worstBasketLv":1,"deepBounce":27,"starts":87,"safeExit":73,"UI":2.95,"martin":11.09} | WF-2 {"net":1868,"maxDD":2781,"maxDDpct":27.7,"worstFloat":-2816,"blown":0,"maxLv":8,"worstBasket":-9,"hard":0,"baskets":105,"bstop":0,"bstopLoss":0,"tp":36,"worstMAE":-2816,"balDD":9,"ddRatio":314.6,"ageP95":93,"worstBasketLv":5,"deepBounce":18,"starts":58,"safeExit":44,"UI":2.72,"martin":6.88}
+RAND3 START mana     ALL {"net":5205,"maxDD":3772,"maxDDpct":34.3,"worstFloat":-3803,"blown":0,"maxLv":8,"worstBasket":-19,"hard":0,"baskets":266,"bstop":0,"bstopLoss":0,"tp":79,"worstMAE":-3803,"balDD":19,"ddRatio":203.7,"ageP95":99,"worstBasketLv":3,"deepBounce":41,"starts":145,"safeExit":117,"UI":2.59,"martin":20.11}
+                     WF-1 {"net":3454,"maxDD":3772,"maxDDpct":34.3,"worstFloat":-3803,"blown":0,"maxLv":8,"worstBasket":-19,"hard":0,"baskets":163,"bstop":0,"bstopLoss":0,"tp":49,"worstMAE":-3803,"balDD":19,"ddRatio":203.7,"ageP95":99,"worstBasketLv":3,"deepBounce":26,"starts":87,"safeExit":72,"UI":2.91,"martin":11.89} | WF-2 {"net":1751,"maxDD":2781,"maxDDpct":27.7,"worstFloat":-2816,"blown":0,"maxLv":8,"worstBasket":-15,"hard":0,"baskets":103,"bstop":0,"bstopLoss":0,"tp":30,"worstMAE":-2816,"balDD":15,"ddRatio":190.6,"ageP95":93,"worstBasketLv":2,"deepBounce":15,"starts":58,"safeExit":45,"UI":2.72,"martin":6.45}
+DUKASCOPY 2021 437923 bars
+own   v1.13 baseline       {"net":-3985,"maxDD":8514,"hard":2,"blown":0,"maxLv":8,"worstBasket":-4017,"baskets":777,"tp":27,"UI":38.3}
+own   S1 B154 L5+ gap 2x   {"net":-9279,"maxDD":11827,"hard":3,"blown":1,"maxLv":8,"worstBasket":-4024,"baskets":830,"tp":24,"UI":46.46}
+own   S2 B154 START mana   {"net":-3857,"maxDD":8979,"hard":2,"blown":0,"maxLv":8,"worstBasket":-4017,"baskets":723,"tp":24,"UI":36.85}
+own   RAND1 gap 2x         {"net":-4004,"maxDD":8518,"hard":2,"blown":0,"maxLv":8,"worstBasket":-4017,"baskets":773,"tp":26,"UI":38.38}
+own   RAND2 gap 2x         {"net":-3795,"maxDD":8754,"hard":2,"blown":0,"maxLv":8,"worstBasket":-4024,"baskets":842,"tp":25,"UI":36.27}
+own   RAND3 gap 2x         {"net":-3821,"maxDD":8755,"hard":2,"blown":0,"maxLv":8,"worstBasket":-4024,"baskets":842,"tp":25,"UI":36.44}
+own   RAND1 START mana     {"net":-8332,"maxDD":11585,"hard":3,"blown":1,"maxLv":8,"worstBasket":-4208,"baskets":681,"tp":26,"UI":26.45}
+own   RAND2 START mana     {"net":-260,"maxDD":4531,"hard":1,"blown":0,"maxLv":8,"worstBasket":-4017,"baskets":727,"tp":22,"UI":16.66}
+own   RAND3 START mana     {"net":-4561,"maxDD":9423,"hard":2,"blown":0,"maxLv":8,"worstBasket":-4208,"baskets":716,"tp":23,"UI":38.06}
+0.26  v1.13 baseline       {"net":-65,"maxDD":4945,"hard":1,"blown":0,"maxLv":8,"worstBasket":-4007,"baskets":815,"tp":23,"UI":16.48}
+0.26  S1 B154 L5+ gap 2x   {"net":-278,"maxDD":4951,"hard":1,"blown":0,"maxLv":8,"worstBasket":-4007,"baskets":810,"tp":24,"UI":16.84}
+0.26  S2 B154 START mana   {"net":-41,"maxDD":5755,"hard":1,"blown":0,"maxLv":8,"worstBasket":-4007,"baskets":760,"tp":20,"UI":15.88}
+0.26  RAND1 gap 2x         {"net":-94,"maxDD":4945,"hard":1,"blown":0,"maxLv":8,"worstBasket":-4007,"baskets":811,"tp":23,"UI":16.54}
+0.26  RAND2 gap 2x         {"net":-74,"maxDD":4938,"hard":1,"blown":0,"maxLv":8,"worstBasket":-4007,"baskets":809,"tp":23,"UI":16.44}
+0.26  RAND3 gap 2x         {"net":-139,"maxDD":4951,"hard":1,"blown":0,"maxLv":8,"worstBasket":-4007,"baskets":811,"tp":22,"UI":16.6}
+0.26  RAND1 START mana     {"net":2,"maxDD":5763,"hard":1,"blown":0,"maxLv":8,"worstBasket":-4007,"baskets":709,"tp":24,"UI":16.43}
+0.26  RAND2 START mana     {"net":-313,"maxDD":4534,"hard":1,"blown":0,"maxLv":8,"worstBasket":-4007,"baskets":737,"tp":18,"UI":16.76}
+0.26  RAND3 START mana     {"net":-348,"maxDD":4960,"hard":1,"blown":0,"maxLv":8,"worstBasket":-4007,"baskets":725,"tp":22,"UI":17.05}
+DUKASCOPY 2022 437921 bars
+own   v1.13 baseline       {"net":1039,"maxDD":5673,"hard":1,"blown":0,"maxLv":8,"worstBasket":-4151,"baskets":878,"tp":47,"UI":10.35}
+own   S1 B154 L5+ gap 2x   {"net":1002,"maxDD":5673,"hard":1,"blown":0,"maxLv":8,"worstBasket":-4151,"baskets":880,"tp":47,"UI":10.37}
+own   S2 B154 START mana   {"net":812,"maxDD":5667,"hard":1,"blown":0,"maxLv":8,"worstBasket":-4151,"baskets":811,"tp":44,"UI":10.51}
+own   RAND1 gap 2x         {"net":1019,"maxDD":5673,"hard":1,"blown":0,"maxLv":8,"worstBasket":-4151,"baskets":878,"tp":47,"UI":10.36}
+own   RAND2 gap 2x         {"net":1213,"maxDD":5680,"hard":1,"blown":0,"maxLv":8,"worstBasket":-4151,"baskets":873,"tp":51,"UI":10.3}
+own   RAND3 gap 2x         {"net":938,"maxDD":5680,"hard":1,"blown":0,"maxLv":8,"worstBasket":-4151,"baskets":878,"tp":46,"UI":10.43}
+own   RAND1 START mana     {"net":997,"maxDD":5680,"hard":1,"blown":0,"maxLv":8,"worstBasket":-4151,"baskets":817,"tp":47,"UI":10.38}
+own   RAND2 START mana     {"net":1206,"maxDD":5743,"hard":1,"blown":0,"maxLv":8,"worstBasket":-4151,"baskets":826,"tp":46,"UI":10.33}
+own   RAND3 START mana     {"net":757,"maxDD":5749,"hard":1,"blown":0,"maxLv":8,"worstBasket":-4151,"baskets":816,"tp":45,"UI":10.67}
+0.26  v1.13 baseline       {"net":5412,"maxDD":1837,"hard":0,"blown":0,"maxLv":8,"worstBasket":-14,"baskets":915,"tp":47,"UI":1.08}
+0.26  S1 B154 L5+ gap 2x   {"net":5347,"maxDD":1837,"hard":0,"blown":0,"maxLv":8,"worstBasket":-14,"baskets":917,"tp":46,"UI":1.08}
+0.26  S2 B154 START mana   {"net":5173,"maxDD":1837,"hard":0,"blown":0,"maxLv":8,"worstBasket":-9,"baskets":842,"tp":42,"UI":1.09}
+0.26  RAND1 gap 2x         {"net":5378,"maxDD":1837,"hard":0,"blown":0,"maxLv":8,"worstBasket":-14,"baskets":913,"tp":47,"UI":1.08}
+0.26  RAND2 gap 2x         {"net":5506,"maxDD":3343,"hard":0,"blown":0,"maxLv":8,"worstBasket":-9,"baskets":899,"tp":49,"UI":1.64}
+0.26  RAND3 gap 2x         {"net":5247,"maxDD":1837,"hard":0,"blown":0,"maxLv":8,"worstBasket":-14,"baskets":915,"tp":45,"UI":1.09}
+0.26  RAND1 START mana     {"net":5343,"maxDD":1837,"hard":0,"blown":0,"maxLv":8,"worstBasket":-9,"baskets":847,"tp":47,"UI":1.08}
+0.26  RAND2 START mana     {"net":5502,"maxDD":1837,"hard":0,"blown":0,"maxLv":8,"worstBasket":-14,"baskets":848,"tp":45,"UI":1.08}
+0.26  RAND3 START mana     {"net":5094,"maxDD":1837,"hard":0,"blown":0,"maxLv":8,"worstBasket":-14,"baskets":847,"tp":42,"UI":1.09}
+DUKASCOPY 2023 436420 bars
+own   v1.13 baseline       {"net":-9419,"maxDD":11129,"hard":3,"blown":1,"maxLv":8,"worstBasket":-4067,"baskets":805,"tp":27,"UI":37.8}
+own   S1 B154 L5+ gap 2x   {"net":-9474,"maxDD":11644,"hard":3,"blown":1,"maxLv":8,"worstBasket":-4067,"baskets":799,"tp":27,"UI":36.25}
+own   S2 B154 START mana   {"net":-13588,"maxDD":10955,"hard":4,"blown":1,"maxLv":8,"worstBasket":-4067,"baskets":689,"tp":19,"UI":40}
+own   RAND1 gap 2x         {"net":-9354,"maxDD":11523,"hard":3,"blown":1,"maxLv":8,"worstBasket":-4067,"baskets":793,"tp":33,"UI":36.35}
+own   RAND2 gap 2x         {"net":-9346,"maxDD":11148,"hard":3,"blown":1,"maxLv":8,"worstBasket":-4067,"baskets":809,"tp":29,"UI":37.61}
+own   RAND3 gap 2x         {"net":-9421,"maxDD":11230,"hard":3,"blown":1,"maxLv":8,"worstBasket":-4067,"baskets":801,"tp":30,"UI":37.29}
+own   RAND1 START mana     {"net":-9364,"maxDD":11073,"hard":3,"blown":1,"maxLv":8,"worstBasket":-4067,"baskets":709,"tp":34,"UI":37.25}
+own   RAND2 START mana     {"net":-9293,"maxDD":11034,"hard":3,"blown":1,"maxLv":8,"worstBasket":-4067,"baskets":743,"tp":25,"UI":37.63}
+own   RAND3 START mana     {"net":-4276,"maxDD":10114,"hard":2,"blown":0,"maxLv":8,"worstBasket":-4067,"baskets":709,"tp":24,"UI":29.92}
+0.26  v1.13 baseline       {"net":-4363,"maxDD":10028,"hard":2,"blown":0,"maxLv":8,"worstBasket":-4064,"baskets":823,"tp":21,"UI":30.09}
+0.26  S1 B154 L5+ gap 2x   {"net":-3897,"maxDD":10026,"hard":2,"blown":0,"maxLv":8,"worstBasket":-4064,"baskets":819,"tp":21,"UI":28.99}
+0.26  S2 B154 START mana   {"net":-8956,"maxDD":11152,"hard":3,"blown":0,"maxLv":8,"worstBasket":-4064,"baskets":698,"tp":16,"UI":33.54}
+0.26  RAND1 gap 2x         {"net":-3803,"maxDD":9975,"hard":2,"blown":0,"maxLv":8,"worstBasket":-4064,"baskets":813,"tp":26,"UI":28.76}
+0.26  RAND2 gap 2x         {"net":-4312,"maxDD":10033,"hard":2,"blown":0,"maxLv":8,"worstBasket":-4064,"baskets":827,"tp":23,"UI":29.98}
+0.26  RAND3 gap 2x         {"net":-4349,"maxDD":10028,"hard":2,"blown":0,"maxLv":8,"worstBasket":-4064,"baskets":823,"tp":22,"UI":30.06}
+0.26  RAND1 START mana     {"net":-4301,"maxDD":10020,"hard":2,"blown":0,"maxLv":8,"worstBasket":-4064,"baskets":730,"tp":25,"UI":29.89}
+0.26  RAND2 START mana     {"net":-4445,"maxDD":10053,"hard":2,"blown":0,"maxLv":8,"worstBasket":-4064,"baskets":742,"tp":19,"UI":30.4}
+0.26  RAND3 START mana     {"net":-4462,"maxDD":10096,"hard":2,"blown":0,"maxLv":8,"worstBasket":-4064,"baskets":726,"tp":19,"UI":30.39}
+DUKASCOPY 2024 441810 bars
+own   v1.13 baseline       {"net":-7080,"maxDD":10425,"hard":3,"blown":0,"maxLv":8,"worstBasket":-4242,"baskets":944,"tp":35,"UI":47.78}
+own   S1 B154 L5+ gap 2x   {"net":-9503,"maxDD":11498,"hard":3,"blown":1,"maxLv":8,"worstBasket":-4242,"baskets":945,"tp":34,"UI":40.81}
+own   S2 B154 START mana   {"net":-7069,"maxDD":10447,"hard":3,"blown":0,"maxLv":8,"worstBasket":-4242,"baskets":842,"tp":36,"UI":47.76}
+own   RAND1 gap 2x         {"net":-7036,"maxDD":10414,"hard":3,"blown":0,"maxLv":8,"worstBasket":-4242,"baskets":942,"tp":37,"UI":47.57}
+own   RAND2 gap 2x         {"net":-6883,"maxDD":10342,"hard":3,"blown":0,"maxLv":8,"worstBasket":-4242,"baskets":942,"tp":36,"UI":46.99}
+own   RAND3 gap 2x         {"net":-7101,"maxDD":10438,"hard":3,"blown":0,"maxLv":8,"worstBasket":-4242,"baskets":942,"tp":34,"UI":47.9}
+own   RAND1 START mana     {"net":-7240,"maxDD":10485,"hard":3,"blown":0,"maxLv":8,"worstBasket":-4242,"baskets":839,"tp":36,"UI":49.09}
+own   RAND2 START mana     {"net":-7585,"maxDD":10685,"hard":3,"blown":0,"maxLv":8,"worstBasket":-4242,"baskets":840,"tp":30,"UI":50.53}
+own   RAND3 START mana     {"net":-7046,"maxDD":10354,"hard":3,"blown":0,"maxLv":8,"worstBasket":-4242,"baskets":836,"tp":34,"UI":47.52}
+0.26  v1.13 baseline       {"net":-2200,"maxDD":5754,"hard":2,"blown":0,"maxLv":8,"worstBasket":-4113,"baskets":952,"tp":43,"UI":23.29}
+0.26  S1 B154 L5+ gap 2x   {"net":-2007,"maxDD":6732,"hard":2,"blown":0,"maxLv":8,"worstBasket":-4113,"baskets":947,"tp":42,"UI":23.18}
+0.26  S2 B154 START mana   {"net":-2462,"maxDD":5754,"hard":2,"blown":0,"maxLv":8,"worstBasket":-4113,"baskets":840,"tp":40,"UI":23.88}
+0.26  RAND1 gap 2x         {"net":-2273,"maxDD":5754,"hard":2,"blown":0,"maxLv":8,"worstBasket":-4113,"baskets":952,"tp":43,"UI":23.56}
+0.26  RAND2 gap 2x         {"net":-2453,"maxDD":5905,"hard":2,"blown":0,"maxLv":8,"worstBasket":-4113,"baskets":952,"tp":40,"UI":24.77}
+0.26  RAND3 gap 2x         {"net":-2230,"maxDD":5754,"hard":2,"blown":0,"maxLv":8,"worstBasket":-4113,"baskets":952,"tp":42,"UI":23.38}
+0.26  RAND1 START mana     {"net":-2700,"maxDD":5813,"hard":2,"blown":0,"maxLv":8,"worstBasket":-4113,"baskets":851,"tp":36,"UI":24.65}
+0.26  RAND2 START mana     {"net":-2847,"maxDD":5936,"hard":2,"blown":0,"maxLv":8,"worstBasket":-4113,"baskets":846,"tp":35,"UI":25.75}
+0.26  RAND3 START mana     {"net":-2118,"maxDD":5754,"hard":2,"blown":0,"maxLv":8,"worstBasket":-4113,"baskets":849,"tp":43,"UI":22.95}
+DUKASCOPY 2025 440185 bars
+own   v1.13 baseline       {"net":-22331,"maxDD":11286,"hard":8,"blown":2,"maxLv":8,"worstBasket":-4230,"baskets":1009,"tp":186,"UI":34.16}
+own   S1 B154 L5+ gap 2x   {"net":-21908,"maxDD":11250,"hard":8,"blown":2,"maxLv":8,"worstBasket":-4230,"baskets":1011,"tp":184,"UI":30.74}
+own   S2 B154 START mana   {"net":-22276,"maxDD":11254,"hard":7,"blown":2,"maxLv":8,"worstBasket":-4161,"baskets":877,"tp":152,"UI":31.83}
+own   RAND1 gap 2x         {"net":-13359,"maxDD":11278,"hard":6,"blown":1,"maxLv":8,"worstBasket":-4145,"baskets":1011,"tp":191,"UI":35.42}
+own   RAND2 gap 2x         {"net":-22317,"maxDD":11288,"hard":8,"blown":2,"maxLv":8,"worstBasket":-4230,"baskets":1011,"tp":188,"UI":34.05}
+own   RAND3 gap 2x         {"net":-22508,"maxDD":11274,"hard":8,"blown":2,"maxLv":8,"worstBasket":-4230,"baskets":1011,"tp":191,"UI":35.28}
+own   RAND1 START mana     {"net":-7723,"maxDD":11215,"hard":4,"blown":1,"maxLv":8,"worstBasket":-4054,"baskets":880,"tp":159,"UI":30.34}
+own   RAND2 START mana     {"net":-25597,"maxDD":11329,"hard":8,"blown":2,"maxLv":8,"worstBasket":-4230,"baskets":866,"tp":167,"UI":33.53}
+own   RAND3 START mana     {"net":-19829,"maxDD":11511,"hard":6,"blown":2,"maxLv":8,"worstBasket":-4230,"baskets":878,"tp":162,"UI":39.28}
+0.26  v1.13 baseline       {"net":-12592,"maxDD":11296,"hard":6,"blown":1,"maxLv":8,"worstBasket":-4057,"baskets":1039,"tp":179,"UI":34.97}
+0.26  S1 B154 L5+ gap 2x   {"net":-12890,"maxDD":11294,"hard":6,"blown":1,"maxLv":8,"worstBasket":-4057,"baskets":1041,"tp":173,"UI":35.6}
+0.26  S2 B154 START mana   {"net":-14064,"maxDD":11375,"hard":6,"blown":1,"maxLv":8,"worstBasket":-4057,"baskets":903,"tp":153,"UI":38.76}
+0.26  RAND1 gap 2x         {"net":-16576,"maxDD":11303,"hard":6,"blown":2,"maxLv":8,"worstBasket":-4112,"baskets":1038,"tp":181,"UI":44.72}
+0.26  RAND2 gap 2x         {"net":-12897,"maxDD":11322,"hard":6,"blown":1,"maxLv":8,"worstBasket":-4057,"baskets":1041,"tp":179,"UI":36.37}
+0.26  RAND3 gap 2x         {"net":-13019,"maxDD":11319,"hard":6,"blown":1,"maxLv":8,"worstBasket":-4057,"baskets":1036,"tp":178,"UI":36.69}
+0.26  RAND1 START mana     {"net":-9674,"maxDD":11315,"hard":5,"blown":1,"maxLv":8,"worstBasket":-4057,"baskets":898,"tp":153,"UI":27.91}
+0.26  RAND2 START mana     {"net":-17428,"maxDD":11317,"hard":6,"blown":2,"maxLv":8,"worstBasket":-4147,"baskets":891,"tp":160,"UI":44.71}
+0.26  RAND3 START mana     {"net":-11518,"maxDD":11386,"hard":5,"blown":1,"maxLv":8,"worstBasket":-4057,"baskets":901,"tp":148,"UI":38}
+DUKASCOPY 2026 407619 bars
+own   v1.13 baseline       {"net":10900,"maxDD":7518,"hard":2,"blown":0,"maxLv":8,"worstBasket":-4099,"baskets":982,"tp":320,"UI":14}
+own   S1 B154 L5+ gap 2x   {"net":10642,"maxDD":7416,"hard":2,"blown":0,"maxLv":8,"worstBasket":-4099,"baskets":980,"tp":317,"UI":14.14}
+own   S2 B154 START mana   {"net":8642,"maxDD":7519,"hard":2,"blown":0,"maxLv":8,"worstBasket":-4099,"baskets":877,"tp":277,"UI":16.25}
+own   RAND1 gap 2x         {"net":11162,"maxDD":7416,"hard":2,"blown":0,"maxLv":8,"worstBasket":-4099,"baskets":986,"tp":328,"UI":13.84}
+own   RAND2 gap 2x         {"net":10994,"maxDD":7453,"hard":2,"blown":0,"maxLv":8,"worstBasket":-4108,"baskets":984,"tp":322,"UI":13.94}
+own   RAND3 gap 2x         {"net":10767,"maxDD":7518,"hard":2,"blown":0,"maxLv":8,"worstBasket":-4099,"baskets":984,"tp":322,"UI":14.07}
+own   RAND1 START mana     {"net":10294,"maxDD":7519,"hard":2,"blown":0,"maxLv":8,"worstBasket":-4099,"baskets":882,"tp":303,"UI":13.79}
+own   RAND2 START mana     {"net":13252,"maxDD":7560,"hard":1,"blown":0,"maxLv":8,"worstBasket":-4053,"baskets":879,"tp":274,"UI":7.55}
+own   RAND3 START mana     {"net":9274,"maxDD":7518,"hard":2,"blown":0,"maxLv":8,"worstBasket":-4099,"baskets":871,"tp":285,"UI":14.93}
+0.26  v1.13 baseline       {"net":5360,"maxDD":10490,"hard":3,"blown":0,"maxLv":8,"worstBasket":-4172,"baskets":988,"tp":289,"UI":27.18}
+0.26  S1 B154 L5+ gap 2x   {"net":5395,"maxDD":10387,"hard":3,"blown":0,"maxLv":8,"worstBasket":-4172,"baskets":987,"tp":289,"UI":26.88}
+0.26  S2 B154 START mana   {"net":796,"maxDD":10596,"hard":3,"blown":1,"maxLv":8,"worstBasket":-4172,"baskets":885,"tp":253,"UI":18.41}
+0.26  RAND1 gap 2x         {"net":5923,"maxDD":10371,"hard":3,"blown":0,"maxLv":8,"worstBasket":-4172,"baskets":993,"tp":300,"UI":26.52}
+0.26  RAND2 gap 2x         {"net":5683,"maxDD":10401,"hard":3,"blown":0,"maxLv":8,"worstBasket":-4172,"baskets":988,"tp":294,"UI":26.44}
+0.26  RAND3 gap 2x         {"net":5564,"maxDD":10499,"hard":3,"blown":0,"maxLv":8,"worstBasket":-4172,"baskets":991,"tp":299,"UI":27.29}
+0.26  RAND1 START mana     {"net":734,"maxDD":10579,"hard":3,"blown":1,"maxLv":8,"worstBasket":-4172,"baskets":887,"tp":270,"UI":16.09}
+0.26  RAND2 START mana     {"net":7880,"maxDD":10784,"hard":2,"blown":0,"maxLv":8,"worstBasket":-4172,"baskets":882,"tp":249,"UI":20.29}
+0.26  RAND3 START mana     {"net":877,"maxDD":10594,"hard":3,"blown":1,"maxLv":8,"worstBasket":-4172,"baskets":878,"tp":270,"UI":17.3}
+=== 6 SAAL KUL ===
+own|v1.13 baseline         {"net":-30876,"worstYearDD":11286,"hard":19,"blown":3,"maxLv":8,"yrs":{"2021":-3985,"2022":1039,"2023":-9419,"2024":-7080,"2025":-22331,"2026":10900}}
+own|S1 B154 L5+ gap 2x     {"net":-38520,"worstYearDD":11827,"hard":20,"blown":5,"maxLv":8,"yrs":{"2021":-9279,"2022":1002,"2023":-9474,"2024":-9503,"2025":-21908,"2026":10642}}
+own|S2 B154 START mana     {"net":-37336,"worstYearDD":11254,"hard":19,"blown":3,"maxLv":8,"yrs":{"2021":-3857,"2022":812,"2023":-13588,"2024":-7069,"2025":-22276,"2026":8642}}
+own|RAND1 gap 2x           {"net":-21572,"worstYearDD":11523,"hard":17,"blown":2,"maxLv":8,"yrs":{"2021":-4004,"2022":1019,"2023":-9354,"2024":-7036,"2025":-13359,"2026":11162}}
+own|RAND2 gap 2x           {"net":-30134,"worstYearDD":11288,"hard":19,"blown":3,"maxLv":8,"yrs":{"2021":-3795,"2022":1213,"2023":-9346,"2024":-6883,"2025":-22317,"2026":10994}}
+own|RAND3 gap 2x           {"net":-31146,"worstYearDD":11274,"hard":19,"blown":3,"maxLv":8,"yrs":{"2021":-3821,"2022":938,"2023":-9421,"2024":-7101,"2025":-22508,"2026":10767}}
+own|RAND1 START mana       {"net":-21368,"worstYearDD":11585,"hard":16,"blown":3,"maxLv":8,"yrs":{"2021":-8332,"2022":997,"2023":-9364,"2024":-7240,"2025":-7723,"2026":10294}}
+own|RAND2 START mana       {"net":-28277,"worstYearDD":11329,"hard":17,"blown":3,"maxLv":8,"yrs":{"2021":-260,"2022":1206,"2023":-9293,"2024":-7585,"2025":-25597,"2026":13252}}
+own|RAND3 START mana       {"net":-25681,"worstYearDD":11511,"hard":16,"blown":2,"maxLv":8,"yrs":{"2021":-4561,"2022":757,"2023":-4276,"2024":-7046,"2025":-19829,"2026":9274}}
+0.26|v1.13 baseline        {"net":-8448,"worstYearDD":11296,"hard":14,"blown":1,"maxLv":8,"yrs":{"2021":-65,"2022":5412,"2023":-4363,"2024":-2200,"2025":-12592,"2026":5360}}
+0.26|S1 B154 L5+ gap 2x    {"net":-8330,"worstYearDD":11294,"hard":14,"blown":1,"maxLv":8,"yrs":{"2021":-278,"2022":5347,"2023":-3897,"2024":-2007,"2025":-12890,"2026":5395}}
+0.26|S2 B154 START mana    {"net":-19554,"worstYearDD":11375,"hard":15,"blown":2,"maxLv":8,"yrs":{"2021":-41,"2022":5173,"2023":-8956,"2024":-2462,"2025":-14064,"2026":796}}
+0.26|RAND1 gap 2x          {"net":-11445,"worstYearDD":11303,"hard":14,"blown":2,"maxLv":8,"yrs":{"2021":-94,"2022":5378,"2023":-3803,"2024":-2273,"2025":-16576,"2026":5923}}
+0.26|RAND2 gap 2x          {"net":-8547,"worstYearDD":11322,"hard":14,"blown":1,"maxLv":8,"yrs":{"2021":-74,"2022":5506,"2023":-4312,"2024":-2453,"2025":-12897,"2026":5683}}
+0.26|RAND3 gap 2x          {"net":-8926,"worstYearDD":11319,"hard":14,"blown":1,"maxLv":8,"yrs":{"2021":-139,"2022":5247,"2023":-4349,"2024":-2230,"2025":-13019,"2026":5564}}
+0.26|RAND1 START mana      {"net":-10596,"worstYearDD":11315,"hard":13,"blown":2,"maxLv":8,"yrs":{"2021":2,"2022":5343,"2023":-4301,"2024":-2700,"2025":-9674,"2026":734}}
+0.26|RAND2 START mana      {"net":-11651,"worstYearDD":11317,"hard":13,"blown":2,"maxLv":8,"yrs":{"2021":-313,"2022":5502,"2023":-4445,"2024":-2847,"2025":-17428,"2026":7880}}
+0.26|RAND3 START mana      {"net":-12475,"worstYearDD":11386,"hard":13,"blown":2,"maxLv":8,"yrs":{"2021":-348,"2022":5094,"2023":-4462,"2024":-2118,"2025":-11518,"2026":877}}
+=== NAAP (v1.13 baseline, apna spread) ===
+streak bin 2021-23 {"0":{"n":1234,"tpPct":3.2,"bad":4,"badPer100":0.32,"avg":-6,"sum":-7477},"1":{"n":638,"tpPct":5.5,"bad":4,"badPer100":0.63,"avg":-13,"sum":-8472},"2":{"n":332,"tpPct":4.5,"bad":0,"badPer100":0,"avg":7,"sum":2183},"3":{"n":142,"tpPct":6.3,"bad":0,"badPer100":0,"avg":6,"sum":802},"4+":{"n":114,"tpPct":2.6,"bad":0,"badPer100":0,"avg":5,"sum":609}}
+streak bin 2024-26 {"0":{"n":1467,"tpPct":18.2,"bad":7,"badPer100":0.48,"avg":-5,"sum":-7806},"1":{"n":743,"tpPct":18.6,"bad":6,"badPer100":0.81,"avg":-21,"sum":-15469},"2":{"n":368,"tpPct":17.1,"bad":3,"badPer100":0.82,"avg":1,"sum":232},"3":{"n":187,"tpPct":17.6,"bad":0,"badPer100":0,"avg":13,"sum":2453},"4+":{"n":170,"tpPct":23.5,"bad":0,"badPer100":0,"avg":12,"sum":2079}}
+SHOCK din saal-wise {"2021":1,"2022":1,"2023":3,"2024":2,"2025":2,"2026":3} | hard+blown 24 me shock ke dauraan khuli 4.2% | saari basket 5395 me 0.9% | shuffle (hard+blown) P50 0% P95 8.3%
+WEEKEND paar khuli: hard+blown 41.7% | saari basket 3.5%
+HARD+BLOWN list: [{"t0":"2021-05-14T03:58","side":"SELL","lv":8,"pl":-4011,"hrs":274.1,"streakAgainst":1,"shock":false,"weekend":true},{"t0":"2021-08-12T17:02","side":"SELL","lv":8,"pl":-4017,"hrs":415.9,"streakAgainst":1,"shock":false,"weekend":true},{"t0":"2022-11-03T17:03","side":"SELL","lv":8,"pl":-4151,"hrs":118.3,"streakAgainst":0,"shock":false,"weekend":true},{"t0":"2023-04-03T03:33","side":"SELL","lv":8,"pl":-4017,"hrs":34.8,"streakAgainst":0,"shock":false,"weekend":false},{"t0":"2023-07-31T17:05","side":"BUY","lv":8,"pl":-4067,"hrs":355.4,"streakAgainst":0,"shock":false,"weekend":true},{"t0":"2023-10-12T17:01","side":"SELL","lv":8,"pl":-4030,"hrs":139.1,"streakAgainst":1,"shock":true,"weekend":true},{"t0":"2023-11-06T17:02","side":"BUY","lv":8,"pl":-1274,"hrs":46.6,"streakAgainst":0,"shock":false,"weekend":false},{"t0":"2023-11-06T17:04","side":"SELL","lv":1,"pl":29,"hrs":46.6,"streakAgainst":1,"shock":false,"weekend":false},{"t0":"2024-04-11T17:00","side":"SELL","lv":8,"pl":-4120,"hrs":21.9,"streakAgainst":0,"shock":false,"weekend":false},{"t0":"2024-07-18T17:04","side":"BUY","lv":8,"pl":-4242,"hrs":152.6,"streakAgainst":1,"shock":false,"weekend":true},{"t0":"2024-10-10T17:00","side":"SELL","lv":8,"pl":-4034,"hrs":165.6,"streakAgainst":0,"shock":false,"weekend":true},{"t0":"2025-03-27T17:06","side":"SELL","lv":8,"pl":-4054,"hrs":85.1,"streakAgainst":2,"shock":false,"weekend":true},{"t0":"2025-04-25T03:30","side":"BUY","lv":8,"pl":-4012,"hrs":9.9,"streakAgainst":0,"shock":false,"weekend":false},{"t0":"2025-05-08T03:30","side":"BUY","lv":8,"pl":-4161,"hrs":3.3,"streakAgainst":1,"shock":false,"weekend":false},{"t0":"2025-05-09T03:30","side":"BUY","lv":1,"pl":20,"hrs":1.5,"streakAgainst":2,"shock":false,"weekend":false},{"t0":"2025-05-09T03:30","side":"SELL","lv":8,"pl":-713,"hrs":1.5,"streakAgainst":0,"shock":false,"weekend":false},{"t0":"2025-06-02T03:30","side":"SELL","lv":8,"pl":-4002,"hrs":11.4,"streakAgainst":0,"shock":false,"weekend":false},{"t0":"2025-09-19T17:06","side":"SELL","lv":8,"pl":-4013,"hrs":72.4,"streakAgainst":0,"shock":false,"weekend":true},{"t0":"2025-10-24T17:00","side":"BUY","lv":8,"pl":-4044,"hrs":54.8,"streakAgainst":0,"shock":false,"weekend":true},{"t0":"2025-11-14T03:32","side":"BUY","lv":8,"pl":-4230,"hrs":8.4,"streakAgainst":1,"shock":false,"weekend":false},{"t0":"2025-11-24T04:14","side":"BUY","lv":8,"pl":-578,"hrs":1.1,"streakAgainst":2,"shock":false,"weekend":false},{"t0":"2025-12-22T03:32","side":"SELL","lv":8,"pl":-4022,"hrs":19.9,"streakAgainst":1,"shock":false,"weekend":false},{"t0":"2026-01-20T03:35","side":"SELL","lv":8,"pl":-4099,"hrs":10.9,"streakAgainst":1,"shock":false,"weekend":false},{"t0":"2026-04-28T03:30","side":"BUY","lv":8,"pl":-4053,"hrs":7.8,"streakAgainst":1,"shock":false,"weekend":false}]
