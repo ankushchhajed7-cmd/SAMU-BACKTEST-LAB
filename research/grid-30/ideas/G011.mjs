@@ -9,6 +9,7 @@ export default {
     'Profit': 'पहला trade 1.5 ATR पर बंद, दूसरा 3 ATR पर, तीसरा खुला चलता है (SL सबसे अच्छे भाव से 3 ATR पीछे)',
     'Loss की हद': 'तीनों कट जाएँ तो कुल 3 ATR × 0.01 lot। एक साथ एक SL रखते तो 4.5 ATR जाता',
     'Weekend': 'शुक्रवार की आख़िरी candle का signal छोड़ देते हैं' },
+  sabak: 'नुकसान में trade काटना अकेले काफ़ी नहीं: 2021, 2022 और 2023 तीनों घाटे में, और 2026 में DD $1,676। लगभग सारा profit अकेले 2025 का है।',
   params: { emaD: 50, emaH: 20, pull: 3, slStep: 0.5, tpStep: 1.5, trail: 3 }, vary: ['emaD', 'emaH', 'slStep', 'tpStep', 'trail'],
   make(P) { let H4, D, E, EH, A, side = 0, a = 0, best = 0, last = -1; return {
     init(x) { H4 = resample(x.B, 240); D = resample(x.B, 1440); E = ema(D.c, Math.round(P.emaD)); EH = ema(H4.c, Math.round(P.emaH)); A = atr(H4, 14); },

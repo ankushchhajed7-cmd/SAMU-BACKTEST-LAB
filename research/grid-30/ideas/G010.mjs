@@ -13,6 +13,7 @@ export default {
     'Lot / Level': 'हर trade 0.01, ज़्यादा से ज़्यादा 3 level, सिर्फ़ profit की तरफ़',
     'Profit': 'कोई TP नहीं; New York 16:00 पर सब बंद। दोपहर 2 तक trade न लगे तो order हटाओ',
     'Loss की हद': 'SL दायरे की 1 चौड़ाई पीछे। हर नए level पर सबका SL आगे आता है। दिन में सिर्फ़ 1 कोशिश' },
+  sabak: '6 में से 5 साल profit में और आस-पास की हर setting भी profit में। पर कमाई छोटी है: साल का सिर्फ़ $197, और DD $906 (जून 2026) उससे कहीं बड़ा।',
   params: { from: 8, len: 1.5, gapW: 0.5, slW: 1, maxW: 0.75, levels: 3, lastH: 14, endH: 16 }, vary: ['len', 'gapW', 'slW', 'maxW'],
   make(P) { let D, A, dn = -1, hi, lo, nb, set, side = 0; return {
     init(x) { D = resample(x.B, 1440); A = atr(D, 14); },
