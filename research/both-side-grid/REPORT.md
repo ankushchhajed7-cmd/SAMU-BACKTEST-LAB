@@ -71,3 +71,52 @@ upar har $1 par BUY 0.01 (101, 102…). Koi SL nahi. "बाय के ट्र
 - **Gold par bina hadd plus dikhta hai, par 0.01 lot par bhi $22k–$34k ka DD, 424+ trade ek saath, 264 din phansi cycle**; chhote
   swap se DD $146k. $200 ya $10,000 ka khata beech me hi khatam ho jaata. Koi bhi suraksha (cap / max trade) lagao to minus.
 - **EA banane layak nahi.** Gold ka plus number tick data par dobara naapna padega, par DD wali kami uske baad bhi rahegi.
+
+---
+# ROOP C — pehla SELL $3 neeche (25 Dec 2026, doosra badlaav)
+Ankush: "बाय का ट्रेड लगने के बाद $3 के गैप के बाद सेल की ट्रेड लेना स्टार्ट हो जाएगा ... 100 पे ... बाय तो 97 से ... नीचे हर $1 पे ...
+मार्केट ऊपर गया तो ... $99 से बाय के ट्रेड लेना स्टार्ट हो जाएंगे". Baaki sab same (0.01, kul +$0.25–0.50 par sab band, koi SL nahi).
+
+## Niyam jaise chalaya
+- Pehla BUY 100. SELL sirf 97 par (pehle BUY se 3 kadam neeche), phir 96, 95… (har naya neeche wala level ek baar).
+- Pehla SELL khulne tak agar koi aur BUY nahi khula, to BUY ki seedhi 99 se: 99, 100, 101… (100 par doosra BUY bhi, "99 से ऊपर हर $1").
+  Doosra padhna "99 ke baad seedha 101" bhi chalaya. Agar SELL se pehle hi 101, 102 par BUY khul chuke, to BUY seedhi wahin se aage.
+- SELL ke baad BUY, BUY ke baad phir SELL: dono seedhi apne sabse door wale level se aage (roop A jaisa). Oil par $3 = bhaav 0.30 ($1 = 0.10) aur 3.00.
+- Code: `engine.mjs` (variant 'C', `sellGap`, `buyBack`, `buyReuse`), `selftest.mjs` (21 PASS), `run-c.mjs`, `results-c.json`, `run-c-output.txt`.
+
+## GOLD (spread 0.20, swap 0)
+| Roop | Net | Max DD | Max trade ek saath | Sabse lambi cycle | 30+ din phansi | Saal |
+|---|---|---|---|---|---|---|
+| A (v0.9.63) 6 saal | +$79,934 | $22,000 | 424 | 264 din | 6 | 2021 −10.8k · 22 +12.5k · 23 +2.5k · 24 −14.4k · 25 +29.9k · 26 +60.2k |
+| **C 6 saal** | **+$45,026** | **$438,371** (9 Feb → 17 Apr 2026) | **1,360** (5.66 net lot) | 179 din | 10 | 2021 +0.1k · 22 +2.7k · 23 +1.6k · 24 +1.7k · 25 +10.4k · 26 +28.4k |
+| C 2 saal (Dec 2024 →) | +$38,521 | $438,371 | 1,360 | 153 din | 3 | |
+| C, 99 ke baad 101 | +$58,300 | $44,241 | 667 | 264 din | 6 | 2021 −10.7k, 2024 +2.3k |
+| C spread 0.40 | +$41,681 | $46,009 | 491 | 170 din | 13 | |
+| C swap −$0.30 | +$35,237 | $454,731 | 1,431 | 1,159 din | 4 | |
+| C ulta candle kram (jaanch) | +$79,335 | $29,765 | 342 | 179 din | 8 | |
+| C seedha TP 0.25 (jaanch) | +$32,878 | $438,362 | 1,360 | 170 din | 9 | |
+| C cap $25 / $100 | −$60,851 / −$37,867 | $60.9k / $37.9k | 35 / 61 | | 0 | har saal minus |
+| C max 20 trade | −$11,518 | $22,739 | 20 | 1,159 din (Oct 2023 se jam) | 6 | |
+- **2026 ki gold chaal me ek cycle −$438,371 tak gayi:** 9 Feb 2026 ko ~5,028 par shuru, gold 2 Mar ko 5,418 tak chadha (BUY bharte gaye),
+  23 Mar ko 4,098 tak gira (SELL sirf cycle ke sabse neeche wale SELL se neeche khulte hain), phir 17 Apr tak 4,883 tak wapas chadha
+  (naya BUY sirf 5,418 se upar) → 1,360 trade, net 5.66 lot ulti taraf. Wahi baat jo roop A me
+  thi, bas $3 ke gap aur 99 wali seedhi se yahan aur buri pad gayi.
+- Ek chhota sa badlaav (100 par doosra BUY ya nahi, candle ke andar kram) DD ko **$30k se $440k** tak badal deta hai → khatra bandha hua nahi hai.
+- Saal-dar-saal C zyada "chikna" dikhta hai (2021–24 sab plus), par wo ek phansi cycle ke andar ka nuksaan saal ke ant tak chhoot jaane se hai.
+
+## US OIL (2 saal, spread 0.014, short swap −0.449)
+| Roop | Net | Max DD | Max trade | Sabse lambi cycle | Saal |
+|---|---|---|---|---|---|
+| A (v0.9.63) $1 = 0.10 | −$84,332 | $91,926 | 505 | 336 din | 2025 −26.5k · 2026 −58.0k |
+| **C $1 = 0.10** | **−$59,325** (khuli −$64,019) | **$93,731** | 438 | 256 din (Apr 2026 se) | 2025 +$957 · 2026 −$60,276 |
+| C $1 = 1.00 | −$13,092 | $17,283 | 65 | 558 din | |
+| C 0.10 bina swap | −$28,612 | $72,975 | 438 | 256 din | |
+| C 0.10, 99 ke baad 101 | +$2,216 (khuli −$5,142) | $18,473 | 327 | 52 din | 2025 +$1,275 · 2026 +$950 |
+| C 0.10 cap $25 / $100 | −$8,905 / −$10,835 | $8.9k / $11.1k | 79 | | |
+| C 1.00 cap $25 | −$2,826 | $2,957 | 1 | | |
+- Oil par sirf "99 ke baad 101" wala padhna +$2,216 aaya, par us me bhi $18,473 ka DD aur abhi khuli cycle −$5,142; mukhya padhne me −$59,325.
+
+## Faisla (roop C)
+- $3 ka gap SELL der se kholta hai, isliye shuru me chhoti chaal par nuksaan kam, par jab bada ulta-pulta aata hai to dono seedhi aur door
+  ho jaati hain aur nuksaan bahut bada (gold −$438k, 0.01 lot par).
+- **Gold aur US OIL dono par C, A se bhi zyada jokhim wala hai.** Har suraksha (cap / max trade) lagane par minus. **EA banane layak nahi.**
