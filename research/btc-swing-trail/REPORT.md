@@ -42,7 +42,7 @@ Exness जैसी fill पर spread $18: +$1,128। कमाई का ब�
 - नकली random भाव (बिना किसी pattern) पर simulator औसतन −$0.07 / trade देता है = ठीक spread जितना, यानी simulator अपने-आप मुनाफ़ा नहीं बनाता।
 - Tick data पर उसी वक्त सिक्के से दिशा: +$0.03 / trade, असली दिशा +$0.35।
 - `check.py` (अलग Python) से Dec 2026 का 1 हफ़्ता, 102 / 102 trade बिल्कुल same (बिना देर वाला रूप)। देर / Exness वाला हिस्सा selftest और random भाव से जाँचा, अलग code से नहीं।
-- पड़ोसी settings (SL 50–400, trail 50–500, 30 जोड़) सब plus, यानी एक lucky ank नहीं। 1-second पर ZigZag depth 5 और 24 भी plus।
+- पड़ोसी settings (SL 50–400, trail 50–500, 30 जोड़) सब plus, यानी एक lucky ank नहीं। 1-second पर ZigZag depth 5 और 24 भी plus (आसान fill पर)।
 - M1 candle वाला test ज़्यादा अच्छा दिखाता है (सिक्का भी plus), इसलिए M1 के अंक इस्तेमाल नहीं किए।
 
 ## सीमाएँ
