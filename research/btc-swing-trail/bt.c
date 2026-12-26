@@ -10,6 +10,7 @@
 #include <stdint.h>
 #include <math.h>
 #include <time.h>
+#include <sys/mman.h>
 typedef struct { uint32_t t; float o, h, l, c; } Bar;
 typedef struct { uint32_t at; int8_t buy, tf; double px; uint32_t st; } Ev;   // at = is waqt se lagega, st = swing bar ka waqt
 
@@ -199,9 +200,9 @@ static int selftest(void) {
 int main(int argc, char **argv) {
   if (argc > 1 && !strcmp(argv[1], "--selftest")) return selftest();
   if (argc < 2) return 2;
-  uint32_t from = 0, to = 0xffffffff; const char *tr = 0, *evf = 0; int quick = 0, depth = 12;
-  for (int i = 2; i < argc; i++) { if (!strcmp(argv[i], "--from")) from = strtoul(argv[++i], 0, 10); else if (!strcmp(argv[i], "--to")) to = strtoul(argv[++i], 0, 10); else if (!strcmp(argv[i], "--trades")) tr = argv[++i]; else if (!strcmp(argv[i], "--events")) evf = argv[++i]; else if (!strcmp(argv[i], "--quick")) quick = 1; else if (!strcmp(argv[i], "--depth")) depth = atoi(argv[++i]); }
-  FILE *f = fopen(argv[1], "rb"); if (!f) return 2; fseek(f, 0, SEEK_END); N = ftell(f) / sizeof(Bar); rewind(f); D = malloc(N * sizeof(Bar)); if (fread(D, sizeof(Bar), N, f) != (size_t)N) return 2; fclose(f);
+  uint32_t from = 0, to = 0xffffffff; const char *tr = 0, *evf = 0; int quick = 0, depth = 12, tick = 0;
+  for (int i = 2; i < argc; i++) { if (!strcmp(argv[i], "--from")) from = strtoul(argv[++i], 0, 10); else if (!strcmp(argv[i], "--to")) to = strtoul(argv[++i], 0, 10); else if (!strcmp(argv[i], "--trades")) tr = argv[++i]; else if (!strcmp(argv[i], "--events")) evf = argv[++i]; else if (!strcmp(argv[i], "--quick")) quick = 1; else if (!strcmp(argv[i], "--tick")) tick = 1; else if (!strcmp(argv[i], "--depth")) depth = atoi(argv[++i]); }
+  FILE *f = fopen(argv[1], "rb"); if (!f) return 2; fseek(f, 0, SEEK_END); N = ftell(f) / sizeof(Bar); D = mmap(0, N * sizeof(Bar), PROT_READ, MAP_PRIVATE, fileno(f), 0); if (D == MAP_FAILED) return 2; fclose(f);
   for (int i = 0; i < 3; i++) swings(i, depth, 0.05, 3);
   qsort(E, NE, sizeof(Ev), cmpEv);
   long a = 0, b = N; while (a < N && D[a].t < from) a++; while (b > a && D[b - 1].t >= to) b--;
@@ -222,16 +223,16 @@ int main(int argc, char **argv) {
   // slippage jaanch: (lat) chhue second ke close par fill, aur har fill / SL par +$3, +$10, +$20 bura
   double SX[4] = {0, 3, 10, 20};
   for (int z = 0; z < 8; z++) {
-    int lat = z / 4; double sx = SX[z % 4]; if (!lat && sx == 0) continue;
+    int lat = z / 4; double sx = SX[z % 4]; if ((!lat && sx == 0) || (lat && tick)) continue;   // tick me fill asli agle bhaav par hi hoti hai
     Cfg o = mk(250, 400, 50, 50, 7, sx); o.lat = lat; o.slFromLevel = 1; o.perTF = 0; o.dayLoss = 0; snprintf(nm, sizeof nm, "STRESS lat%d slip%g MOOL bina had", lat, sx); GO(nm, o, 0);
     o.perTF = 1; o.dayLoss = 5; snprintf(nm, sizeof nm, "STRESS lat%d slip%g MOOL + had", lat, sx); GO(nm, o, 0);
     for (int i = 0; i < 2; i++) for (int j = 0; j < 3; j++) { Cfg c = mk(SL[i], 0, TR[j], TR[j], 7, sx); c.lat = lat; snprintf(nm, sizeof nm, "STRESS lat%d slip%g SL%g TR%g", lat, sx, SL[i], TR[j]); GO(nm, c, 0); }
   }
-  for (int s = 1; s < 3; s++) for (int i = 0; i < 2; i++) for (int j = 0; j < 3; j++) { Cfg c = mk(SL[i], 0, TR[j], TR[j], SP[s], 0); c.lat = 1; snprintf(nm, sizeof nm, "LAT SL%g TR%g", SL[i], TR[j]); GO(nm, c, 0); }
+  if (!tick) for (int s = 1; s < 3; s++) for (int i = 0; i < 2; i++) for (int j = 0; j < 3; j++) { Cfg c = mk(SL[i], 0, TR[j], TR[j], SP[s], 0); c.lat = 1; snprintf(nm, sizeof nm, "LAT SL%g TR%g", SL[i], TR[j]); GO(nm, c, 0); }
   // padosi settings
   double S2[] = {50, 75, 100, 150, 200, 250, 400}, T2[] = {30, 50, 75, 100, 150, 200, 300, 500};
-  for (int i = 0; i < 7; i++) for (int j = 0; j < 8; j++) { Cfg c = mk(S2[i], 0, T2[j], T2[j], 7, 0); c.lat = 1; snprintf(nm, sizeof nm, "GRID lat SL%g TR%g", S2[i], T2[j]); GO(nm, c, 0); }
+  for (int i = 0; i < 7; i++) for (int j = 0; j < 8; j++) { Cfg c = mk(S2[i], 0, T2[j], T2[j], 7, 0); c.lat = !tick; snprintf(nm, sizeof nm, "GRID lat SL%g TR%g", S2[i], T2[j]); GO(nm, c, 0); }
   // control: usi waqt par sikke se disha, 20 seed
-  for (int i = 0; i < 2; i++) for (int j = 0; j < 3; j++) for (int k = 1; k <= 20; k++) for (int q = 0; q < 2; q++) { Cfg c = mk(SL[i], 0, TR[j], TR[j], 7, 0); c.rnd = k; c.lat = q; snprintf(nm, sizeof nm, "RND lat%d SL%g TR%g", q, SL[i], TR[j]); GO(nm, c, 0); }
+  for (int i = 0; i < 2; i++) for (int j = 0; j < 3; j++) for (int k = 1; k <= 20; k++) for (int q = 0; q < (tick ? 1 : 2); q++) { Cfg c = mk(SL[i], 0, TR[j], TR[j], 7, 0); c.rnd = k; c.lat = q; snprintf(nm, sizeof nm, "RND lat%d SL%g TR%g", q, SL[i], TR[j]); GO(nm, c, 0); }
   return 0;
 }
