@@ -9,6 +9,7 @@ export default {
     'Lot / Level': 'हर trade 0.01, ज़्यादा से ज़्यादा 4 level',
     'Profit': 'कोई TP नहीं; हर नए ऊँचे low पर सबका SL उसके नीचे आ जाता है। उल्टा ढाँचा बने तो सब बंद',
     'Loss की हद': 'SL = आख़िरी low से 0.25 ATR (H4) नीचे। हफ़्ते में 2 basket घाटे में बंद हों → सोमवार तक छुट्टी' },
+  sabak: '5/6 पास, पर EA के लायक नहीं: साढ़े 5 साल में सिर्फ़ +$913 और DD $2,759, यानी DD कमाई का 3 गुना (मार्च 2026)। सबसे बड़ा झटका: 28 से 30 जनवरी 2026 के बीच 4 level की एक ही basket से $1,785 का खुला profit वापस चला गया, क्योंकि SL बहुत दूर के low पर था। दूसरे 6 pair में सब घाटे में।',
   params: { w: 3, pad: 0.25, maxD: 4, levels: 4, cap: 2 }, vary: ['w', 'pad', 'maxD'],
   make(P) { const w = Math.round(P.w); let H, A, last = -1, side = 0, wk = -1, bad = 0; const hi = [], lo = []; return {
     init(x) { H = resample(x.B, 240); A = atr(H, 14); },

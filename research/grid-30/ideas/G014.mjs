@@ -9,6 +9,7 @@ export default {
     'Lot / Level': 'हर trade 0.01, ज़्यादा से ज़्यादा 3 level, सिर्फ़ profit की तरफ़',
     'Profit': 'कोई TP नहीं; 20:30 UTC (02:00 IST) पर सब बंद',
     'Loss की हद': 'सबका SL = दिन का औसत भाव, हर आधे घंटे आगे खिसकता है, पीछे कभी नहीं। दिन में ज़्यादा से ज़्यादा 2 कोशिश' },
+  sabak: 'Gold पर दोनों हिस्से profit में, पर 2021–23 में सिर्फ़ +$14। 1,694 में से 1,142 basket SL पर कटीं (−$13,682), 552 दिन के अंत तक टिकीं (+$14,636): फ़र्क़ बहुत पतला है (PF 1.06) और DD $1,403 कमाई ($954) से बड़ा। US OIL पर यही नियम ⭐।',
   params: { days: 14, mult: 1, step: 0.5, levels: 3, tries: 2 }, vary: ['days', 'mult', 'step'],
   make(P) { const nd = Math.round(P.days), hist = Array.from({ length: 48 }, () => []); let dk = -1, open = 0, slot = -1, sum = 0, cnt = 0, tries = 0, side = 0; return {
     onBar(x) {

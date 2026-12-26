@@ -10,6 +10,7 @@ export default {
     'Lot / Level': 'हर trade 0.01; हर अगले गोल number के पार एक और, ज़्यादा से ज़्यादा 4 level',
     'Profit': 'कोई TP नहीं; हर नया गोल number टूटे तो SL एक gap आगे',
     'Loss की हद': 'SL एक गोल number पीछे, और उसके भी 10% पार, ताकि भीड़ के SL के साथ न कटे। पहले trade पर करीब 1.2 gap' },
+  sabak: 'लगभग सारी कमाई अकेले 2026 की है (+$2,388, कुल +$2,496)। Win सिर्फ़ 22%, 2021–23 में −$343 और DD $1,635। गोल number अकेले काफ़ी filter नहीं; forex के पाँचों pair भी घाटे में।',
   params: { k: 1, buf: 0.1, back: 1, levels: 4, run: 2 }, vary: ['k', 'buf', 'back'],
   make(P) { let H, D, A, R = 0, mon = -1, n = 0, dir = 0, run = 0, last = -1, side = 0; return {
     init(x) { H = resample(x.B, 60); D = resample(x.B, 1440); A = atr(D, 14); },

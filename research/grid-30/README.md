@@ -16,6 +16,7 @@ Usi raat: "ग्रिड ये सिर्फ गोल्ड के लि�
 | `build-report.mjs` | `index.html` + `TRACKER.md` (haath se number kabhi nahi) |
 | `selftest.mjs` | engine ka haath se nikala hisaab + lookahead jaanch |
 | `check-g012.py` | G012 ki alag Python ginti + hamesha BUY se tulna → `results/G012-check.json` |
+| `check-day04.py` | G016 aur G013 ki alag Python ginti + G013 ki hamesha BUY / ek hi ghante se tulna → `results/G016-check.json`, `results/G013-check.json` |
 | `check-data.mjs` | sirf jaanch: purana data (nakli candle ke saath) vs saaf data (results/ nahi badalta) |
 
 ## Pakke niyam (23 Dec 2026, badalna mana)
@@ -53,6 +54,8 @@ Tulna dobara: `node research/grid-30/check-data.mjs [G0XX]`. G008 me 10 chhutti 
 
 ## Doosri jaanch (engine ke bina, alag Python code)
 Purane data par: G001 (AUDCAD, EURCHF) same · G003 $2,763 vs $2,767 (287 basket) · G006 same ($33.83). Saaf data par: G006 same ($664.31, 1,303 basket) · **G012 same ($6,658.49, 91 basket, DD $1,782.34)**.
+
+**Day 4 (saaf data):** G016 same ($912.81, 288 basket, DD $2,758.83) · G013 same ($7,621.02, 490 trade, DD $2,026.22). G013 ki tulna: hamesha BUY usi seedhi par +$7,953 (21–23 −$121, DD $3,164); roz ek hi ghante par faisla (07 / 13 / 19 UTC) me bhi 21–23 minus (−$512 / −$422 / −$802). Yaani 21–23 ka loss ghante ka nahi, sapaat bazaar ka hai.
 
 `check-g012.py` → `results/G012-check.json`, sawaal "G012 ki kamai idea ki hai ya gold ki tezi ki?" (saaf data, 2021 → Jun 2026):
 
