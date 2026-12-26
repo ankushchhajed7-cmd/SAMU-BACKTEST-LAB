@@ -51,7 +51,7 @@ Exness जैसी fill पर spread $18: +$1,128। कमाई का ब�
 3. Bitcoin Dad के ZigZag की बाकी settings और entry की दूरी पता नहीं, इसलिए यह हूबहू वही bot नहीं।
 
 ## सलाह
-SL $1 + trailing 50 / 50, order server पर, पहले DEMO। Demo में हर order की फिसलन log हो: औसत $20 से ऊपर जाए तो रुककर सोचें। EA अभी नहीं बना, Ankush की हाँ के बाद।
+SL $1 + trailing 50 / 50, order server पर, पहले DEMO। Demo में हर order की फिसलन log हो: औसत $20 से ऊपर जाए तो रुककर सोचें। EA बन गया: `ea/AMCBTC v1.00.mq5` (Lab v0.9.74)।
 
 ## चलाना
 `gcc -O3 -march=native -o bt bt.c -lm; ./bt --selftest` · `run.json` में mode `1s` / `tick` / `delay` / `exness` बदलकर `feature-v*` पर push · `python3 -I table.py out/results-exness.jsonl`
