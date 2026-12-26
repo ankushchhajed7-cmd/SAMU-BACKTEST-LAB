@@ -757,3 +757,51 @@ Hard $4,000 = $10k ka **40%**. Saal-wise hard / blown: 2021 2/0 · 2022 1/0 · 2
 - **Naya saboot (kaam ka):** (1) khilaaf streak ≥ 3 par GK ki basket *sabse surakshit* bin (0 hard, 6 saal, dono aadhe) → "3 din girne ke baad BUY mat" jaisa niyam GK ke liye galat. (2) Hard basket shock-din se nahi (1 / 24, shuffle P95 ke andar) → B146 / B50 jaisa jhatka-gate GK ka DD nahi ghatayega. (3) Hard basket ki pehchaan basket **khulne ke baad** ki chaal me hai (B132 umar / B119 drawdown-daud), START se pehle ke din-kram me nahi — test 10 / 15 ke saath teesra saboot.
 - **Matlab (v1.14):** START-side aur shock-side gate ki priority aur neeche. Agla sasta naap B153 ka asli roop: "Shukravaar 20:00 UTC par L ≥ 6 wali basket band" (weekend-khidki exit) + count-matched random-exit control — kyunki 10 / 24 hard weekend paar gayi; dhyan: basket kaatna pehle kamai kha gaya (B37 / test 12 FREE).
 - Dhyan: D1 = UTC din (broker ka D1 alag ho sakta); Exness ke liye Dukascopy ka D1; M1 OHLC path; news filter nahi; Dukascopy ≠ Exness feed; Exness sirf 101 din.
+
+---
+
+# Test 18 — B153 weekend-khidki exit: "Shukravaar 20:00 UTC par L ≥ 6 wali basket band" + random-exit control + B158 column + B165 naap (26 Dec 2026, Lab v0.9.71)
+
+**Data:** (1) Exness — INVESTOR-ID `data/m1/XAUUSDm_M1.csv.gz` 26 Dec 17:14 ko dobara li, md5 same `47b75359…` → **10 Aug 2026 20:26 → 19 Nov 2026 14:24 UTC** (naya data nahi; sirf CSV, `.json` nahi). (2) Dukascopy XAUUSD M1 2021-01-03 → 2026-12-04. Raw: `shield-result-b153.txt` (`node b153.mjs`, ~56 sec). Baseline pichhle test jaisa (6 saal −$30,876 / Exness $5,659 · DD $3,772) → naya `wx` option baseline nahi chhedta.
+**Source:** Idea Bank B153 (Mijatović-Pistorius-Mata arXiv 2612.16306 — jhatka-khatra bachi kamai se bada ho to niklo) + test 17 ka naap (24 hard + blown me 10 Shanivaar paar khuli) + B158 (MR me stop = bounce bechna — isliye "kata phir TP chhua" column).
+**Niyam (`b153.mjs`, test se pehle tay, koi optimize nahi):**
+- **W1 (mukhya):** har Shukravaar (UTC) pehla bar ≥ 20:00 par jis side ka normal level ≥ 6 ho, wo poori side (deep samet) us bar ke OPEN par band (`WEXIT`). Baaki v1.13 same.
+- **W2 (jaanch):** same, level ≥ 8 (sirf deep-bounce wali basket).
+- **RANDOM control (B104):** har saal utne hi din jitne Shukravaar, par random Somvaar–Guruvaar 20:00 UTC par wahi W1 niyam; seed 1531 / 1532 / 1533.
+- **B158 column:** W1 me kati basket ka v1.13 me (same side + same shuru samay) aakhri nateeja.
+- **B165 naap:** v1.13 ki har ghante equity DD % — 13.5% paar ke episode (naya peak par reset).
+
+## Exness 101 din, $10k
+| Variant | Net $ | Max DD $ | WF-1 net / DD | WF-2 net / DD | Kate |
+|---|---|---|---|---|---|
+| **v1.13** | **5,659** | 3,772 | 3,566 / 3,772 | 2,092 / 2,781 | — |
+| W1 Fri L6+ | 5,659 | 3,772 | 3,566 / 3,772 | 2,092 / 2,781 | 0 (14 Shukravaar) |
+| W2 Fri L8+ | 5,659 | 3,772 | same | same | 0 |
+| RAND (3 seed) | 5,659 / 5,659 / 4,589 | 3,772 | — | — | 0 / 0 / 2 |
+- Exness ke 101 din me kisi Shukravaar 20:00 par L6+ basket khuli hi nahi → W1 ka koi asar nahi (na achha, na bura).
+
+## 6 saal (Dukascopy, $10k har saal alag)
+| Variant | Kul net (apna) | Saal-DD | hard / blown | Kate (kul $) | Kul net ($0.26) | Saal-DD ($0.26) | hard ($0.26) |
+|---|---|---|---|---|---|---|---|
+| **v1.13** | **−30,876** | **11,286** | 19 / 3 | — | **−8,448** | 11,296 | 14 |
+| W1 Fri L6+ | **−23,846** | 11,510 | **9 / 2** | 35 (−32,926) | **−6,591** | **11,131** | 7 |
+| W2 Fri L8+ | −23,598 | 11,488 | 9 / 2 | 29 (−32,727) | −6,341 | 11,131 | 7 |
+| RAND1 Mon–Thu L6+ | −45,254 | 11,661 | 16 / 4 | 26 | −19,631 | 11,296 | 12 |
+| RAND2 | −30,630 | 11,383 | 12 / 2 | 30 | −11,721 | 11,296 | 11 |
+| RAND3 | −32,399 | 11,191 | 12 / 2 | 35 | −16,094 | 11,275 | 11 |
+- W1 saal-wise net (apna; v1.13 bracket me): 2021 −1,874 (−3,985) · 2022 +1,351 (+1,039) · 2023 −8,061 (−9,419) · **2024 −9,711 (−7,080, blown +1)** · 2025 −16,451 (−22,331) · 2026 +10,900 (same, 0 kate).
+- W1 saal-wise max DD: 5,682 / 4,248 / 9,744 / **11,510** / 10,857 / 7,518 vs v1.13 8,514 / 5,673 / 11,129 / 10,425 / 11,286 / 7,518 → 6 me 4 saal kam, 2026 same, **2024 zyada** (isliye sabse bura saal-DD badha).
+
+## B158 — kati basket ka v1.13 me kya hua? (6 saal apna spread, 33 / 35 match)
+- v1.13 me wahi basket: **HARD 10 + BLOWN 1 = 11** · DEEP_TP 8 · NET+ 11 · NET− 3 → **19 / 33 (58%) baad me plus / TP chhu leti** ("bounce becha").
+- Phir bhi paisa: kati 33 ka kul −$32,926 vs v1.13 me wahi basket −$41,160 → **+$8.2k bacha**, kyunki 11 hard / blown (−$4,000 har) ka bachaav 19 chhoti jeet (+$7 … +$37) se bada.
+- v1.13 ke 24 hard + blown me se W1 ne 11 pakde (weekend paar wali zyaadatar).
+
+## B165 naap — v1.13 equity DD ≥ 13.5% episode
+2021 1 · 2022 1 · 2023 2 · 2024 2 · 2025 5 · 2026 4 = **15 (6 saal)**; Exness 101 din 2 (max 25.2%). Yuhara ki "3 se kam = test bekaar" shart paar → B165 restart test ka matlab banta.
+
+## Faisla
+- **B153 W1: ⭐⭐⭐ nahi (README shart poori nahi).** (1) Exness par asar shoonya (0 kate) → "Exness DD kam" saabit nahi; (2) 6 saal sabse bura saal-DD **$11,510 vs $11,286** (2024 me ek blown aa gaya); (3) net sudhaar +$7.0k (apna) / +$1.9k ($0.26) — test 9 ki ~$10k shor had se chhota.
+- **Par ab tak ka sabse saaf "asli jaankari" wala saboot:** count-matched random Mon–Thu exit (same niyam, same ginti) 3 me se 3 baar W1 se bura (−$30.6k … −$45.3k; $0.26 par −$11.7k … −$19.6k) → W1 random ke ausat (−$36.1k) se **+$12.2k** behtar, hard 19 → 9 (random 12–16). Matlab "weekend se pehle gehri basket band" me kuch asli hai, sirf "kabhi bhi kaato" nahi. W2 (L8+) ≈ W1 → fayda deep-bounce wali basket se hi aata.
+- **Score:** B153 ⭐ → **⭐⭐** (Lab me net + hard sudhra, random se behtar; DD shart aur Exness saboot baaki).
+- **Agla (sujhaav):** W1 ko B165 restart / B14 floor ke saath nahi — pehle 2024 ka blown samjho (kat ke baad nayi basket kyun blown hui) aur Exness ka lamba data aane par W1 dobara. Dhyan: sirf 35 kate (6 saal) → chhota namoona; Shukravaar 20:00 ka bhaav M1 OPEN (asli spread weekend se pehle zyada hota — $0.26 run me bhi fayda tika); news filter nahi; Dukascopy ≠ Exness feed.
