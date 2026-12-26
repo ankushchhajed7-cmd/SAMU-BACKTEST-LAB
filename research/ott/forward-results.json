@@ -1,6 +1,6 @@
 {
  "from": "2026-11-19 14:25",
- "to": "2026-12-25 00:00",
+ "to": "2026-12-25 21:55",
  "days": 32,
  "spread": 250,
  "res": {
@@ -34,51 +34,51 @@
   },
   "C3": {
    "trades": 118,
-   "net": -29.91,
+   "net": -27.95,
    "dd": 459.21,
    "pf": 0.97,
    "win": 28.8,
    "buy": -57.75,
-   "sell": 27.85,
+   "sell": 29.8,
    "streak": 23,
-   "holdH": 7.2,
-   "months": "11:69 12:-99",
+   "holdH": 7.4,
+   "months": "11:69 12:-97",
    "exits": "REV 117, SL 0, TP 0, END 1",
    "label": "M5·0.4 bina filter (baseline)"
   },
   "N1": {
    "trades": 88,
-   "net": -18.66,
+   "net": -22.15,
    "dd": 202.1,
-   "pf": 0.97,
+   "pf": 0.96,
    "win": 30.7,
    "buy": 41.35,
-   "sell": -60.01,
+   "sell": -63.5,
    "streak": 7,
    "holdH": 3,
-   "months": "11:-35 12:16",
-   "exits": "REV 8, SL 53, TP 26, END 1",
+   "months": "11:-35 12:13",
+   "exits": "REV 8, SL 54, TP 26, END 0",
    "label": "C1 ka padosi: M5·0.6·SL×2·TP 2R"
   },
   "N2": {
-   "trades": 65,
-   "net": -118.02,
+   "trades": 69,
+   "net": -144.27,
    "dd": 279.9,
-   "pf": 0.77,
-   "win": 27.7,
-   "buy": -40.67,
-   "sell": -77.35,
+   "pf": 0.73,
+   "win": 26.1,
+   "buy": -50.63,
+   "sell": -93.65,
    "streak": 10,
    "holdH": 2.3,
-   "months": "11:28 12:-146",
-   "exits": "REV 0, SL 47, TP 18, END 0",
+   "months": "11:28 12:-172",
+   "exits": "REV 0, SL 51, TP 18, END 0",
    "label": "C1 ka padosi: M5·1.0·SL×2·TP 2R"
   }
  },
  "grid": {
   "n": 540,
-  "plus": 213,
-  "pf12": 136
+  "plus": 211,
+  "pf12": 131
  },
  "checks": {
   "days": true,
