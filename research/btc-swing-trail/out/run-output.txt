@@ -1,0 +1,7 @@
+125703229 bar, 1672531200 -> 1798243199, 14207 swing
+125703229 bar, 1672531200 -> 1798243199, 33898 swing
+125703229 bar, 1672531200 -> 1798243199, 6999 swing
+Traceback (most recent call last):
+  File "/home/runner/work/SAMU-BACKTEST-LAB/SAMU-BACKTEST-LAB/research/btc-swing-trail/check.py", line 4, in <module>
+    import numpy as np
+ModuleNotFoundError: No module named 'numpy'
