@@ -1,7 +1,7 @@
 # SAMU Backtest Lab — BTC SWING TRAIL (Ankush 26 Dec 2026: Bitcoin Dad jaisa EA, trailing TP + $1 SL; "Yes" = backtest karo)
 # Binance BTCUSDT 1-second klines ya aggTrades (har sauda) download karke research/btc-swing-trail/bt.c yahin chalata hai
 # (data bahut bada hai, repo me nahi rakhte; sirf nateeja commit hota hai).
-# Kaise: branch feature-v* par research/btc-swing-trail/run.json {"mode":"1s"|"tick"|"delay","from","to","days_month","days_to","run"} badal kar push
+# Kaise: branch feature-v* par research/btc-swing-trail/run.json {"mode":"1s"|"tick"|"delay"|"exness","from","to","days_month","days_to","run"} badal kar push
 name: BTC SWING TRAIL backtest
 on:
   push:
@@ -37,7 +37,7 @@ jobs:
           ls -la $W/d.bin; df -h $RUNNER_TEMP | tail -1; echo "miss: $(cat $W/miss.txt | wc -l)"; test ! -s $W/miss.txt
       - name: Backtest
         run: |
-          W=$RUNNER_TEMP/w; cd research/btc-swing-trail; mkdir -p out; O=out/run-output-$M.txt; free -g | head -2; X=; Y=; [ "$M" = tick ] && X=--tick; [ "$M" = delay ] && X=--delay; [ -n "$X" ] && Y=--tick
+          W=$RUNNER_TEMP/w; cd research/btc-swing-trail; mkdir -p out; O=out/run-output-$M.txt; free -g | head -2; X=; Y=; if [ "$M" != 1s ]; then X=--$M; Y=--tick; fi
           # alag Python se jaanch: 1 hafta, har trade
           tail -c 1200000000 $W/d.bin > $W/c.bin; A=$(date -ud 2026-12-01 +%s); Z=$(date -ud 2026-12-08 +%s)
           $W/bt $W/c.bin $Y --from $A --to $Z --quick --trades $W/ck > /dev/null 2>&1
