@@ -91,6 +91,7 @@ string   g_cfgErr = "", g_lastErr = "", g_newsNow = "";
 datetime g_lastErrT = 0, g_spBadTill = 0, g_skipBefore = 0, g_ddStart = 0;
 long     g_day = -1;
 int      g_lastPT = -1;
+ulong    g_t0 = 0;             // chalu hone ka waqt (history load ka intezaar max 60 second)
 double   g_cent = 1;          // cent account par $1 = 100 USC
 // history se gine ank (HistRecalc)
 double   g_dPL = 0, g_mPL = 0, g_cum = 0, g_peak = 0, g_slSum = 0, g_slMax = 0, g_xsSum = 0;
@@ -183,6 +184,7 @@ bool Broken(const bool hi, const double px, const datetime at)
   {
    MqlRates m[];
    int n = CopyRates(_Symbol, PERIOD_M1, at, TimeCurrent(), m);
+   if(n <= 0) return true;                                      // pata nahi = is level par trade nahi
    double sp = Ask() - Bid();
    for(int i = 0; i < n; i++)
      {
@@ -207,14 +209,22 @@ void AddLevel(const int k, const bool hi, const double px, const datetime at)
 void ScanTf(const int k)
   {
    datetime t0 = iTime(_Symbol, TF[k], 0);
-   if(t0 == 0 || t0 == g_bar[k]) return;
+   if(t0 == 0) { g_stTf[k] = "history load ho rahi hai"; return; }
+   if(t0 == g_bar[k]) return;
    int sec = PeriodSeconds(TF[k]);
    int back = InpExpiryHours * 3600 / sec + 40;                 // pehli baar / lamba gap: itni candle dobara dekho
    int todo = g_bar[k] == 0 ? back : (int)MathMin((double)back, (double)(((long)t0 - (long)g_bar[k]) / sec));
    if(todo < 1) todo = 1;
    MqlRates r[];
    int got = CopyRates(_Symbol, TF[k], 1, ZWIN + todo, r);
-   if(got < 150) { g_stTf[k] = "history load ho rahi hai"; return; }
+   bool wait = g_bar[k] == 0 && GetTickCount64() < g_t0 + 60000;
+   if(got < 150 || (wait && got < ZWIN)) { g_stTf[k] = "history load ho rahi hai"; return; }
+   if(g_bar[k] == 0)                                            // purane level toote ya nahi, iske liye M1 chahiye
+     {
+      MqlRates m[];
+      int nm = CopyRates(_Symbol, PERIOD_M1, (datetime)((long)TimeCurrent() - (long)InpExpiryHours * 3600), TimeCurrent(), m);
+      if(wait && nm < InpExpiryHours * 40) { g_stTf[k] = "M1 history load ho rahi hai"; return; }
+     }
    double H[], L[];
    ArrayResize(H, got);
    ArrayResize(L, got);
@@ -328,7 +338,7 @@ bool PlaceStop(const int k, const bool hi, const double px, const datetime exp)
      }
    if(!ok)
      {
-      g_nextTry[k][side] = GetTickCount64() + 3000;
+      g_nextTry[k][side] = GetTickCount64() + (trade.ResultRetcode() == TRADE_RETCODE_MARKET_CLOSED ? 60000 : 5000);
       SetErr(StringFormat("%s %s pending nahi laga: %d %s", TFN[k], hi ? "BUY STOP" : "SELL STOP", (int)trade.ResultRetcode(), trade.ResultRetcodeDescription()));
      }
    return ok;
@@ -465,8 +475,9 @@ void Engine()
    if(InpMaxSpread > 0 && ask - bid > InpMaxSpread) g_spBadTill = (datetime)((long)TimeCurrent() + 10);
    for(int k = 0; k < NT; k++) if(g_on[k]) ScanTf(k);
    Touch(ask, bid);
+   if(g_dup) return;                                            // doosre chart wala EA sambhal raha hai
    Manage(ask, bid);
-   if(!g_dup) for(int k = 0; k < NT; k++) Sync(k);
+   for(int k = 0; k < NT; k++) Sync(k);
   }
 // </LOGIC>
 
@@ -500,6 +511,7 @@ datetime ToIst(const datetime srv)
    return (datetime)((long)srv - off + IST_SEC);
   }
 string IstHM(const datetime srv) { return TimeToString(ToIst(srv), TIME_MINUTES); }
+string DayIst() { return IstHM((datetime)((long)TimeCurrent() / 86400 * 86400)); }   // server ka din IST me kab shuru
 
 //--- CSV log: har fill / band hona, fisalan ke saath
 void LogLine(const string s)
@@ -758,7 +770,7 @@ void Dash(const bool force = false)
    else if(g_halted) { al = "KUL GIRAWAT LIMIT " + Money(InpMaxDDUsd * g_cent) + ": naya trade band. Jaanch ke baad RESET LIMIT dabao"; ac = C_BAD; ab = C'34,8,8'; }
    else if(g_lastErr != "" && (long)TimeCurrent() - (long)g_lastErrT < 30) { al = g_lastErr; ac = C_BAD; ab = C'34,8,8'; }
    else if(g_paused) { al = "PAUSE: naya trade band, khule trade ka SL / trailing chal raha hai"; ac = C_WARN; ab = C'34,24,6'; }
-   else if(g_dayStop) { al = "AAJ KI LIMIT " + Money(InpDayLossUsd * g_cent) + " poori: kal 5:30 AM IST (server 00:00) se phir chalega"; ac = C_WARN; ab = C'34,24,6'; }
+   else if(g_dayStop) { al = "AAJ KI LIMIT " + Money(InpDayLossUsd * g_cent) + " poori: agle din " + DayIst() + " IST se phir chalega"; ac = C_WARN; ab = C'34,24,6'; }
    else if(g_newsNow != "") { al = "NEWS ROK: " + g_newsNow + ". Pending hataye, khule trade chal rahe hain"; ac = C_WARN; ab = C'34,24,6'; }
    else if(TimeCurrent() < g_spBadTill) { al = StringFormat("SPREAD ZYADA: %.2f (max %.0f). Pending hataye, theek hote hi phir lagenge", sp, InpMaxSpread); ac = C_WARN; ab = C'34,24,6'; }
    else if(g_slN >= 20 && g_slSum / g_slN > InpSlipWarn) { al = StringFormat("FISALAN ZYADA: ausat %.1f BTC (%d order). Backtest 10 par tha, is broker par ruk kar sochein", g_slSum / g_slN, g_slN); ac = C_WARN; ab = C'34,24,6'; }
@@ -798,7 +810,7 @@ void Dash(const bool force = false)
    for(int k = 0; k < NT; k++) if(g_on[k]) { if(g_leg[k] > 0) up++; if(g_leg[k] < 0) dn++; }
    Card("cT", P(M), rowY, P(cw), ch, "TREND", up > 0 && dn == 0 ? "UP" : (dn > 0 && up == 0 ? "DOWN" : "MIXED"), up > 0 && dn == 0 ? C_OK : (dn > 0 && up == 0 ? C_BAD : C_GOLD2), "M15 " + LegTxt(0) + "  M30 " + LegTxt(1), "H1 " + LegTxt(2) + "  (ZigZag chaal)");
    Card("cB", P(M + cw + gap), rowY, P(cw), ch, "BASKET", Sgn(fl), fl > 0.004 ? C_OK : (fl < -0.004 ? C_BAD : C_GOLD2), StringFormat("Khule %d / 3   Pending %d", nPos, nPend), "Lock " + Sgn(lockM) + "   Risk " + Money(riskM));
-   Card("cD", P(M + 2 * (cw + gap)), rowY, P(cw), ch, "TODAY", Sgn(g_dPL), g_dPL > 0.004 ? C_OK : (g_dPL < -0.004 ? C_BAD : C_GOLD2), StringFormat("%d trade, %d jeet", g_dN, g_dW), "5:30 AM IST se");
+   Card("cD", P(M + 2 * (cw + gap)), rowY, P(cw), ch, "TODAY", Sgn(g_dPL), g_dPL > 0.004 ? C_OK : (g_dPL < -0.004 ? C_BAD : C_GOLD2), StringFormat("%d trade, %d jeet", g_dN, g_dW), "Din " + DayIst() + " IST se");
    Card("cC", P(M + 3 * (cw + gap)), rowY, P(cw), ch, "CYCLE 30 DIN", Sgn(g_mPL), g_mPL > 0.004 ? C_OK : (g_mPL < -0.004 ? C_BAD : C_GOLD2), StringFormat("%d trade, jeet %.0f%%", g_mN, g_mN > 0 ? 100.0 * g_mW / g_mN : 0.0), "Backtest me jeet 72%");
    double av = g_slN > 0 ? g_slSum / g_slN : 0;
    Card("cS", P(M + 4 * (cw + gap)), rowY, P(cw), ch, "FISALAN", g_slN > 0 ? StringFormat("%.1f BTC", av) : "-", g_slN == 0 ? C_GOLD2 : (av > InpSlipWarn ? C_BAD : (av > 12 ? C_WARN : C_OK)), StringFormat("%d order, max %.0f", g_slN, g_slMax), StringFormat("SL %.1f  Backtest 10", g_xsN > 0 ? g_xsSum / g_xsN : 0.0));
@@ -894,7 +906,7 @@ int OnInit()
       g_nl[k] = 0; g_bar[k] = 0; g_seenH[k] = 0; g_seenL[k] = 0; g_leg[k] = 0; g_stTf[k] = ""; g_nextMod[k] = 0;
       g_nextTry[k][0] = 0; g_nextTry[k][1] = 0;
      }
-   g_day = -1; g_lastPT = -1; g_dirty = true; g_sig = ""; g_cf = ""; g_lastErr = ""; g_nLoad = 0;
+   g_day = -1; g_lastPT = -1; g_dirty = true; g_sig = ""; g_cf = ""; g_lastErr = ""; g_nLoad = 0; g_t0 = GetTickCount64();
    string cur = AccountInfoString(ACCOUNT_CURRENCY);
    StringToUpper(cur);
    g_cent = cur == "USC" ? 100 : 1;
@@ -946,6 +958,7 @@ void OnTradeTransaction(const MqlTradeTransaction &trans, const MqlTradeRequest 
    int k = TfOfMagic(HistoryDealGetInteger(trans.deal, DEAL_MAGIC));
    if(k < 0) return;
    g_dirty = true;
+   if(g_dup) return;
    bool buy = HistoryDealGetInteger(trans.deal, DEAL_TYPE) == DEAL_TYPE_BUY, isIn = HistoryDealGetInteger(trans.deal, DEAL_ENTRY) == DEAL_ENTRY_IN;
    double fp = HistoryDealGetDouble(trans.deal, DEAL_PRICE), lot = HistoryDealGetDouble(trans.deal, DEAL_VOLUME);
    double pl = HistoryDealGetDouble(trans.deal, DEAL_PROFIT) + HistoryDealGetDouble(trans.deal, DEAL_SWAP) + HistoryDealGetDouble(trans.deal, DEAL_COMMISSION);
