@@ -1,0 +1,57 @@
+# SAMU Backtest Lab — BTC SWING TRAIL (Ankush 26 Dec 2026: Bitcoin Dad jaisa EA, trailing TP + $1 SL; "Yes" = backtest karo)
+# Binance BTCUSDT 1-second klines ya aggTrades (har sauda) download karke research/btc-swing-trail/bt.c yahin chalata hai
+# (data bahut bada hai, repo me nahi rakhte; sirf nateeja commit hota hai).
+# Kaise: branch feature-v* par research/btc-swing-trail/run.json {"mode":"1s"|"tick"|"delay"|"exness","from","to","days_month","days_to","run"} badal kar push
+name: BTC SWING TRAIL backtest
+on:
+  push:
+    branches: ['feature-v*']
+    paths: ['research/btc-swing-trail/run.json']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  bt:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build + selftest
+        run: |
+          cd research/btc-swing-trail; mkdir -p $RUNNER_TEMP/w
+          gcc -O2 -o $RUNNER_TEMP/w/conv conv.c; gcc -O3 -march=native -o $RUNNER_TEMP/w/bt bt.c -lm; $RUNNER_TEMP/w/bt --selftest
+          pip install -q numpy
+      - name: Download data.binance.vision (1s klines ya aggTrades tick)
+        run: |
+          W=$RUNNER_TEMP/w; R=research/btc-swing-trail/run.json; B=https://data.binance.vision/data/spot
+          M=$(jq -r '.mode // "1s"' $R); F=$(jq -r .from $R); T=$(jq -r .to $R); DM=$(jq -r '.days_month // ""' $R); DT=$(jq -r '.days_to // 0' $R)
+          echo "M=$M" >> $GITHUB_ENV
+          if [ "$M" != 1s ]; then P=aggTrades/BTCUSDT/BTCUSDT-aggTrades; C=t; else P=klines/BTCUSDT/1s/BTCUSDT-1s; C=k; fi
+          list() { d="$F-01"; while [ ! "$(date -d "$d" +%Y-%m)" \> "$T" ]; do echo "monthly/$P-$(date -d "$d" +%Y-%m).zip"; d=$(date -d "$d +1 month" +%Y-%m-01); done
+            if [ -n "$DM" ]; then for i in $(seq -w 1 $DT); do echo "daily/$P-$DM-$i.zip"; done; fi; }
+          : > $W/miss.txt; df -h $RUNNER_TEMP | tail -1
+          list | while read u; do if curl -sfL --retry 3 -o $W/z.zip "$B/$u"; then unzip -p $W/z.zip; echo "ok $(stat -c %s $W/z.zip) $u" >&2; else echo "$u" >> $W/miss.txt; echo "MISS $u" >&2; fi; rm -f $W/z.zip; done | $W/conv $C > $W/d.bin
+          ls -la $W/d.bin; df -h $RUNNER_TEMP | tail -1; echo "miss: $(cat $W/miss.txt | wc -l)"; test ! -s $W/miss.txt
+      - name: Backtest
+        run: |
+          W=$RUNNER_TEMP/w; cd research/btc-swing-trail; mkdir -p out; O=out/run-output-$M.txt; free -g | head -2; X=; Y=; if [ "$M" != 1s ]; then X=--$M; Y=--tick; fi
+          # alag Python se jaanch: 1 hafta, har trade
+          tail -c 1200000000 $W/d.bin > $W/c.bin; A=$(date -ud 2026-12-01 +%s); Z=$(date -ud 2026-12-08 +%s)
+          $W/bt $W/c.bin $Y --from $A --to $Z --quick --trades $W/ck > /dev/null 2>&1
+          for s in "100 50" "100 150" "250 100"; do set -- $s; python3 -I check.py $W/c.bin $A $Z $W/ck-sl$1-tr$2.csv $1 $2 ${Y:+tick} || true; done 2>&1 | tee $O
+          rm $W/c.bin
+          for k in 0 1 2 3; do $W/bt $W/d.bin $X --part $k/4 --trades $W/tr > $W/r$k.jsonl 2>> $O & done; wait; cat $W/r?.jsonl > out/results-$M.jsonl; wc -l out/results-$M.jsonl
+          for s in sl100-tr50 sl100-tr100 sl100-tr150 sl250-tr50 sl250-tr100 sl250-tr150; do gzip -9 -c $W/tr-$s.csv > out/trades-$M-$s.csv.gz; done
+          ls -la out; cat $O
+      - name: Commit
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add research/btc-swing-trail/out || true
+          git commit -m "btc-swing-trail: $M backtest results" || echo nothing
+          git pull --rebase origin ${{ github.ref_name }} || true
+          git push origin HEAD:${{ github.ref_name }}

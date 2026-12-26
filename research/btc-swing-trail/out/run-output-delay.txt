@@ -1,0 +1,7 @@
+bt.c 35 trade $5.42 | python 35 trade $5.42 | bilkul same 35
+bt.c 34 trade $5.87 | python 34 trade $5.87 | bilkul same 34
+bt.c 33 trade $11.69 | python 33 trade $11.69 | bilkul same 33
+573458880 bar, 1735689600 -> 1798243199, 7030 swing
+573458880 bar, 1735689600 -> 1798243199, 7030 swing
+573458880 bar, 1735689600 -> 1798243199, 7030 swing
+573458880 bar, 1735689600 -> 1798243199, 7030 swing
