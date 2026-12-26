@@ -1,0 +1,33 @@
+loaded dl/m-2026-06.zip
+loaded dl/m-2026-07.zip
+loaded dl/m-2026-08.zip
+loaded dl/m-2026-09.zip
+loaded dl/m-2026-10.zip
+loaded dl/m-2026-11.zip
+loaded dl/z-2026-12-01.zip
+loaded dl/z-2026-12-02.zip
+loaded dl/z-2026-12-03.zip
+loaded dl/z-2026-12-04.zip
+loaded dl/z-2026-12-05.zip
+loaded dl/z-2026-12-06.zip
+loaded dl/z-2026-12-07.zip
+loaded dl/z-2026-12-08.zip
+loaded dl/z-2026-12-09.zip
+loaded dl/z-2026-12-10.zip
+loaded dl/z-2026-12-11.zip
+loaded dl/z-2026-12-12.zip
+loaded dl/z-2026-12-13.zip
+loaded dl/z-2026-12-14.zip
+loaded dl/z-2026-12-15.zip
+loaded dl/z-2026-12-16.zip
+loaded dl/z-2026-12-17.zip
+loaded dl/z-2026-12-18.zip
+loaded dl/z-2026-12-19.zip
+loaded dl/z-2026-12-20.zip
+loaded dl/z-2026-12-21.zip
+loaded dl/z-2026-12-22.zip
+loaded dl/z-2026-12-23.zip
+loaded dl/z-2026-12-24.zip
+loaded dl/z-2026-12-25.zip
+bars 17971200 1780272000 1798243199
+done {'bars_1s': 17971200, 'from_utc': 1780272000, 'to_utc': 1798243199, 'mid_utc': 1789257599, 'spreads': [7.0, 3.5], 'timeouts': [15, 60, 1440], 'secs': 54}
