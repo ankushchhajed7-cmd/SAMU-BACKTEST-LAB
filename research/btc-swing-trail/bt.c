@@ -15,6 +15,9 @@ typedef struct { uint32_t t; float o, h, l, c; } Bar;
 typedef struct { uint32_t at; int8_t buy, tf; double px; uint32_t st; } Ev;   // at = is waqt se lagega, st = swing bar ka waqt
 
 static Bar *D; static long N;
+typedef struct { uint32_t t; uint16_t ms, z; float p; } Tick; static Tick *K;                  // tick file (aggTrades) ho to K
+static inline Bar bar(long i) { if (K) { float p = K[i].p; return (Bar){K[i].t, p, p, p, p}; } return D[i]; }
+static inline int64_t tms(long i) { return K ? K[i].t * 1000LL + K[i].ms : D[i].t * 1000LL; }
 static const int TFS[3] = {900, 1800, 3600};
 static const char *TFN[3] = {"M15", "M30", "H1"};
 static Ev *E; static long NE, CE;
@@ -38,13 +41,13 @@ static void selStep(Sel *s, int i, const double *HM, const double *LM) {
   }
 }
 static void swings(int tfi, int depth, double dev, int back) {
-  int tf = TFS[tfi]; long cap = (D[N - 1].t - D[0].t) / tf + 3;
+  int tf = TFS[tfi]; long cap = (bar(N - 1).t - bar(0).t) / tf + 3;
   double *H = malloc(cap * 8), *L = malloc(cap * 8), *HM = calloc(cap, 8), *LM = calloc(cap, 8); uint32_t *T = malloc(cap * 4), *TE = malloc(cap * 4);
   long n = 0; uint32_t cur = 0;
   for (long i = 0; i < N; i++) {
-    uint32_t b = D[i].t / tf * tf;
-    if (n == 0 || b != cur) { cur = b; T[n] = b; H[n] = D[i].h; L[n] = D[i].l; if (n) TE[n - 1] = D[i].t; n++; }
-    else { if (D[i].h > H[n - 1]) H[n - 1] = D[i].h; if (D[i].l < L[n - 1]) L[n - 1] = D[i].l; }
+    Bar q = bar(i); uint32_t b = q.t / tf * tf;
+    if (n == 0 || b != cur) { cur = b; T[n] = b; H[n] = q.h; L[n] = q.l; if (n) TE[n - 1] = q.t; n++; }
+    else { if (q.h > H[n - 1]) H[n - 1] = q.h; if (q.l < L[n - 1]) L[n - 1] = q.l; }
   }
   Sel base = {0}; int emH = -1, emL = -1; double lastL = 0, lastH = 0;
   for (long i = depth - 1; i < n - 1; i++) {                 // n-1 (aakhri) bar abhi khula hai
@@ -72,9 +75,10 @@ typedef struct {
   double dayLoss;             // $ (0 = nahi) — us din ka band hua nuksaan itna ho to din bhar naya trade nahi
   int expH; int tfmask; int rnd; // rnd > 0: trigger par disha sikke se (control)
   int lat;                    // 1 = der wali fill: chhua jaane wale second ke CLOSE par (agar bura ho) — tez move ka slippage
+  int dms;                    // tick par: order bharne, SL kaatne aur trailing SL pahunchne me itni milli-second der (asli us waqt ka bhaav)
   int slFromLevel;            // 1 = SL order ke level se (mool), 0 = asli fill se
 } Cfg;
-typedef struct { int buy, tf; double op, sl, tp; uint32_t ot; double sl0; } Pos;
+typedef struct { int buy, tf; double op, sl, tp; uint32_t ot; double sl0; long act; } Pos;
 typedef struct { double px; uint32_t exp; int tf; } Pend;
 typedef struct {
   int n, w, full; double net, gw, gl, dd, worst, best; double y[10], m[140]; int yn[10], tfn[3], bn; double tfnet[3], bnet; double hold; int maxls; double h1, h2; int haltDays; int maxOpen;
@@ -86,9 +90,9 @@ static Res run(const Cfg *c, long a, long b, FILE *tf) {
   Res R; memset(&R, 0, sizeof R); R.worst = 1e9; R.best = -1e9;
   static Pend B[4096], S[4096]; int nb = 0, ns = 0; Pos P[256]; int np = 0; int openTF[3] = {0};
   double minB = 1e18, maxS = -1e18, eq = 0, pk = 0, day = 0; uint32_t dn = 0; int halt = 0, ls = 0; long e = 0; uint32_t nextExp = 0xffffffff;
-  double sp = c->spread, sl_ = c->slip; uint32_t mid = D[a].t + (D[b - 1].t - D[a].t) / 2;
+  double sp = c->spread, sl_ = c->slip; Bar xb = bar(a); uint32_t mid = xb.t + (bar(b - 1).t - xb.t) / 2; long lg = a; int del = c->dms > 0 && K;
   rs = 88172645463325252ULL ^ ((uint64_t)(c->rnd + 1) * 0x9E3779B97F4A7C15ULL);
-  while (e < NE && E[e].at < D[a].t) e++;
+  while (e < NE && E[e].at < xb.t) e++;
   #define RECALC() do { minB = 1e18; maxS = -1e18; nextExp = 0xffffffff; for (int q = 0; q < nb; q++) { if (B[q].px < minB) minB = B[q].px; if (B[q].exp < nextExp) nextExp = B[q].exp; } for (int q = 0; q < ns; q++) { if (S[q].px > maxS) maxS = S[q].px; if (S[q].exp < nextExp) nextExp = S[q].exp; } } while (0)
   #define CLOSE(k, px_, why) do { Pos *p = &P[k]; double pl = (p->buy ? (px_) - p->op : p->op - (px_)) * 0.01; int yy; int mi = ymOf(x->t, &yy); \
     R.n++; R.net += pl; eq += pl; day += pl; if (pl > 0) { R.w++; R.gw += pl; ls = 0; } else { R.gl -= pl; ls++; if (ls > R.maxls) R.maxls = ls; } \
@@ -97,9 +101,11 @@ static Res run(const Cfg *c, long a, long b, FILE *tf) {
     R.hold += x->t - p->ot; if (x->t < mid) R.h1 += pl; else R.h2 += pl; openTF[p->tf]--; \
     if (tf) fprintf(tf, "%u,%u,%s,%s,%.2f,%.2f,%.4f,%s\n", p->ot, x->t, TFN[p->tf], p->buy ? "BUY" : "SELL", p->op, (double)(px_), pl, why); \
     P[k] = P[--np]; } while (0)
-  const Bar *x = &D[a];
+  const Bar *x = &xb;
+  #define LATER(px) do { long j = i; int64_t lim = tms(i) + c->dms; while (j + 1 < b && tms(j + 1) <= lim) j++; px = K[j].p; jj = j; } while (0)
+  long jj = 0;
   for (long i = a; i < b; i++) {
-    x = &D[i]; double o = x->o, h = x->h, l = x->l, cl = x->c;
+    xb = bar(i); if (del) { int64_t z = tms(i) - c->dms; while (lg + 1 <= i && tms(lg + 1) <= z) lg++; } double o = x->o, h = x->h, l = x->l, cl = x->c;
     uint32_t d = x->t / 86400; if (d != dn) { dn = d; day = 0; halt = 0; }
     int ch = 0;
     if (x->t >= nextExp) { for (int q = nb - 1; q >= 0; q--) if (B[q].exp <= x->t) B[q] = B[--nb]; for (int q = ns - 1; q >= 0; q--) if (S[q].exp <= x->t) S[q] = S[--ns]; ch = 1; }
@@ -111,7 +117,11 @@ static Res run(const Cfg *c, long a, long b, FILE *tf) {
     // 1) khule trade: purane SL / TP
     for (int k = np - 1; k >= 0; k--) {
       Pos *p = &P[k];
-      if (p->buy) {
+      if (del) {
+        if (i <= p->act) continue; double q;
+        if (p->buy ? o <= p->sl : o + sp >= p->sl) { LATER(q); CLOSE(k, p->buy ? q - sl_ : q + sp + sl_, "SL"); }
+        else if (p->tp > 0 && (p->buy ? o >= p->tp : o + sp <= p->tp)) CLOSE(k, p->tp, "TP");
+      } else if (p->buy) {
         if (o <= p->sl) CLOSE(k, (c->lat ? fmin(o, cl) : o) - sl_, "SL"); else if (l <= p->sl) CLOSE(k, (c->lat ? fmin(p->sl, cl) : p->sl) - sl_, "SL"); else if (p->tp > 0 && h >= p->tp) CLOSE(k, p->tp, "TP");
       } else {
         if (o + sp >= p->sl) CLOSE(k, (c->lat ? fmax(o, cl) : o) + sp + sl_, "SL"); else if (h + sp >= p->sl) CLOSE(k, (c->lat ? fmax(p->sl, cl + sp) : p->sl) + sl_, "SL"); else if (p->tp > 0 && l + sp <= p->tp) CLOSE(k, p->tp, "TP");
@@ -132,10 +142,11 @@ static Res run(const Cfg *c, long a, long b, FILE *tf) {
           double lv = o_.px, f; 
           if (buy == side) { f = side ? fmax(lv, o + sp) : fmin(lv, o); if (c->lat) f = side ? fmax(f, cl + sp) : fmin(f, cl); f += side ? sl_ : -sl_; }
           else { f = side ? fmax(lv, o + sp) - sp : fmin(lv, o) + sp; if (c->lat) f = buy ? fmax(f, cl + sp) : fmin(f, cl); f += buy ? sl_ : -sl_; }                 // control: usi waqt ulti taraf market
+          jj = 0; if (del) { double q; LATER(q); f = buy ? q + sp + sl_ : q - sl_; }
           double bs = c->slFromLevel && buy == side ? lv : f;
-          Pos p = {buy, o_.tf, f, buy ? bs - c->sl : bs + c->sl, c->tp > 0 ? (buy ? bs + c->tp : bs - c->tp) : 0, x->t, c->sl};
+          Pos p = {buy, o_.tf, f, buy ? bs - c->sl : bs + c->sl, c->tp > 0 ? (buy ? bs + c->tp : bs - c->tp) : 0, x->t, c->sl, jj};
           P[np++] = p; openTF[o_.tf]++; if (np > R.maxOpen) R.maxOpen = np;
-          if ((buy && cl <= p.sl) || (!buy && cl + sp >= p.sl)) { int k = np - 1; CLOSE(k, buy ? cl : cl + sp, "SL"); if (old > np) old = np;
+          if (!del && ((buy && cl <= p.sl) || (!buy && cl + sp >= p.sl))) { int k = np - 1; CLOSE(k, buy ? cl : cl + sp, "SL"); if (old > np) old = np;
             if (c->dayLoss > 0 && !halt && day <= -c->dayLoss + 0.005) { halt = 1; R.haltDays++; } }
         }
       }
@@ -146,7 +157,9 @@ static Res run(const Cfg *c, long a, long b, FILE *tf) {
       double fl = 0;
       for (int k = 0; k < np; k++) {
         Pos *p = &P[k];
-        if (c->td > 0) {
+        if (c->td > 0 && del) {
+          if (lg >= p->act) { double f = K[lg].p; if (p->buy) { if (f - p->op >= c->ts && f - c->td > p->sl) p->sl = f - c->td; } else { f += sp; if (p->op - f >= c->ts && f + c->td < p->sl) p->sl = f + c->td; } }
+        } else if (c->td > 0) {
           if (p->buy) { double f = p->ot == x->t ? cl : h; if (f - p->op >= c->ts && f - c->td > p->sl) p->sl = f - c->td; }
           else { double f = (p->ot == x->t ? cl : l) + sp; if (p->op - f >= c->ts && f + c->td < p->sl) p->sl = f + c->td; }
         }
@@ -155,11 +168,11 @@ static Res run(const Cfg *c, long a, long b, FILE *tf) {
       if (eq + fl > pk) pk = eq + fl; if (pk - eq - fl > R.dd) R.dd = pk - eq - fl;
     } else { if (eq > pk) pk = eq; if (pk - eq > R.dd) R.dd = pk - eq; }
   }
-  while (np) { int k = np - 1; CLOSE(k, P[k].buy ? D[b - 1].c : D[b - 1].c + sp, "END"); }
+  while (np) { int k = np - 1; CLOSE(k, P[k].buy ? xb.c : xb.c + sp, "END"); }
   return R;
 }
 static void out(const char *name, const Cfg *c, const Res *r) {
-  printf("{\"name\":\"%s\",\"sl\":%g,\"tp\":%g,\"ts\":%g,\"td\":%g,\"spread\":%g,\"slip\":%g,\"perTF\":%d,\"dayLoss\":%g,\"tfmask\":%d,\"rnd\":%d,\"lat\":%d,", name, c->sl, c->tp, c->ts, c->td, c->spread, c->slip, c->perTF, c->dayLoss, c->tfmask, c->rnd, c->lat);
+  printf("{\"name\":\"%s\",\"sl\":%g,\"tp\":%g,\"ts\":%g,\"td\":%g,\"spread\":%g,\"slip\":%g,\"perTF\":%d,\"dayLoss\":%g,\"tfmask\":%d,\"rnd\":%d,\"lat\":%d,\"dms\":%d,", name, c->sl, c->tp, c->ts, c->td, c->spread, c->slip, c->perTF, c->dayLoss, c->tfmask, c->rnd, c->lat, c->dms);
   printf("\"n\":%d,\"net\":%.2f,\"win\":%.1f,\"pf\":%.3f,\"dd\":%.2f,\"avg\":%.4f,\"avgWin\":%.3f,\"avgLoss\":%.3f,\"worst\":%.2f,\"best\":%.2f,\"full\":%d,\"maxls\":%d,\"holdMin\":%.1f,\"h1\":%.2f,\"h2\":%.2f,\"halt\":%d,\"maxOpen\":%d,\"buyN\":%d,\"buyNet\":%.2f,",
     r->n, r->net, r->n ? 100.0 * r->w / r->n : 0, r->gl > 0 ? r->gw / r->gl : 0, r->dd, r->n ? r->net / r->n : 0, r->w ? r->gw / r->w : 0, r->n - r->w ? -r->gl / (r->n - r->w) : 0, r->n ? r->worst : 0, r->n ? r->best : 0, r->full, r->maxls, r->n ? r->hold / r->n / 60 : 0, r->h1, r->h2, r->haltDays, r->maxOpen, r->bn, r->bnet);
   printf("\"tf\":{"); for (int i = 0; i < 3; i++) printf("%s\"%s\":[%d,%.2f]", i ? "," : "", TFN[i], r->tfn[i], r->tfnet[i]);
@@ -167,7 +180,7 @@ static void out(const char *name, const Cfg *c, const Res *r) {
   printf("},\"month\":{"); f = 0; for (int i = 0; i < 140; i++) if (r->m[i] != 0) printf("%s\"%d-%02d\":%.2f", f++ ? "," : "", 2021 + i / 12, i % 12 + 1, r->m[i]);
   printf("}}\n"); fflush(stdout);
 }
-static Cfg mk(double sl, double tp, double ts, double td, double sp, double slip) { return (Cfg){sl, tp, ts, td, sp, slip, 1, 5, 72, 7, 0, 0, 0}; }
+static Cfg mk(double sl, double tp, double ts, double td, double sp, double slip) { return (Cfg){sl, tp, ts, td, sp, slip, 1, 5, 72, 7, 0, 0, 0, 0}; }
 
 static int fail = 0;
 static void ok(const char *s, int x) { fprintf(stderr, "%s %s\n", x ? "PASS" : "FAIL", s); if (!x) fail++; }
@@ -190,6 +203,8 @@ static int selftest(void) {
   E[1].tf = 2; r = run(&c, 0, N, 0); ok("do timeframe par do trade", r.n == 2);
   NE = 1; E[0] = (Ev){t0, 1, 0, 50100, 0}; c.expH = 0; SEQ(50000, 50010, 50150, 50150); r = run(&c, 0, N, 0); ok("expiry ke baad order nahi", r.n == 0); c.expH = 72;
   c.lat = 1; NE = 1; E[0] = (Ev){t0, 1, 0, 50100, 0}; SEQ(50000, 50120, 50000, 50000); r = run(&c, 0, N, 0); ok("der wali fill: 50130 par BUY, 50000 par SL -> -$1.30", r.n == 1 && near_(r.net, -1.3)); c.lat = 0;
+  { static Tick k[] = {{1735689600u, 0, 0, 50000}, {1735689601u, 0, 0, 50095}, {1735689601u, 300, 0, 50120}, {1735689602u, 0, 0, 50200}, {1735689602u, 200, 0, 50210}, {1735689603u, 0, 0, 50150}, {1735689603u, 400, 0, 50140}, {1735689610u, 0, 0, 50141}};
+    K = k; N = 8; NE = 1; E[0] = (Ev){t0, 1, 0, 50100, 0}; c.dms = 500; r = run(&c, 0, N, 0); ok("der 500ms: 50130 par BUY, 50140 par band: +$0.10", r.n == 1 && near_(r.net, 0.10)); c.dms = 0; K = 0; }
   // din ki had: 5 poore SL ke baad band
   NE = 7; for (int i = 0; i < 7; i++) E[i] = (Ev){t0 + i * 3, 1, 0, 50100, 0};
   SEQ(50000, 50095, 49980, 49980, 50095, 49980, 49980, 50095, 49980, 49980, 50095, 49980, 49980, 50095, 49980, 49980, 50095, 49980, 49980, 50095, 49980);
@@ -200,22 +215,38 @@ static int selftest(void) {
 int main(int argc, char **argv) {
   if (argc > 1 && !strcmp(argv[1], "--selftest")) return selftest();
   if (argc < 2) return 2;
-  uint32_t from = 0, to = 0xffffffff; const char *tr = 0, *evf = 0; int quick = 0, depth = 12, tick = 0;
-  for (int i = 2; i < argc; i++) { if (!strcmp(argv[i], "--from")) from = strtoul(argv[++i], 0, 10); else if (!strcmp(argv[i], "--to")) to = strtoul(argv[++i], 0, 10); else if (!strcmp(argv[i], "--trades")) tr = argv[++i]; else if (!strcmp(argv[i], "--events")) evf = argv[++i]; else if (!strcmp(argv[i], "--quick")) quick = 1; else if (!strcmp(argv[i], "--tick")) tick = 1; else if (!strcmp(argv[i], "--depth")) depth = atoi(argv[++i]); }
-  FILE *f = fopen(argv[1], "rb"); if (!f) return 2; fseek(f, 0, SEEK_END); N = ftell(f) / sizeof(Bar); D = mmap(0, N * sizeof(Bar), PROT_READ, MAP_PRIVATE, fileno(f), 0); if (D == MAP_FAILED) return 2; fclose(f);
+  uint32_t from = 0, to = 0xffffffff; const char *tr = 0, *evf = 0; int quick = 0, depth = 12, tick = 0, delay = 0, PI = 0, PN = 1;
+  for (int i = 2; i < argc; i++) { if (!strcmp(argv[i], "--from")) from = strtoul(argv[++i], 0, 10); else if (!strcmp(argv[i], "--to")) to = strtoul(argv[++i], 0, 10); else if (!strcmp(argv[i], "--trades")) tr = argv[++i]; else if (!strcmp(argv[i], "--events")) evf = argv[++i]; else if (!strcmp(argv[i], "--quick")) quick = 1; else if (!strcmp(argv[i], "--tick")) tick = 1; else if (!strcmp(argv[i], "--part")) sscanf(argv[++i], "%d/%d", &PI, &PN); else if (!strcmp(argv[i], "--delay")) tick = delay = 1; else if (!strcmp(argv[i], "--depth")) depth = atoi(argv[++i]); }
+  FILE *f = fopen(argv[1], "rb"); if (!f) return 2; fseek(f, 0, SEEK_END); size_t by = ftell(f); void *mp = mmap(0, by, PROT_READ, MAP_PRIVATE, fileno(f), 0); if (mp == MAP_FAILED) return 2; fclose(f);
+  if (tick) { K = mp; N = by / sizeof(Tick); } else { D = mp; N = by / sizeof(Bar); }
   for (int i = 0; i < 3; i++) swings(i, depth, 0.05, 3);
   qsort(E, NE, sizeof(Ev), cmpEv);
-  long a = 0, b = N; while (a < N && D[a].t < from) a++; while (b > a && D[b - 1].t >= to) b--;
-  fprintf(stderr, "%ld bar, %u -> %u, %ld swing\n", b - a, D[a].t, D[b - 1].t, NE);
+  long a = 0, b = N; while (a < N && bar(a).t < from) a++; while (b > a && bar(b - 1).t >= to) b--;
+  fprintf(stderr, "%ld bar, %u -> %u, %ld swing\n", b - a, bar(a).t, bar(b - 1).t, NE);
   if (evf) { FILE *g = fopen(evf, "w"); for (long i = 0; i < NE; i++) fprintf(g, "%u,%s,%s,%.2f,%u\n", E[i].at, TFN[E[i].tf], E[i].buy ? "H" : "L", E[i].px, E[i].st); fclose(g); }
   char nm[96]; double SL[2] = {100, 250}, TR[3] = {50, 100, 150}, SP[3] = {7, 3.5, 18};
-  #define GO(name, C, T) do { Cfg c_ = C; Res r_ = run(&c_, a, b, T); out(name, &c_, &r_); } while (0)
+  int gi = 0;                 // --part i/n: kaam 4 process me baantne ke liye
+  #define GO(name, C, T) do { if (gi++ % PN == PI) { Cfg c_ = C; Res r_ = run(&c_, a, b, T); out(name, &c_, &r_); } } while (0)
+  if (delay && !quick) {      // der ki jaanch: order bharne me 0 -> 2000 ms
+    int DL[7] = {0, 50, 100, 250, 500, 1000, 2000};
+    for (int s = 0; s < 3; s++) for (int z = 0; z < 7; z++) {
+      if (s && (DL[z] == 50 || DL[z] == 2000)) continue;
+      Cfg o = mk(250, 400, 50, 50, SP[s], 0); o.slFromLevel = 1; o.dms = DL[z]; o.perTF = 0; o.dayLoss = 0; snprintf(nm, sizeof nm, "DER%d MOOL bina had", DL[z]); GO(nm, o, 0);
+      for (int i = 0; i < 2; i++) for (int j = 0; j < 3; j++) { Cfg c = mk(SL[i], 0, TR[j], TR[j], SP[s], 0); c.dms = DL[z]; FILE *T = 0;
+        if (tr && s == 0 && DL[z] == 500 && gi % PN == PI) { char fn[200]; snprintf(fn, sizeof fn, "%s-sl%g-tr%g.csv", tr, SL[i], TR[j]); T = fopen(fn, "w"); fprintf(T, "open,close,tf,side,entry,exit,pl,why\n"); }
+        snprintf(nm, sizeof nm, "DER%d SL%g TR%g", DL[z], SL[i], TR[j]); GO(nm, c, T); if (T) fclose(T); }
+    }
+    double S3[4] = {50, 100, 250, 400}, T3[5] = {50, 100, 200, 300, 500};
+    for (int i = 0; i < 4; i++) for (int j = 0; j < 5; j++) { Cfg c = mk(S3[i], 0, T3[j], T3[j], 7, 0); c.dms = 500; snprintf(nm, sizeof nm, "GRID der500 SL%g TR%g", S3[i], T3[j]); GO(nm, c, 0); }
+    for (int z = 0; z < 7; z += 2) for (int i = 0; i < 2; i++) for (int k = 1; k <= 5; k++) { Cfg c = mk(SL[i], 0, 50, 50, 7, 0); c.rnd = k; c.dms = DL[z]; snprintf(nm, sizeof nm, "RND der%d SL%g TR50", DL[z], SL[i]); GO(nm, c, 0); }
+    return 0;
+  }
   for (int s = 0; s < (quick ? 1 : 3); s++) {
     Cfg o = mk(250, 400, 50, 50, SP[s], 0); o.slFromLevel = 1; o.perTF = 0; o.dayLoss = 0; GO("MOOL bina had", o, 0);
     o.perTF = 1; o.dayLoss = 5; GO("MOOL + had", o, 0);
     for (int i = 0; i < 2; i++) for (int j = 0; j < 3; j++) {
       Cfg c = mk(SL[i], 0, TR[j], TR[j], SP[s], 0); FILE *T = 0;
-      if (tr && s == 0) { snprintf(nm, sizeof nm, "%s-sl%g-tr%g.csv", tr, SL[i], TR[j]); T = fopen(nm, "w"); fprintf(T, "open,close,tf,side,entry,exit,pl,why\n"); }
+      if (tr && s == 0 && gi % PN == PI) { snprintf(nm, sizeof nm, "%s-sl%g-tr%g.csv", tr, SL[i], TR[j]); T = fopen(nm, "w"); fprintf(T, "open,close,tf,side,entry,exit,pl,why\n"); }
       snprintf(nm, sizeof nm, "SL%g TR%g", SL[i], TR[j]); GO(nm, c, T); if (T) fclose(T);
     }
   }

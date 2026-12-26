@@ -1,1 +1,1 @@
-{"mode":"tick","from":"2025-01","to":"2026-11","days_month":"2026-12","days_to":25,"run":2}
+{"mode":"delay","from":"2025-01","to":"2026-11","days_month":"2026-12","days_to":25,"run":3}

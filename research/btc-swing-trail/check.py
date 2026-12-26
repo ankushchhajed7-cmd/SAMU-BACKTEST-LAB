@@ -4,7 +4,9 @@ import sys, csv
 import numpy as np
 f, t0, t1, tr, SL, TR = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]), sys.argv[4], float(sys.argv[5]), float(sys.argv[6])
 SP, DAY = 7.0, 5.0
-a = np.fromfile(f, dtype=[('t', '<u4'), ('o', '<f4'), ('h', '<f4'), ('l', '<f4'), ('c', '<f4')])
+if len(sys.argv) > 7:   # tick file
+    k = np.fromfile(f, dtype=[('t', '<u4'), ('ms', '<u2'), ('z', '<u2'), ('p', '<f4')]); a = {'t': k['t'], 'o': k['p'], 'h': k['p'], 'l': k['p'], 'c': k['p']}
+else: a = np.fromfile(f, dtype=[('t', '<u4'), ('o', '<f4'), ('h', '<f4'), ('l', '<f4'), ('c', '<f4')])
 T = a['t'].astype(np.int64)
 
 def bars(tf):
