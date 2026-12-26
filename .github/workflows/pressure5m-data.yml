@@ -1,0 +1,49 @@
+# SAMU Backtest Lab — 5m PRESSURE (Ankush 26 Dec 2026): BTC 1m data + taker buy volume (order flow)
+# Kaise: branch feature-pressure5m-* par research/pressure-5m/data-run.json {"from":"YYYY-MM","to":"YYYY-MM","days_month":"YYYY-MM","days_to":DD,"run":N} badal kar push
+# Nateeja usi branch par: research/pressure-5m/data/btc-m1-<from>_<last>.csv.gz
+# Column: t (sec UTC), o, h, l, c, vol (BTC), trades, tbuy (taker buy BTC) — Binance BTCUSDT spot 1m
+name: PRESSURE5M BTC data
+on:
+  push:
+    branches: ['feature-pressure5m-*']
+    paths: ['research/pressure-5m/data-run.json']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  btc:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download data.binance.vision BTCUSDT 1m
+        run: |
+          R=research/pressure-5m/data-run.json
+          F=$(jq -r .from $R); T=$(jq -r .to $R); DM=$(jq -r '.days_month // ""' $R); DT=$(jq -r '.days_to // 0' $R)
+          mkdir -p dl out; d="$F-01"
+          while [ "$(date -d "$d" +%Y-%m)" \< "$T" ] || [ "$(date -d "$d" +%Y-%m)" = "$T" ]; do
+            m=$(date -d "$d" +%Y-%m)
+            curl -sfL -o dl/m-$m.zip "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1m/BTCUSDT-1m-$m.zip" && echo "ok $m" || echo "miss $m"
+            d=$(date -d "$d +1 month" +%Y-%m-01)
+          done
+          LAST=$T
+          if [ -n "$DM" ] && [ "$DT" -gt 0 ]; then
+            for i in $(seq -w 1 $DT); do
+              curl -sfL -o dl/z-$DM-$i.zip "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1m/BTCUSDT-1m-$DM-$i.zip" && echo "ok $DM-$i" || echo "miss $DM-$i"
+            done
+            LAST="$DM-$DT"
+          fi
+          for z in dl/*.zip; do unzip -p "$z"; done | awk -F, '$1 ~ /^[0-9]+$/ { t=$1; if (t>1e14) t=int(t/1e6); else t=int(t/1000); printf "%d,%s,%s,%s,%s,%.5f,%d,%.5f\n", t,$2+0,$3+0,$4+0,$5+0,$6,$9,$10 }' | sort -t, -k1,1n -u > out/btc.csv
+          wc -l out/btc.csv; head -2 out/btc.csv; tail -1 out/btc.csv
+          echo "F=$F" >> $GITHUB_ENV; echo "LAST=$LAST" >> $GITHUB_ENV
+      - name: Commit
+        run: |
+          D=research/pressure-5m/data; mkdir -p $D
+          gzip -9 -c out/btc.csv > $D/btc-m1-${F}_${LAST}.csv.gz
+          ls -la $D
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add $D
+          git commit -m "pressure-5m: BTC M1 + taker data $F -> $LAST" || echo nothing
+          git pull --rebase origin ${{ github.ref_name }} || true
+          git push origin HEAD:${{ github.ref_name }}
