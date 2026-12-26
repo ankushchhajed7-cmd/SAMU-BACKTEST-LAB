@@ -1,0 +1,52 @@
+# SAMU Backtest Lab — 5m PRESSURE part 2: EXIT TEST (Ankush 26 Dec 2026: "हाँ, exit test करो")
+# Binance BTCUSDT 1-second klines download karke research/pressure-5m/exit.py yahin chalata hai
+# (1s data bahut bada hai, repo me nahi rakhte; sirf nateeja commit hota hai).
+# Kaise: branch feature-pressure5m-exit* par research/pressure-5m/exit-run.json {"from":"YYYY-MM","to":"YYYY-MM","days_month":"YYYY-MM","days_to":DD,"run":N} badal kar push
+# Nateeja usi branch par: research/pressure-5m/results-exit.json + exit-run-output.txt
+name: PRESSURE5M exit test
+on:
+  push:
+    branches: ['feature-pressure5m-exit*']
+    paths: ['research/pressure-5m/exit-run.json']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  exit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install
+        run: pip install -q numpy pandas
+      - name: Download data.binance.vision BTCUSDT 1s
+        run: |
+          R=research/pressure-5m/exit-run.json
+          F=$(jq -r .from $R); T=$(jq -r .to $R); DM=$(jq -r '.days_month // ""' $R); DT=$(jq -r '.days_to // 0' $R)
+          mkdir -p dl; d="$F-01"
+          while [ "$(date -d "$d" +%Y-%m)" \< "$T" ] || [ "$(date -d "$d" +%Y-%m)" = "$T" ]; do
+            m=$(date -d "$d" +%Y-%m)
+            curl -sfL -o dl/m-$m.zip "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1s/BTCUSDT-1s-$m.zip" && echo "ok $m" || echo "miss $m"
+            d=$(date -d "$d +1 month" +%Y-%m-01)
+          done
+          if [ -n "$DM" ] && [ "$DT" -gt 0 ]; then
+            for i in $(seq -w 1 $DT); do
+              curl -sfL -o dl/z-$DM-$i.zip "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1s/BTCUSDT-1s-$DM-$i.zip" && echo "ok $DM-$i" || echo "miss $DM-$i"
+            done
+          fi
+          ls -la dl | head -40; du -sh dl
+      - name: Run exit test
+        run: |
+          python3 -I research/pressure-5m/exit.py --selftest
+          python3 -I research/pressure-5m/exit.py dl research/pressure-5m/results-exit.json 2>&1 | tee research/pressure-5m/exit-run-output.txt
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add research/pressure-5m/results-exit.json research/pressure-5m/exit-run-output.txt
+          git commit -m "pressure-5m: exit test results (BTC 1s)" || echo nothing
+          git pull --rebase origin ${{ github.ref_name }} || true
+          git push origin HEAD:${{ github.ref_name }}
