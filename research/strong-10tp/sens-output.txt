@@ -1,0 +1,72 @@
+XAUUSD | STRONG | 24h | {"n":871,"win":82.3,"net":-247,"A":281,"B":-49,"C":-479,"rndMed":-657,"rndP10":-1082,"rndP90":-9,"beatRandom":"14/20"}
+XAUUSD | STRONG | 48h | {"n":845,"win":85.4,"net":-1339,"A":189,"B":31,"C":-1559,"rndMed":-366,"rndP10":-1057,"rndP90":89,"beatRandom":"0/20"}
+XAUUSD | STRONG | 72h | {"n":781,"win":87.5,"net":-2212,"A":125,"B":-239,"C":-2098,"rndMed":-776,"rndP10":-1606,"rndP90":-151,"beatRandom":"0/20"}
+XAUUSD | STRONG | SL $10 | {"n":1427,"win":49.5,"net":-130,"A":140,"B":340,"C":-610,"rndMed":-620,"rndP10":-1070,"rndP90":-220,"beatRandom":"18/20"}
+XAUUSD | STRONG | SL $20 | {"n":1086,"win":69,"net":750,"A":350,"B":550,"C":-150,"rndMed":-240,"rndP10":-910,"rndP90":120,"beatRandom":"20/20"}
+XAUUSD | STRONG | 48h + SL $20 | {"n":1091,"win":68.6,"net":754,"A":352,"B":553,"C":-151,"rndMed":-298,"rndP10":-689,"rndP90":120,"beatRandom":"20/20"}
+XAUUSD | STRICT ADX25 | 24h | {"n":337,"win":81.3,"net":699,"A":113,"B":128,"C":458,"rndMed":172,"rndP10":-230,"rndP90":511,"beatRandom":"20/20"}
+XAUUSD | STRICT ADX25 | 48h | {"n":335,"win":85.1,"net":778,"A":48,"B":460,"C":270,"rndMed":301,"rndP10":-195,"rndP90":474,"beatRandom":"20/20"}
+XAUUSD | STRICT ADX25 | 72h | {"n":332,"win":88.3,"net":842,"A":105,"B":604,"C":133,"rndMed":-11,"rndP10":-583,"rndP90":488,"beatRandom":"20/20"}
+XAUUSD | STRICT ADX25 | SL $10 | {"n":365,"win":50.7,"net":50,"A":50,"B":80,"C":-80,"rndMed":-40,"rndP10":-300,"rndP90":50,"beatRandom":"17/20"}
+XAUUSD | STRICT ADX25 | SL $20 | {"n":341,"win":69.5,"net":290,"A":90,"B":240,"C":-40,"rndMed":80,"rndP10":-200,"rndP90":290,"beatRandom":"17/20"}
+XAUUSD | STRICT ADX25 | 48h + SL $20 | {"n":342,"win":68.7,"net":262,"A":77,"B":226,"C":-40,"rndMed":42,"rndP10":-225,"rndP90":181,"beatRandom":"19/20"}
+XAUUSD | STRICT ADX30 | 24h | {"n":254,"win":80.7,"net":486,"A":79,"B":117,"C":289,"rndMed":96,"rndP10":-224,"rndP90":367,"beatRandom":"19/20"}
+XAUUSD | STRICT ADX30 | 48h | {"n":254,"win":84.3,"net":476,"A":57,"B":317,"C":102,"rndMed":192,"rndP10":-132,"rndP90":486,"beatRandom":"17/20"}
+XAUUSD | STRICT ADX30 | 72h | {"n":251,"win":88.8,"net":625,"A":107,"B":501,"C":17,"rndMed":354,"rndP10":-303,"rndP90":591,"beatRandom":"18/20"}
+XAUUSD | STRICT ADX30 | SL $10 | {"n":276,"win":51.1,"net":60,"A":100,"B":60,"C":-100,"rndMed":-50,"rndP10":-200,"rndP90":110,"beatRandom":"14/20"}
+XAUUSD | STRICT ADX30 | SL $20 | {"n":257,"win":71.2,"net":350,"A":100,"B":220,"C":30,"rndMed":20,"rndP10":-200,"rndP90":290,"beatRandom":"19/20"}
+XAUUSD | STRICT ADX30 | 48h + SL $20 | {"n":259,"win":69.9,"net":314,"A":78,"B":206,"C":30,"rndMed":-20,"rndP10":-197,"rndP90":249,"beatRandom":"18/20"}
+XAUUSD | STRICT ADX35 | 24h | {"n":191,"win":79.6,"net":224,"A":-3,"B":81,"C":146,"rndMed":86,"rndP10":-180,"rndP90":284,"beatRandom":"14/20"}
+XAUUSD | STRICT ADX35 | 48h | {"n":191,"win":83.2,"net":232,"A":-38,"B":241,"C":29,"rndMed":116,"rndP10":-173,"rndP90":402,"beatRandom":"16/20"}
+XAUUSD | STRICT ADX35 | 72h | {"n":189,"win":88.4,"net":547,"A":7,"B":439,"C":101,"rndMed":74,"rndP10":-199,"rndP90":308,"beatRandom":"20/20"}
+XAUUSD | STRICT ADX35 | SL $10 | {"n":207,"win":47.8,"net":-90,"A":30,"B":-20,"C":-100,"rndMed":-40,"rndP10":-150,"rndP90":50,"beatRandom":"6/20"}
+XAUUSD | STRICT ADX35 | SL $20 | {"n":193,"win":68.9,"net":130,"A":-10,"B":190,"C":-50,"rndMed":-10,"rndP10":-230,"rndP90":220,"beatRandom":"15/20"}
+XAUUSD | STRICT ADX35 | 48h + SL $20 | {"n":194,"win":68,"net":116,"A":-10,"B":176,"C":-50,"rndMed":91,"rndP10":-149,"rndP90":230,"beatRandom":"14/20"}
+BTCUSD | STRONG | 24h | {"n":658,"win":65.8,"net":343,"A":-108,"B":61,"C":391,"rndMed":98,"rndP10":-231,"rndP90":304,"beatRandom":"18/20"}
+BTCUSD | STRONG | 48h | {"n":591,"win":74.6,"net":382,"A":17,"B":4,"C":361,"rndMed":24,"rndP10":-234,"rndP90":229,"beatRandom":"19/20"}
+BTCUSD | STRONG | 72h | {"n":540,"win":77.6,"net":185,"A":-305,"B":128,"C":362,"rndMed":-10,"rndP10":-386,"rndP90":185,"beatRandom":"17/20"}
+BTCUSD | STRONG | SL $10 | {"n":798,"win":51.4,"net":220,"A":70,"B":-20,"C":170,"rndMed":-40,"rndP10":-420,"rndP90":250,"beatRandom":"17/20"}
+BTCUSD | STRONG | SL $20 | {"n":658,"win":68.4,"net":349,"A":50,"B":-20,"C":319,"rndMed":-30,"rndP10":-300,"rndP90":239,"beatRandom":"19/20"}
+BTCUSD | STRONG | 48h + SL $20 | {"n":666,"win":66.1,"net":327,"A":57,"B":-28,"C":298,"rndMed":-190,"rndP10":-499,"rndP90":216,"beatRandom":"19/20"}
+BTCUSD | STRICT ADX25 | 24h | {"n":291,"win":69.8,"net":476,"A":212,"B":-32,"C":296,"rndMed":114,"rndP10":-102,"rndP90":382,"beatRandom":"20/20"}
+BTCUSD | STRICT ADX25 | 48h | {"n":281,"win":75.8,"net":570,"A":332,"B":-24,"C":262,"rndMed":89,"rndP10":-268,"rndP90":319,"beatRandom":"19/20"}
+BTCUSD | STRICT ADX25 | 72h | {"n":275,"win":77.8,"net":393,"A":149,"B":33,"C":211,"rndMed":109,"rndP10":-182,"rndP90":246,"beatRandom":"19/20"}
+BTCUSD | STRICT ADX25 | SL $10 | {"n":297,"win":53.2,"net":190,"A":160,"B":-20,"C":50,"rndMed":-60,"rndP10":-220,"rndP90":110,"beatRandom":"20/20"}
+BTCUSD | STRICT ADX25 | SL $20 | {"n":287,"win":70,"net":290,"A":180,"B":-60,"C":170,"rndMed":-110,"rndP10":-240,"rndP90":260,"beatRandom":"18/20"}
+BTCUSD | STRICT ADX25 | 48h + SL $20 | {"n":288,"win":68.1,"net":319,"A":210,"B":-75,"C":185,"rndMed":-48,"rndP10":-245,"rndP90":199,"beatRandom":"19/20"}
+BTCUSD | STRICT ADX30 | 24h | {"n":233,"win":72.5,"net":477,"A":183,"B":73,"C":221,"rndMed":130,"rndP10":-73,"rndP90":339,"beatRandom":"20/20"}
+BTCUSD | STRICT ADX30 | 48h | {"n":228,"win":75.4,"net":434,"A":250,"B":41,"C":143,"rndMed":20,"rndP10":-181,"rndP90":327,"beatRandom":"19/20"}
+BTCUSD | STRICT ADX30 | 72h | {"n":223,"win":77.1,"net":229,"A":114,"B":16,"C":100,"rndMed":-20,"rndP10":-351,"rndP90":205,"beatRandom":"18/20"}
+BTCUSD | STRICT ADX30 | SL $10 | {"n":237,"win":53.2,"net":150,"A":110,"B":50,"C":-10,"rndMed":-70,"rndP10":-230,"rndP90":150,"beatRandom":"17/20"}
+BTCUSD | STRICT ADX30 | SL $20 | {"n":231,"win":69.7,"net":210,"A":110,"B":10,"C":90,"rndMed":-50,"rndP10":-220,"rndP90":200,"beatRandom":"18/20"}
+BTCUSD | STRICT ADX30 | 48h + SL $20 | {"n":232,"win":67.7,"net":234,"A":133,"B":15,"C":86,"rndMed":4,"rndP10":-250,"rndP90":168,"beatRandom":"18/20"}
+BTCUSD | STRICT ADX35 | 24h | {"n":176,"win":70.5,"net":223,"A":143,"B":-78,"C":159,"rndMed":-1,"rndP10":-194,"rndP90":144,"beatRandom":"19/20"}
+BTCUSD | STRICT ADX35 | 48h | {"n":173,"win":75.1,"net":246,"A":215,"B":-83,"C":114,"rndMed":-9,"rndP10":-230,"rndP90":151,"beatRandom":"20/20"}
+BTCUSD | STRICT ADX35 | 72h | {"n":173,"win":77.5,"net":119,"A":119,"B":-59,"C":60,"rndMed":-205,"rndP10":-379,"rndP90":13,"beatRandom":"19/20"}
+BTCUSD | STRICT ADX35 | SL $10 | {"n":177,"win":50.8,"net":30,"A":120,"B":-40,"C":-50,"rndMed":30,"rndP10":-150,"rndP90":130,"beatRandom":"10/20"}
+BTCUSD | STRICT ADX35 | SL $20 | {"n":176,"win":68.8,"net":110,"A":120,"B":-70,"C":60,"rndMed":-60,"rndP10":-270,"rndP90":150,"beatRandom":"16/20"}
+BTCUSD | STRICT ADX35 | 48h + SL $20 | {"n":176,"win":67.6,"net":155,"A":148,"B":-56,"C":63,"rndMed":-3,"rndP10":-268,"rndP90":147,"beatRandom":"18/20"}
+USOIL | STRONG | 24h | {"n":399,"win":61.4,"net":-281,"A":-131,"B":-99,"C":-50,"rndMed":9,"rndP10":-331,"rndP90":239,"beatRandom":"4/20"}
+USOIL | STRONG | 48h | {"n":371,"win":68.2,"net":-367,"A":-112,"B":-129,"C":-126,"rndMed":-59,"rndP10":-326,"rndP90":367,"beatRandom":"2/20"}
+USOIL | STRONG | 72h | {"n":347,"win":71.2,"net":-234,"A":-58,"B":-159,"C":-16,"rndMed":-94,"rndP10":-239,"rndP90":334,"beatRandom":"3/20"}
+USOIL | STRONG | SL $10 | {"n":481,"win":50.1,"net":-48,"A":-61,"B":-43,"C":56,"rndMed":-257,"rndP10":-412,"rndP90":-3,"beatRandom":"17/20"}
+USOIL | STRONG | SL $20 | {"n":389,"win":65.8,"net":-188,"A":29,"B":-267,"C":49,"rndMed":-212,"rndP10":-364,"rndP90":121,"beatRandom":"13/20"}
+USOIL | STRONG | 48h + SL $20 | {"n":415,"win":60.7,"net":-240,"A":-80,"B":-203,"C":43,"rndMed":-206,"rndP10":-458,"rndP90":17,"beatRandom":"9/20"}
+USOIL | STRICT ADX25 | 24h | {"n":181,"win":58.6,"net":-47,"A":-75,"B":-46,"C":74,"rndMed":60,"rndP10":-40,"rndP90":307,"beatRandom":"2/20"}
+USOIL | STRICT ADX25 | 48h | {"n":179,"win":65.9,"net":-12,"A":-76,"B":-22,"C":86,"rndMed":-22,"rndP10":-326,"rndP90":175,"beatRandom":"12/20"}
+USOIL | STRICT ADX25 | 72h | {"n":176,"win":68.8,"net":5,"A":-40,"B":-54,"C":99,"rndMed":97,"rndP10":-66,"rndP90":206,"beatRandom":"6/20"}
+USOIL | STRICT ADX25 | SL $10 | {"n":185,"win":47.6,"net":-112,"A":-86,"B":-33,"C":6,"rndMed":-4,"rndP10":-123,"rndP90":128,"beatRandom":"3/20"}
+USOIL | STRICT ADX25 | SL $20 | {"n":175,"win":62.9,"net":-252,"A":-27,"B":-136,"C":-89,"rndMed":-59,"rndP10":-338,"rndP90":91,"beatRandom":"3/20"}
+USOIL | STRICT ADX25 | 48h + SL $20 | {"n":181,"win":58,"net":-192,"A":-79,"B":-56,"C":-57,"rndMed":33,"rndP10":-170,"rndP90":147,"beatRandom":"1/20"}
+USOIL | STRICT ADX30 | 24h | {"n":135,"win":56.3,"net":-135,"A":-43,"B":-80,"C":-12,"rndMed":52,"rndP10":-100,"rndP90":179,"beatRandom":"0/20"}
+USOIL | STRICT ADX30 | 48h | {"n":134,"win":64.9,"net":-103,"A":-7,"B":-52,"C":-44,"rndMed":114,"rndP10":-95,"rndP90":272,"beatRandom":"2/20"}
+USOIL | STRICT ADX30 | 72h | {"n":132,"win":67.4,"net":-85,"A":11,"B":-55,"C":-42,"rndMed":231,"rndP10":162,"rndP90":338,"beatRandom":"0/20"}
+USOIL | STRICT ADX30 | SL $10 | {"n":138,"win":42.8,"net":-217,"A":-95,"B":-69,"C":-53,"rndMed":-64,"rndP10":-195,"rndP90":149,"beatRandom":"1/20"}
+USOIL | STRICT ADX30 | SL $20 | {"n":132,"win":62.9,"net":-192,"A":26,"B":-133,"C":-85,"rndMed":94,"rndP10":-48,"rndP90":346,"beatRandom":"0/20"}
+USOIL | STRICT ADX30 | 48h + SL $20 | {"n":135,"win":57,"net":-183,"A":-20,"B":-86,"C":-77,"rndMed":81,"rndP10":-71,"rndP90":233,"beatRandom":"0/20"}
+USOIL | STRICT ADX35 | 24h | {"n":95,"win":52.6,"net":-232,"A":-10,"B":-148,"C":-74,"rndMed":49,"rndP10":-67,"rndP90":197,"beatRandom":"0/20"}
+USOIL | STRICT ADX35 | 48h | {"n":95,"win":57.9,"net":-270,"A":26,"B":-144,"C":-153,"rndMed":79,"rndP10":-79,"rndP90":248,"beatRandom":"0/20"}
+USOIL | STRICT ADX35 | 72h | {"n":95,"win":61.1,"net":-265,"A":33,"B":-145,"C":-153,"rndMed":166,"rndP10":-17,"rndP90":299,"beatRandom":"0/20"}
+USOIL | STRICT ADX35 | SL $10 | {"n":97,"win":37.1,"net":-262,"A":-113,"B":-107,"C":-42,"rndMed":27,"rndP10":-176,"rndP90":98,"beatRandom":"1/20"}
+USOIL | STRICT ADX35 | SL $20 | {"n":94,"win":58.5,"net":-258,"A":43,"B":-197,"C":-104,"rndMed":97,"rndP10":19,"rndP90":217,"beatRandom":"0/20"}
+USOIL | STRICT ADX35 | 48h + SL $20 | {"n":95,"win":52.6,"net":-235,"A":5,"B":-148,"C":-91,"rndMed":67,"rndP10":-36,"rndP90":196,"beatRandom":"0/20"}

@@ -1,0 +1,5405 @@
+{
+ "made": "2026-12-27T18:01:52.481Z",
+ "dayStart": "00:00 UTC = 05:30 IST",
+ "seeds": 20,
+ "rules": [
+  "START",
+  "FIRST",
+  "TREND",
+  "PREV"
+ ],
+ "close": {
+  "START · TP $10": {
+   "all": {
+    "pairDays": 1901,
+    "perDay": 3.6,
+    "hitPct": 12,
+    "tpsAvg": 0.25,
+    "multi": 4.9,
+    "lossPct": 53.1,
+    "avg": -1.12,
+    "net": -2130,
+    "worstPairDay": -158,
+    "worstMae": -378
+   },
+   "groups": {
+    "Gold": {
+     "pairDays": 85,
+     "perDay": 1,
+     "hitPct": 69.4,
+     "tpsAvg": 2.36,
+     "multi": 44.7,
+     "lossPct": 58.8,
+     "avg": -11.95,
+     "net": -1016,
+     "worstPairDay": -158,
+     "worstMae": -378
+    },
+    "BTC": {
+     "pairDays": 102,
+     "perDay": 1,
+     "hitPct": 61.8,
+     "tpsAvg": 1.34,
+     "multi": 32.4,
+     "lossPct": 55.9,
+     "avg": 0.12,
+     "net": 12,
+     "worstPairDay": -93,
+     "worstMae": -115
+    },
+    "US OIL": {
+     "pairDays": 62,
+     "perDay": 1,
+     "hitPct": 41.9,
+     "tpsAvg": 0.76,
+     "multi": 19.4,
+     "lossPct": 62.9,
+     "avg": -3.33,
+     "net": -207,
+     "worstPairDay": -51,
+     "worstMae": -75
+    },
+    "US30": {
+     "pairDays": 81,
+     "perDay": 1,
+     "hitPct": 7.4,
+     "tpsAvg": 0.09,
+     "multi": 1.2,
+     "lossPct": 46.9,
+     "avg": -0.37,
+     "net": -30,
+     "worstPairDay": -22,
+     "worstMae": -23
+    },
+    "Forex": {
+     "pairDays": 1571,
+     "perDay": 3.5,
+     "hitPct": 4.7,
+     "tpsAvg": 0.05,
+     "multi": 0.6,
+     "lossPct": 52.6,
+     "avg": -0.57,
+     "net": -890,
+     "worstPairDay": -25,
+     "worstMae": -38
+    }
+   },
+   "random": {
+    "pairDays": 1901,
+    "perDay": 3.6,
+    "hitPct": 13,
+    "tpsAvg": 0.27,
+    "multi": 5.2,
+    "lossPct": 51.7,
+    "avg": -0.44,
+    "net": -834,
+    "worstPairDay": -158,
+    "worstMae": -378
+   },
+   "randomGroups": {
+    "Gold": {
+     "pairDays": 85,
+     "perDay": 1,
+     "hitPct": 74.1,
+     "tpsAvg": 2.72,
+     "multi": 51.8,
+     "lossPct": 51.8,
+     "avg": -4.31,
+     "net": -366,
+     "worstPairDay": -158,
+     "worstMae": -378
+    },
+    "BTC": {
+     "pairDays": 102,
+     "perDay": 1,
+     "hitPct": 56.9,
+     "tpsAvg": 1.22,
+     "multi": 27.5,
+     "lossPct": 53.9,
+     "avg": -1.09,
+     "net": -111,
+     "worstPairDay": -93,
+     "worstMae": -115
+    },
+    "US OIL": {
+     "pairDays": 62,
+     "perDay": 1,
+     "hitPct": 50,
+     "tpsAvg": 0.87,
+     "multi": 22.6,
+     "lossPct": 53.2,
+     "avg": -1.48,
+     "net": -92,
+     "worstPairDay": -63,
+     "worstMae": -106
+    },
+    "US30": {
+     "pairDays": 81,
+     "perDay": 1,
+     "hitPct": 8.6,
+     "tpsAvg": 0.1,
+     "multi": 1.2,
+     "lossPct": 50.6,
+     "avg": 0.26,
+     "net": 21,
+     "worstPairDay": -22,
+     "worstMae": -23
+    },
+    "Forex": {
+     "pairDays": 1571,
+     "perDay": 3.5,
+     "hitPct": 5.5,
+     "tpsAvg": 0.06,
+     "multi": 0.7,
+     "lossPct": 51.5,
+     "avg": -0.14,
+     "net": -216,
+     "worstPairDay": -23,
+     "worstMae": -32
+    }
+   },
+   "beatRandom": {
+    "Gold": "1/20",
+    "BTC": "15/20",
+    "US OIL": "3/20",
+    "US30": "4/20",
+    "Forex": "0/20"
+   }
+  },
+  "START · TP $5": {
+   "all": {
+    "pairDays": 1901,
+    "perDay": 3.6,
+    "hitPct": 28,
+    "tpsAvg": 0.65,
+    "multi": 11.5,
+    "lossPct": 53.2,
+    "avg": -1.22,
+    "net": -2314,
+    "worstPairDay": -163,
+    "worstMae": -309
+   },
+   "groups": {
+    "Gold": {
+     "pairDays": 85,
+     "perDay": 1,
+     "hitPct": 80,
+     "tpsAvg": 4.46,
+     "multi": 67.1,
+     "lossPct": 62.4,
+     "avg": -13.51,
+     "net": -1149,
+     "worstPairDay": -163,
+     "worstMae": -309
+    },
+    "BTC": {
+     "pairDays": 102,
+     "perDay": 1,
+     "hitPct": 73.5,
+     "tpsAvg": 2.83,
+     "multi": 58.8,
+     "lossPct": 52,
+     "avg": -0.5,
+     "net": -51,
+     "worstPairDay": -98,
+     "worstMae": -115
+    },
+    "US OIL": {
+     "pairDays": 62,
+     "perDay": 1,
+     "hitPct": 64.5,
+     "tpsAvg": 1.92,
+     "multi": 46.8,
+     "lossPct": 59.7,
+     "avg": -2.48,
+     "net": -154,
+     "worstPairDay": -61,
+     "worstMae": -80
+    },
+    "US30": {
+     "pairDays": 81,
+     "perDay": 1,
+     "hitPct": 16,
+     "tpsAvg": 0.26,
+     "multi": 6.2,
+     "lossPct": 46.9,
+     "avg": -0.34,
+     "net": -27,
+     "worstPairDay": -22,
+     "worstMae": -23
+    },
+    "Forex": {
+     "pairDays": 1571,
+     "perDay": 3.5,
+     "hitPct": 21.5,
+     "tpsAvg": 0.28,
+     "multi": 4.3,
+     "lossPct": 52.8,
+     "avg": -0.59,
+     "net": -933,
+     "worstPairDay": -25,
+     "worstMae": -38
+    }
+   },
+   "random": {
+    "pairDays": 1901,
+    "perDay": 3.6,
+    "hitPct": 30.5,
+    "tpsAvg": 0.74,
+    "multi": 12.7,
+    "lossPct": 51.7,
+    "avg": -0.43,
+    "net": -811,
+    "worstPairDay": -163,
+    "worstMae": -337
+   },
+   "randomGroups": {
+    "Gold": {
+     "pairDays": 85,
+     "perDay": 1,
+     "hitPct": 84.7,
+     "tpsAvg": 5.8,
+     "multi": 74.1,
+     "lossPct": 51.8,
+     "avg": -2.57,
+     "net": -218,
+     "worstPairDay": -163,
+     "worstMae": -337
+    },
+    "BTC": {
+     "pairDays": 102,
+     "perDay": 1,
+     "hitPct": 77.5,
+     "tpsAvg": 2.74,
+     "multi": 55.9,
+     "lossPct": 51,
+     "avg": -0.83,
+     "net": -85,
+     "worstPairDay": -98,
+     "worstMae": -115
+    },
+    "US OIL": {
+     "pairDays": 62,
+     "perDay": 1,
+     "hitPct": 72.6,
+     "tpsAvg": 2.24,
+     "multi": 53.2,
+     "lossPct": 51.6,
+     "avg": 0.19,
+     "net": 12,
+     "worstPairDay": -63,
+     "worstMae": -87
+    },
+    "US30": {
+     "pairDays": 81,
+     "perDay": 1,
+     "hitPct": 17.3,
+     "tpsAvg": 0.27,
+     "multi": 6.2,
+     "lossPct": 50.6,
+     "avg": -0.02,
+     "net": -2,
+     "worstPairDay": -22,
+     "worstMae": -23
+    },
+    "Forex": {
+     "pairDays": 1571,
+     "perDay": 3.5,
+     "hitPct": 23.7,
+     "tpsAvg": 0.31,
+     "multi": 5.3,
+     "lossPct": 51.4,
+     "avg": -0.17,
+     "net": -267,
+     "worstPairDay": -25,
+     "worstMae": -36
+    }
+   },
+   "beatRandom": {
+    "Gold": "0/20",
+    "BTC": "11/20",
+    "US OIL": "4/20",
+    "US30": "3/20",
+    "Forex": "0/20"
+   }
+  },
+  "FIRST · TP $10": {
+   "all": {
+    "pairDays": 9881,
+    "perDay": 12.1,
+    "hitPct": 7.6,
+    "tpsAvg": 0.17,
+    "multi": 3.3,
+    "lossPct": 56.9,
+    "avg": -0.31,
+    "net": -3100,
+    "worstPairDay": -276,
+    "worstMae": -487
+   },
+   "groups": {
+    "Gold": {
+     "pairDays": 343,
+     "perDay": 1,
+     "hitPct": 64.1,
+     "tpsAvg": 2.36,
+     "multi": 47.5,
+     "lossPct": 47.5,
+     "avg": 0.23,
+     "net": 78,
+     "worstPairDay": -276,
+     "worstMae": -487
+    },
+    "BTC": {
+     "pairDays": 464,
+     "perDay": 1,
+     "hitPct": 45.9,
+     "tpsAvg": 0.89,
+     "multi": 20.9,
+     "lossPct": 51.9,
+     "avg": 0.49,
+     "net": 225,
+     "worstPairDay": -92,
+     "worstMae": -112
+    },
+    "US OIL": {
+     "pairDays": 312,
+     "perDay": 1,
+     "hitPct": 36.5,
+     "tpsAvg": 0.67,
+     "multi": 13.8,
+     "lossPct": 54.5,
+     "avg": -1.01,
+     "net": -316,
+     "worstPairDay": -202,
+     "worstMae": -347
+    },
+    "US30": {
+     "pairDays": 315,
+     "perDay": 1,
+     "hitPct": 2.5,
+     "tpsAvg": 0.03,
+     "multi": 0.3,
+     "lossPct": 50.2,
+     "avg": -0.35,
+     "net": -112,
+     "worstPairDay": -38,
+     "worstMae": -39
+    },
+    "Forex": {
+     "pairDays": 8447,
+     "perDay": 11.1,
+     "hitPct": 2.3,
+     "tpsAvg": 0.03,
+     "multi": 0.3,
+     "lossPct": 57.9,
+     "avg": -0.35,
+     "net": -2976,
+     "worstPairDay": -36,
+     "worstMae": -43
+    }
+   },
+   "random": {
+    "pairDays": 9881,
+    "perDay": 12.1,
+    "hitPct": 7.5,
+    "tpsAvg": 0.16,
+    "multi": 3.2,
+    "lossPct": 53.6,
+    "avg": -0.21,
+    "net": -2066,
+    "worstPairDay": -278,
+    "worstMae": -378
+   },
+   "randomGroups": {
+    "Gold": {
+     "pairDays": 343,
+     "perDay": 1,
+     "hitPct": 62.4,
+     "tpsAvg": 2.29,
+     "multi": 44,
+     "lossPct": 49.6,
+     "avg": -1.42,
+     "net": -486,
+     "worstPairDay": -278,
+     "worstMae": -378
+    },
+    "BTC": {
+     "pairDays": 464,
+     "perDay": 1,
+     "hitPct": 43.1,
+     "tpsAvg": 0.8,
+     "multi": 19.6,
+     "lossPct": 51.5,
+     "avg": -0.78,
+     "net": -364,
+     "worstPairDay": -98,
+     "worstMae": -104
+    },
+    "US OIL": {
+     "pairDays": 312,
+     "perDay": 1,
+     "hitPct": 35.6,
+     "tpsAvg": 0.68,
+     "multi": 14.1,
+     "lossPct": 51.6,
+     "avg": -0.24,
+     "net": -74,
+     "worstPairDay": -202,
+     "worstMae": -347
+    },
+    "US30": {
+     "pairDays": 315,
+     "perDay": 1,
+     "hitPct": 2.5,
+     "tpsAvg": 0.03,
+     "multi": 0.6,
+     "lossPct": 51.7,
+     "avg": -0.05,
+     "net": -15,
+     "worstPairDay": -22,
+     "worstMae": -23
+    },
+    "Forex": {
+     "pairDays": 8447,
+     "perDay": 11.1,
+     "hitPct": 2.4,
+     "tpsAvg": 0.03,
+     "multi": 0.3,
+     "lossPct": 54.1,
+     "avg": -0.18,
+     "net": -1540,
+     "worstPairDay": -34,
+     "worstMae": -42
+    }
+   },
+   "beatRandom": {
+    "Gold": "14/20",
+    "BTC": "17/20",
+    "US OIL": "7/20",
+    "US30": "0/20",
+    "Forex": "0/20"
+   }
+  },
+  "FIRST · TP $5": {
+   "all": {
+    "pairDays": 9881,
+    "perDay": 12.1,
+    "hitPct": 18.3,
+    "tpsAvg": 0.45,
+    "multi": 7.3,
+    "lossPct": 56.9,
+    "avg": -0.36,
+    "net": -3525,
+    "worstPairDay": -276,
+    "worstMae": -487
+   },
+   "groups": {
+    "Gold": {
+     "pairDays": 343,
+     "perDay": 1,
+     "hitPct": 78.1,
+     "tpsAvg": 4.63,
+     "multi": 65,
+     "lossPct": 49.6,
+     "avg": -0.79,
+     "net": -270,
+     "worstPairDay": -276,
+     "worstMae": -487
+    },
+    "BTC": {
+     "pairDays": 464,
+     "perDay": 1,
+     "hitPct": 67.9,
+     "tpsAvg": 2.17,
+     "multi": 44.8,
+     "lossPct": 50,
+     "avg": 0.62,
+     "net": 286,
+     "worstPairDay": -92,
+     "worstMae": -112
+    },
+    "US OIL": {
+     "pairDays": 312,
+     "perDay": 1,
+     "hitPct": 56.4,
+     "tpsAvg": 1.62,
+     "multi": 36.5,
+     "lossPct": 54.8,
+     "avg": -1.1,
+     "net": -345,
+     "worstPairDay": -192,
+     "worstMae": -347
+    },
+    "US30": {
+     "pairDays": 315,
+     "perDay": 1,
+     "hitPct": 8.3,
+     "tpsAvg": 0.11,
+     "multi": 2.2,
+     "lossPct": 50.2,
+     "avg": -0.34,
+     "net": -108,
+     "worstPairDay": -38,
+     "worstMae": -39
+    },
+    "Forex": {
+     "pairDays": 8447,
+     "perDay": 11.1,
+     "hitPct": 12.2,
+     "tpsAvg": 0.15,
+     "multi": 2,
+     "lossPct": 57.9,
+     "avg": -0.37,
+     "net": -3089,
+     "worstPairDay": -36,
+     "worstMae": -48
+    }
+   },
+   "random": {
+    "pairDays": 9881,
+    "perDay": 12.1,
+    "hitPct": 18.8,
+    "tpsAvg": 0.45,
+    "multi": 7.3,
+    "lossPct": 53.8,
+    "avg": -0.25,
+    "net": -2457,
+    "worstPairDay": -278,
+    "worstMae": -364
+   },
+   "randomGroups": {
+    "Gold": {
+     "pairDays": 343,
+     "perDay": 1,
+     "hitPct": 79.6,
+     "tpsAvg": 4.59,
+     "multi": 63.8,
+     "lossPct": 51,
+     "avg": -1.99,
+     "net": -682,
+     "worstPairDay": -278,
+     "worstMae": -364
+    },
+    "BTC": {
+     "pairDays": 464,
+     "perDay": 1,
+     "hitPct": 68.1,
+     "tpsAvg": 2.05,
+     "multi": 42.2,
+     "lossPct": 49.6,
+     "avg": 0.14,
+     "net": 63,
+     "worstPairDay": -92,
+     "worstMae": -112
+    },
+    "US OIL": {
+     "pairDays": 312,
+     "perDay": 1,
+     "hitPct": 56.1,
+     "tpsAvg": 1.62,
+     "multi": 34.9,
+     "lossPct": 51.6,
+     "avg": -0.34,
+     "net": -106,
+     "worstPairDay": -189,
+     "worstMae": -262
+    },
+    "US30": {
+     "pairDays": 315,
+     "perDay": 1,
+     "hitPct": 11.7,
+     "tpsAvg": 0.16,
+     "multi": 2.5,
+     "lossPct": 49.8,
+     "avg": -0.01,
+     "net": -5,
+     "worstPairDay": -22,
+     "worstMae": -23
+    },
+    "Forex": {
+     "pairDays": 8447,
+     "perDay": 11.1,
+     "hitPct": 12.5,
+     "tpsAvg": 0.16,
+     "multi": 2.2,
+     "lossPct": 54.3,
+     "avg": -0.18,
+     "net": -1521,
+     "worstPairDay": -34,
+     "worstMae": -42
+    }
+   },
+   "beatRandom": {
+    "Gold": "14/20",
+    "BTC": "14/20",
+    "US OIL": "6/20",
+    "US30": "2/20",
+    "Forex": "0/20"
+   }
+  },
+  "TREND · TP $10": {
+   "all": {
+    "pairDays": 17748,
+    "perDay": 20.4,
+    "hitPct": 9.2,
+    "tpsAvg": 0.2,
+    "multi": 3.7,
+    "lossPct": 52.5,
+    "avg": -0.29,
+    "net": -5175,
+    "worstPairDay": -540,
+    "worstMae": -765
+   },
+   "groups": {
+    "Gold": {
+     "pairDays": 544,
+     "perDay": 1,
+     "hitPct": 75.9,
+     "tpsAvg": 2.99,
+     "multi": 54.8,
+     "lossPct": 50.2,
+     "avg": -1.03,
+     "net": -559,
+     "worstPairDay": -540,
+     "worstMae": -765
+    },
+    "BTC": {
+     "pairDays": 776,
+     "perDay": 1,
+     "hitPct": 50,
+     "tpsAvg": 1.04,
+     "multi": 26.4,
+     "lossPct": 50.4,
+     "avg": 0.28,
+     "net": 213,
+     "worstPairDay": -93,
+     "worstMae": -148
+    },
+    "US OIL": {
+     "pairDays": 530,
+     "perDay": 1,
+     "hitPct": 47.7,
+     "tpsAvg": 0.96,
+     "multi": 21.3,
+     "lossPct": 52.8,
+     "avg": -0.87,
+     "net": -462,
+     "worstPairDay": -212,
+     "worstMae": -347
+    },
+    "US30": {
+     "pairDays": 537,
+     "perDay": 1,
+     "hitPct": 3.2,
+     "tpsAvg": 0.03,
+     "multi": 0.2,
+     "lossPct": 50.5,
+     "avg": -0.19,
+     "net": -103,
+     "worstPairDay": -36,
+     "worstMae": -36
+    },
+    "Forex": {
+     "pairDays": 15361,
+     "perDay": 24.1,
+     "hitPct": 3.6,
+     "tpsAvg": 0.04,
+     "multi": 0.3,
+     "lossPct": 52.8,
+     "avg": -0.28,
+     "net": -4265,
+     "worstPairDay": -35,
+     "worstMae": -42
+    }
+   },
+   "random": {
+    "pairDays": 17748,
+    "perDay": 20.4,
+    "hitPct": 9.3,
+    "tpsAvg": 0.2,
+    "multi": 3.7,
+    "lossPct": 51.9,
+    "avg": -0.29,
+    "net": -5217,
+    "worstPairDay": -540,
+    "worstMae": -765
+   },
+   "randomGroups": {
+    "Gold": {
+     "pairDays": 544,
+     "perDay": 1,
+     "hitPct": 75.6,
+     "tpsAvg": 2.97,
+     "multi": 57,
+     "lossPct": 50.4,
+     "avg": -3.59,
+     "net": -1955,
+     "worstPairDay": -540,
+     "worstMae": -765
+    },
+    "BTC": {
+     "pairDays": 776,
+     "perDay": 1,
+     "hitPct": 48.3,
+     "tpsAvg": 0.96,
+     "multi": 24.4,
+     "lossPct": 50.9,
+     "avg": -0.27,
+     "net": -211,
+     "worstPairDay": -102,
+     "worstMae": -148
+    },
+    "US OIL": {
+     "pairDays": 530,
+     "perDay": 1,
+     "hitPct": 48.7,
+     "tpsAvg": 0.99,
+     "multi": 21.9,
+     "lossPct": 50.2,
+     "avg": -0.01,
+     "net": -4,
+     "worstPairDay": -179,
+     "worstMae": -262
+    },
+    "US30": {
+     "pairDays": 537,
+     "perDay": 1,
+     "hitPct": 2.4,
+     "tpsAvg": 0.03,
+     "multi": 0.2,
+     "lossPct": 49.9,
+     "avg": -0.03,
+     "net": -17,
+     "worstPairDay": -22,
+     "worstMae": -23
+    },
+    "Forex": {
+     "pairDays": 15361,
+     "perDay": 24.1,
+     "hitPct": 3.8,
+     "tpsAvg": 0.04,
+     "multi": 0.3,
+     "lossPct": 52.2,
+     "avg": -0.18,
+     "net": -2820,
+     "worstPairDay": -43,
+     "worstMae": -53
+    }
+   },
+   "beatRandom": {
+    "Gold": "14/20",
+    "BTC": "15/20",
+    "US OIL": "4/20",
+    "US30": "6/20",
+    "Forex": "0/20"
+   }
+  },
+  "TREND · TP $5": {
+   "all": {
+    "pairDays": 17748,
+    "perDay": 20.4,
+    "hitPct": 24.4,
+    "tpsAvg": 0.56,
+    "multi": 8.9,
+    "lossPct": 52.5,
+    "avg": -0.36,
+    "net": -6462,
+    "worstPairDay": -492,
+    "worstMae": -727
+   },
+   "groups": {
+    "Gold": {
+     "pairDays": 544,
+     "perDay": 1,
+     "hitPct": 85.7,
+     "tpsAvg": 5.9,
+     "multi": 75,
+     "lossPct": 50.4,
+     "avg": -1.96,
+     "net": -1067,
+     "worstPairDay": -492,
+     "worstMae": -727
+    },
+    "BTC": {
+     "pairDays": 776,
+     "perDay": 1,
+     "hitPct": 71,
+     "tpsAvg": 2.4,
+     "multi": 49.1,
+     "lossPct": 49.6,
+     "avg": 0.07,
+     "net": 54,
+     "worstPairDay": -98,
+     "worstMae": -154
+    },
+    "US OIL": {
+     "pairDays": 530,
+     "perDay": 1,
+     "hitPct": 67.7,
+     "tpsAvg": 2.18,
+     "multi": 47.4,
+     "lossPct": 52.8,
+     "avg": -1.18,
+     "net": -626,
+     "worstPairDay": -197,
+     "worstMae": -347
+    },
+    "US30": {
+     "pairDays": 537,
+     "perDay": 1,
+     "hitPct": 16.8,
+     "tpsAvg": 0.2,
+     "multi": 2.6,
+     "lossPct": 50.3,
+     "avg": -0.18,
+     "net": -97,
+     "worstPairDay": -35,
+     "worstMae": -40
+    },
+    "Forex": {
+     "pairDays": 15361,
+     "perDay": 24.1,
+     "hitPct": 18.6,
+     "tpsAvg": 0.23,
+     "multi": 3.4,
+     "lossPct": 52.8,
+     "avg": -0.31,
+     "net": -4726,
+     "worstPairDay": -36,
+     "worstMae": -47
+    }
+   },
+   "random": {
+    "pairDays": 17748,
+    "perDay": 20.4,
+    "hitPct": 24.9,
+    "tpsAvg": 0.56,
+    "multi": 9,
+    "lossPct": 52.1,
+    "avg": -0.32,
+    "net": -5642,
+    "worstPairDay": -492,
+    "worstMae": -727
+   },
+   "randomGroups": {
+    "Gold": {
+     "pairDays": 544,
+     "perDay": 1,
+     "hitPct": 85.5,
+     "tpsAvg": 5.94,
+     "multi": 75.2,
+     "lossPct": 50.9,
+     "avg": -3.2,
+     "net": -1738,
+     "worstPairDay": -492,
+     "worstMae": -727
+    },
+    "BTC": {
+     "pairDays": 776,
+     "perDay": 1,
+     "hitPct": 71,
+     "tpsAvg": 2.24,
+     "multi": 48.5,
+     "lossPct": 50.4,
+     "avg": -0.48,
+     "net": -375,
+     "worstPairDay": -102,
+     "worstMae": -115
+    },
+    "US OIL": {
+     "pairDays": 530,
+     "perDay": 1,
+     "hitPct": 70.6,
+     "tpsAvg": 2.24,
+     "multi": 49.1,
+     "lossPct": 50.9,
+     "avg": -1.1,
+     "net": -585,
+     "worstPairDay": -179,
+     "worstMae": -262
+    },
+    "US30": {
+     "pairDays": 537,
+     "perDay": 1,
+     "hitPct": 16.4,
+     "tpsAvg": 0.21,
+     "multi": 2.2,
+     "lossPct": 49.9,
+     "avg": 0.01,
+     "net": 7,
+     "worstPairDay": -22,
+     "worstMae": -23
+    },
+    "Forex": {
+     "pairDays": 15361,
+     "perDay": 24.1,
+     "hitPct": 19.1,
+     "tpsAvg": 0.24,
+     "multi": 3.5,
+     "lossPct": 52.3,
+     "avg": -0.22,
+     "net": -3386,
+     "worstPairDay": -43,
+     "worstMae": -53
+    }
+   },
+   "beatRandom": {
+    "Gold": "14/20",
+    "BTC": "16/20",
+    "US OIL": "8/20",
+    "US30": "4/20",
+    "Forex": "0/20"
+   }
+  },
+  "PREV · TP $10": {
+   "all": {
+    "pairDays": 20799,
+    "perDay": 23,
+    "hitPct": 8.9,
+    "tpsAvg": 0.2,
+    "multi": 3.6,
+    "lossPct": 52.1,
+    "avg": -0.27,
+    "net": -5621,
+    "worstPairDay": -309,
+    "worstMae": -487
+   },
+   "groups": {
+    "Gold": {
+     "pairDays": 638,
+     "perDay": 1,
+     "hitPct": 74.6,
+     "tpsAvg": 3.05,
+     "multi": 55.5,
+     "lossPct": 51.9,
+     "avg": 0.49,
+     "net": 315,
+     "worstPairDay": -309,
+     "worstMae": -487
+    },
+    "BTC": {
+     "pairDays": 902,
+     "perDay": 1,
+     "hitPct": 50.4,
+     "tpsAvg": 0.99,
+     "multi": 24.7,
+     "lossPct": 50.6,
+     "avg": -0.25,
+     "net": -221,
+     "worstPairDay": -93,
+     "worstMae": -115
+    },
+    "US OIL": {
+     "pairDays": 634,
+     "perDay": 1,
+     "hitPct": 45.9,
+     "tpsAvg": 0.94,
+     "multi": 20.2,
+     "lossPct": 49.8,
+     "avg": -0.57,
+     "net": -363,
+     "worstPairDay": -212,
+     "worstMae": -347
+    },
+    "US30": {
+     "pairDays": 638,
+     "perDay": 1,
+     "hitPct": 2.7,
+     "tpsAvg": 0.03,
+     "multi": 0.2,
+     "lossPct": 52.2,
+     "avg": -0.22,
+     "net": -139,
+     "worstPairDay": -36,
+     "worstMae": -36
+    },
+    "Forex": {
+     "pairDays": 17987,
+     "perDay": 27.9,
+     "hitPct": 3.3,
+     "tpsAvg": 0.04,
+     "multi": 0.2,
+     "lossPct": 52.3,
+     "avg": -0.29,
+     "net": -5212,
+     "worstPairDay": -41,
+     "worstMae": -51
+    }
+   },
+   "random": {
+    "pairDays": 20799,
+    "perDay": 23,
+    "hitPct": 9.1,
+    "tpsAvg": 0.2,
+    "multi": 3.7,
+    "lossPct": 51.9,
+    "avg": -0.26,
+    "net": -5487,
+    "worstPairDay": -337,
+    "worstMae": -487
+   },
+   "randomGroups": {
+    "Gold": {
+     "pairDays": 638,
+     "perDay": 1,
+     "hitPct": 74.9,
+     "tpsAvg": 2.98,
+     "multi": 56.1,
+     "lossPct": 50.9,
+     "avg": -2.05,
+     "net": -1307,
+     "worstPairDay": -337,
+     "worstMae": -487
+    },
+    "BTC": {
+     "pairDays": 902,
+     "perDay": 1,
+     "hitPct": 49,
+     "tpsAvg": 0.97,
+     "multi": 24.5,
+     "lossPct": 51,
+     "avg": -0.17,
+     "net": -154,
+     "worstPairDay": -102,
+     "worstMae": -115
+    },
+    "US OIL": {
+     "pairDays": 634,
+     "perDay": 1,
+     "hitPct": 47.5,
+     "tpsAvg": 0.93,
+     "multi": 20.3,
+     "lossPct": 50.3,
+     "avg": -1.04,
+     "net": -663,
+     "worstPairDay": -179,
+     "worstMae": -262
+    },
+    "US30": {
+     "pairDays": 638,
+     "perDay": 1,
+     "hitPct": 2.7,
+     "tpsAvg": 0.03,
+     "multi": 0.3,
+     "lossPct": 49.7,
+     "avg": 0.02,
+     "net": 11,
+     "worstPairDay": -22,
+     "worstMae": -25
+    },
+    "Forex": {
+     "pairDays": 17987,
+     "perDay": 27.9,
+     "hitPct": 3.7,
+     "tpsAvg": 0.04,
+     "multi": 0.3,
+     "lossPct": 52.2,
+     "avg": -0.16,
+     "net": -2954,
+     "worstPairDay": -43,
+     "worstMae": -53
+    }
+   },
+   "beatRandom": {
+    "Gold": "17/20",
+    "BTC": "10/20",
+    "US OIL": "12/20",
+    "US30": "3/20",
+    "Forex": "0/20"
+   }
+  },
+  "PREV · TP $5": {
+   "all": {
+    "pairDays": 20799,
+    "perDay": 23,
+    "hitPct": 24.1,
+    "tpsAvg": 0.55,
+    "multi": 8.6,
+    "lossPct": 52.2,
+    "avg": -0.34,
+    "net": -7016,
+    "worstPairDay": -302,
+    "worstMae": -487
+   },
+   "groups": {
+    "Gold": {
+     "pairDays": 638,
+     "perDay": 1,
+     "hitPct": 85.6,
+     "tpsAvg": 6.11,
+     "multi": 74,
+     "lossPct": 51.7,
+     "avg": 0.02,
+     "net": 14,
+     "worstPairDay": -302,
+     "worstMae": -487
+    },
+    "BTC": {
+     "pairDays": 902,
+     "perDay": 1,
+     "hitPct": 71.6,
+     "tpsAvg": 2.31,
+     "multi": 50.7,
+     "lossPct": 49.8,
+     "avg": -0.47,
+     "net": -421,
+     "worstPairDay": -98,
+     "worstMae": -115
+    },
+    "US OIL": {
+     "pairDays": 634,
+     "perDay": 1,
+     "hitPct": 68.8,
+     "tpsAvg": 2.09,
+     "multi": 45.4,
+     "lossPct": 51.3,
+     "avg": -1.24,
+     "net": -788,
+     "worstPairDay": -197,
+     "worstMae": -347
+    },
+    "US30": {
+     "pairDays": 638,
+     "perDay": 1,
+     "hitPct": 16.6,
+     "tpsAvg": 0.19,
+     "multi": 1.9,
+     "lossPct": 52,
+     "avg": -0.22,
+     "net": -143,
+     "worstPairDay": -35,
+     "worstMae": -40
+    },
+    "Forex": {
+     "pairDays": 17987,
+     "perDay": 27.9,
+     "hitPct": 18.2,
+     "tpsAvg": 0.22,
+     "multi": 3.1,
+     "lossPct": 52.3,
+     "avg": -0.32,
+     "net": -5679,
+     "worstPairDay": -41,
+     "worstMae": -51
+    }
+   },
+   "random": {
+    "pairDays": 20799,
+    "perDay": 23,
+    "hitPct": 24.8,
+    "tpsAvg": 0.56,
+    "multi": 8.8,
+    "lossPct": 51.9,
+    "avg": -0.31,
+    "net": -6411,
+    "worstPairDay": -492,
+    "worstMae": -727
+   },
+   "randomGroups": {
+    "Gold": {
+     "pairDays": 638,
+     "perDay": 1,
+     "hitPct": 86.4,
+     "tpsAvg": 5.98,
+     "multi": 74.6,
+     "lossPct": 51.3,
+     "avg": -2.94,
+     "net": -1877,
+     "worstPairDay": -492,
+     "worstMae": -727
+    },
+    "BTC": {
+     "pairDays": 902,
+     "perDay": 1,
+     "hitPct": 72.1,
+     "tpsAvg": 2.27,
+     "multi": 49.2,
+     "lossPct": 49.4,
+     "avg": -0.25,
+     "net": -222,
+     "worstPairDay": -98,
+     "worstMae": -115
+    },
+    "US OIL": {
+     "pairDays": 634,
+     "perDay": 1,
+     "hitPct": 69.9,
+     "tpsAvg": 2.14,
+     "multi": 46.5,
+     "lossPct": 49.8,
+     "avg": -0.8,
+     "net": -505,
+     "worstPairDay": -179,
+     "worstMae": -262
+    },
+    "US30": {
+     "pairDays": 638,
+     "perDay": 1,
+     "hitPct": 16.5,
+     "tpsAvg": 0.19,
+     "multi": 2.2,
+     "lossPct": 50.5,
+     "avg": -0.01,
+     "net": -7,
+     "worstPairDay": -22,
+     "worstMae": -25
+    },
+    "Forex": {
+     "pairDays": 17987,
+     "perDay": 27.9,
+     "hitPct": 19,
+     "tpsAvg": 0.23,
+     "multi": 3.4,
+     "lossPct": 52.2,
+     "avg": -0.22,
+     "net": -3920,
+     "worstPairDay": -41,
+     "worstMae": -51
+    }
+   },
+   "beatRandom": {
+    "Gold": "18/20",
+    "BTC": "6/20",
+    "US OIL": "7/20",
+    "US30": "1/20",
+    "Forex": "0/20"
+   }
+  }
+ },
+ "portfolio": {
+  "START · TP $10": {
+   "sab 32 · bina target": {
+    "days": 533,
+    "pairsAvg": 3.6,
+    "targetHitPct": null,
+    "hitTimeMedIST": null,
+    "usedMed": null,
+    "pct5": 28.7,
+    "pct20": 10.1,
+    "pct30": 5.6,
+    "lossDaysPct": 53.7,
+    "avgDay": -4,
+    "net": -2130,
+    "worstDay": -192,
+    "bestDay": 99,
+    "maxDD": -2675,
+    "worstLossStreak": 9,
+    "periods": {
+     "A": {
+      "days": 164,
+      "net": -41
+     },
+     "B": {
+      "days": 157,
+      "net": -713
+     },
+     "C": {
+      "days": 212,
+      "net": -1375
+     }
+    },
+    "random": {
+     "net": -834,
+     "avgDay": -1.56,
+     "targetHitPct": 0,
+     "lossDaysPct": 53.3,
+     "maxDD": -932,
+     "worstDay": -170,
+     "pct20": 8.3
+    },
+    "beatRandom": "0/20"
+   },
+   "sab 32 · target $5": {
+    "days": 533,
+    "pairsAvg": 3.6,
+    "targetHitPct": 51.4,
+    "hitTimeMedIST": "09:15 IST",
+    "usedMed": 3,
+    "pct5": 51.4,
+    "pct20": 0.6,
+    "pct30": 0.4,
+    "lossDaysPct": 37.1,
+    "avgDay": -1.42,
+    "net": -757,
+    "worstDay": -124,
+    "bestDay": 36,
+    "maxDD": -1045,
+    "worstLossStreak": 8,
+    "periods": {
+     "A": {
+      "days": 164,
+      "net": -279
+     },
+     "B": {
+      "days": 157,
+      "net": -230
+     },
+     "C": {
+      "days": 212,
+      "net": -247
+     }
+    },
+    "random": {
+     "net": -326,
+     "avgDay": -0.61,
+     "targetHitPct": 47.3,
+     "lossDaysPct": 39.2,
+     "maxDD": -423,
+     "worstDay": -121,
+     "pct20": 0.2
+    },
+    "beatRandom": "0/20"
+   },
+   "sab 32 · target $20": {
+    "days": 533,
+    "pairsAvg": 3.6,
+    "targetHitPct": 20.1,
+    "hitTimeMedIST": "14:00 IST",
+    "usedMed": 3,
+    "pct5": 33.2,
+    "pct20": 20.1,
+    "pct30": 1.5,
+    "lossDaysPct": 50.5,
+    "avgDay": -2.06,
+    "net": -1097,
+    "worstDay": -186,
+    "bestDay": 51,
+    "maxDD": -1403,
+    "worstLossStreak": 9,
+    "periods": {
+     "A": {
+      "days": 164,
+      "net": 2
+     },
+     "B": {
+      "days": 157,
+      "net": -242
+     },
+     "C": {
+      "days": 212,
+      "net": -857
+     }
+    },
+    "random": {
+     "net": -559,
+     "avgDay": -1.05,
+     "targetHitPct": 15.6,
+     "lossDaysPct": 51.2,
+     "maxDD": -764,
+     "worstDay": -144,
+     "pct20": 15.6
+    },
+    "beatRandom": "1/20"
+   },
+   "sab 32 · target $30": {
+    "days": 533,
+    "pairsAvg": 3.6,
+    "targetHitPct": 11.8,
+    "hitTimeMedIST": "14:45 IST",
+    "usedMed": 5,
+    "pct5": 31,
+    "pct20": 13.5,
+    "pct30": 11.8,
+    "lossDaysPct": 51.6,
+    "avgDay": -2.1,
+    "net": -1117,
+    "worstDay": -186,
+    "bestDay": 66,
+    "maxDD": -1499,
+    "worstLossStreak": 9,
+    "periods": {
+     "A": {
+      "days": 164,
+      "net": -4
+     },
+     "B": {
+      "days": 157,
+      "net": -169
+     },
+     "C": {
+      "days": 212,
+      "net": -945
+     }
+    },
+    "random": {
+     "net": -595,
+     "avgDay": -1.12,
+     "targetHitPct": 9.6,
+     "lossDaysPct": 52.3,
+     "maxDD": -877,
+     "worstDay": -163,
+     "pct20": 11.1
+    },
+    "beatRandom": "1/20"
+   },
+   "sirf forex 28 · bina target": {
+    "days": 448,
+    "pairsAvg": 3.5,
+    "targetHitPct": null,
+    "hitTimeMedIST": null,
+    "usedMed": null,
+    "pct5": 24.3,
+    "pct20": 4.2,
+    "pct30": 1.8,
+    "lossDaysPct": 53.3,
+    "avgDay": -1.99,
+    "net": -890,
+    "worstDay": -102,
+    "bestDay": 86,
+    "maxDD": -1263,
+    "worstLossStreak": 8,
+    "periods": {
+     "A": {
+      "days": 142,
+      "net": 57
+     },
+     "B": {
+      "days": 131,
+      "net": -590
+     },
+     "C": {
+      "days": 175,
+      "net": -357
+     }
+    },
+    "random": {
+     "net": -216,
+     "avgDay": -0.48,
+     "targetHitPct": 0,
+     "lossDaysPct": 54,
+     "maxDD": -335,
+     "worstDay": -43,
+     "pct20": 1.6
+    },
+    "beatRandom": "0/20"
+   },
+   "sirf forex 28 · target $5": {
+    "days": 448,
+    "pairsAvg": 3.5,
+    "targetHitPct": 41.5,
+    "hitTimeMedIST": "12:45 IST",
+    "usedMed": 3,
+    "pct5": 41.5,
+    "pct20": 0.2,
+    "pct30": 0.2,
+    "lossDaysPct": 43.3,
+    "avgDay": -1.27,
+    "net": -569,
+    "worstDay": -58,
+    "bestDay": 36,
+    "maxDD": -666,
+    "worstLossStreak": 8,
+    "periods": {
+     "A": {
+      "days": 142,
+      "net": -147
+     },
+     "B": {
+      "days": 131,
+      "net": -213
+     },
+     "C": {
+      "days": 175,
+      "net": -209
+     }
+    },
+    "random": {
+     "net": -287,
+     "avgDay": -0.64,
+     "targetHitPct": 31,
+     "lossDaysPct": 50,
+     "maxDD": -334,
+     "worstDay": -36,
+     "pct20": 0
+    },
+    "beatRandom": "0/20"
+   },
+   "sirf forex 28 · target $20": {
+    "days": 448,
+    "pairsAvg": 3.5,
+    "targetHitPct": 9.2,
+    "hitTimeMedIST": "15:00 IST",
+    "usedMed": 6,
+    "pct5": 25.7,
+    "pct20": 9.2,
+    "pct30": 1.1,
+    "lossDaysPct": 52.9,
+    "avgDay": -1.71,
+    "net": -764,
+    "worstDay": -102,
+    "bestDay": 45,
+    "maxDD": -1022,
+    "worstLossStreak": 8,
+    "periods": {
+     "A": {
+      "days": 142,
+      "net": 93
+     },
+     "B": {
+      "days": 131,
+      "net": -568
+     },
+     "C": {
+      "days": 175,
+      "net": -289
+     }
+    },
+    "random": {
+     "net": -208,
+     "avgDay": -0.46,
+     "targetHitPct": 3.3,
+     "lossDaysPct": 54,
+     "maxDD": -320,
+     "worstDay": -43,
+     "pct20": 3.3
+    },
+    "beatRandom": "0/20"
+   },
+   "sirf forex 28 · target $30": {
+    "days": 448,
+    "pairsAvg": 3.5,
+    "targetHitPct": 4.5,
+    "hitTimeMedIST": "14:45 IST",
+    "usedMed": 7,
+    "pct5": 24.8,
+    "pct20": 6,
+    "pct30": 4.5,
+    "lossDaysPct": 52.9,
+    "avgDay": -1.6,
+    "net": -718,
+    "worstDay": -102,
+    "bestDay": 45,
+    "maxDD": -1024,
+    "worstLossStreak": 8,
+    "periods": {
+     "A": {
+      "days": 142,
+      "net": 104
+     },
+     "B": {
+      "days": 131,
+      "net": -520
+     },
+     "C": {
+      "days": 175,
+      "net": -302
+     }
+    },
+    "random": {
+     "net": -203,
+     "avgDay": -0.45,
+     "targetHitPct": 1.1,
+     "lossDaysPct": 54,
+     "maxDD": -336,
+     "worstDay": -43,
+     "pct20": 1.8
+    },
+    "beatRandom": "0/20"
+   },
+   "gold + BTC + US OIL · bina target": {
+    "days": 215,
+    "pairsAvg": 1.2,
+    "targetHitPct": null,
+    "hitTimeMedIST": null,
+    "usedMed": null,
+    "pct5": 35.8,
+    "pct20": 16.7,
+    "pct30": 10.2,
+    "lossDaysPct": 57.2,
+    "avgDay": -5.63,
+    "net": -1210,
+    "worstDay": -158,
+    "bestDay": 138,
+    "maxDD": -1465,
+    "worstLossStreak": 7,
+    "periods": {
+     "A": {
+      "days": 64,
+      "net": -119
+     },
+     "B": {
+      "days": 69,
+      "net": -141
+     },
+     "C": {
+      "days": 82,
+      "net": -950
+     }
+    },
+    "random": {
+     "net": -608,
+     "avgDay": -2.83,
+     "targetHitPct": 0,
+     "lossDaysPct": 52.1,
+     "maxDD": -840,
+     "worstDay": -158,
+     "pct20": 18.6
+    },
+    "beatRandom": "1/20"
+   },
+   "gold + BTC + US OIL · target $5": {
+    "days": 215,
+    "pairsAvg": 1.2,
+    "targetHitPct": 69.3,
+    "hitTimeMedIST": "08:00 IST",
+    "usedMed": 1,
+    "pct5": 69.3,
+    "pct20": 0.5,
+    "pct30": 0,
+    "lossDaysPct": 29.3,
+    "avgDay": -1.87,
+    "net": -402,
+    "worstDay": -121,
+    "bestDay": 23,
+    "maxDD": -582,
+    "worstLossStreak": 4,
+    "periods": {
+     "A": {
+      "days": 64,
+      "net": 5
+     },
+     "B": {
+      "days": 69,
+      "net": -84
+     },
+     "C": {
+      "days": 82,
+      "net": -324
+     }
+    },
+    "random": {
+     "net": -126,
+     "avgDay": -0.59,
+     "targetHitPct": 74,
+     "lossDaysPct": 24.7,
+     "maxDD": -300,
+     "worstDay": -117,
+     "pct20": 0
+    },
+    "beatRandom": "0/20"
+   },
+   "gold + BTC + US OIL · target $20": {
+    "days": 215,
+    "pairsAvg": 1.2,
+    "targetHitPct": 32.6,
+    "hitTimeMedIST": "12:30 IST",
+    "usedMed": 1,
+    "pct5": 43.3,
+    "pct20": 32.6,
+    "pct30": 0.5,
+    "lossDaysPct": 51.2,
+    "avgDay": -2.74,
+    "net": -590,
+    "worstDay": -158,
+    "bestDay": 31,
+    "maxDD": -798,
+    "worstLossStreak": 6,
+    "periods": {
+     "A": {
+      "days": 64,
+      "net": -110
+     },
+     "B": {
+      "days": 69,
+      "net": 104
+     },
+     "C": {
+      "days": 82,
+      "net": -584
+     }
+    },
+    "random": {
+     "net": -346,
+     "avgDay": -1.61,
+     "targetHitPct": 33,
+     "lossDaysPct": 47.9,
+     "maxDD": -634,
+     "worstDay": -158,
+     "pct20": 33
+    },
+    "beatRandom": "5/20"
+   },
+   "gold + BTC + US OIL · target $30": {
+    "days": 215,
+    "pairsAvg": 1.2,
+    "targetHitPct": 20,
+    "hitTimeMedIST": "15:15 IST",
+    "usedMed": 1,
+    "pct5": 39.1,
+    "pct20": 23.3,
+    "pct30": 20,
+    "lossDaysPct": 54.9,
+    "avgDay": -3.59,
+    "net": -772,
+    "worstDay": -158,
+    "bestDay": 40,
+    "maxDD": -983,
+    "worstLossStreak": 7,
+    "periods": {
+     "A": {
+      "days": 64,
+      "net": -63
+     },
+     "B": {
+      "days": 69,
+      "net": 29
+     },
+     "C": {
+      "days": 82,
+      "net": -738
+     }
+    },
+    "random": {
+     "net": -379,
+     "avgDay": -1.76,
+     "targetHitPct": 21.9,
+     "lossDaysPct": 50.2,
+     "maxDD": -668,
+     "worstDay": -158,
+     "pct20": 24.2
+    },
+    "beatRandom": "1/20"
+   }
+  },
+  "START · TP $5": {
+   "sab 32 · bina target": {
+    "days": 533,
+    "pairsAvg": 3.6,
+    "targetHitPct": null,
+    "hitTimeMedIST": null,
+    "usedMed": null,
+    "pct5": 27.6,
+    "pct20": 9,
+    "pct30": 5.8,
+    "lossDaysPct": 54,
+    "avgDay": -4.34,
+    "net": -2314,
+    "worstDay": -209,
+    "bestDay": 116,
+    "maxDD": -2841,
+    "worstLossStreak": 9,
+    "periods": {
+     "A": {
+      "days": 164,
+      "net": -52
+     },
+     "B": {
+      "days": 157,
+      "net": -862
+     },
+     "C": {
+      "days": 212,
+      "net": -1400
+     }
+    },
+    "random": {
+     "net": -811,
+     "avgDay": -1.52,
+     "targetHitPct": 0,
+     "lossDaysPct": 51.6,
+     "maxDD": -1017,
+     "worstDay": -180,
+     "pct20": 7.9
+    },
+    "beatRandom": "0/20"
+   },
+   "sab 32 · target $5": {
+    "days": 533,
+    "pairsAvg": 3.6,
+    "targetHitPct": 51.8,
+    "hitTimeMedIST": "09:00 IST",
+    "usedMed": 3,
+    "pct5": 51.8,
+    "pct20": 0.6,
+    "pct30": 0.2,
+    "lossDaysPct": 37,
+    "avgDay": -1.5,
+    "net": -800,
+    "worstDay": -191,
+    "bestDay": 30,
+    "maxDD": -1043,
+    "worstLossStreak": 8,
+    "periods": {
+     "A": {
+      "days": 164,
+      "net": -215
+     },
+     "B": {
+      "days": 157,
+      "net": -246
+     },
+     "C": {
+      "days": 212,
+      "net": -339
+     }
+    },
+    "random": {
+     "net": -421,
+     "avgDay": -0.79,
+     "targetHitPct": 47.1,
+     "lossDaysPct": 38.5,
+     "maxDD": -562,
+     "worstDay": -112,
+     "pct20": 0
+    },
+    "beatRandom": "1/20"
+   },
+   "sab 32 · target $20": {
+    "days": 533,
+    "pairsAvg": 3.6,
+    "targetHitPct": 18.2,
+    "hitTimeMedIST": "14:45 IST",
+    "usedMed": 3,
+    "pct5": 32.1,
+    "pct20": 18.2,
+    "pct30": 0.4,
+    "lossDaysPct": 50.8,
+    "avgDay": -2.79,
+    "net": -1488,
+    "worstDay": -191,
+    "bestDay": 43,
+    "maxDD": -1739,
+    "worstLossStreak": 9,
+    "periods": {
+     "A": {
+      "days": 164,
+      "net": -193
+     },
+     "B": {
+      "days": 157,
+      "net": -289
+     },
+     "C": {
+      "days": 212,
+      "net": -1006
+     }
+    },
+    "random": {
+     "net": -472,
+     "avgDay": -0.89,
+     "targetHitPct": 15.9,
+     "lossDaysPct": 49.3,
+     "maxDD": -713,
+     "worstDay": -124,
+     "pct20": 15.9
+    },
+    "beatRandom": "0/20"
+   },
+   "sab 32 · target $30": {
+    "days": 533,
+    "pairsAvg": 3.6,
+    "targetHitPct": 10.5,
+    "hitTimeMedIST": "15:00 IST",
+    "usedMed": 4,
+    "pct5": 29.8,
+    "pct20": 12.4,
+    "pct30": 10.5,
+    "lossDaysPct": 52.2,
+    "avgDay": -3.35,
+    "net": -1783,
+    "worstDay": -209,
+    "bestDay": 64,
+    "maxDD": -2145,
+    "worstLossStreak": 9,
+    "periods": {
+     "A": {
+      "days": 164,
+      "net": -59
+     },
+     "B": {
+      "days": 157,
+      "net": -662
+     },
+     "C": {
+      "days": 212,
+      "net": -1062
+     }
+    },
+    "random": {
+     "net": -380,
+     "avgDay": -0.71,
+     "targetHitPct": 9.6,
+     "lossDaysPct": 50.3,
+     "maxDD": -659,
+     "worstDay": -139,
+     "pct20": 10.7
+    },
+    "beatRandom": "0/20"
+   },
+   "sirf forex 28 · bina target": {
+    "days": 448,
+    "pairsAvg": 3.5,
+    "targetHitPct": null,
+    "hitTimeMedIST": null,
+    "usedMed": null,
+    "pct5": 23.9,
+    "pct20": 4.5,
+    "pct30": 1.6,
+    "lossDaysPct": 54.2,
+    "avgDay": -2.08,
+    "net": -933,
+    "worstDay": -103,
+    "bestDay": 116,
+    "maxDD": -1302,
+    "worstLossStreak": 8,
+    "periods": {
+     "A": {
+      "days": 142,
+      "net": 27
+     },
+     "B": {
+      "days": 131,
+      "net": -581
+     },
+     "C": {
+      "days": 175,
+      "net": -379
+     }
+    },
+    "random": {
+     "net": -267,
+     "avgDay": -0.59,
+     "targetHitPct": 0,
+     "lossDaysPct": 54.2,
+     "maxDD": -353,
+     "worstDay": -49,
+     "pct20": 1.8
+    },
+    "beatRandom": "0/20"
+   },
+   "sirf forex 28 · target $5": {
+    "days": 448,
+    "pairsAvg": 3.5,
+    "targetHitPct": 42.4,
+    "hitTimeMedIST": "12:45 IST",
+    "usedMed": 3,
+    "pct5": 42.4,
+    "pct20": 0.2,
+    "pct30": 0.2,
+    "lossDaysPct": 42.9,
+    "avgDay": -1.19,
+    "net": -533,
+    "worstDay": -56,
+    "bestDay": 30,
+    "maxDD": -632,
+    "worstLossStreak": 8,
+    "periods": {
+     "A": {
+      "days": 142,
+      "net": -129
+     },
+     "B": {
+      "days": 131,
+      "net": -190
+     },
+     "C": {
+      "days": 175,
+      "net": -214
+     }
+    },
+    "random": {
+     "net": -273,
+     "avgDay": -0.61,
+     "targetHitPct": 32.1,
+     "lossDaysPct": 48.9,
+     "maxDD": -361,
+     "worstDay": -34,
+     "pct20": 0
+    },
+    "beatRandom": "0/20"
+   },
+   "sirf forex 28 · target $20": {
+    "days": 448,
+    "pairsAvg": 3.5,
+    "targetHitPct": 8.7,
+    "hitTimeMedIST": "15:45 IST",
+    "usedMed": 6,
+    "pct5": 25.7,
+    "pct20": 8.7,
+    "pct30": 0.4,
+    "lossDaysPct": 53.1,
+    "avgDay": -1.87,
+    "net": -839,
+    "worstDay": -103,
+    "bestDay": 33,
+    "maxDD": -1074,
+    "worstLossStreak": 8,
+    "periods": {
+     "A": {
+      "days": 142,
+      "net": 12
+     },
+     "B": {
+      "days": 131,
+      "net": -560
+     },
+     "C": {
+      "days": 175,
+      "net": -291
+     }
+    },
+    "random": {
+     "net": -254,
+     "avgDay": -0.57,
+     "targetHitPct": 3.3,
+     "lossDaysPct": 54,
+     "maxDD": -342,
+     "worstDay": -49,
+     "pct20": 3.3
+    },
+    "beatRandom": "0/20"
+   },
+   "sirf forex 28 · target $30": {
+    "days": 448,
+    "pairsAvg": 3.5,
+    "targetHitPct": 4.5,
+    "hitTimeMedIST": "15:15 IST",
+    "usedMed": 8,
+    "pct5": 24.8,
+    "pct20": 6,
+    "pct30": 4.5,
+    "lossDaysPct": 53.3,
+    "avgDay": -1.72,
+    "net": -771,
+    "worstDay": -103,
+    "bestDay": 39,
+    "maxDD": -1073,
+    "worstLossStreak": 8,
+    "periods": {
+     "A": {
+      "days": 142,
+      "net": 62
+     },
+     "B": {
+      "days": 131,
+      "net": -525
+     },
+     "C": {
+      "days": 175,
+      "net": -309
+     }
+    },
+    "random": {
+     "net": -249,
+     "avgDay": -0.56,
+     "targetHitPct": 1.3,
+     "lossDaysPct": 54.2,
+     "maxDD": -353,
+     "worstDay": -49,
+     "pct20": 2
+    },
+    "beatRandom": "0/20"
+   },
+   "gold + BTC + US OIL · bina target": {
+    "days": 215,
+    "pairsAvg": 1.2,
+    "targetHitPct": null,
+    "hitTimeMedIST": null,
+    "usedMed": null,
+    "pct5": 33.5,
+    "pct20": 14.4,
+    "pct30": 10.2,
+    "lossDaysPct": 57.7,
+    "avgDay": -6.29,
+    "net": -1353,
+    "worstDay": -168,
+    "bestDay": 115,
+    "maxDD": -1558,
+    "worstLossStreak": 6,
+    "periods": {
+     "A": {
+      "days": 64,
+      "net": -100
+     },
+     "B": {
+      "days": 69,
+      "net": -303
+     },
+     "C": {
+      "days": 82,
+      "net": -950
+     }
+    },
+    "random": {
+     "net": -415,
+     "avgDay": -1.93,
+     "targetHitPct": 0,
+     "lossDaysPct": 51.2,
+     "maxDD": -699,
+     "worstDay": -168,
+     "pct20": 17.7
+    },
+    "beatRandom": "0/20"
+   },
+   "gold + BTC + US OIL · target $5": {
+    "days": 215,
+    "pairsAvg": 1.2,
+    "targetHitPct": 68.8,
+    "hitTimeMedIST": "08:00 IST",
+    "usedMed": 1,
+    "pct5": 68.8,
+    "pct20": 0,
+    "pct30": 0,
+    "lossDaysPct": 28.8,
+    "avgDay": -2.12,
+    "net": -457,
+    "worstDay": -163,
+    "bestDay": 15,
+    "maxDD": -565,
+    "worstLossStreak": 4,
+    "periods": {
+     "A": {
+      "days": 64,
+      "net": 40
+     },
+     "B": {
+      "days": 69,
+      "net": -70
+     },
+     "C": {
+      "days": 82,
+      "net": -428
+     }
+    },
+    "random": {
+     "net": -147,
+     "avgDay": -0.68,
+     "targetHitPct": 73.5,
+     "lossDaysPct": 24.2,
+     "maxDD": -338,
+     "worstDay": -117,
+     "pct20": 0
+    },
+    "beatRandom": "2/20"
+   },
+   "gold + BTC + US OIL · target $20": {
+    "days": 215,
+    "pairsAvg": 1.2,
+    "targetHitPct": 28.4,
+    "hitTimeMedIST": "14:15 IST",
+    "usedMed": 1,
+    "pct5": 40,
+    "pct20": 28.4,
+    "pct30": 0,
+    "lossDaysPct": 52.1,
+    "avgDay": -4.58,
+    "net": -986,
+    "worstDay": -163,
+    "bestDay": 25,
+    "maxDD": -1147,
+    "worstLossStreak": 6,
+    "periods": {
+     "A": {
+      "days": 64,
+      "net": -109
+     },
+     "B": {
+      "days": 69,
+      "net": -66
+     },
+     "C": {
+      "days": 82,
+      "net": -811
+     }
+    },
+    "random": {
+     "net": -282,
+     "avgDay": -1.31,
+     "targetHitPct": 32.6,
+     "lossDaysPct": 45.6,
+     "maxDD": -474,
+     "worstDay": -131,
+     "pct20": 32.6
+    },
+    "beatRandom": "0/20"
+   },
+   "gold + BTC + US OIL · target $30": {
+    "days": 215,
+    "pairsAvg": 1.2,
+    "targetHitPct": 18.1,
+    "hitTimeMedIST": "14:30 IST",
+    "usedMed": 1,
+    "pct5": 37.7,
+    "pct20": 20.9,
+    "pct30": 18.1,
+    "lossDaysPct": 54.4,
+    "avgDay": -3.9,
+    "net": -839,
+    "worstDay": -163,
+    "bestDay": 46,
+    "maxDD": -1030,
+    "worstLossStreak": 6,
+    "periods": {
+     "A": {
+      "days": 64,
+      "net": -56
+     },
+     "B": {
+      "days": 69,
+      "net": -63
+     },
+     "C": {
+      "days": 82,
+      "net": -721
+     }
+    },
+    "random": {
+     "net": -210,
+     "avgDay": -0.98,
+     "targetHitPct": 21.9,
+     "lossDaysPct": 48.8,
+     "maxDD": -565,
+     "worstDay": -163,
+     "pct20": 24.2
+    },
+    "beatRandom": "2/20"
+   }
+  },
+  "FIRST · TP $10": {
+   "sab 32 · bina target": {
+    "days": 815,
+    "pairsAvg": 12.1,
+    "targetHitPct": null,
+    "hitTimeMedIST": null,
+    "usedMed": null,
+    "pct5": 34.1,
+    "pct20": 19.5,
+    "pct30": 14.7,
+    "lossDaysPct": 58.5,
+    "avgDay": -3.8,
+    "net": -3100,
+    "worstDay": -527,
+    "bestDay": 330,
+    "maxDD": -4353,
+    "worstLossStreak": 11,
+    "periods": {
+     "A": {
+      "days": 239,
+      "net": -354
+     },
+     "B": {
+      "days": 247,
+      "net": -1797
+     },
+     "C": {
+      "days": 329,
+      "net": -949
+     }
+    },
+    "random": {
+     "net": -2066,
+     "avgDay": -2.53,
+     "targetHitPct": 0,
+     "lossDaysPct": 55.2,
+     "maxDD": -2234,
+     "worstDay": -293,
+     "pct20": 15.1
+    },
+    "beatRandom": "5/20"
+   },
+   "sab 32 · target $5": {
+    "days": 815,
+    "pairsAvg": 12.1,
+    "targetHitPct": 65.3,
+    "hitTimeMedIST": "12:15 IST",
+    "usedMed": 4,
+    "pct5": 65.3,
+    "pct20": 0.2,
+    "pct30": 0,
+    "lossDaysPct": 32.6,
+    "avgDay": -2.89,
+    "net": -2353,
+    "worstDay": -299,
+    "bestDay": 29,
+    "maxDD": -2441,
+    "worstLossStreak": 6,
+    "periods": {
+     "A": {
+      "days": 239,
+      "net": -676
+     },
+     "B": {
+      "days": 247,
+      "net": -1150
+     },
+     "C": {
+      "days": 329,
+      "net": -527
+     }
+    },
+    "random": {
+     "net": -1612,
+     "avgDay": -1.98,
+     "targetHitPct": 61.6,
+     "lossDaysPct": 32.6,
+     "maxDD": -1654,
+     "worstDay": -278,
+     "pct20": 0.1
+    },
+    "beatRandom": "0/20"
+   },
+   "sab 32 · target $20": {
+    "days": 815,
+    "pairsAvg": 12.1,
+    "targetHitPct": 36.2,
+    "hitTimeMedIST": "15:45 IST",
+    "usedMed": 7,
+    "pct5": 44,
+    "pct20": 36.2,
+    "pct30": 3.1,
+    "lossDaysPct": 49.2,
+    "avgDay": -1.85,
+    "net": -1505,
+    "worstDay": -338,
+    "bestDay": 68,
+    "maxDD": -2000,
+    "worstLossStreak": 8,
+    "periods": {
+     "A": {
+      "days": 239,
+      "net": -131
+     },
+     "B": {
+      "days": 247,
+      "net": -974
+     },
+     "C": {
+      "days": 329,
+      "net": -401
+     }
+    },
+    "random": {
+     "net": -1877,
+     "avgDay": -2.3,
+     "targetHitPct": 28.3,
+     "lossDaysPct": 49.7,
+     "maxDD": -2008,
+     "worstDay": -293,
+     "pct20": 28.3
+    },
+    "beatRandom": "16/20"
+   },
+   "sab 32 · target $30": {
+    "days": 815,
+    "pairsAvg": 12.1,
+    "targetHitPct": 26.7,
+    "hitTimeMedIST": "18:15 IST",
+    "usedMed": 8,
+    "pct5": 39.9,
+    "pct20": 28.7,
+    "pct30": 26.7,
+    "lossDaysPct": 53.1,
+    "avgDay": -2.59,
+    "net": -2111,
+    "worstDay": -338,
+    "bestDay": 68,
+    "maxDD": -2811,
+    "worstLossStreak": 11,
+    "periods": {
+     "A": {
+      "days": 239,
+      "net": -162
+     },
+     "B": {
+      "days": 247,
+      "net": -964
+     },
+     "C": {
+      "days": 329,
+      "net": -985
+     }
+    },
+    "random": {
+     "net": -1821,
+     "avgDay": -2.23,
+     "targetHitPct": 18.8,
+     "lossDaysPct": 52.3,
+     "maxDD": -2068,
+     "worstDay": -293,
+     "pct20": 20.6
+    },
+    "beatRandom": "7/20"
+   },
+   "sirf forex 28 · bina target": {
+    "days": 759,
+    "pairsAvg": 11.1,
+    "targetHitPct": null,
+    "hitTimeMedIST": null,
+    "usedMed": null,
+    "pct5": 24.8,
+    "pct20": 8.8,
+    "pct30": 5.5,
+    "lossDaysPct": 65.5,
+    "avgDay": -3.92,
+    "net": -2976,
+    "worstDay": -374,
+    "bestDay": 193,
+    "maxDD": -3781,
+    "worstLossStreak": 11,
+    "periods": {
+     "A": {
+      "days": 223,
+      "net": -376
+     },
+     "B": {
+      "days": 231,
+      "net": -1579
+     },
+     "C": {
+      "days": 305,
+      "net": -1021
+     }
+    },
+    "random": {
+     "net": -1540,
+     "avgDay": -2.03,
+     "targetHitPct": 0,
+     "lossDaysPct": 59.8,
+     "maxDD": -1570,
+     "worstDay": -73,
+     "pct20": 3
+    },
+    "beatRandom": "0/20"
+   },
+   "sirf forex 28 · target $5": {
+    "days": 759,
+    "pairsAvg": 11.1,
+    "targetHitPct": 50.5,
+    "hitTimeMedIST": "13:45 IST",
+    "usedMed": 6,
+    "pct5": 50.5,
+    "pct20": 0.3,
+    "pct30": 0.1,
+    "lossDaysPct": 45.5,
+    "avgDay": -2.28,
+    "net": -1732,
+    "worstDay": -117,
+    "bestDay": 46,
+    "maxDD": -1853,
+    "worstLossStreak": 8,
+    "periods": {
+     "A": {
+      "days": 223,
+      "net": -423
+     },
+     "B": {
+      "days": 231,
+      "net": -733
+     },
+     "C": {
+      "days": 305,
+      "net": -576
+     }
+    },
+    "random": {
+     "net": -1217,
+     "avgDay": -1.6,
+     "targetHitPct": 36.5,
+     "lossDaysPct": 50.9,
+     "maxDD": -1318,
+     "worstDay": -63,
+     "pct20": 0.1
+    },
+    "beatRandom": "1/20"
+   },
+   "sirf forex 28 · target $20": {
+    "days": 759,
+    "pairsAvg": 11.1,
+    "targetHitPct": 19,
+    "hitTimeMedIST": "18:15 IST",
+    "usedMed": 9,
+    "pct5": 28.6,
+    "pct20": 19,
+    "pct30": 1.1,
+    "lossDaysPct": 62.7,
+    "avgDay": -3.14,
+    "net": -2382,
+    "worstDay": -117,
+    "bestDay": 68,
+    "maxDD": -2793,
+    "worstLossStreak": 11,
+    "periods": {
+     "A": {
+      "days": 223,
+      "net": -255
+     },
+     "B": {
+      "days": 231,
+      "net": -1052
+     },
+     "C": {
+      "days": 305,
+      "net": -1074
+     }
+    },
+    "random": {
+     "net": -1465,
+     "avgDay": -1.93,
+     "targetHitPct": 6.1,
+     "lossDaysPct": 59.6,
+     "maxDD": -1505,
+     "worstDay": -71,
+     "pct20": 6.1
+    },
+    "beatRandom": "0/20"
+   },
+   "sirf forex 28 · target $30": {
+    "days": 759,
+    "pairsAvg": 11.1,
+    "targetHitPct": 11.7,
+    "hitTimeMedIST": "18:45 IST",
+    "usedMed": 11,
+    "pct5": 26.7,
+    "pct20": 13.2,
+    "pct30": 11.7,
+    "lossDaysPct": 64,
+    "avgDay": -3.02,
+    "net": -2290,
+    "worstDay": -150,
+    "bestDay": 68,
+    "maxDD": -2857,
+    "worstLossStreak": 11,
+    "periods": {
+     "A": {
+      "days": 223,
+      "net": -261
+     },
+     "B": {
+      "days": 231,
+      "net": -1080
+     },
+     "C": {
+      "days": 305,
+      "net": -949
+     }
+    },
+    "random": {
+     "net": -1455,
+     "avgDay": -1.92,
+     "targetHitPct": 2.2,
+     "lossDaysPct": 59.7,
+     "maxDD": -1518,
+     "worstDay": -71,
+     "pct20": 3.6
+    },
+    "beatRandom": "0/20"
+   },
+   "gold + BTC + US OIL · bina target": {
+    "days": 674,
+    "pairsAvg": 1.7,
+    "targetHitPct": null,
+    "hitTimeMedIST": null,
+    "usedMed": null,
+    "pct5": 38.1,
+    "pct20": 19.7,
+    "pct30": 12.8,
+    "lossDaysPct": 49.7,
+    "avgDay": -0.02,
+    "net": -12,
+    "worstDay": -306,
+    "bestDay": 318,
+    "maxDD": -1038,
+    "worstLossStreak": 9,
+    "periods": {
+     "A": {
+      "days": 195,
+      "net": 15
+     },
+     "B": {
+      "days": 198,
+      "net": -171
+     },
+     "C": {
+      "days": 281,
+      "net": 143
+     }
+    },
+    "random": {
+     "net": -659,
+     "avgDay": -0.98,
+     "targetHitPct": 0,
+     "lossDaysPct": 50.7,
+     "maxDD": -1363,
+     "worstDay": -286,
+     "pct20": 17.4
+    },
+    "beatRandom": "15/20"
+   },
+   "gold + BTC + US OIL · target $5": {
+    "days": 674,
+    "pairsAvg": 1.7,
+    "targetHitPct": 68.5,
+    "hitTimeMedIST": "13:45 IST",
+    "usedMed": 1,
+    "pct5": 68.5,
+    "pct20": 0,
+    "pct30": 0,
+    "lossDaysPct": 27,
+    "avgDay": -0.15,
+    "net": -99,
+    "worstDay": -280,
+    "bestDay": 20,
+    "maxDD": -521,
+    "worstLossStreak": 4,
+    "periods": {
+     "A": {
+      "days": 195,
+      "net": -51
+     },
+     "B": {
+      "days": 198,
+      "net": -211
+     },
+     "C": {
+      "days": 281,
+      "net": 163
+     }
+    },
+    "random": {
+     "net": -348,
+     "avgDay": -0.52,
+     "targetHitPct": 68.4,
+     "lossDaysPct": 27,
+     "maxDD": -806,
+     "worstDay": -280,
+     "pct20": 0
+    },
+    "beatRandom": "17/20"
+   },
+   "gold + BTC + US OIL · target $20": {
+    "days": 674,
+    "pairsAvg": 1.7,
+    "targetHitPct": 34.6,
+    "hitTimeMedIST": "18:30 IST",
+    "usedMed": 1,
+    "pct5": 45.8,
+    "pct20": 34.6,
+    "pct30": 1.2,
+    "lossDaysPct": 42.9,
+    "avgDay": 0.69,
+    "net": 466,
+    "worstDay": -306,
+    "bestDay": 38,
+    "maxDD": -519,
+    "worstLossStreak": 7,
+    "periods": {
+     "A": {
+      "days": 195,
+      "net": 44
+     },
+     "B": {
+      "days": 198,
+      "net": 128
+     },
+     "C": {
+      "days": 281,
+      "net": 294
+     }
+    },
+    "random": {
+     "net": -749,
+     "avgDay": -1.11,
+     "targetHitPct": 31.3,
+     "lossDaysPct": 45.7,
+     "maxDD": -1124,
+     "worstDay": -286,
+     "pct20": 31.3
+    },
+    "beatRandom": "20/20"
+   },
+   "gold + BTC + US OIL · target $30": {
+    "days": 674,
+    "pairsAvg": 1.7,
+    "targetHitPct": 24,
+    "hitTimeMedIST": "18:45 IST",
+    "usedMed": 1,
+    "pct5": 43,
+    "pct20": 26.9,
+    "pct30": 24,
+    "lossDaysPct": 45.7,
+    "avgDay": 0.83,
+    "net": 558,
+    "worstDay": -306,
+    "bestDay": 50,
+    "maxDD": -665,
+    "worstLossStreak": 7,
+    "periods": {
+     "A": {
+      "days": 195,
+      "net": 123
+     },
+     "B": {
+      "days": 198,
+      "net": 219
+     },
+     "C": {
+      "days": 281,
+      "net": 216
+     }
+    },
+    "random": {
+     "net": -441,
+     "avgDay": -0.65,
+     "targetHitPct": 20.9,
+     "lossDaysPct": 47.9,
+     "maxDD": -1089,
+     "worstDay": -286,
+     "pct20": 23.3
+    },
+    "beatRandom": "19/20"
+   }
+  },
+  "FIRST · TP $5": {
+   "sab 32 · bina target": {
+    "days": 815,
+    "pairsAvg": 12.1,
+    "targetHitPct": null,
+    "hitTimeMedIST": null,
+    "usedMed": null,
+    "pct5": 33,
+    "pct20": 18.8,
+    "pct30": 14.8,
+    "lossDaysPct": 58.5,
+    "avgDay": -4.33,
+    "net": -3525,
+    "worstDay": -541,
+    "bestDay": 351,
+    "maxDD": -4616,
+    "worstLossStreak": 11,
+    "periods": {
+     "A": {
+      "days": 239,
+      "net": -354
+     },
+     "B": {
+      "days": 247,
+      "net": -1872
+     },
+     "C": {
+      "days": 329,
+      "net": -1299
+     }
+    },
+    "random": {
+     "net": -2457,
+     "avgDay": -3.02,
+     "targetHitPct": 0,
+     "lossDaysPct": 55.2,
+     "maxDD": -2617,
+     "worstDay": -285,
+     "pct20": 15.2
+    },
+    "beatRandom": "2/20"
+   },
+   "sab 32 · target $5": {
+    "days": 815,
+    "pairsAvg": 12.1,
+    "targetHitPct": 65.6,
+    "hitTimeMedIST": "12:15 IST",
+    "usedMed": 4,
+    "pct5": 65.6,
+    "pct20": 0.5,
+    "pct30": 0,
+    "lossDaysPct": 32.3,
+    "avgDay": -2.75,
+    "net": -2238,
+    "worstDay": -322,
+    "bestDay": 29,
+    "maxDD": -2310,
+    "worstLossStreak": 5,
+    "periods": {
+     "A": {
+      "days": 239,
+      "net": -585
+     },
+     "B": {
+      "days": 247,
+      "net": -901
+     },
+     "C": {
+      "days": 329,
+      "net": -752
+     }
+    },
+    "random": {
+     "net": -1452,
+     "avgDay": -1.78,
+     "targetHitPct": 62.6,
+     "lossDaysPct": 32.5,
+     "maxDD": -1607,
+     "worstDay": -282,
+     "pct20": 0.1
+    },
+    "beatRandom": "0/20"
+   },
+   "sab 32 · target $20": {
+    "days": 815,
+    "pairsAvg": 12.1,
+    "targetHitPct": 33.7,
+    "hitTimeMedIST": "16:15 IST",
+    "usedMed": 7,
+    "pct5": 42.5,
+    "pct20": 33.7,
+    "pct30": 1.3,
+    "lossDaysPct": 50.4,
+    "avgDay": -3.34,
+    "net": -2724,
+    "worstDay": -322,
+    "bestDay": 59,
+    "maxDD": -3119,
+    "worstLossStreak": 8,
+    "periods": {
+     "A": {
+      "days": 239,
+      "net": -244
+     },
+     "B": {
+      "days": 247,
+      "net": -1199
+     },
+     "C": {
+      "days": 329,
+      "net": -1280
+     }
+    },
+    "random": {
+     "net": -2181,
+     "avgDay": -2.68,
+     "targetHitPct": 27.9,
+     "lossDaysPct": 49.7,
+     "maxDD": -2438,
+     "worstDay": -282,
+     "pct20": 27.9
+    },
+    "beatRandom": "2/20"
+   },
+   "sab 32 · target $30": {
+    "days": 815,
+    "pairsAvg": 12.1,
+    "targetHitPct": 25.5,
+    "hitTimeMedIST": "18:15 IST",
+    "usedMed": 8,
+    "pct5": 38.9,
+    "pct20": 27.1,
+    "pct30": 25.5,
+    "lossDaysPct": 53.3,
+    "avgDay": -2.98,
+    "net": -2429,
+    "worstDay": -322,
+    "bestDay": 59,
+    "maxDD": -3101,
+    "worstLossStreak": 11,
+    "periods": {
+     "A": {
+      "days": 239,
+      "net": -293
+     },
+     "B": {
+      "days": 247,
+      "net": -1088
+     },
+     "C": {
+      "days": 329,
+      "net": -1048
+     }
+    },
+    "random": {
+     "net": -2017,
+     "avgDay": -2.48,
+     "targetHitPct": 18.2,
+     "lossDaysPct": 52.6,
+     "maxDD": -2360,
+     "worstDay": -284,
+     "pct20": 20.6
+    },
+    "beatRandom": "8/20"
+   },
+   "sirf forex 28 · bina target": {
+    "days": 759,
+    "pairsAvg": 11.1,
+    "targetHitPct": null,
+    "hitTimeMedIST": null,
+    "usedMed": null,
+    "pct5": 24.8,
+    "pct20": 8.7,
+    "pct30": 5.7,
+    "lossDaysPct": 65.9,
+    "avgDay": -4.07,
+    "net": -3089,
+    "worstDay": -376,
+    "bestDay": 200,
+    "maxDD": -3877,
+    "worstLossStreak": 11,
+    "periods": {
+     "A": {
+      "days": 223,
+      "net": -433
+     },
+     "B": {
+      "days": 231,
+      "net": -1589
+     },
+     "C": {
+      "days": 305,
+      "net": -1067
+     }
+    },
+    "random": {
+     "net": -1521,
+     "avgDay": -2,
+     "targetHitPct": 0,
+     "lossDaysPct": 59.9,
+     "maxDD": -1547,
+     "worstDay": -84,
+     "pct20": 2.5
+    },
+    "beatRandom": "0/20"
+   },
+   "sirf forex 28 · target $5": {
+    "days": 759,
+    "pairsAvg": 11.1,
+    "targetHitPct": 50.1,
+    "hitTimeMedIST": "13:45 IST",
+    "usedMed": 6,
+    "pct5": 50.1,
+    "pct20": 0.3,
+    "pct30": 0.1,
+    "lossDaysPct": 46,
+    "avgDay": -2.32,
+    "net": -1759,
+    "worstDay": -117,
+    "bestDay": 42,
+    "maxDD": -1873,
+    "worstLossStreak": 8,
+    "periods": {
+     "A": {
+      "days": 223,
+      "net": -442
+     },
+     "B": {
+      "days": 231,
+      "net": -721
+     },
+     "C": {
+      "days": 305,
+      "net": -596
+     }
+    },
+    "random": {
+     "net": -1207,
+     "avgDay": -1.59,
+     "targetHitPct": 36.4,
+     "lossDaysPct": 51.4,
+     "maxDD": -1232,
+     "worstDay": -70,
+     "pct20": 0
+    },
+    "beatRandom": "2/20"
+   },
+   "sirf forex 28 · target $20": {
+    "days": 759,
+    "pairsAvg": 11.1,
+    "targetHitPct": 18.4,
+    "hitTimeMedIST": "18:15 IST",
+    "usedMed": 9,
+    "pct5": 28.6,
+    "pct20": 18.4,
+    "pct30": 0.7,
+    "lossDaysPct": 63.1,
+    "avgDay": -3.28,
+    "net": -2493,
+    "worstDay": -117,
+    "bestDay": 44,
+    "maxDD": -2872,
+    "worstLossStreak": 11,
+    "periods": {
+     "A": {
+      "days": 223,
+      "net": -302
+     },
+     "B": {
+      "days": 231,
+      "net": -1075
+     },
+     "C": {
+      "days": 305,
+      "net": -1116
+     }
+    },
+    "random": {
+     "net": -1401,
+     "avgDay": -1.85,
+     "targetHitPct": 5.4,
+     "lossDaysPct": 59.4,
+     "maxDD": -1420,
+     "worstDay": -84,
+     "pct20": 5.4
+    },
+    "beatRandom": "0/20"
+   },
+   "sirf forex 28 · target $30": {
+    "days": 759,
+    "pairsAvg": 11.1,
+    "targetHitPct": 11.5,
+    "hitTimeMedIST": "18:45 IST",
+    "usedMed": 11,
+    "pct5": 26.7,
+    "pct20": 12.9,
+    "pct30": 11.5,
+    "lossDaysPct": 64.4,
+    "avgDay": -3.15,
+    "net": -2388,
+    "worstDay": -151,
+    "bestDay": 53,
+    "maxDD": -2919,
+    "worstLossStreak": 11,
+    "periods": {
+     "A": {
+      "days": 223,
+      "net": -324
+     },
+     "B": {
+      "days": 231,
+      "net": -1096
+     },
+     "C": {
+      "days": 305,
+      "net": -968
+     }
+    },
+    "random": {
+     "net": -1402,
+     "avgDay": -1.85,
+     "targetHitPct": 1.8,
+     "lossDaysPct": 59.9,
+     "maxDD": -1447,
+     "worstDay": -84,
+     "pct20": 3
+    },
+    "beatRandom": "0/20"
+   },
+   "gold + BTC + US OIL · bina target": {
+    "days": 674,
+    "pairsAvg": 1.7,
+    "targetHitPct": null,
+    "hitTimeMedIST": null,
+    "usedMed": null,
+    "pct5": 37.5,
+    "pct20": 18.8,
+    "pct30": 12.3,
+    "lossDaysPct": 49.7,
+    "avgDay": -0.49,
+    "net": -328,
+    "worstDay": -291,
+    "bestDay": 345,
+    "maxDD": -1069,
+    "worstLossStreak": 9,
+    "periods": {
+     "A": {
+      "days": 195,
+      "net": 70
+     },
+     "B": {
+      "days": 198,
+      "net": -240
+     },
+     "C": {
+      "days": 281,
+      "net": -158
+     }
+    },
+    "random": {
+     "net": -563,
+     "avgDay": -0.84,
+     "targetHitPct": 0,
+     "lossDaysPct": 50.3,
+     "maxDD": -1440,
+     "worstDay": -282,
+     "pct20": 17.5
+    },
+    "beatRandom": "11/20"
+   },
+   "gold + BTC + US OIL · target $5": {
+    "days": 674,
+    "pairsAvg": 1.7,
+    "targetHitPct": 68.5,
+    "hitTimeMedIST": "13:45 IST",
+    "usedMed": 1,
+    "pct5": 68.5,
+    "pct20": 0,
+    "pct30": 0,
+    "lossDaysPct": 26.4,
+    "avgDay": -0.25,
+    "net": -166,
+    "worstDay": -291,
+    "bestDay": 18,
+    "maxDD": -681,
+    "worstLossStreak": 5,
+    "periods": {
+     "A": {
+      "days": 195,
+      "net": -52
+     },
+     "B": {
+      "days": 198,
+      "net": -177
+     },
+     "C": {
+      "days": 281,
+      "net": 62
+     }
+    },
+    "random": {
+     "net": -178,
+     "avgDay": -0.26,
+     "targetHitPct": 68.8,
+     "lossDaysPct": 26.1,
+     "maxDD": -649,
+     "worstDay": -277,
+     "pct20": 0
+    },
+    "beatRandom": "11/20"
+   },
+   "gold + BTC + US OIL · target $20": {
+    "days": 674,
+    "pairsAvg": 1.7,
+    "targetHitPct": 32.3,
+    "hitTimeMedIST": "18:30 IST",
+    "usedMed": 1,
+    "pct5": 44.8,
+    "pct20": 32.3,
+    "pct30": 0.3,
+    "lossDaysPct": 44.1,
+    "avgDay": -0.59,
+    "net": -401,
+    "worstDay": -291,
+    "bestDay": 36,
+    "maxDD": -965,
+    "worstLossStreak": 6,
+    "periods": {
+     "A": {
+      "days": 195,
+      "net": -34
+     },
+     "B": {
+      "days": 198,
+      "net": 0
+     },
+     "C": {
+      "days": 281,
+      "net": -366
+     }
+    },
+    "random": {
+     "net": -743,
+     "avgDay": -1.1,
+     "targetHitPct": 30.9,
+     "lossDaysPct": 45,
+     "maxDD": -1053,
+     "worstDay": -277,
+     "pct20": 30.9
+    },
+    "beatRandom": "17/20"
+   },
+   "gold + BTC + US OIL · target $30": {
+    "days": 674,
+    "pairsAvg": 1.7,
+    "targetHitPct": 22,
+    "hitTimeMedIST": "18:45 IST",
+    "usedMed": 1,
+    "pct5": 42.9,
+    "pct20": 25.7,
+    "pct30": 22,
+    "lossDaysPct": 45.4,
+    "avgDay": 0.41,
+    "net": 275,
+    "worstDay": -291,
+    "bestDay": 45,
+    "maxDD": -664,
+    "worstLossStreak": 6,
+    "periods": {
+     "A": {
+      "days": 195,
+      "net": 112
+     },
+     "B": {
+      "days": 198,
+      "net": 61
+     },
+     "C": {
+      "days": 281,
+      "net": 102
+     }
+    },
+    "random": {
+     "net": -457,
+     "avgDay": -0.68,
+     "targetHitPct": 19.7,
+     "lossDaysPct": 46.7,
+     "maxDD": -1228,
+     "worstDay": -282,
+     "pct20": 23
+    },
+    "beatRandom": "19/20"
+   }
+  },
+  "TREND · TP $10": {
+   "sab 32 · bina target": {
+    "days": 869,
+    "pairsAvg": 20.4,
+    "targetHitPct": null,
+    "hitTimeMedIST": null,
+    "usedMed": null,
+    "pct5": 39.2,
+    "pct20": 26.7,
+    "pct30": 21.1,
+    "lossDaysPct": 51.7,
+    "avgDay": -5.96,
+    "net": -5175,
+    "worstDay": -649,
+    "bestDay": 292,
+    "maxDD": -6660,
+    "worstLossStreak": 8,
+    "periods": {
+     "A": {
+      "days": 251,
+      "net": -907
+     },
+     "B": {
+      "days": 267,
+      "net": -2238
+     },
+     "C": {
+      "days": 351,
+      "net": -2030
+     }
+    },
+    "random": {
+     "net": -5217,
+     "avgDay": -6,
+     "targetHitPct": 0,
+     "lossDaysPct": 54.2,
+     "maxDD": -5528,
+     "worstDay": -503,
+     "pct20": 23
+    },
+    "beatRandom": "11/20"
+   },
+   "sab 32 · target $5": {
+    "days": 869,
+    "pairsAvg": 20.4,
+    "targetHitPct": 73.4,
+    "hitTimeMedIST": "07:30 IST",
+    "usedMed": 13,
+    "pct5": 73.4,
+    "pct20": 2.9,
+    "pct30": 0.9,
+    "lossDaysPct": 23,
+    "avgDay": -3.74,
+    "net": -3249,
+    "worstDay": -264,
+    "bestDay": 42,
+    "maxDD": -3421,
+    "worstLossStreak": 5,
+    "periods": {
+     "A": {
+      "days": 251,
+      "net": -1133
+     },
+     "B": {
+      "days": 267,
+      "net": -638
+     },
+     "C": {
+      "days": 351,
+      "net": -1478
+     }
+    },
+    "random": {
+     "net": -4291,
+     "avgDay": -4.94,
+     "targetHitPct": 70.1,
+     "lossDaysPct": 26.9,
+     "maxDD": -4302,
+     "worstDay": -347,
+     "pct20": 0.9
+    },
+    "beatRandom": "16/20"
+   },
+   "sab 32 · target $20": {
+    "days": 869,
+    "pairsAvg": 20.4,
+    "targetHitPct": 48.1,
+    "hitTimeMedIST": "11:15 IST",
+    "usedMed": 16,
+    "pct5": 53.5,
+    "pct20": 48.1,
+    "pct30": 7.4,
+    "lossDaysPct": 39,
+    "avgDay": -5.87,
+    "net": -5102,
+    "worstDay": -629,
+    "bestDay": 89,
+    "maxDD": -5492,
+    "worstLossStreak": 7,
+    "periods": {
+     "A": {
+      "days": 251,
+      "net": -1705
+     },
+     "B": {
+      "days": 267,
+      "net": -1364
+     },
+     "C": {
+      "days": 351,
+      "net": -2033
+     }
+    },
+    "random": {
+     "net": -4871,
+     "avgDay": -5.61,
+     "targetHitPct": 41.8,
+     "lossDaysPct": 43.8,
+     "maxDD": -5177,
+     "worstDay": -503,
+     "pct20": 41.8
+    },
+    "beatRandom": "8/20"
+   },
+   "sab 32 · target $30": {
+    "days": 869,
+    "pairsAvg": 20.4,
+    "targetHitPct": 38.9,
+    "hitTimeMedIST": "13:15 IST",
+    "usedMed": 17,
+    "pct5": 48.9,
+    "pct20": 40.4,
+    "pct30": 38.9,
+    "lossDaysPct": 42.9,
+    "avgDay": -5.25,
+    "net": -4566,
+    "worstDay": -629,
+    "bestDay": 89,
+    "maxDD": -5228,
+    "worstLossStreak": 7,
+    "periods": {
+     "A": {
+      "days": 251,
+      "net": -1350
+     },
+     "B": {
+      "days": 267,
+      "net": -1545
+     },
+     "C": {
+      "days": 351,
+      "net": -1671
+     }
+    },
+    "random": {
+     "net": -5044,
+     "avgDay": -5.8,
+     "targetHitPct": 31.3,
+     "lossDaysPct": 48.8,
+     "maxDD": -5358,
+     "worstDay": -503,
+     "pct20": 33
+    },
+    "beatRandom": "12/20"
+   },
+   "sirf forex 28 · bina target": {
+    "days": 637,
+    "pairsAvg": 24.1,
+    "targetHitPct": null,
+    "hitTimeMedIST": null,
+    "usedMed": null,
+    "pct5": 38,
+    "pct20": 23.7,
+    "pct30": 17.3,
+    "lossDaysPct": 56.2,
+    "avgDay": -6.7,
+    "net": -4265,
+    "worstDay": -391,
+    "bestDay": 209,
+    "maxDD": -5385,
+    "worstLossStreak": 8,
+    "periods": {
+     "A": {
+      "days": 184,
+      "net": -746
+     },
+     "B": {
+      "days": 197,
+      "net": -2130
+     },
+     "C": {
+      "days": 256,
+      "net": -1389
+     }
+    },
+    "random": {
+     "net": -2820,
+     "avgDay": -4.43,
+     "targetHitPct": 0,
+     "lossDaysPct": 60.4,
+     "maxDD": -2954,
+     "worstDay": -97,
+     "pct20": 9.6
+    },
+    "beatRandom": "0/20"
+   },
+   "sirf forex 28 · target $5": {
+    "days": 637,
+    "pairsAvg": 24.1,
+    "targetHitPct": 72.1,
+    "hitTimeMedIST": "07:45 IST",
+    "usedMed": 15,
+    "pct5": 72.1,
+    "pct20": 3.3,
+    "pct30": 1.1,
+    "lossDaysPct": 27.5,
+    "avgDay": -4.85,
+    "net": -3089,
+    "worstDay": -179,
+    "bestDay": 48,
+    "maxDD": -3197,
+    "worstLossStreak": 3,
+    "periods": {
+     "A": {
+      "days": 184,
+      "net": -831
+     },
+     "B": {
+      "days": 197,
+      "net": -1283
+     },
+     "C": {
+      "days": 256,
+      "net": -975
+     }
+    },
+    "random": {
+     "net": -2815,
+     "avgDay": -4.42,
+     "targetHitPct": 52.4,
+     "lossDaysPct": 44.6,
+     "maxDD": -2913,
+     "worstDay": -88,
+     "pct20": 0.3
+    },
+    "beatRandom": "6/20"
+   },
+   "sirf forex 28 · target $20": {
+    "days": 637,
+    "pairsAvg": 24.1,
+    "targetHitPct": 44,
+    "hitTimeMedIST": "13:45 IST",
+    "usedMed": 17,
+    "pct5": 49.1,
+    "pct20": 44,
+    "pct30": 5,
+    "lossDaysPct": 46.6,
+    "avgDay": -6.57,
+    "net": -4188,
+    "worstDay": -179,
+    "bestDay": 68,
+    "maxDD": -4613,
+    "worstLossStreak": 6,
+    "periods": {
+     "A": {
+      "days": 184,
+      "net": -1097
+     },
+     "B": {
+      "days": 197,
+      "net": -1829
+     },
+     "C": {
+      "days": 256,
+      "net": -1262
+     }
+    },
+    "random": {
+     "net": -2682,
+     "avgDay": -4.21,
+     "targetHitPct": 18.1,
+     "lossDaysPct": 58.9,
+     "maxDD": -2780,
+     "worstDay": -94,
+     "pct20": 18.1
+    },
+    "beatRandom": "0/20"
+   },
+   "sirf forex 28 · target $30": {
+    "days": 637,
+    "pairsAvg": 24.1,
+    "targetHitPct": 31.6,
+    "hitTimeMedIST": "15:00 IST",
+    "usedMed": 18,
+    "pct5": 43.5,
+    "pct20": 33.8,
+    "pct30": 31.6,
+    "lossDaysPct": 51.2,
+    "avgDay": -6.17,
+    "net": -3929,
+    "worstDay": -179,
+    "bestDay": 97,
+    "maxDD": -4581,
+    "worstLossStreak": 8,
+    "periods": {
+     "A": {
+      "days": 184,
+      "net": -848
+     },
+     "B": {
+      "days": 197,
+      "net": -1994
+     },
+     "C": {
+      "days": 256,
+      "net": -1086
+     }
+    },
+    "random": {
+     "net": -2827,
+     "avgDay": -4.44,
+     "targetHitPct": 8.6,
+     "lossDaysPct": 59.8,
+     "maxDD": -2875,
+     "worstDay": -97,
+     "pct20": 11.5
+    },
+    "beatRandom": "0/20"
+   },
+   "gold + BTC + US OIL · bina target": {
+    "days": 864,
+    "pairsAvg": 2.1,
+    "targetHitPct": null,
+    "hitTimeMedIST": null,
+    "usedMed": null,
+    "pct5": 40.3,
+    "pct20": 24.9,
+    "pct30": 19.3,
+    "lossDaysPct": 48.8,
+    "avgDay": -0.93,
+    "net": -808,
+    "worstDay": -542,
+    "bestDay": 248,
+    "maxDD": -1920,
+    "worstLossStreak": 10,
+    "periods": {
+     "A": {
+      "days": 247,
+      "net": -167
+     },
+     "B": {
+      "days": 267,
+      "net": -46
+     },
+     "C": {
+      "days": 350,
+      "net": -595
+     }
+    },
+    "random": {
+     "net": -2234,
+     "avgDay": -2.59,
+     "targetHitPct": 0,
+     "lossDaysPct": 51.2,
+     "maxDD": -3414,
+     "worstDay": -538,
+     "pct20": 23.6
+    },
+    "beatRandom": "15/20"
+   },
+   "gold + BTC + US OIL · target $5": {
+    "days": 864,
+    "pairsAvg": 2.1,
+    "targetHitPct": 74.3,
+    "hitTimeMedIST": "07:30 IST",
+    "usedMed": 2,
+    "pct5": 74.3,
+    "pct20": 0.6,
+    "pct30": 0,
+    "lossDaysPct": 21.9,
+    "avgDay": -0.53,
+    "net": -454,
+    "worstDay": -187,
+    "bestDay": 26,
+    "maxDD": -687,
+    "worstLossStreak": 5,
+    "periods": {
+     "A": {
+      "days": 247,
+      "net": -353
+     },
+     "B": {
+      "days": 267,
+      "net": 125
+     },
+     "C": {
+      "days": 350,
+      "net": -225
+     }
+    },
+    "random": {
+     "net": -926,
+     "avgDay": -1.07,
+     "targetHitPct": 74.9,
+     "lossDaysPct": 22.3,
+     "maxDD": -1106,
+     "worstDay": -203,
+     "pct20": 0.5
+    },
+    "beatRandom": "14/20"
+   },
+   "gold + BTC + US OIL · target $20": {
+    "days": 864,
+    "pairsAvg": 2.1,
+    "targetHitPct": 43.9,
+    "hitTimeMedIST": "12:45 IST",
+    "usedMed": 2,
+    "pct5": 51.5,
+    "pct20": 43.9,
+    "pct30": 2.4,
+    "lossDaysPct": 40,
+    "avgDay": -1.43,
+    "net": -1235,
+    "worstDay": -542,
+    "bestDay": 68,
+    "maxDD": -1416,
+    "worstLossStreak": 8,
+    "periods": {
+     "A": {
+      "days": 247,
+      "net": -345
+     },
+     "B": {
+      "days": 267,
+      "net": 68
+     },
+     "C": {
+      "days": 350,
+      "net": -958
+     }
+    },
+    "random": {
+     "net": -2099,
+     "avgDay": -2.43,
+     "targetHitPct": 42.1,
+     "lossDaysPct": 41.2,
+     "maxDD": -2411,
+     "worstDay": -538,
+     "pct20": 42.1
+    },
+    "beatRandom": "17/20"
+   },
+   "gold + BTC + US OIL · target $30": {
+    "days": 864,
+    "pairsAvg": 2.1,
+    "targetHitPct": 33,
+    "hitTimeMedIST": "15:30 IST",
+    "usedMed": 2,
+    "pct5": 46.3,
+    "pct20": 35.3,
+    "pct30": 33,
+    "lossDaysPct": 43.6,
+    "avgDay": -0.97,
+    "net": -835,
+    "worstDay": -542,
+    "bestDay": 68,
+    "maxDD": -1039,
+    "worstLossStreak": 8,
+    "periods": {
+     "A": {
+      "days": 247,
+      "net": -274
+     },
+     "B": {
+      "days": 267,
+      "net": -15
+     },
+     "C": {
+      "days": 350,
+      "net": -545
+     }
+    },
+    "random": {
+     "net": -1963,
+     "avgDay": -2.27,
+     "targetHitPct": 31.7,
+     "lossDaysPct": 45.4,
+     "maxDD": -2520,
+     "worstDay": -538,
+     "pct20": 33.9
+    },
+    "beatRandom": "17/20"
+   }
+  },
+  "TREND · TP $5": {
+   "sab 32 · bina target": {
+    "days": 869,
+    "pairsAvg": 20.4,
+    "targetHitPct": null,
+    "hitTimeMedIST": null,
+    "usedMed": null,
+    "pct5": 38.1,
+    "pct20": 25.2,
+    "pct30": 20.9,
+    "lossDaysPct": 52.4,
+    "avgDay": -7.44,
+    "net": -6462,
+    "worstDay": -654,
+    "bestDay": 288,
+    "maxDD": -7916,
+    "worstLossStreak": 7,
+    "periods": {
+     "A": {
+      "days": 251,
+      "net": -1139
+     },
+     "B": {
+      "days": 267,
+      "net": -2654
+     },
+     "C": {
+      "days": 351,
+      "net": -2668
+     }
+    },
+    "random": {
+     "net": -5642,
+     "avgDay": -6.49,
+     "targetHitPct": 0,
+     "lossDaysPct": 54.2,
+     "maxDD": -5904,
+     "worstDay": -461,
+     "pct20": 22.9
+    },
+    "beatRandom": "8/20"
+   },
+   "sab 32 · target $5": {
+    "days": 869,
+    "pairsAvg": 20.4,
+    "targetHitPct": 72.4,
+    "hitTimeMedIST": "07:30 IST",
+    "usedMed": 14,
+    "pct5": 72.4,
+    "pct20": 2.5,
+    "pct30": 0.6,
+    "lossDaysPct": 24.1,
+    "avgDay": -5.44,
+    "net": -4729,
+    "worstDay": -583,
+    "bestDay": 38,
+    "maxDD": -5009,
+    "worstLossStreak": 5,
+    "periods": {
+     "A": {
+      "days": 251,
+      "net": -1518
+     },
+     "B": {
+      "days": 267,
+      "net": -751
+     },
+     "C": {
+      "days": 351,
+      "net": -2461
+     }
+    },
+    "random": {
+     "net": -4489,
+     "avgDay": -5.17,
+     "targetHitPct": 69.4,
+     "lossDaysPct": 28,
+     "maxDD": -4562,
+     "worstDay": -226,
+     "pct20": 0.3
+    },
+    "beatRandom": "8/20"
+   },
+   "sab 32 · target $20": {
+    "days": 869,
+    "pairsAvg": 20.4,
+    "targetHitPct": 47.5,
+    "hitTimeMedIST": "12:15 IST",
+    "usedMed": 16,
+    "pct5": 52.9,
+    "pct20": 47.5,
+    "pct30": 5.6,
+    "lossDaysPct": 39.2,
+    "avgDay": -5.92,
+    "net": -5143,
+    "worstDay": -583,
+    "bestDay": 83,
+    "maxDD": -5593,
+    "worstLossStreak": 7,
+    "periods": {
+     "A": {
+      "days": 251,
+      "net": -1567
+     },
+     "B": {
+      "days": 267,
+      "net": -1483
+     },
+     "C": {
+      "days": 351,
+      "net": -2093
+     }
+    },
+    "random": {
+     "net": -5247,
+     "avgDay": -6.04,
+     "targetHitPct": 40.7,
+     "lossDaysPct": 44.4,
+     "maxDD": -5255,
+     "worstDay": -348,
+     "pct20": 40.7
+    },
+    "beatRandom": "11/20"
+   },
+   "sab 32 · target $30": {
+    "days": 869,
+    "pairsAvg": 20.4,
+    "targetHitPct": 38.3,
+    "hitTimeMedIST": "12:45 IST",
+    "usedMed": 17,
+    "pct5": 48.2,
+    "pct20": 39.5,
+    "pct30": 38.3,
+    "lossDaysPct": 43.4,
+    "avgDay": -5.76,
+    "net": -5004,
+    "worstDay": -583,
+    "bestDay": 83,
+    "maxDD": -5736,
+    "worstLossStreak": 7,
+    "periods": {
+     "A": {
+      "days": 251,
+      "net": -1501
+     },
+     "B": {
+      "days": 267,
+      "net": -1662
+     },
+     "C": {
+      "days": 351,
+      "net": -1841
+     }
+    },
+    "random": {
+     "net": -4916,
+     "avgDay": -5.66,
+     "targetHitPct": 30,
+     "lossDaysPct": 48.9,
+     "maxDD": -5128,
+     "worstDay": -461,
+     "pct20": 31.9
+    },
+    "beatRandom": "10/20"
+   },
+   "sirf forex 28 · bina target": {
+    "days": 637,
+    "pairsAvg": 24.1,
+    "targetHitPct": null,
+    "hitTimeMedIST": null,
+    "usedMed": null,
+    "pct5": 37.2,
+    "pct20": 24,
+    "pct30": 17.1,
+    "lossDaysPct": 56.7,
+    "avgDay": -7.42,
+    "net": -4726,
+    "worstDay": -385,
+    "bestDay": 206,
+    "maxDD": -5819,
+    "worstLossStreak": 8,
+    "periods": {
+     "A": {
+      "days": 184,
+      "net": -910
+     },
+     "B": {
+      "days": 197,
+      "net": -2265
+     },
+     "C": {
+      "days": 256,
+      "net": -1552
+     }
+    },
+    "random": {
+     "net": -3386,
+     "avgDay": -5.32,
+     "targetHitPct": 0,
+     "lossDaysPct": 62.2,
+     "maxDD": -3465,
+     "worstDay": -137,
+     "pct20": 9.1
+    },
+    "beatRandom": "0/20"
+   },
+   "sirf forex 28 · target $5": {
+    "days": 637,
+    "pairsAvg": 24.1,
+    "targetHitPct": 72.4,
+    "hitTimeMedIST": "08:00 IST",
+    "usedMed": 15,
+    "pct5": 72.4,
+    "pct20": 3,
+    "pct30": 0.6,
+    "lossDaysPct": 27.2,
+    "avgDay": -4.94,
+    "net": -3150,
+    "worstDay": -182,
+    "bestDay": 36,
+    "maxDD": -3258,
+    "worstLossStreak": 3,
+    "periods": {
+     "A": {
+      "days": 184,
+      "net": -810
+     },
+     "B": {
+      "days": 197,
+      "net": -1346
+     },
+     "C": {
+      "days": 256,
+      "net": -994
+     }
+    },
+    "random": {
+     "net": -3005,
+     "avgDay": -4.72,
+     "targetHitPct": 52.3,
+     "lossDaysPct": 46,
+     "maxDD": -3019,
+     "worstDay": -90,
+     "pct20": 0.3
+    },
+    "beatRandom": "8/20"
+   },
+   "sirf forex 28 · target $20": {
+    "days": 637,
+    "pairsAvg": 24.1,
+    "targetHitPct": 44,
+    "hitTimeMedIST": "13:45 IST",
+    "usedMed": 17,
+    "pct5": 49.1,
+    "pct20": 44,
+    "pct30": 3.9,
+    "lossDaysPct": 46.8,
+    "avgDay": -6.77,
+    "net": -4310,
+    "worstDay": -182,
+    "bestDay": 61,
+    "maxDD": -4703,
+    "worstLossStreak": 6,
+    "periods": {
+     "A": {
+      "days": 184,
+      "net": -1135
+     },
+     "B": {
+      "days": 197,
+      "net": -1846
+     },
+     "C": {
+      "days": 256,
+      "net": -1329
+     }
+    },
+    "random": {
+     "net": -3281,
+     "avgDay": -5.15,
+     "targetHitPct": 17.3,
+     "lossDaysPct": 60.9,
+     "maxDD": -3338,
+     "worstDay": -115,
+     "pct20": 17.3
+    },
+    "beatRandom": "0/20"
+   },
+   "sirf forex 28 · target $30": {
+    "days": 637,
+    "pairsAvg": 24.1,
+    "targetHitPct": 31.2,
+    "hitTimeMedIST": "15:00 IST",
+    "usedMed": 18,
+    "pct5": 42.7,
+    "pct20": 33.4,
+    "pct30": 31.2,
+    "lossDaysPct": 51.8,
+    "avgDay": -6.72,
+    "net": -4281,
+    "worstDay": -182,
+    "bestDay": 76,
+    "maxDD": -4900,
+    "worstLossStreak": 8,
+    "periods": {
+     "A": {
+      "days": 184,
+      "net": -1001
+     },
+     "B": {
+      "days": 197,
+      "net": -2085
+     },
+     "C": {
+      "days": 256,
+      "net": -1195
+     }
+    },
+    "random": {
+     "net": -3349,
+     "avgDay": -5.26,
+     "targetHitPct": 8,
+     "lossDaysPct": 61.9,
+     "maxDD": -3387,
+     "worstDay": -117,
+     "pct20": 10.7
+    },
+    "beatRandom": "0/20"
+   },
+   "gold + BTC + US OIL · bina target": {
+    "days": 864,
+    "pairsAvg": 2.1,
+    "targetHitPct": null,
+    "hitTimeMedIST": null,
+    "usedMed": null,
+    "pct5": 40.2,
+    "pct20": 24.2,
+    "pct30": 19,
+    "lossDaysPct": 50,
+    "avgDay": -1.9,
+    "net": -1639,
+    "worstDay": -500,
+    "bestDay": 205,
+    "maxDD": -2330,
+    "worstLossStreak": 9,
+    "periods": {
+     "A": {
+      "days": 247,
+      "net": -236
+     },
+     "B": {
+      "days": 267,
+      "net": -339
+     },
+     "C": {
+      "days": 350,
+      "net": -1063
+     }
+    },
+    "random": {
+     "net": -2468,
+     "avgDay": -2.86,
+     "targetHitPct": 0,
+     "lossDaysPct": 51.2,
+     "maxDD": -3545,
+     "worstDay": -490,
+     "pct20": 23
+    },
+    "beatRandom": "15/20"
+   },
+   "gold + BTC + US OIL · target $5": {
+    "days": 864,
+    "pairsAvg": 2.1,
+    "targetHitPct": 73.5,
+    "hitTimeMedIST": "07:30 IST",
+    "usedMed": 2,
+    "pct5": 73.5,
+    "pct20": 0.2,
+    "pct30": 0,
+    "lossDaysPct": 22.6,
+    "avgDay": -0.84,
+    "net": -726,
+    "worstDay": -188,
+    "bestDay": 26,
+    "maxDD": -941,
+    "worstLossStreak": 6,
+    "periods": {
+     "A": {
+      "days": 247,
+      "net": -446
+     },
+     "B": {
+      "days": 267,
+      "net": -46
+     },
+     "C": {
+      "days": 350,
+      "net": -234
+     }
+    },
+    "random": {
+     "net": -1152,
+     "avgDay": -1.33,
+     "targetHitPct": 74.2,
+     "lossDaysPct": 22.8,
+     "maxDD": -1282,
+     "worstDay": -188,
+     "pct20": 0.1
+    },
+    "beatRandom": "15/20"
+   },
+   "gold + BTC + US OIL · target $20": {
+    "days": 864,
+    "pairsAvg": 2.1,
+    "targetHitPct": 41.9,
+    "hitTimeMedIST": "13:00 IST",
+    "usedMed": 2,
+    "pct5": 50.9,
+    "pct20": 41.9,
+    "pct30": 1,
+    "lossDaysPct": 40.7,
+    "avgDay": -1.73,
+    "net": -1497,
+    "worstDay": -286,
+    "bestDay": 40,
+    "maxDD": -1673,
+    "worstLossStreak": 8,
+    "periods": {
+     "A": {
+      "days": 247,
+      "net": -415
+     },
+     "B": {
+      "days": 267,
+      "net": -118
+     },
+     "C": {
+      "days": 350,
+      "net": -964
+     }
+    },
+    "random": {
+     "net": -2022,
+     "avgDay": -2.34,
+     "targetHitPct": 41.9,
+     "lossDaysPct": 41.8,
+     "maxDD": -2481,
+     "worstDay": -349,
+     "pct20": 41.9
+    },
+    "beatRandom": "13/20"
+   },
+   "gold + BTC + US OIL · target $30": {
+    "days": 864,
+    "pairsAvg": 2.1,
+    "targetHitPct": 32.2,
+    "hitTimeMedIST": "16:15 IST",
+    "usedMed": 2,
+    "pct5": 46.3,
+    "pct20": 34,
+    "pct30": 32.2,
+    "lossDaysPct": 44.4,
+    "avgDay": -1.86,
+    "net": -1608,
+    "worstDay": -500,
+    "bestDay": 51,
+    "maxDD": -1969,
+    "worstLossStreak": 8,
+    "periods": {
+     "A": {
+      "days": 247,
+      "net": -300
+     },
+     "B": {
+      "days": 267,
+      "net": -144
+     },
+     "C": {
+      "days": 350,
+      "net": -1165
+     }
+    },
+    "random": {
+     "net": -2227,
+     "avgDay": -2.58,
+     "targetHitPct": 30.6,
+     "lossDaysPct": 45.8,
+     "maxDD": -2432,
+     "worstDay": -490,
+     "pct20": 32.5
+    },
+    "beatRandom": "13/20"
+   }
+  },
+  "PREV · TP $10": {
+   "sab 32 · bina target": {
+    "days": 903,
+    "pairsAvg": 23,
+    "targetHitPct": null,
+    "hitTimeMedIST": null,
+    "usedMed": null,
+    "pct5": 39.1,
+    "pct20": 26.4,
+    "pct30": 21.7,
+    "lossDaysPct": 51.4,
+    "avgDay": -6.22,
+    "net": -5621,
+    "worstDay": -671,
+    "bestDay": 342,
+    "maxDD": -6208,
+    "worstLossStreak": 10,
+    "periods": {
+     "A": {
+      "days": 269,
+      "net": -1416
+     },
+     "B": {
+      "days": 275,
+      "net": -2490
+     },
+     "C": {
+      "days": 359,
+      "net": -1715
+     }
+    },
+    "random": {
+     "net": -5487,
+     "avgDay": -6.08,
+     "targetHitPct": 0,
+     "lossDaysPct": 54.2,
+     "maxDD": -5659,
+     "worstDay": -437,
+     "pct20": 23.1
+    },
+    "beatRandom": "10/20"
+   },
+   "sab 32 · target $5": {
+    "days": 903,
+    "pairsAvg": 23,
+    "targetHitPct": 74.5,
+    "hitTimeMedIST": "07:30 IST",
+    "usedMed": 15,
+    "pct5": 74.5,
+    "pct20": 4.3,
+    "pct30": 1,
+    "lossDaysPct": 21.7,
+    "avgDay": -4.23,
+    "net": -3821,
+    "worstDay": -374,
+    "bestDay": 62,
+    "maxDD": -3924,
+    "worstLossStreak": 5,
+    "periods": {
+     "A": {
+      "days": 269,
+      "net": -1817
+     },
+     "B": {
+      "days": 275,
+      "net": -635
+     },
+     "C": {
+      "days": 359,
+      "net": -1370
+     }
+    },
+    "random": {
+     "net": -4478,
+     "avgDay": -4.96,
+     "targetHitPct": 70.5,
+     "lossDaysPct": 26.2,
+     "maxDD": -4620,
+     "worstDay": -288,
+     "pct20": 1.1
+    },
+    "beatRandom": "17/20"
+   },
+   "sab 32 · target $20": {
+    "days": 903,
+    "pairsAvg": 23,
+    "targetHitPct": 48.2,
+    "hitTimeMedIST": "10:30 IST",
+    "usedMed": 18,
+    "pct5": 55.3,
+    "pct20": 48.2,
+    "pct30": 8.4,
+    "lossDaysPct": 36.4,
+    "avgDay": -4.65,
+    "net": -4198,
+    "worstDay": -374,
+    "bestDay": 62,
+    "maxDD": -4342,
+    "worstLossStreak": 5,
+    "periods": {
+     "A": {
+      "days": 269,
+      "net": -1592
+     },
+     "B": {
+      "days": 275,
+      "net": -1127
+     },
+     "C": {
+      "days": 359,
+      "net": -1479
+     }
+    },
+    "random": {
+     "net": -5472,
+     "avgDay": -6.06,
+     "targetHitPct": 42,
+     "lossDaysPct": 43.5,
+     "maxDD": -5654,
+     "worstDay": -411,
+     "pct20": 42
+    },
+    "beatRandom": "17/20"
+   },
+   "sab 32 · target $30": {
+    "days": 903,
+    "pairsAvg": 23,
+    "targetHitPct": 40.2,
+    "hitTimeMedIST": "12:30 IST",
+    "usedMed": 19,
+    "pct5": 50.3,
+    "pct20": 41.3,
+    "pct30": 40.2,
+    "lossDaysPct": 40.9,
+    "avgDay": -3.94,
+    "net": -3557,
+    "worstDay": -374,
+    "bestDay": 97,
+    "maxDD": -3780,
+    "worstLossStreak": 7,
+    "periods": {
+     "A": {
+      "days": 269,
+      "net": -1368
+     },
+     "B": {
+      "days": 275,
+      "net": -942
+     },
+     "C": {
+      "days": 359,
+      "net": -1248
+     }
+    },
+    "random": {
+     "net": -5815,
+     "avgDay": -6.44,
+     "targetHitPct": 32.1,
+     "lossDaysPct": 48.1,
+     "maxDD": -5923,
+     "worstDay": -411,
+     "pct20": 34
+    },
+    "beatRandom": "20/20"
+   },
+   "sirf forex 28 · bina target": {
+    "days": 644,
+    "pairsAvg": 27.9,
+    "targetHitPct": null,
+    "hitTimeMedIST": null,
+    "usedMed": null,
+    "pct5": 39.6,
+    "pct20": 26.1,
+    "pct30": 18,
+    "lossDaysPct": 55.4,
+    "avgDay": -8.09,
+    "net": -5212,
+    "worstDay": -413,
+    "bestDay": 182,
+    "maxDD": -5713,
+    "worstLossStreak": 13,
+    "periods": {
+     "A": {
+      "days": 191,
+      "net": -823
+     },
+     "B": {
+      "days": 197,
+      "net": -2816
+     },
+     "C": {
+      "days": 256,
+      "net": -1573
+     }
+    },
+    "random": {
+     "net": -2954,
+     "avgDay": -4.59,
+     "targetHitPct": 0,
+     "lossDaysPct": 61.3,
+     "maxDD": -3245,
+     "worstDay": -124,
+     "pct20": 11
+    },
+    "beatRandom": "0/20"
+   },
+   "sirf forex 28 · target $5": {
+    "days": 644,
+    "pairsAvg": 27.9,
+    "targetHitPct": 75.3,
+    "hitTimeMedIST": "08:30 IST",
+    "usedMed": 16,
+    "pct5": 75.3,
+    "pct20": 2.3,
+    "pct30": 1.2,
+    "lossDaysPct": 24.5,
+    "avgDay": -4.75,
+    "net": -3058,
+    "worstDay": -150,
+    "bestDay": 45,
+    "maxDD": -3089,
+    "worstLossStreak": 4,
+    "periods": {
+     "A": {
+      "days": 191,
+      "net": -1217
+     },
+     "B": {
+      "days": 197,
+      "net": -836
+     },
+     "C": {
+      "days": 256,
+      "net": -1006
+     }
+    },
+    "random": {
+     "net": -3162,
+     "avgDay": -4.91,
+     "targetHitPct": 53,
+     "lossDaysPct": 44.7,
+     "maxDD": -3169,
+     "worstDay": -101,
+     "pct20": 0.3
+    },
+    "beatRandom": "11/20"
+   },
+   "sirf forex 28 · target $20": {
+    "days": 644,
+    "pairsAvg": 27.9,
+    "targetHitPct": 47.4,
+    "hitTimeMedIST": "13:45 IST",
+    "usedMed": 18,
+    "pct5": 53.6,
+    "pct20": 47.4,
+    "pct30": 6.2,
+    "lossDaysPct": 43,
+    "avgDay": -5.23,
+    "net": -3367,
+    "worstDay": -176,
+    "bestDay": 87,
+    "maxDD": -3470,
+    "worstLossStreak": 8,
+    "periods": {
+     "A": {
+      "days": 191,
+      "net": -1160
+     },
+     "B": {
+      "days": 197,
+      "net": -990
+     },
+     "C": {
+      "days": 256,
+      "net": -1217
+     }
+    },
+    "random": {
+     "net": -3018,
+     "avgDay": -4.69,
+     "targetHitPct": 20,
+     "lossDaysPct": 58.9,
+     "maxDD": -3056,
+     "worstDay": -116,
+     "pct20": 20
+    },
+    "beatRandom": "7/20"
+   },
+   "sirf forex 28 · target $30": {
+    "days": 644,
+    "pairsAvg": 27.9,
+    "targetHitPct": 35.1,
+    "hitTimeMedIST": "14:30 IST",
+    "usedMed": 19,
+    "pct5": 47,
+    "pct20": 37.7,
+    "pct30": 35.1,
+    "lossDaysPct": 48.9,
+    "avgDay": -5.66,
+    "net": -3644,
+    "worstDay": -176,
+    "bestDay": 87,
+    "maxDD": -3846,
+    "worstLossStreak": 13,
+    "periods": {
+     "A": {
+      "days": 191,
+      "net": -1133
+     },
+     "B": {
+      "days": 197,
+      "net": -1305
+     },
+     "C": {
+      "days": 256,
+      "net": -1206
+     }
+    },
+    "random": {
+     "net": -2872,
+     "avgDay": -4.46,
+     "targetHitPct": 10.4,
+     "lossDaysPct": 60.4,
+     "maxDD": -3097,
+     "worstDay": -116,
+     "pct20": 13
+    },
+    "beatRandom": "5/20"
+   },
+   "gold + BTC + US OIL · bina target": {
+    "days": 902,
+    "pairsAvg": 2.4,
+    "targetHitPct": null,
+    "hitTimeMedIST": null,
+    "usedMed": null,
+    "pct5": 38.6,
+    "pct20": 23.4,
+    "pct30": 18.7,
+    "lossDaysPct": 50.2,
+    "avgDay": -0.3,
+    "net": -269,
+    "worstDay": -293,
+    "bestDay": 255,
+    "maxDD": -1203,
+    "worstLossStreak": 11,
+    "periods": {
+     "A": {
+      "days": 268,
+      "net": -630
+     },
+     "B": {
+      "days": 275,
+      "net": 408
+     },
+     "C": {
+      "days": 359,
+      "net": -47
+     }
+    },
+    "random": {
+     "net": -2243,
+     "avgDay": -2.49,
+     "targetHitPct": 0,
+     "lossDaysPct": 50.7,
+     "maxDD": -3062,
+     "worstDay": -396,
+     "pct20": 23.9
+    },
+    "beatRandom": "17/20"
+   },
+   "gold + BTC + US OIL · target $5": {
+    "days": 902,
+    "pairsAvg": 2.4,
+    "targetHitPct": 75.8,
+    "hitTimeMedIST": "07:15 IST",
+    "usedMed": 2,
+    "pct5": 75.8,
+    "pct20": 1,
+    "pct30": 0,
+    "lossDaysPct": 20.3,
+    "avgDay": 0.01,
+    "net": 10,
+    "worstDay": -206,
+    "bestDay": 30,
+    "maxDD": -816,
+    "worstLossStreak": 5,
+    "periods": {
+     "A": {
+      "days": 268,
+      "net": -217
+     },
+     "B": {
+      "days": 275,
+      "net": 276
+     },
+     "C": {
+      "days": 359,
+      "net": -49
+     }
+    },
+    "random": {
+     "net": -1187,
+     "avgDay": -1.32,
+     "targetHitPct": 74.9,
+     "lossDaysPct": 21.8,
+     "maxDD": -1433,
+     "worstDay": -213,
+     "pct20": 1
+    },
+    "beatRandom": "19/20"
+   },
+   "gold + BTC + US OIL · target $20": {
+    "days": 902,
+    "pairsAvg": 2.4,
+    "targetHitPct": 42.7,
+    "hitTimeMedIST": "11:15 IST",
+    "usedMed": 2,
+    "pct5": 51.6,
+    "pct20": 42.7,
+    "pct30": 3.1,
+    "lossDaysPct": 39.5,
+    "avgDay": -1.48,
+    "net": -1335,
+    "worstDay": -277,
+    "bestDay": 49,
+    "maxDD": -1549,
+    "worstLossStreak": 9,
+    "periods": {
+     "A": {
+      "days": 268,
+      "net": -369
+     },
+     "B": {
+      "days": 275,
+      "net": -153
+     },
+     "C": {
+      "days": 359,
+      "net": -814
+     }
+    },
+    "random": {
+     "net": -2772,
+     "avgDay": -3.07,
+     "targetHitPct": 44,
+     "lossDaysPct": 40.7,
+     "maxDD": -3047,
+     "worstDay": -396,
+     "pct20": 44
+    },
+    "beatRandom": "16/20"
+   },
+   "gold + BTC + US OIL · target $30": {
+    "days": 902,
+    "pairsAvg": 2.4,
+    "targetHitPct": 32,
+    "hitTimeMedIST": "13:30 IST",
+    "usedMed": 2,
+    "pct5": 44.6,
+    "pct20": 33.3,
+    "pct30": 32,
+    "lossDaysPct": 45.1,
+    "avgDay": -1.61,
+    "net": -1452,
+    "worstDay": -277,
+    "bestDay": 55,
+    "maxDD": -1615,
+    "worstLossStreak": 11,
+    "periods": {
+     "A": {
+      "days": 268,
+      "net": -574
+     },
+     "B": {
+      "days": 275,
+      "net": -384
+     },
+     "C": {
+      "days": 359,
+      "net": -495
+     }
+    },
+    "random": {
+     "net": -2530,
+     "avgDay": -2.8,
+     "targetHitPct": 33.3,
+     "lossDaysPct": 45.1,
+     "maxDD": -3041,
+     "worstDay": -396,
+     "pct20": 35.3
+    },
+    "beatRandom": "15/20"
+   }
+  },
+  "PREV · TP $5": {
+   "sab 32 · bina target": {
+    "days": 903,
+    "pairsAvg": 23,
+    "targetHitPct": null,
+    "hitTimeMedIST": null,
+    "usedMed": null,
+    "pct5": 38.5,
+    "pct20": 25.4,
+    "pct30": 21,
+    "lossDaysPct": 51.6,
+    "avgDay": -7.77,
+    "net": -7016,
+    "worstDay": -678,
+    "bestDay": 322,
+    "maxDD": -7593,
+    "worstLossStreak": 10,
+    "periods": {
+     "A": {
+      "days": 269,
+      "net": -1705
+     },
+     "B": {
+      "days": 275,
+      "net": -2933
+     },
+     "C": {
+      "days": 359,
+      "net": -2378
+     }
+    },
+    "random": {
+     "net": -6411,
+     "avgDay": -7.1,
+     "targetHitPct": 0,
+     "lossDaysPct": 53.7,
+     "maxDD": -6579,
+     "worstDay": -473,
+     "pct20": 23
+    },
+    "beatRandom": "5/20"
+   },
+   "sab 32 · target $5": {
+    "days": 903,
+    "pairsAvg": 23,
+    "targetHitPct": 74,
+    "hitTimeMedIST": "07:45 IST",
+    "usedMed": 15,
+    "pct5": 74,
+    "pct20": 2.7,
+    "pct30": 0.8,
+    "lossDaysPct": 22.3,
+    "avgDay": -4.21,
+    "net": -3800,
+    "worstDay": -353,
+    "bestDay": 53,
+    "maxDD": -3891,
+    "worstLossStreak": 5,
+    "periods": {
+     "A": {
+      "days": 269,
+      "net": -1765
+     },
+     "B": {
+      "days": 275,
+      "net": -608
+     },
+     "C": {
+      "days": 359,
+      "net": -1428
+     }
+    },
+    "random": {
+     "net": -4945,
+     "avgDay": -5.48,
+     "targetHitPct": 69.9,
+     "lossDaysPct": 27.1,
+     "maxDD": -5016,
+     "worstDay": -282,
+     "pct20": 0.7
+    },
+    "beatRandom": "20/20"
+   },
+   "sab 32 · target $20": {
+    "days": 903,
+    "pairsAvg": 23,
+    "targetHitPct": 47.7,
+    "hitTimeMedIST": "11:15 IST",
+    "usedMed": 18,
+    "pct5": 54.9,
+    "pct20": 47.7,
+    "pct30": 6,
+    "lossDaysPct": 37.1,
+    "avgDay": -5.41,
+    "net": -4882,
+    "worstDay": -353,
+    "bestDay": 69,
+    "maxDD": -5011,
+    "worstLossStreak": 7,
+    "periods": {
+     "A": {
+      "days": 269,
+      "net": -1761
+     },
+     "B": {
+      "days": 275,
+      "net": -1089
+     },
+     "C": {
+      "days": 359,
+      "net": -2032
+     }
+    },
+    "random": {
+     "net": -5826,
+     "avgDay": -6.45,
+     "targetHitPct": 41,
+     "lossDaysPct": 43.5,
+     "maxDD": -6213,
+     "worstDay": -434,
+     "pct20": 41
+    },
+    "beatRandom": "18/20"
+   },
+   "sab 32 · target $30": {
+    "days": 903,
+    "pairsAvg": 23,
+    "targetHitPct": 38.9,
+    "hitTimeMedIST": "12:45 IST",
+    "usedMed": 19,
+    "pct5": 49.8,
+    "pct20": 40.1,
+    "pct30": 38.9,
+    "lossDaysPct": 41.7,
+    "avgDay": -5.19,
+    "net": -4687,
+    "worstDay": -353,
+    "bestDay": 81,
+    "maxDD": -4896,
+    "worstLossStreak": 7,
+    "periods": {
+     "A": {
+      "days": 269,
+      "net": -1746
+     },
+     "B": {
+      "days": 275,
+      "net": -944
+     },
+     "C": {
+      "days": 359,
+      "net": -1998
+     }
+    },
+    "random": {
+     "net": -6032,
+     "avgDay": -6.68,
+     "targetHitPct": 31.3,
+     "lossDaysPct": 48.1,
+     "maxDD": -6160,
+     "worstDay": -473,
+     "pct20": 33.3
+    },
+    "beatRandom": "19/20"
+   },
+   "sirf forex 28 · bina target": {
+    "days": 644,
+    "pairsAvg": 27.9,
+    "targetHitPct": null,
+    "hitTimeMedIST": null,
+    "usedMed": null,
+    "pct5": 38.5,
+    "pct20": 25.2,
+    "pct30": 17.5,
+    "lossDaysPct": 56.2,
+    "avgDay": -8.82,
+    "net": -5679,
+    "worstDay": -408,
+    "bestDay": 179,
+    "maxDD": -6148,
+    "worstLossStreak": 13,
+    "periods": {
+     "A": {
+      "days": 191,
+      "net": -1033
+     },
+     "B": {
+      "days": 197,
+      "net": -2968
+     },
+     "C": {
+      "days": 256,
+      "net": -1678
+     }
+    },
+    "random": {
+     "net": -3920,
+     "avgDay": -6.09,
+     "targetHitPct": 0,
+     "lossDaysPct": 62.6,
+     "maxDD": -3976,
+     "worstDay": -122,
+     "pct20": 10.1
+    },
+    "beatRandom": "0/20"
+   },
+   "sirf forex 28 · target $5": {
+    "days": 644,
+    "pairsAvg": 27.9,
+    "targetHitPct": 74.5,
+    "hitTimeMedIST": "08:15 IST",
+    "usedMed": 16,
+    "pct5": 74.5,
+    "pct20": 2.2,
+    "pct30": 1.1,
+    "lossDaysPct": 25.3,
+    "avgDay": -5.19,
+    "net": -3340,
+    "worstDay": -151,
+    "bestDay": 44,
+    "maxDD": -3369,
+    "worstLossStreak": 4,
+    "periods": {
+     "A": {
+      "days": 191,
+      "net": -1388
+     },
+     "B": {
+      "days": 197,
+      "net": -908
+     },
+     "C": {
+      "days": 256,
+      "net": -1044
+     }
+    },
+    "random": {
+     "net": -3574,
+     "avgDay": -5.55,
+     "targetHitPct": 51.9,
+     "lossDaysPct": 46.7,
+     "maxDD": -3592,
+     "worstDay": -108,
+     "pct20": 0.3
+    },
+    "beatRandom": "16/20"
+   },
+   "sirf forex 28 · target $20": {
+    "days": 644,
+    "pairsAvg": 27.9,
+    "targetHitPct": 47.4,
+    "hitTimeMedIST": "13:45 IST",
+    "usedMed": 18,
+    "pct5": 53.1,
+    "pct20": 47.4,
+    "pct30": 5.3,
+    "lossDaysPct": 43.2,
+    "avgDay": -5.66,
+    "net": -3647,
+    "worstDay": -176,
+    "bestDay": 60,
+    "maxDD": -3726,
+    "worstLossStreak": 8,
+    "periods": {
+     "A": {
+      "days": 191,
+      "net": -1255
+     },
+     "B": {
+      "days": 197,
+      "net": -1059
+     },
+     "C": {
+      "days": 256,
+      "net": -1333
+     }
+    },
+    "random": {
+     "net": -3763,
+     "avgDay": -5.84,
+     "targetHitPct": 18.3,
+     "lossDaysPct": 61.5,
+     "maxDD": -3799,
+     "worstDay": -117,
+     "pct20": 18.3
+    },
+    "beatRandom": "14/20"
+   },
+   "sirf forex 28 · target $30": {
+    "days": 644,
+    "pairsAvg": 27.9,
+    "targetHitPct": 34.3,
+    "hitTimeMedIST": "14:45 IST",
+    "usedMed": 19,
+    "pct5": 46.1,
+    "pct20": 37.7,
+    "pct30": 34.3,
+    "lossDaysPct": 49.4,
+    "avgDay": -6.11,
+    "net": -3935,
+    "worstDay": -176,
+    "bestDay": 60,
+    "maxDD": -4084,
+    "worstLossStreak": 13,
+    "periods": {
+     "A": {
+      "days": 191,
+      "net": -1236
+     },
+     "B": {
+      "days": 197,
+      "net": -1326
+     },
+     "C": {
+      "days": 256,
+      "net": -1372
+     }
+    },
+    "random": {
+     "net": -3827,
+     "avgDay": -5.94,
+     "targetHitPct": 8.9,
+     "lossDaysPct": 62.6,
+     "maxDD": -3862,
+     "worstDay": -118,
+     "pct20": 11.8
+    },
+    "beatRandom": "9/20"
+   },
+   "gold + BTC + US OIL · bina target": {
+    "days": 902,
+    "pairsAvg": 2.4,
+    "targetHitPct": null,
+    "hitTimeMedIST": null,
+    "usedMed": null,
+    "pct5": 39,
+    "pct20": 23.7,
+    "pct30": 18.6,
+    "lossDaysPct": 50.4,
+    "avgDay": -1.32,
+    "net": -1194,
+    "worstDay": -292,
+    "bestDay": 204,
+    "maxDD": -1415,
+    "worstLossStreak": 11,
+    "periods": {
+     "A": {
+      "days": 268,
+      "net": -711
+     },
+     "B": {
+      "days": 275,
+      "net": 113
+     },
+     "C": {
+      "days": 359,
+      "net": -596
+     }
+    },
+    "random": {
+     "net": -2497,
+     "avgDay": -2.77,
+     "targetHitPct": 0,
+     "lossDaysPct": 50.8,
+     "maxDD": -3307,
+     "worstDay": -493,
+     "pct20": 24.4
+    },
+    "beatRandom": "17/20"
+   },
+   "gold + BTC + US OIL · target $5": {
+    "days": 902,
+    "pairsAvg": 2.4,
+    "targetHitPct": 75.5,
+    "hitTimeMedIST": "07:15 IST",
+    "usedMed": 2,
+    "pct5": 75.5,
+    "pct20": 0.3,
+    "pct30": 0,
+    "lossDaysPct": 20.6,
+    "avgDay": -0.47,
+    "net": -421,
+    "worstDay": -249,
+    "bestDay": 29,
+    "maxDD": -823,
+    "worstLossStreak": 5,
+    "periods": {
+     "A": {
+      "days": 268,
+      "net": -282
+     },
+     "B": {
+      "days": 275,
+      "net": 271
+     },
+     "C": {
+      "days": 359,
+      "net": -409
+     }
+    },
+    "random": {
+     "net": -859,
+     "avgDay": -0.95,
+     "targetHitPct": 75.2,
+     "lossDaysPct": 21.7,
+     "maxDD": -1150,
+     "worstDay": -203,
+     "pct20": 0.2
+    },
+    "beatRandom": "17/20"
+   },
+   "gold + BTC + US OIL · target $20": {
+    "days": 902,
+    "pairsAvg": 2.4,
+    "targetHitPct": 41.7,
+    "hitTimeMedIST": "11:45 IST",
+    "usedMed": 2,
+    "pct5": 51.3,
+    "pct20": 41.7,
+    "pct30": 1.4,
+    "lossDaysPct": 40,
+    "avgDay": -2.18,
+    "net": -1964,
+    "worstDay": -292,
+    "bestDay": 40,
+    "maxDD": -2212,
+    "worstLossStreak": 11,
+    "periods": {
+     "A": {
+      "days": 268,
+      "net": -495
+     },
+     "B": {
+      "days": 275,
+      "net": -159
+     },
+     "C": {
+      "days": 359,
+      "net": -1310
+     }
+    },
+    "random": {
+     "net": -2324,
+     "avgDay": -2.58,
+     "targetHitPct": 43.6,
+     "lossDaysPct": 40.6,
+     "maxDD": -2628,
+     "worstDay": -388,
+     "pct20": 43.6
+    },
+    "beatRandom": "12/20"
+   },
+   "gold + BTC + US OIL · target $30": {
+    "days": 902,
+    "pairsAvg": 2.4,
+    "targetHitPct": 31.7,
+    "hitTimeMedIST": "13:30 IST",
+    "usedMed": 2,
+    "pct5": 45.6,
+    "pct20": 33.3,
+    "pct30": 31.7,
+    "lossDaysPct": 44.9,
+    "avgDay": -2.05,
+    "net": -1848,
+    "worstDay": -292,
+    "bestDay": 49,
+    "maxDD": -2057,
+    "worstLossStreak": 11,
+    "periods": {
+     "A": {
+      "days": 268,
+      "net": -559
+     },
+     "B": {
+      "days": 275,
+      "net": -357
+     },
+     "C": {
+      "days": 359,
+      "net": -932
+     }
+    },
+    "random": {
+     "net": -2080,
+     "avgDay": -2.31,
+     "targetHitPct": 32.9,
+     "lossDaysPct": 44.9,
+     "maxDD": -2776,
+     "worstDay": -493,
+     "pct20": 34.9
+    },
+    "beatRandom": "11/20"
+   }
+  }
+ },
+ "hold": {
+  "START · TP $10": {
+   "trades": 290,
+   "net": 1057,
+   "tpsAvg": 0.38,
+   "worstMae": -2759,
+   "stuck": 29,
+   "stuckPnl": -2641,
+   "stuckOldestDays": 861,
+   "groups": {
+    "Gold": {
+     "trades": 11,
+     "net": -567,
+     "tpsAvg": 1.18,
+     "worstMae": -2759
+    },
+    "BTC": {
+     "trades": 26,
+     "net": 713,
+     "tpsAvg": 2.08,
+     "worstMae": -516
+    },
+    "US OIL": {
+     "trades": 8,
+     "net": -127,
+     "tpsAvg": 1.25,
+     "worstMae": -430
+    },
+    "US30": {
+     "trades": 7,
+     "net": -4,
+     "tpsAvg": 0,
+     "worstMae": -106
+    },
+    "Forex": {
+     "trades": 238,
+     "net": 1042,
+     "tpsAvg": 0.13,
+     "worstMae": -268
+    }
+   },
+   "random": {
+    "net": 832,
+    "stuck": 31
+   }
+  },
+  "FIRST · TP $10": {
+   "trades": 308,
+   "net": -125,
+   "tpsAvg": 0.26,
+   "worstMae": -3243,
+   "stuck": 32,
+   "stuckPnl": -3567,
+   "stuckOldestDays": 883,
+   "groups": {
+    "Gold": {
+     "trades": 3,
+     "net": -1221,
+     "tpsAvg": 1.33,
+     "worstMae": -3243
+    },
+    "BTC": {
+     "trades": 31,
+     "net": 643,
+     "tpsAvg": 1.35,
+     "worstMae": -470
+    },
+    "US OIL": {
+     "trades": 12,
+     "net": -443,
+     "tpsAvg": 0.25,
+     "worstMae": -636
+    },
+    "US30": {
+     "trades": 9,
+     "net": -56,
+     "tpsAvg": 0,
+     "worstMae": -179
+    },
+    "Forex": {
+     "trades": 253,
+     "net": 952,
+     "tpsAvg": 0.12,
+     "worstMae": -266
+    }
+   },
+   "random": {
+    "net": 488,
+    "stuck": 32
+   }
+  },
+  "TREND · TP $10": {
+   "trades": 302,
+   "net": 407,
+   "tpsAvg": 0.74,
+   "worstMae": -2018,
+   "stuck": 32,
+   "stuckPnl": -4415,
+   "stuckOldestDays": 892,
+   "groups": {
+    "Gold": {
+     "trades": 56,
+     "net": 431,
+     "tpsAvg": 3.02,
+     "worstMae": -2018
+    },
+    "BTC": {
+     "trades": 5,
+     "net": 47,
+     "tpsAvg": 1.4,
+     "worstMae": -724
+    },
+    "US OIL": {
+     "trades": 13,
+     "net": -382,
+     "tpsAvg": 0.62,
+     "worstMae": -636
+    },
+    "US30": {
+     "trades": 15,
+     "net": 103,
+     "tpsAvg": 0,
+     "worstMae": -81
+    },
+    "Forex": {
+     "trades": 213,
+     "net": 209,
+     "tpsAvg": 0.18,
+     "worstMae": -273
+    }
+   },
+   "random": {
+    "net": 1284,
+    "stuck": 32
+   }
+  },
+  "PREV · TP $10": {
+   "trades": 246,
+   "net": -671,
+   "tpsAvg": 0.23,
+   "worstMae": -3240,
+   "stuck": 32,
+   "stuckPnl": -3357,
+   "stuckOldestDays": 903,
+   "groups": {
+    "Gold": {
+     "trades": 1,
+     "net": -1279,
+     "tpsAvg": 0,
+     "worstMae": -3240
+    },
+    "BTC": {
+     "trades": 5,
+     "net": 67,
+     "tpsAvg": 1.8,
+     "worstMae": -724
+    },
+    "US OIL": {
+     "trades": 12,
+     "net": 69,
+     "tpsAvg": 1.92,
+     "worstMae": -391
+    },
+    "US30": {
+     "trades": 2,
+     "net": -125,
+     "tpsAvg": 0,
+     "worstMae": -178
+    },
+    "Forex": {
+     "trades": 226,
+     "net": 597,
+     "tpsAvg": 0.11,
+     "worstMae": -265
+    }
+   },
+   "random": {
+    "net": 45,
+    "stuck": 32
+   }
+  }
+ }
+}
