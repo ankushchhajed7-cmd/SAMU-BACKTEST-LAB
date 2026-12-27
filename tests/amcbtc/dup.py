@@ -10,6 +10,7 @@ def stats(T):
     extra = sum(len(v) - 1 for v in g.values() if len(v) > 1 and max(x['entry'] for x in v) - min(x['entry'] for x in v) < 40)
     win = sum(1 for t in T if t['pl'] > 0)
     return len(T), net, dd, extra, 100 * win / max(1, len(T))
-for nm, p in zip(('purana', 'naya (20)', 'naya (50)'), sys.argv[1:4]):
+alt = sys.argv[4] if len(sys.argv) > 4 else '?'
+for nm, p in zip(('purana', 'naya (default)', f'naya (InpSamePx {alt})'), sys.argv[1:4]):
     n, net, dd, ex, w = stats(load(p))
     print(f'{nm}: {n} trade, net ${net:.2f}, DD ${dd:.2f}, jeet {w:.1f}%, ek saath double/triple bhare (extra trade): {ex}')

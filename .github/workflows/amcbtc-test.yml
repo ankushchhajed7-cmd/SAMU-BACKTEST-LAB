@@ -22,7 +22,7 @@ jobs:
           gcc -O2 -o $W/conv research/btc-swing-trail/conv.c
           python3 -I tests/amcbtc/build.py "$(jq -r .ea_old $R)" $W/old.cpp InpTrailStep=0.01 InpMaxDDUsd=0 InpMaxSpread=0
           python3 -I tests/amcbtc/build.py "$(jq -r .ea_new $R)" $W/new.cpp InpTrailStep=0.01 InpMaxDDUsd=0 InpMaxSpread=0
-          python3 -I tests/amcbtc/build.py "$(jq -r .ea_new $R)" $W/new50.cpp InpTrailStep=0.01 InpMaxDDUsd=0 InpMaxSpread=0 InpSamePx=50
+          python3 -I tests/amcbtc/build.py "$(jq -r .ea_new $R)" $W/new50.cpp InpTrailStep=0.01 InpMaxDDUsd=0 InpMaxSpread=0 InpSamePx=$(jq -r .alt_same $R)
           g++ -O2 -I tests/amcbtc -o $W/old $W/old.cpp; g++ -O2 -I tests/amcbtc -o $W/new $W/new.cpp; g++ -O2 -I tests/amcbtc -o $W/new50 $W/new50.cpp
       - name: Download data.binance.vision aggTrades
         run: |
@@ -43,7 +43,7 @@ jobs:
           $W/new50 $W/d.bin $FROM 0 7 > $W/new50.csv 2> $W/new50.err; wait
           for x in old new newr new50; do echo "== $x"; grep -v '^ERR' $W/$x.err; grep -c '^ERR' $W/$x.err || true; done | tee -a $O/run-output.txt
           echo "== naya: restart har ghante vs bina restart" | tee -a $O/run-output.txt; python3 -I tests/amcbtc/cmp.py $W/new.csv $W/newr.csv | tee -a $O/run-output.txt
-          python3 -I tests/amcbtc/dup.py $W/old.csv $W/new.csv $W/new50.csv | tee -a $O/run-output.txt
+          python3 -I tests/amcbtc/dup.py $W/old.csv $W/new.csv $W/new50.csv $(jq -r .alt_same $R) | tee -a $O/run-output.txt
           gzip -9 -c $W/old.csv > $O/trades-old.csv.gz; gzip -9 -c $W/new.csv > $O/trades-new.csv.gz
       - name: Commit
         if: always()

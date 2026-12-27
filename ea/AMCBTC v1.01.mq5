@@ -7,8 +7,9 @@
 // v1.01 (28 Dec 2026) — EK BHAAV PAR EK HI ORDER (Ankush 27 Dec: "एक प्राइस पे सिर्फ एक ही रहे")
 //  - Pehle: M15, M30 aur H1 teeno ko aksar WAHI swing high / low milta tha (ek hi candle ka high teeno timeframe par swing),
 //    aur har timeframe apna alag order lagata tha. Isliye 50,672.46 par 3 BUY STOP, aur 49,701.26 par 3 trade ek saath bhare.
-//  - Ab: kisi bhaav ke InpSamePx (20 BTC = 0.01 lot par $0.20) ke andar pehle se AMCBTC ka order (pending) ya khula trade ho,
+//  - Ab: kisi bhaav ke InpSamePx (50 BTC = 0.01 lot par $0.50, aadha SL) ke andar pehle se AMCBTC ka order (pending) ya khula trade ho,
 //    to doosra timeframe wahan order NAHI lagata. Wo timeframe apne level par chup rehta hai (level waisa hi zinda, chhua gaya to khatam).
+//    (20 par 4 mahine me 5 baar tez jhatke me 20-40 door ke 2 level ek hi pal me bhare; 50 par 0 baar. Isliye 50.)
 //  - Purane do order ek hi bhaav par mile (v1.00 ke chhode hue) to chhote timeframe (M15 > M30 > H1) wala rehta hai, baaki hat jaate hain.
 //  - Baaki sab niyam v1.00 jaise: har timeframe 1 trade (kul 3 BUY STOP + 3 SELL STOP tak), SL 100, trailing 50/50, $5 din, $60 kul, news, spread.
 // v1.00 (26 Dec 2026) — pehla version
@@ -43,7 +44,7 @@ input int    InpDepth        = 12;         // ZigZag Depth
 input int    InpDeviation    = 5;          // ZigZag Deviation (points)
 input int    InpBackstep     = 3;          // ZigZag Backstep
 input int    InpExpiryHours  = 72;         // Level kitne ghante chalega
-input double InpSamePx       = 20;         // Ek hi bhaav = itne paas (BTC bhaav, 20 = 0.01 lot par $0.20): yahan doosra order / trade nahi
+input double InpSamePx       = 50;         // Ek hi bhaav = itne paas (BTC bhaav, 50 = 0.01 lot par $0.50, aadha SL): yahan doosra order / trade nahi
 input group "Lot, SL, Trailing (BTC bhaav me: 100 = 0.01 lot par $1)"
 input double InpLot          = 0.01;       // Lot
 input double InpMaxLot       = 0.01;       // Isse bada lot kabhi nahi
