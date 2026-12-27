@@ -17,6 +17,8 @@ Usi raat: "ग्रिड ये सिर्फ गोल्ड के लि�
 | `selftest.mjs` | engine ka haath se nikala hisaab + lookahead jaanch |
 | `check-g012.py` | G012 ki alag Python ginti + hamesha BUY se tulna → `results/G012-check.json` |
 | `check-day04.py` | G016 aur G013 ki alag Python ginti + G013 ki hamesha BUY / ek hi ghante se tulna → `results/G016-check.json`, `results/G013-check.json` |
+| `check-day05.py` | G017 aur G018 ki alag Python ginti + akela engine / hamesha BUY / faisla ka ghanta / bina deewar se tulna → `results/G017-check.json`, `results/G018-check.json` |
+| `check-day05.mjs` | G019 hedge ke saath vs bina hedge, G020 core vs line wale trade → `results/G019-check.json`, `results/G020-check.json` |
 | `check-data.mjs` | sirf jaanch: purana data (nakli candle ke saath) vs saaf data (results/ nahi badalta) |
 
 ## Pakke niyam (23 Dec 2026, badalna mana)
@@ -69,5 +71,24 @@ Purane data par: G001 (AUDCAD, EURCHF) same · G003 $2,763 vs $2,767 (287 basket
 | Faisla 16 UTC / 19 UTC | $5,075 / $4,904 | −$1,112 / −$1,166 | $6,187 / $6,070 | $2,110 / $2,273 |
 
 **G012 ka PASS kamzor hai:** (1) hamesha BUY zyada kamata hai, vote sirf DD ghatata hai (aur profit bhi); (2) 21–23 ka +$325 naazuk hai: 6 me se 3 padosi setting (n1 15 / 25, trail 3.75) aur faisla 16 / 19 UTC par yeh hissa minus; (3) SELL side minus. 25 Dec ki pehli report me "vote DD aadha karta hai" purane data ($4,071 vs $1,865) ka tha; saaf data par sahi nahi. Judge ki 6 shartein phir bhi nahi badli (pakka niyam); FINAL me G012 ko "hamesha BUY" se zaroor tolna.
+
+**Day 5:** engine me `combine([[id, strat], ...])` juda = kai chhote system ek khaate me, har ek ki apni basket / order. Selftest: G010 + G012 saath = dono ka alag-alag jod (net, basket, swap). G003 ka ank wahi.
+
+G017 (alag Python) same: $4,532.34, 820 basket, DD $1,028.09. G018 same: $5,086.64, 72 basket, DD $915.86.
+
+| G017 ka sawaal | Net | 21–23 | 24–26 | Max DD |
+|---|---|---|---|---|
+| G017 | $4,532 | $824 | $3,709 | $1,028 |
+| Sirf Trend engine ($75) | $3,222 | $174 | $3,049 | $955 |
+| Sirf New York engine | $1,310 | $650 | $660 | $760 |
+| Hamesha BUY ($75) + New York | $4,650 | $1,066 | $3,584 | $2,128 |
+| Trend ka faisla 10 / 13 UTC | $4,757 / $4,421 | $1,007 / $1,014 | $3,749 / $3,407 | $1,076 / $1,159 |
+| Trend ka faisla 16 / 19 UTC | $3,634 / $3,733 | $54 / $71 | $3,580 / $3,662 | $1,229 / $1,237 |
+
+**G017 ka PASS G012 se mazboot hai, par pakka nahi:** (1) 12 me se 12 padosi setting me dono hisse plus (G012 me 6 me se 3 nahi the); (2) hamesha BUY se net lagbhag barabar par DD aadha; (3) kamzori: faisla 16 / 19 UTC par 21–23 lagbhag zero, 2021 −$605, 666 din tak naya high nahi; (4) dono engine purana nateeja dekhkar chune gaye (selection bias), isliye LOCK hi asli jaanch.
+
+G018: bina deewar, wahi seedhi (lot = $150 ÷ ATR) +$7,233, 21–23 +$79, DD $1,104. Yaani kamai 100-din filter + profit-side seedhi ki hai, deewar ki nahi. **Agle kisi din ka naya idea** (aaj G018 nahi badla). G019: bina hedge +$3,352 vs hedge ke saath +$2,635, DD dono me $3,083. G020: line wale 728 trade +$15, core 98 trade +$2,035.
+
+**Dhyan (Day 5 research):** padhe gaye do MQL5 blog (gold kab trend karta hai; Asia / London / NY ki chaal) ke ank Nov–Dec 2026 tak ke the, yaani LOCK ke samay ki gold ki disha ka ishaara dete hain. Unka koi ank, setting ya disha nahi liya gaya; Day 5 ke chaaron ideas ki disha purane IDs (G010, G012, G013, G003) ke niyam se hi hai. FINAL likhte waqt yeh baat batani hai. Aage research me 2026 ke doosre aadhe ke ank wale page se bacho.
 
 **Dhyan (Day 3 research):** padhe gaye do web page (gold ORB, trade management) ke kul ank Jul 2026 ke baad tak ke the. Unka koi ank ya setting nahi liya gaya, sirf G010 ki disha ka vichaar.

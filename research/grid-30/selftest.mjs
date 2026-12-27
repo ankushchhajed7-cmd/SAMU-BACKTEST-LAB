@@ -1,5 +1,5 @@
 // node research/grid-30/selftest.mjs — engine ka haath se nikala hisaab + lookahead jaanch
-import { simulate, resample, ema, loadBars, isFake, SYMS, metrics, HOUR, MIN, DAY } from './engine.mjs';
+import { simulate, combine, resample, ema, loadBars, isFake, SYMS, metrics, HOUR, MIN, DAY } from './engine.mjs';
 let bad = 0; const ok = (n, a, b, e = 1e-6) => { const g = typeof b === 'number' ? Math.abs(a - b) < e : a === b; if (!g) bad++; console.log((g ? 'PASS ' : 'FAIL ') + n + (g ? '' : `  mila ${a}, chahiye ${b}`)); };
 const S = { uv: 1, spread: 0.2, stress: 0.4, swL: -0.3, swS: -0.5, triple: 3, split: 0, lock: 9e15 };
 const mk = (rows, t0 = Date.UTC(2024, 0, 1, 10), step = MIN) => { const B = { n: rows.length, t: [], o: [], h: [], l: [], c: [] }; rows.forEach((r, i) => { B.t.push(r[4] ?? t0 + i * step); B.o.push(r[0]); B.h.push(r[1]); B.l.push(r[2]); B.c.push(r[3]); }); return B; };
@@ -40,4 +40,8 @@ for (const s of Object.keys(SYMS)) { const q = loadBars(s); let c = 0; for (let 
 // 13. purana data + G003 = purana nateeja: simulator khud nahi badla
 const G3 = (await import('./ideas/G003.mjs')).default, g3 = metrics(simulate(RAW, SX, G3.make(G3.params)), SX); ok('Purane data par G003 $2767.48', g3.net, 2767.48); ok('Purane data par G003 287 basket', g3.baskets, 287);
 const g4 = metrics(simulate(B, SX, G3.make(G3.params)), SX); ok('Saaf data par G003 $2559.34 (naya pakka ank)', g4.net, 2559.34); ok('Saaf data par G003 270 basket', g4.baskets, 270);
+// 14. portfolio (combine): do system ek khaate me = dono ka alag-alag jod; koi ek doosre ko na chhede
+const G10 = (await import('./ideas/G010.mjs')).default, G12 = (await import('./ideas/G012.mjs')).default, p1 = simulate(B, SX, G10.make(G10.params)), p2 = simulate(B, SX, G12.make(G12.params)), pp = simulate(B, SX, combine([['a', G10.make(G10.params)], ['b', G12.make(G12.params)]]));
+ok('Portfolio net = dono ka jod', pp.net, p1.net + p2.net, 1e-3); ok('Portfolio basket = dono ka jod', pp.recs.length, p1.recs.length + p2.recs.length); ok('Portfolio swap = dono ka jod', pp.swapPaid, p1.swapPaid + p2.swapPaid, 1e-3);
+ok('Portfolio: har system ka apna hissa', pp.recs.filter((r) => r.id.startsWith('a|')).reduce((q, r) => q + r.pl, 0), p1.recs.reduce((q, r) => q + r.pl, 0), 1e-3); ok('Portfolio DD <= dono DD ka jod', pp.maxDD <= p1.maxDD + p2.maxDD + 1e-6, true);
 console.log(bad ? `\n${bad} FAIL` : '\nSab PASS'); process.exit(bad ? 1 : 0);

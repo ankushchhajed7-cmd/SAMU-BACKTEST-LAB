@@ -139,6 +139,22 @@ export function simulate(B, S, strat, { spread = S.spread, swap = true } = {}) {
   return { net: realized + C + K * x.bid, openFloat: C + K * x.bid, realized, recs, trades, gp, gl, maxU, maxN, maxDD, ddAt, longUnder, days, years, swapPaid, from: B.t[0], to: B.t[B.n - 1] };
 }
 
+// ---------- portfolio (Day 5): kai chhote system ek hi khaate me. parts = [[id, strat], ...]
+// Har system ko apna alag "view" milta hai: apni basket, apne pending, apna nPos. Bhaav, samay aur equity poore khaate ki. eqStop yahan nahi.
+export function combine(parts) {
+  const V = new Map(), own = (b) => V.get(String(b).split('|')[0]);
+  const view = (x, id) => { const nm = (n = 'A') => id + '|' + n, mine = new Set(), v = { id, n: 0, mine, B: x.B, S: x.S, spread: x.spread,
+    get t() { return x.t; }, get i() { return x.i; }, get bid() { return x.bid; }, get ask() { return x.ask; }, get equity() { return x.equity; }, get nPos() { return v.n; }, get pendings() { return x.pendings.filter((p) => p.o.b.startsWith(id + '|')); },
+    basket: (n) => x.basket(nm(n)), pl: (n) => x.pl(nm(n)), market: (s, u, o = {}) => x.market(s, u, { ...o, b: nm(o.b) }), pend: (s, p, u, o = {}) => x.pend(s, p, u, { ...o, b: nm(o.b) }),
+    cancel: (fn = () => true) => x.cancel((p) => p.o.b.startsWith(id + '|') && fn(p)), close: (p, w) => x.close(p, w), closeBasket: (n, w) => x.closeBasket(nm(n), w), closeAll: (w) => { for (const n of [...mine]) x.closeBasket(n, w); } }; return v; };
+  return {
+    init(x) { for (const [id, st] of parts) { const v = view(x, id); V.set(id, { v, st }); if (st.init) st.init(v); } },
+    onBar() { for (const { v, st } of V.values()) st.onBar(v); },
+    onFill(x, p) { const q = own(p.b.id); q.v.n++; q.v.mine.add(p.b.id); if (q.st.onFill) q.st.onFill(q.v, p); },
+    onClose(x, p, why, pl) { const q = own(p.b.id); q.v.n--; if (q.st.onClose) q.st.onClose(q.v, p, why, pl); },
+    onFlat(x, r) { const q = own(r.id); q.v.mine.delete(r.id); if (q.st.onFlat) q.st.onFlat(q.v, r); } };
+}
+
 export function metrics(r, S) {
   const eqAt = (t) => { let v = 0; const d = Math.floor(t / DAY); for (const y of r.days) { if (y.d >= d) break; v = y.eq; } return v; };
   const yrs = (r.to - r.from) / (365.25 * DAY), mo = new Map(); for (const y of r.days) mo.set(new Date(y.d * DAY).toISOString().slice(0, 7), y.eq);
