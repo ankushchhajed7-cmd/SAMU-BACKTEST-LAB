@@ -1,0 +1,158 @@
+{
+ "XAUUSD · 48h · STRICT disha": {
+  "n": 254,
+  "net": 476,
+  "dd": -239,
+  "buy": [
+   159,
+   523
+  ],
+  "sell": [
+   95,
+   -47
+  ]
+ },
+ "XAUUSD · 48h · hamesha BUY": {
+  "n": 223,
+  "net": 636,
+  "dd": -234,
+  "buy": [
+   223,
+   636
+  ],
+  "sell": [
+   0,
+   0
+  ]
+ },
+ "XAUUSD · 48h · hamesha SELL": {
+  "n": 182,
+  "net": -300,
+  "dd": -571,
+  "buy": [
+   0,
+   0
+  ],
+  "sell": [
+   182,
+   -300
+  ]
+ },
+ "XAUUSD · SL $20 · STRICT disha": {
+  "n": 257,
+  "net": 350,
+  "dd": -170,
+  "buy": [
+   159,
+   360
+  ],
+  "sell": [
+   98,
+   -10
+  ]
+ },
+ "XAUUSD · SL $20 · hamesha BUY": {
+  "n": 249,
+  "net": 300,
+  "dd": -160,
+  "buy": [
+   249,
+   300
+  ],
+  "sell": [
+   0,
+   0
+  ]
+ },
+ "XAUUSD · SL $20 · hamesha SELL": {
+  "n": 235,
+  "net": -170,
+  "dd": -320,
+  "buy": [
+   0,
+   0
+  ],
+  "sell": [
+   235,
+   -170
+  ]
+ },
+ "BTCUSD · 48h · STRICT disha": {
+  "n": 228,
+  "net": 434,
+  "dd": -117,
+  "buy": [
+   109,
+   94
+  ],
+  "sell": [
+   119,
+   339
+  ]
+ },
+ "BTCUSD · 48h · hamesha BUY": {
+  "n": 180,
+  "net": 32,
+  "dd": -393,
+  "buy": [
+   180,
+   32
+  ],
+  "sell": [
+   0,
+   0
+  ]
+ },
+ "BTCUSD · 48h · hamesha SELL": {
+  "n": 181,
+  "net": 69,
+  "dd": -227,
+  "buy": [
+   0,
+   0
+  ],
+  "sell": [
+   181,
+   69
+  ]
+ },
+ "BTCUSD · SL $20 · STRICT disha": {
+  "n": 231,
+  "net": 210,
+  "dd": -120,
+  "buy": [
+   112,
+   10
+  ],
+  "sell": [
+   119,
+   200
+  ]
+ },
+ "BTCUSD · SL $20 · hamesha BUY": {
+  "n": 212,
+  "net": -220,
+  "dd": -410,
+  "buy": [
+   212,
+   -220
+  ],
+  "sell": [
+   0,
+   0
+  ]
+ },
+ "BTCUSD · SL $20 · hamesha SELL": {
+  "n": 212,
+  "net": 20,
+  "dd": -220,
+  "buy": [
+   0,
+   0
+  ],
+  "sell": [
+   212,
+   20
+  ]
+ }
+}
