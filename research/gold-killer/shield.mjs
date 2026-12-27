@@ -56,6 +56,14 @@
 //  - Test 18 B153 weekend-khidki exit (26 Dec 2026): wx = { map: Map(UTC din -> minute-of-day), from: 6 } (b153.mjs) -> us UTC din pehli baar
 //    bar ka minute >= diya minute ho to (din me ek baar) jis side ka normal level S.lv >= from ho wo poori side (deep samet) bar ke OPEN par band ('WEXIT').
 //    Baaki sab same (nayi basket / START / TP / hard). Driver: b153.mjs. Return me R (har ghante equity DD %) bhi (B165 naap).
+//  - Test 19 B165 drawdown modulation + restart (27 Dec 2026): dm = { dmax: 0.15, eps: 0.015, cut: 0.7, mode: 'none' | 'now' | 'wait', waitD: 7 } (b165.mjs)
+//    -> d = equity ka DD (DM peak se, har price point par); scalar s = base x max(0, (dmax - d) / (1 - d)) / dmax  (Hsieh M, gain 1/dmax -> d = 0 par s = 1).
+//    Nayi basket ka lot = max(0.01, round2(lot x s)) basket shuru par lock (S.vs); L5+ level (aur deep) par min(S.vs, abhi ka s).
+//    d + eps > dmax: 'none' = naya START nahi jab tak d wapas had ke neeche (B14 floor, restart nahi); 'now' = DM peak = abhi ki equity (d = 0),
+//    base x cut; 'wait' = waitD din tak naya START nahi, phir peak = us pal ki equity, base x cut. Khuli basket ka TP / hard / NET chalu.
+//    Asli high-water-mark (hwm) paar -> base wapas 1. Blown -> DM reset. Return: dmTrig, dmRestart, dmSeq (har basket shuru ka s).
+//    lsf = k => s (random control): k-vi nayi basket ka lot scalar (shuffle kiya dmSeq); lsf5 = k => s5: us basket ke L5+ / deep level par min(s, s5)
+//    (dmSeq5 = D1 me har basket ka L5+ par laga sabse chhota scalar, 1 = koi cut nahi) -> same cut, random samay (DD se juda nahi).
 //  --dk : Dukascopy XAUUSD M1 2021-2026 (Lab data/dukascopy, bid + ask, UTC) par lamba check — baseline vs B38 mukhya, saal-dar-saal; --dk --b53 = baseline vs B53 a/b/c.
 // Usage: node shield.mjs [XAUUSDm_M1.csv.gz]       (default: ./data/XAUUSDm_M1.csv.gz = Exness XAUUSDm M1, INVESTOR-ID data/m1 ki copy, 4 Dec 2026)
 //        node shield.mjs --selftest                 (synthetic data par sirf code check — score ke liye NAHI)
@@ -67,7 +75,7 @@ export const BASE = {
   D: 0.80, gap: 0.80, step: 0.05, lot0: 0.01, mult: 1.3, tp: 30, maxLv: 22, balance: 10000, path: 'auto',
   starts: [540, 1350], win: 60, maxTP: 2, safe5: 8, safe15: 12, safeLv: 6, netClose: 5,
   deep: { fromLv: 8, lot: 0.2, D: 2, gap: 2, max: 2, tp: 15, hard: 4000 },
-  ae: null, bstop: 0, rf: null, lin: null, sw: null, ex: null, jf: null, vt: null, dg: null, tg: null, mf: null, pb: null, ef: null, sf: null, sv: null, sg: null, wx: null, restart: true
+  ae: null, bstop: 0, rf: null, lin: null, sw: null, ex: null, jf: null, vt: null, dg: null, tg: null, mf: null, pb: null, ef: null, sf: null, sv: null, sg: null, wx: null, dm: null, lsf: null, lsf5: null, restart: true
 };
 
 // B55 (10 Dec 2026): M15 fractal swing (n-n). Har M1 bar i par: sabse naya PAKKA swing Low / High (n M15 bar baad band hone par pakka)
@@ -194,6 +202,20 @@ export function runShield(M, cfg, from = 0, to = M.n) {
   const jfz = { '1': 0, '-1': 0 }; let jfStart = 0, jfP = 0, jfN = 0, jfBlock = 0;
   let vtBlock = 0; const vtOff = new Set();
   let tgBlock = 0, mfElig = 0, mfOn = 0, mfBlock = 0, wxDay = -1, wxN = 0, wxCut = 0;
+  const DM = C.dm ? { peak: C.balance, hwm: C.balance, base: 1, s: 1, block: false, wait: 0, trig: 0, rs: 0, seq: [], seq5: [] } : null; let nStart = 0;
+  const dmUpd = (eq, t) => {   // har price point par (lookahead nahi: isi pal ki equity)
+    if (eq > DM.hwm) { DM.hwm = eq; DM.base = 1; }
+    if (DM.wait) { if (t < DM.wait) { DM.block = true; return; } DM.wait = 0; DM.peak = eq; DM.base *= C.dm.cut; DM.rs++; }
+    if (eq > DM.peak) DM.peak = eq;
+    let d = Math.max(0, (DM.peak - eq) / DM.peak);
+    if (d + C.dm.eps > C.dm.dmax) {
+      if (!DM.block || C.dm.mode !== 'none') DM.trig++;
+      if (C.dm.mode === 'now') { DM.peak = eq; DM.base *= C.dm.cut; DM.rs++; d = 0; DM.block = false; }
+      else if (C.dm.mode === 'wait') { DM.wait = t + C.dm.waitD * 86400; DM.block = true; return; }
+      else { DM.block = true; }
+    } else DM.block = false;
+    DM.s = DM.base * Math.max(0, (C.dm.dmax - d) / (1 - d)) / C.dm.dmax;
+  };
   const EF = C.ef ? { day: -1, ema: C.balance, s: 1, days: 0, half: 0, sSum: 0 } : null, efA = C.ef ? 2 / (C.ef.N + 1) : 0;
   for (let i = from; i < to; i++) {
     const t = M.t[i], sp = M.s[i] || 0.2, o = M.o[i], h = M.h[i], l = M.l[i], c = M.c[i], m = ist(t);
@@ -245,6 +267,7 @@ export function runShield(M, cfg, from = 0, to = M.n) {
         if (C.mf && n >= C.mf.from) { const on = C.mf.block(S.d, i, t); if (b === path[0]) { mfElig++; if (on) mfOn++; } if (on) { if (S.pend) mfBlock++; S.pend = null; continue; } }
         if (n && C.rf && t < frz[S.d]) { if (S.pend) rfBlock++; S.pend = null; continue; }
         if ((C.maxLv && n >= C.maxLv) || (n === 0 && !armed) || (deep && S.nb >= C.deep.max)) { S.pend = null; continue; }
+        if (n === 0 && DM && DM.block) { S.pend = null; continue; }
         if (n === 0 && C.vt && vs < C.vt.min) { if (S.pend) vtBlock++; S.pend = null; continue; }
         if (n === 0 && C.ex && exStop(S.d)) { if (S.pend) exBlock++; S.pend = null; continue; }
         if (n === 0 && C.tg) { const g = C.tg.map.get(Math.floor(t / 86400)); if (g && (g.both || S.d === -g.dir)) { if (S.pend) tgBlock++; S.pend = null; continue; } }
@@ -252,7 +275,8 @@ export function runShield(M, cfg, from = 0, to = M.n) {
         const k = n + 1;
         const dist = deep ? C.deep.D : C.D * (C.dg && C.dg.d ? C.dg.F[i] : 1), gap = deep ? C.deep.gap : gapAt(k, i) * (C.sg && k >= C.sg.from && sgAgainst(S.d, t) ? C.sg.g : 1), lot0 = deep ? C.deep.lot : lotAt(k);
         const svS = C.sv ? ((C.sv.map.get(Math.floor(t / 86400)) || [1, 1])[S.d > 0 ? 0 : 1]) : 1;
-        const sc = (C.vt || EF || C.sv) ? (n ? S.vs : (C.sv ? svS : vs)) : 1, lot = (C.vt || EF || C.sv) ? Math.max(0.01, r2(lot0 * sc)) : lot0;
+        const scl = !!(C.vt || EF || C.sv || DM || C.lsf);
+        const sc = scl ? (n ? (DM && k >= 5 ? Math.min(S.vs, DM.s) : C.lsf5 && k >= 5 ? Math.min(S.vs, S.s5) : S.vs) : (C.lsf ? C.lsf(nStart) : DM ? DM.s : C.sv ? svS : vs)) : 1, lot = scl ? Math.max(0.01, r2(lot0 * sc)) : lot0;
         const want = S.d > 0 ? a + dist : b - dist;
         const ext = n ? (S.d > 0 ? Math.min(...S.pos.map(p => p.e)) : Math.max(...S.pos.map(p => p.e))) : null;
         const gapOk = w => ext === null || (S.d > 0 ? w <= ext - gap + 1e-9 : w >= ext + gap - 1e-9);
@@ -261,7 +285,8 @@ export function runShield(M, cfg, from = 0, to = M.n) {
         else if ((S.d > 0 ? want <= S.pend.px - C.step + 1e-9 : want >= S.pend.px + C.step - 1e-9) && gapOk(want)) S.pend.px = want;
         if (S.pend && (S.d > 0 ? a >= S.pend.px : b <= S.pend.px)) {
           const e = S.d > 0 ? Math.max(a, S.pend.px) : Math.min(b, S.pend.px);
-          if (!n) { S.t0 = t; S.vs = sc; }
+          if (!n) { S.t0 = t; S.vs = sc; S.ki = nStart; S.m5 = 1; if (C.lsf5) S.s5 = C.lsf5(nStart); nStart++; if (DM) { DM.seq.push(sc); DM.seq5.push(1); } }
+          if (DM && n && k >= 5 && !deep) { S.m5 = Math.min(S.m5, sc); DM.seq5[S.ki] = S.m5; }
           S.pos.push({ s: S.d, e, lot, dp: !!deep }); S.pend = null; if (deep) S.nb++; else { S.lv = k; if (k === 5) S.t5 = t; }
         }
       }
@@ -273,12 +298,14 @@ export function runShield(M, cfg, from = 0, to = M.n) {
       const fl = side.reduce((x, S) => x + prof(S, b, a), 0);
       if (fl < worstFloat) worstFloat = fl;
       const eq = bal + fl;
+      if (DM) dmUpd(eq, t);
       if (eq > peak) peak = eq;
       if (peak - eq > maxDD) { maxDD = peak - eq; maxDDpct = maxDD / peak * 100; }
       if (eq <= 0) {
         for (const S of side) if (S.pos.length) closeSide(S, b, a, t, 'BLOWN');
         blows.push(t); if (!C.restart) { i = to; break; }
         pnl += bal - C.balance; bal = C.balance; peak = C.balance; bPeak = C.balance; if (EF) EF.ema = C.balance;
+        if (DM) { DM.peak = DM.hwm = C.balance; DM.base = 1; DM.s = 1; DM.block = false; DM.wait = 0; }
       }
     }
     if (C.rf) { const d = roundCross(M, i, C.rf, A15); if (d) { rfN++; const k = String(-d); frz[k] = Math.max(frz[k], t + 60 + C.rf.min * 60); } }
@@ -289,7 +316,7 @@ export function runShield(M, cfg, from = 0, to = M.n) {
   pnl += bal - C.balance;
   const net = pnl + openPL;
   const ui = Math.sqrt(R.reduce((x, y) => x + y * y, 0) / Math.max(1, R.length));
-  return { net, openPL, maxDD, maxDDpct, balDD, worstFloat, blows, baskets, starts, safeN, ui, rfN, rfBlock, swBlock, exBlock, exDays: exDays.size, jfN, jfBlock, vtBlock, vtOffDays: vtOff.size, tgBlock, mfElig, mfOn, mfBlock, pbN, pbSum, pbBank, efDays: EF ? EF.days : 0, efHalf: EF ? EF.half : 0, efAvg: EF && EF.days ? EF.sSum / EF.days : 1, wxN, wxCut, R, martin: ui > 0 ? (net / C.balance * 100) / ui : null,
+  return { net, openPL, maxDD, maxDDpct, balDD, worstFloat, blows, baskets, starts, safeN, ui, rfN, rfBlock, swBlock, exBlock, exDays: exDays.size, jfN, jfBlock, vtBlock, vtOffDays: vtOff.size, tgBlock, mfElig, mfOn, mfBlock, pbN, pbSum, pbBank, efDays: EF ? EF.days : 0, efHalf: EF ? EF.half : 0, efAvg: EF && EF.days ? EF.sSum / EF.days : 1, wxN, wxCut, dmTrig: DM ? DM.trig : 0, dmRestart: DM ? DM.rs : 0, dmSeq: DM ? DM.seq : null, dmSeq5: DM ? DM.seq5 : null, R, martin: ui > 0 ? (net / C.balance * 100) / ui : null,
     maxLv: Math.max(0, ...baskets.map(x => x.lv), ...side.map(S => S.lv)), worstBasket: Math.min(0, ...baskets.map(x => x.pl)), days: (M.t[L] - M.t[from]) / 86400 };
 }
 
@@ -302,6 +329,7 @@ export function maeTable(r) {
     minP95: q(a.map(x => x.min), .95) });
   return { profit_baskets: row(good), loss_baskets: row(bad) };
 }
+const C_DM = r => r.dmSeq ? { dmTrig: r.dmTrig, dmRestart: r.dmRestart, dmAvgS: r.dmSeq.length ? +(r.dmSeq.reduce((x, y) => x + y, 0) / r.dmSeq.length).toFixed(2) : 1, dmLow: r.dmSeq.filter(x => x < 0.999).length } : {};
 export function fmt(r) {
   return { net: Math.round(r.net), maxDD: Math.round(r.maxDD), maxDDpct: +r.maxDDpct.toFixed(1), worstFloat: Math.round(r.worstFloat), blown: r.blows.length,
     maxLv: r.maxLv, worstBasket: Math.round(r.worstBasket), hard: r.baskets.filter(x => x.why === 'HARD').length, baskets: r.baskets.length,
@@ -311,6 +339,7 @@ export function fmt(r) {
     ageP95: q(r.baskets.map(x => x.min), .95), worstBasketLv: (r.baskets.find(x => x.pl === r.worstBasket) || {}).lv ?? null,
     deepBounce: r.baskets.reduce((x, y) => x + (y.deep || 0), 0), ...(r.swBlock ? { swCancel: r.swBlock } : {}), ...(r.exDays ? { exDays: r.exDays } : {}), ...(r.jfN ? { jumps: r.jfN, jfCancel: r.jfBlock } : {}), ...(r.vtOffDays ? { vtOffDays: r.vtOffDays } : {}), ...(r.tgBlock ? { tgCancel: r.tgBlock } : {}), ...(r.pbN || r.pbBank ? { a1Cuts: r.pbN, a1CutLoss: Math.round(r.pbSum), a1Banked: Math.round(r.pbBank) } : {}), ...(r.mfElig ? { mfOnPct: +(100 * r.mfOn / r.mfElig).toFixed(1), mfCancel: r.mfBlock } : {}),
     ...(r.wxN ? { wxTrig: r.wxN, wxCut: r.wxCut, wxLoss: Math.round(r.baskets.filter(x => x.why === 'WEXIT').reduce((x, y) => x + y.pl, 0)) } : {}),
+    ...(C_DM(r)),
     ...(r.efDays ? { efLowDays: r.efHalf, efDays: r.efDays, efAvgS: +r.efAvg.toFixed(2) } : {}),
     starts: r.starts, safeExit: r.safeN, ...(r.rfN ? { rfCross: r.rfN } : {}), UI: +r.ui.toFixed(2), martin: r.martin === null ? null : +r.martin.toFixed(2) };
 }
