@@ -1,0 +1,52 @@
+== GOLD
+A STOP 31.8% + H4 disha, T2                  n=  694 win= 35.2/ 38.0 avg=-0.074 sum=  -51.6 dd= 68.3 | -0.028 -0.140 | stress -0.049 -0.140 | BUY -0.034(388) SELL -0.126(306) random se behtar 18%
+B STOP 31.8% + H4 disha + ribbon, T2         n=   46 win= 54.3/ 35.1 avg=+0.532 sum=  +24.5 dd=  3.7 | +0.582 +0.467 | stress +0.582 +0.467 | BUY +0.437(35) SELL +0.834(11) random se behtar 99%
+A STOP 31.8% + H4 disha, T3                  n=  661 win= 29.7/ 30.8 avg=-0.037 sum=  -24.4 dd= 60.2 | +0.032 -0.133 | stress +0.006 -0.134 | BUY +0.014(365) SELL -0.100(296) random se behtar 18%
+B STOP 31.8% + H4 disha + ribbon, T3         n=   46 win= 47.8/ 27.8 avg=+0.678 sum=  +31.2 dd=  3.7 | +0.821 +0.493 | stress +0.659 +0.493 | BUY +0.667(35) SELL +0.714(11) random se behtar 100%
+C box breakout + H4 disha 1:1                n=  859 win= 49.8/ 50.2 avg=-0.007 sum=   -6.3 dd= 30.9 | -0.016 +0.004 | stress -0.041 +0.001 | BUY -0.005(478) SELL -0.010(381) random se behtar 68%
+D LIMIT beech ki MA line + H4 disha 1:1      n= 1646 win= 49.0/ 50.3 avg=-0.025 sum=  -40.6 dd= 46.0 | -0.020 -0.031 | stress -0.044 -0.049 | BUY -0.017(913) SELL -0.034(733) random se behtar 75%
+D2 LIMIT + H4 disha + ribbon 1:1             n=  480 win= 44.6/ 50.3 avg=-0.114 sum=  -54.7 dd= 55.7 | -0.091 -0.140 | stress -0.121 -0.138 | BUY -0.096(302) SELL -0.144(178) random se behtar 6%
+E sirf H4 disha, har ghante entry 1:1        n= 3005 win= 49.6/ 50.0 avg=-0.009 sum=  -25.6 dd= 76.0 | -0.018 +0.002 | stress -0.033 -0.014 | BUY +0.030(1654) SELL -0.056(1351) random se behtar 94%
+C box breakout + H4 disha 1:2                n=  760 win= 38.4/ 36.5 avg=+0.050 sum=  +38.1 dd= 36.4 | +0.024 +0.084 | stress +0.004 +0.077 | BUY +0.071(432) SELL +0.022(328) random se behtar 92%
+D LIMIT beech ki MA line + H4 disha 1:2      n= 1275 win= 35.6/ 34.7 avg=+0.027 sum=  +34.1 dd= 46.1 | +0.019 +0.036 | stress -0.005 +0.013 | BUY +0.073(721) SELL -0.034(554) random se behtar 52%
+D2 LIMIT + H4 disha + ribbon 1:2             n=  406 win= 33.0/ 35.4 avg=-0.067 sum=  -27.1 dd= 27.7 | -0.056 -0.079 | stress -0.076 -0.083 | BUY -0.001(254) SELL -0.177(152) random se behtar 1%
+E sirf H4 disha, har ghante entry 1:2        n= 2500 win= 35.2/ 34.6 avg=+0.019 sum=  +47.5 dd= 76.1 | +0.020 +0.018 | stress -0.011 +0.008 | BUY +0.082(1351) SELL -0.055(1149) random se behtar 98%
+== BTC
+A STOP 31.8% + H4 disha, T2                  n=  949 win= 36.0/ 36.3 avg=-0.008 sum=   -7.4 dd= 62.2 | -0.078 +0.063 | stress -0.115 +0.033 | BUY -0.097(484) SELL +0.085(465) random se behtar 88%
+B STOP 31.8% + H4 disha + ribbon, T2         n=   50 win= 44.0/ 37.7 avg=+0.166 sum=   +8.3 dd=  6.4 | +0.173 +0.160 | stress +0.108 +0.160 | BUY +0.124(28) SELL +0.220(22) random se behtar 88%
+A STOP 31.8% + H4 disha, T3                  n=  857 win= 28.6/ 27.1 avg=+0.052 sum=  +44.5 dd= 46.2 | +0.009 +0.096 | stress -0.019 +0.069 | BUY +0.019(440) SELL +0.087(417) random se behtar 94%
+B STOP 31.8% + H4 disha + ribbon, T3         n=   50 win= 40.0/ 28.4 avg=+0.409 sum=  +20.5 dd=  6.2 | +0.420 +0.400 | stress +0.417 +0.400 | BUY +0.590(28) SELL +0.180(22) random se behtar 94%
+C box breakout + H4 disha 1:1                n= 1244 win= 47.3/ 50.0 avg=-0.054 sum=  -67.6 dd= 91.0 | -0.116 +0.006 | stress -0.169 -0.009 | BUY -0.068(624) SELL -0.041(620) random se behtar 14%
+D LIMIT beech ki MA line + H4 disha 1:1      n= 2423 win= 46.2/ 50.0 avg=-0.076 sum= -183.1 dd=191.7 | -0.118 -0.033 | stress -0.162 -0.055 | BUY -0.052(1224) SELL -0.099(1199) random se behtar 4%
+D2 LIMIT + H4 disha + ribbon 1:1             n=  694 win= 46.7/ 50.0 avg=-0.065 sum=  -45.3 dd= 57.3 | -0.089 -0.041 | stress -0.120 -0.056 | BUY -0.013(371) SELL -0.125(323) random se behtar 31%
+E sirf H4 disha, har ghante entry 1:1        n= 4006 win= 48.7/ 50.0 avg=-0.027 sum= -106.8 dd=159.8 | -0.071 +0.020 | stress -0.107 +0.004 | BUY -0.033(1970) SELL -0.020(2036) random se behtar 79%
+C box breakout + H4 disha 1:2                n= 1067 win= 35.1/ 35.1 avg=-0.003 sum=   -2.8 dd= 66.6 | -0.072 +0.067 | stress -0.103 +0.047 | BUY +0.012(542) SELL -0.018(525) random se behtar 60%
+D LIMIT beech ki MA line + H4 disha 1:2      n= 1839 win= 31.4/ 33.8 avg=-0.072 sum= -131.9 dd=167.6 | -0.145 +0.001 | stress -0.178 -0.013 | BUY -0.053(919) SELL -0.090(920) random se behtar 7%
+D2 LIMIT + H4 disha + ribbon 1:2             n=  574 win= 30.3/ 33.9 avg=-0.107 sum=  -61.2 dd= 75.0 | -0.139 -0.076 | stress -0.158 -0.070 | BUY -0.081(296) SELL -0.135(278) random se behtar 24%
+E sirf H4 disha, har ghante entry 1:2        n= 3217 win= 33.5/ 33.8 avg=-0.009 sum=  -30.1 dd=127.0 | -0.069 +0.050 | stress -0.115 +0.033 | BUY -0.021(1591) SELL +0.002(1626) random se behtar 90%
+== OIL
+A STOP 31.8% + H4 disha, T2                  n=  264 win= 28.4/ 37.5 avg=-0.239 sum=  -63.0 dd= 67.9 | -0.327 -0.105 | stress -0.349 -0.139 | BUY -0.106(129) SELL -0.366(135) random se behtar 0%
+B STOP 31.8% + H4 disha + ribbon, T2         n=   37 win= 29.7/ 31.9 avg=-0.060 sum=   -2.2 dd=  8.2 | -0.263 +0.315 | stress -0.264 +0.314 | BUY -0.002(23) SELL -0.155(14) random se behtar 19%
+A STOP 31.8% + H4 disha, T3                  n=  241 win= 26.1/ 28.6 avg=-0.084 sum=  -20.1 dd= 49.2 | -0.257 +0.170 | stress -0.278 +0.070 | BUY +0.138(117) SELL -0.293(124) random se behtar 8%
+B STOP 31.8% + H4 disha + ribbon, T3         n=   36 win= 30.6/ 20.9 avg=+0.403 sum=  +14.5 dd=  6.5 | +0.106 +0.929 | stress +0.146 +0.928 | BUY +0.506(23) SELL +0.221(13) random se behtar 55%
+C box breakout + H4 disha 1:1                n=  261 win= 46.7/ 51.5 avg=-0.091 sum=  -23.6 dd= 42.1 | -0.162 +0.014 | stress -0.175 +0.009 | BUY -0.004(133) SELL -0.180(128) random se behtar 18%
+D LIMIT beech ki MA line + H4 disha 1:1      n=  537 win= 49.7/ 50.9 avg=-0.023 sum=  -12.2 dd= 25.7 | -0.007 -0.046 | stress -0.055 -0.061 | BUY -0.006(274) SELL -0.040(263) random se behtar 76%
+D2 LIMIT + H4 disha + ribbon 1:1             n=  166 win= 51.2/ 50.5 avg=+0.013 sum=   +2.2 dd=  6.4 | +0.062 -0.043 | stress -0.048 -0.071 | BUY +0.020(98) SELL +0.003(68) random se behtar 82%
+E sirf H4 disha, har ghante entry 1:1        n=  954 win= 47.5/ 50.1 avg=-0.052 sum=  -49.3 dd= 53.4 | -0.078 -0.018 | stress -0.140 -0.038 | BUY -0.025(492) SELL -0.080(462) random se behtar 28%
+C box breakout + H4 disha 1:2                n=  238 win= 38.2/ 37.2 avg=+0.027 sum=   +6.4 dd= 34.3 | -0.056 +0.150 | stress -0.077 +0.142 | BUY +0.260(118) SELL -0.203(120) random se behtar 54%
+D LIMIT beech ki MA line + H4 disha 1:2      n=  417 win= 35.7/ 34.8 avg=+0.027 sum=  +11.1 dd= 36.9 | +0.003 +0.061 | stress -0.064 +0.014 | BUY +0.084(214) SELL -0.034(203) random se behtar 88%
+D2 LIMIT + H4 disha + ribbon 1:2             n=  137 win= 35.0/ 35.2 avg=-0.004 sum=   -0.5 dd=  9.8 | -0.066 +0.066 | stress -0.233 +0.066 | BUY +0.054(83) SELL -0.094(54) random se behtar 55%
+E sirf H4 disha, har ghante entry 1:2        n=  789 win= 34.3/ 35.2 avg=-0.025 sum=  -20.0 dd= 41.2 | -0.066 +0.028 | stress -0.112 +0.009 | BUY +0.054(406) SELL -0.109(383) random se behtar 66%
+== OILH1
+A STOP 31.8% + H4 disha, T2                  n= 2047 win= 25.6/ 38.4 avg=-0.324 sum= -663.7 dd=667.6 | -0.267 -0.392 | stress -0.294 -0.408 | BUY -0.297(1045) SELL -0.353(1002) random se behtar 0%
+B STOP 31.8% + H4 disha + ribbon, T2         n=  304 win= 29.3/ 37.9 avg=-0.211 sum=  -64.0 dd= 68.4 | -0.195 -0.227 | stress -0.222 -0.238 | BUY -0.103(167) SELL -0.342(137) random se behtar 0%
+A STOP 31.8% + H4 disha, T3                  n= 1939 win= 22.5/ 31.2 avg=-0.272 sum= -527.7 dd=550.1 | -0.224 -0.328 | stress -0.255 -0.351 | BUY -0.248(983) SELL -0.297(956) random se behtar 0%
+B STOP 31.8% + H4 disha + ribbon, T3         n=  296 win= 28.0/ 31.7 avg=-0.108 sum=  -31.9 dd= 48.5 | -0.112 -0.103 | stress -0.128 -0.109 | BUY -0.021(163) SELL -0.213(133) random se behtar 0%
+C box breakout + H4 disha 1:1                n= 1987 win= 48.3/ 50.8 avg=-0.048 sum=  -95.6 dd=131.8 | -0.024 -0.078 | stress -0.054 -0.100 | BUY -0.042(1020) SELL -0.055(967) random se behtar 28%
+D LIMIT beech ki MA line + H4 disha 1:1      n= 3794 win= 46.8/ 50.6 avg=-0.076 sum= -289.2 dd=295.7 | -0.078 -0.074 | stress -0.116 -0.103 | BUY -0.070(1962) SELL -0.083(1832) random se behtar 44%
+D2 LIMIT + H4 disha + ribbon 1:1             n= 1150 win= 46.8/ 50.7 avg=-0.080 sum=  -91.8 dd= 94.8 | -0.091 -0.067 | stress -0.129 -0.115 | BUY -0.040(627) SELL -0.127(523) random se behtar 40%
+E sirf H4 disha, har ghante entry 1:1        n= 6495 win= 48.6/ 50.2 avg=-0.032 sum= -210.1 dd=233.7 | -0.021 -0.046 | stress -0.066 -0.074 | BUY -0.017(3310) SELL -0.048(3185) random se behtar 70%
+C box breakout + H4 disha 1:2                n= 1778 win= 36.4/ 37.7 avg=-0.033 sum=  -58.2 dd=123.1 | +0.005 -0.077 | stress -0.024 -0.090 | BUY -0.005(906) SELL -0.062(872) random se behtar 68%
+D LIMIT beech ki MA line + H4 disha 1:2      n= 3017 win= 32.6/ 34.9 avg=-0.067 sum= -203.6 dd=227.4 | -0.080 -0.053 | stress -0.121 -0.089 | BUY -0.035(1567) SELL -0.102(1450) random se behtar 3%
+D2 LIMIT + H4 disha + ribbon 1:2             n=  984 win= 31.9/ 35.0 avg=-0.091 sum=  -89.1 dd= 97.4 | -0.103 -0.076 | stress -0.151 -0.141 | BUY -0.035(540) SELL -0.158(444) random se behtar 4%
+E sirf H4 disha, har ghante entry 1:2        n= 5680 win= 34.4/ 35.0 avg=-0.017 sum=  -96.1 dd=165.3 | +0.012 -0.051 | stress -0.025 -0.071 | BUY -0.016(2892) SELL -0.018(2788) random se behtar 90%

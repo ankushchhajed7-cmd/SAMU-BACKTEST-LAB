@@ -1,0 +1,183 @@
+OIL 2025-01-01 00:00:00 2026-09-30 23:59:00 609439
+M15 Best Indicator screen win%: 87.3 (2347, 341, 91)
+  M15 1 AFStar asli (candle band) 1:1                                n=  907 win= 46.2 be= 49.7 avg=-0.069 sum=  -62.5 dd=  86.3 | -0.159 +0.051 | stress -0.246 +0.010 | beat 2/20
+  M15 1x AFStar NAKLI (teer wali candle par entry) 1:1               n=  907 win= 54.2 be= 49.6 avg=+0.093 sum=  +83.9 dd=  23.3 | +0.037 +0.167 | stress -0.085 +0.146 | beat 20/20
+  M15 1 AFStar asli (candle band) 1:2                                n=  903 win= 31.3 be= 33.4 avg=-0.060 sum=  -54.2 dd=  95.7 | -0.185 +0.108 | stress -0.230 +0.053 | beat 1/20
+  M15 1x AFStar NAKLI (teer wali candle par entry) 1:2               n=  900 win= 36.9 be= 33.4 avg=+0.105 sum=  +94.1 dd=  40.4 | +0.025 +0.211 | stress -0.051 +0.166 | beat 20/20
+  M15 2a ATR Bands LIMIT ulta, TP beech ki line, SL aadhi doori (2:1) n=  885 win= 30.7 be= 33.4 avg=-0.079 sum=  -70.1 dd=  98.0 | -0.107 -0.042 | stress -0.203 -0.071 | beat 8/6
+  M15 2a ATR Bands LIMIT ulta, TP aadhi, SL aadhi (1:1)              n=  887 win= 45.9 be= 50.0 avg=-0.083 sum=  -73.8 dd=  86.8 | -0.090 -0.074 | stress -0.210 -0.108 | beat 14/3
+  M15 2a ATR Bands LIMIT ulta, TP aadhi, SL poori (0.5:1)            n=  882 win= 64.1 be= 66.7 avg=-0.039 sum=  -34.7 dd=  49.1 | -0.044 -0.033 | stress -0.115 -0.041 | beat 7/12
+  M15 2b ATR Bands STOP breakout 1:1                                 n=  890 win= 46.0 be= 50.1 avg=-0.082 sum=  -73.2 dd=  77.2 | -0.120 -0.032 | stress -0.214 -0.068 | beat 7/9
+  M15 2b ATR Bands STOP breakout 1:2                                 n=  882 win= 30.8 be= 33.5 avg=-0.079 sum=  -70.1 dd=  80.1 | -0.099 -0.054 | stress -0.219 -0.081 | beat 13/6
+  M15 3 Auto Targets STOP 0.318, T1                                  n=  885 win= 55.6 be= 57.2 avg=-0.029 sum=  -25.3 dd=  50.4 | -0.037 -0.017 | stress -0.097 -0.040 | beat 17/10
+  M15 3 Auto Targets STOP 0.318, T2                                  n=  867 win= 35.3 be= 36.7 avg=-0.039 sum=  -33.5 dd=  60.0 | +0.010 -0.102 | stress -0.050 -0.147 | beat 17/1
+  M15 3 Auto Targets STOP 0.318, T3                                  n=  827 win= 24.8 be= 25.6 avg=-0.032 sum=  -26.3 dd=  61.5 | +0.017 -0.095 | stress -0.062 -0.122 | beat 18/2
+  M15 4 BB-Stop palta 1:1                                            n=  722 win= 49.6 be= 50.2 avg=-0.011 sum=   -8.2 dd=  32.5 | -0.019 -0.001 | stress -0.058 -0.038 | beat 8/11
+  M15 4 BB-Stop palta 1:2                                            n=  631 win= 35.5 be= 37.2 avg=-0.044 sum=  -27.6 dd=  46.4 | +0.005 -0.109 | stress -0.072 -0.117 | beat 10/4
+  M15 4 BB-Stop palta, agle palte tak hold                           n=  807 win= 29.4 be= 27.4 avg=+0.056 sum=  +45.6 dd=  52.5 | +0.076 +0.030 | stress +0.031 -0.017 | beat 17/18
+  M15 5 Best Indicator box 1:1                                       n=  874 win= 44.5 be= 49.9 avg=-0.107 sum=  -93.8 dd= 102.8 | -0.171 -0.022 | stress -0.221 -0.031 | beat 0/16
+  M15 5 Best Indicator box 1:2                                       n=  821 win= 30.0 be= 35.0 avg=-0.141 sum= -116.0 dd= 125.3 | -0.175 -0.095 | stress -0.175 -0.152 | beat 0/5
+  M15 6 3DMA ribbon line-up 1:1                                      n=  498 win= 49.2 be= 49.9 avg=-0.014 sum=   -7.0 dd=  23.7 | +0.005 -0.040 | stress -0.073 -0.041 | beat 17/8
+  M15 6 3DMA ribbon line-up 1:2                                      n=  449 win= 34.3 be= 34.7 avg=-0.010 sum=   -4.6 dd=  20.1 | -0.003 -0.019 | stress -0.102 -0.025 | beat 11/14
+  M15 1 AFStar asli (candle band) 1:1 + ribbon filter                n=  195 win= 49.2 be= 50.5 avg=-0.024 sum=   -4.7 dd=  22.7 | -0.005 -0.050 | stress -0.085 -0.088 | beat 18/4
+  M15 1 AFStar asli (candle band) 1:2 + ribbon filter                n=  189 win= 33.3 be= 35.1 avg=-0.048 sum=   -9.1 dd=  31.7 | -0.091 +0.009 | stress -0.209 -0.054 | beat 17/7
+  M15 3 Auto Targets STOP 0.318, T1 + ribbon filter                  n=   67 win= 59.7 be= 56.2 avg=+0.061 sum=   +4.1 dd=   4.6 | +0.123 -0.073 | stress +0.052 -0.073 | beat 15/8
++ M15 3 Auto Targets STOP 0.318, T2 + ribbon filter                  n=   66 win= 37.9 be= 36.8 avg=+0.028 sum=   +1.9 dd=   6.8 | +0.013 +0.064 | stress +0.013 +0.064 | beat 13/12
+  M15 3 Auto Targets STOP 0.318, T3 + ribbon filter                  n=   65 win= 27.7 be= 28.6 avg=-0.031 sum=   -2.0 dd=  10.8 | -0.040 -0.010 | stress -0.040 -0.010 | beat 11/11
+  M15 4 BB-Stop palta 1:1 + ribbon filter                            n=   14 win= 28.6 be= 48.0 avg=-0.375 sum=   -5.2 dd=   5.2 | -0.321 -0.429 | stress -0.326 -0.429 | beat 5/3
+  M15 4 BB-Stop palta 1:2 + ribbon filter                            n=   14 win=  7.1 be= 32.0 avg=-0.732 sum=  -10.2 dd=  10.2 | -0.463 -1.000 | stress -0.469 -1.000 | beat 7/1
+  M15 4 BB-Stop palta, agle palte tak hold + ribbon filter           n=   14 win= 14.3 be= 69.7 avg=-0.552 sum=   -7.7 dd=   7.7 | -0.503 -0.601 | stress -0.519 -0.610 | beat 5/0
+  M15 5 Best Indicator box 1:1 + ribbon filter                       n=  121 win= 49.6 be= 51.2 avg=-0.030 sum=   -3.6 dd=  10.2 | -0.044 -0.010 | stress -0.155 -0.012 | beat 13/10
+  M15 5 Best Indicator box 1:2 + ribbon filter                       n=  110 win= 32.7 be= 37.8 avg=-0.132 sum=  -14.6 dd=  27.6 | -0.113 -0.161 | stress -0.177 -0.164 | beat 6/16
+H1 Best Indicator screen win%: 88.5 (614, 80, 28)
+  H1  1 AFStar asli (candle band) 1:1                                n=  538 win= 46.1 be= 51.3 avg=-0.106 sum=  -57.2 dd=  71.8 | -0.095 -0.121 | stress -0.120 -0.140 | beat 1/1
+**H1  1x AFStar NAKLI (teer wali candle par entry) 1:1               n=  540 win= 57.8 be= 50.9 avg=+0.138 sum=  +74.4 dd=  13.1 | +0.146 +0.128 | stress +0.093 +0.114 | beat 20/20
+  H1  1 AFStar asli (candle band) 1:2                                n=  459 win= 33.3 be= 35.4 avg=-0.062 sum=  -28.3 dd=  43.3 | -0.051 -0.076 | stress -0.049 -0.085 | beat 3/10
++ H1  1x AFStar NAKLI (teer wali candle par entry) 1:2               n=  434 win= 41.0 be= 35.8 avg=+0.153 sum=  +66.3 dd=  18.4 | +0.094 +0.234 | stress +0.055 +0.221 | beat 18/20
+  H1  2a ATR Bands LIMIT ulta, TP beech ki line, SL aadhi doori (2:1) n=  451 win= 33.7 be= 34.8 avg=-0.032 sum=  -14.6 dd=  32.9 | -0.042 -0.020 | stress -0.091 -0.061 | beat 12/19
+  H1  2a ATR Bands LIMIT ulta, TP aadhi, SL aadhi (1:1)              n=  477 win= 47.2 be= 50.6 avg=-0.069 sum=  -33.1 dd=  45.1 | -0.071 -0.067 | stress -0.115 -0.083 | beat 6/7
+  H1  2a ATR Bands LIMIT ulta, TP aadhi, SL poori (0.5:1)            n=  415 win= 64.8 be= 67.1 avg=-0.034 sum=  -13.9 dd=  18.3 | -0.024 -0.046 | stress -0.056 -0.058 | beat 7/1
+  H1  2b ATR Bands STOP breakout 1:1                                 n=  479 win= 45.7 be= 51.0 avg=-0.106 sum=  -50.7 dd=  55.6 | -0.125 -0.081 | stress -0.152 -0.096 | beat 2/5
+  H1  2b ATR Bands STOP breakout 1:2                                 n=  401 win= 31.2 be= 34.4 avg=-0.097 sum=  -38.7 dd=  47.9 | -0.086 -0.111 | stress -0.121 -0.117 | beat 6/11
+  H1  3 Auto Targets STOP 0.318, T1                                  n=  590 win= 51.5 be= 55.3 avg=-0.071 sum=  -42.1 dd=  50.1 | -0.088 -0.048 | stress -0.120 -0.056 | beat 10/10
+  H1  3 Auto Targets STOP 0.318, T2                                  n=  494 win= 32.4 be= 37.3 avg=-0.137 sum=  -67.5 dd=  73.0 | -0.018 -0.291 | stress -0.037 -0.270 | beat 11/0
+  H1  3 Auto Targets STOP 0.318, T3                                  n=  430 win= 26.3 be= 27.6 avg=-0.050 sum=  -21.5 dd=  49.5 | -0.009 -0.102 | stress -0.018 -0.071 | beat 10/6
+  H1  4 BB-Stop palta 1:1                                            n=  247 win= 49.8 be= 50.6 avg=-0.016 sum=   -3.8 dd=  18.8 | -0.002 -0.035 | stress -0.003 -0.036 | beat 12/8
+  H1  4 BB-Stop palta 1:2                                            n=  219 win= 37.0 be= 38.5 avg=-0.035 sum=   -7.7 dd=  23.9 | -0.078 +0.024 | stress -0.066 +0.023 | beat 12/11
+  H1  4 BB-Stop palta, agle palte tak hold                           n=  320 win= 31.6 be= 34.9 avg=-0.077 sum=  -24.7 dd=  38.1 | -0.121 -0.009 | stress -0.133 -0.015 | beat 5/12
+  H1  5 Best Indicator box 1:1                                       n=  391 win= 48.3 be= 50.8 avg=-0.046 sum=  -18.0 dd=  33.0 | -0.119 +0.073 | stress -0.127 +0.047 | beat 1/18
+  H1  5 Best Indicator box 1:2                                       n=  312 win= 37.8 be= 38.1 avg=-0.006 sum=   -1.8 dd=  13.0 | -0.009 -0.001 | stress -0.012 -0.017 | beat 14/13
+  H1  6 3DMA ribbon line-up 1:1                                      n=  147 win= 41.5 be= 50.7 avg=-0.181 sum=  -26.6 dd=  32.3 | -0.251 -0.097 | stress -0.252 -0.098 | beat 1/8
+  H1  6 3DMA ribbon line-up 1:2                                      n=  133 win= 34.6 be= 36.4 avg=-0.049 sum=   -6.5 dd=  22.2 | -0.110 +0.024 | stress -0.111 +0.022 | beat 4/7
+  H1  1 AFStar asli (candle band) 1:1 + ribbon filter                n=   46 win= 45.7 be= 50.2 avg=-0.091 sum=   -4.2 dd=   8.1 | -0.100 -0.083 | stress -0.101 -0.083 | beat 7/9
+  H1  1 AFStar asli (candle band) 1:2 + ribbon filter                n=   43 win= 32.6 be= 35.2 avg=-0.076 sum=   -3.3 dd=  10.1 | -0.216 +0.035 | stress -0.221 +0.034 | beat 4/9
+  H1  3 Auto Targets STOP 0.318, T1 + ribbon filter                  n=   14 win= 50.0 be= 53.8 avg=-0.070 sum=   -1.0 dd=   3.1 | -0.084 -0.052 | stress -0.084 -0.052 | beat 11/12
+  H1  3 Auto Targets STOP 0.318, T2 + ribbon filter                  n=   14 win= 35.7 be= 38.2 avg=-0.065 sum=   -0.9 dd=   5.0 | -0.121 +0.009 | stress -0.121 +0.009 | beat 13/13
+  H1  3 Auto Targets STOP 0.318, T3 + ribbon filter                  n=   14 win= 28.6 be= 27.8 avg=+0.028 sum=   +0.4 dd=   7.4 | -0.420 +0.625 | stress -0.424 +0.625 | beat 6/13
+  H1  4 BB-Stop palta 1:1 + ribbon filter                            n=    2 win=  0.0 be=100.0 avg=-0.890 sum=   -1.8 dd=   1.8 | +0.000 -0.890 | stress +0.000 -0.893 | beat 0/0
+  H1  4 BB-Stop palta 1:2 + ribbon filter                            n=    2 win=  0.0 be=100.0 avg=-0.890 sum=   -1.8 dd=   1.8 | +0.000 -0.890 | stress +0.000 -0.893 | beat 0/2
+  H1  4 BB-Stop palta, agle palte tak hold + ribbon filter           n=    2 win=  0.0 be=100.0 avg=-0.687 sum=   -1.4 dd=   1.4 | +0.000 -0.687 | stress +0.000 -0.690 | beat 0/2
+  H1  5 Best Indicator box 1:1 + ribbon filter                       n=   30 win= 56.7 be= 50.1 avg=+0.132 sum=   +4.0 dd=   3.0 | -0.178 +0.537 | stress -0.178 +0.537 | beat 11/17
+  H1  5 Best Indicator box 1:2 + ribbon filter                       n=   27 win= 44.4 be= 35.4 avg=+0.257 sum=   +7.0 dd=   5.1 | -0.302 +1.208 | stress -0.302 +1.206 | beat 3/19
+GOLD 2021-01-03 21:00:00 2026-06-30 23:59:00 1946143
+M15 Best Indicator screen win%: 89.3 (7845, 937, 259)
+  M15 1 AFStar asli (candle band) 1:1                                n= 2856 win= 45.3 be= 49.5 avg=-0.084 sum= -239.9 dd= 257.9 | -0.116 -0.046 | stress -0.163 -0.071 | beat 10/12
+  M15 1x AFStar NAKLI (teer wali candle par entry) 1:1               n= 2857 win= 53.5 be= 49.5 avg=+0.079 sum= +226.1 dd=  30.3 | +0.048 +0.116 | stress -0.016 +0.089 | beat 20/20
+  M15 1 AFStar asli (candle band) 1:2                                n= 2843 win= 28.5 be= 33.1 avg=-0.136 sum= -387.2 dd= 408.2 | -0.166 -0.100 | stress -0.199 -0.136 | beat 3/2
+  M15 1x AFStar NAKLI (teer wali candle par entry) 1:2               n= 2839 win= 34.4 be= 33.1 avg=+0.037 sum= +106.5 dd=  43.9 | +0.022 +0.056 | stress -0.021 +0.026 | beat 20/20
+  M15 2a ATR Bands LIMIT ulta, TP beech ki line, SL aadhi doori (2:1) n= 2789 win= 28.6 be= 33.4 avg=-0.142 sum= -396.0 dd= 412.0 | -0.153 -0.128 | stress -0.225 -0.156 | beat 2/0
+  M15 2a ATR Bands LIMIT ulta, TP aadhi, SL aadhi (1:1)              n= 2793 win= 43.0 be= 50.0 avg=-0.141 sum= -393.1 dd= 406.1 | -0.166 -0.111 | stress -0.227 -0.146 | beat 0/1
+  M15 2a ATR Bands LIMIT ulta, TP aadhi, SL poori (0.5:1)            n= 2779 win= 61.6 be= 66.7 avg=-0.075 sum= -209.5 dd= 222.0 | -0.072 -0.080 | stress -0.110 -0.095 | beat 8/1
+  M15 2b ATR Bands STOP breakout 1:1                                 n= 2802 win= 44.7 be= 50.0 avg=-0.106 sum= -296.9 dd= 306.9 | -0.143 -0.062 | stress -0.217 -0.089 | beat 2/9
+  M15 2b ATR Bands STOP breakout 1:2                                 n= 2786 win= 30.2 be= 33.4 avg=-0.096 sum= -267.4 dd= 275.0 | -0.170 -0.006 | stress -0.231 -0.035 | beat 0/19
+  M15 3 Auto Targets STOP 0.318, T1                                  n= 2768 win= 54.3 be= 58.5 avg=-0.071 sum= -197.5 dd= 215.4 | -0.109 -0.026 | stress -0.164 -0.055 | beat 0/18
+  M15 3 Auto Targets STOP 0.318, T2                                  n= 2692 win= 35.2 be= 38.3 avg=-0.080 sum= -214.7 dd= 242.1 | -0.101 -0.055 | stress -0.138 -0.075 | beat 2/5
+  M15 3 Auto Targets STOP 0.318, T3                                  n= 2574 win= 26.4 be= 27.2 avg=-0.028 sum=  -71.9 dd= 130.5 | -0.051 -0.000 | stress -0.112 -0.018 | beat 16/4
+  M15 4 BB-Stop palta 1:1                                            n= 2331 win= 49.1 be= 49.9 avg=-0.015 sum=  -35.6 dd=  94.6 | -0.004 -0.029 | stress -0.036 -0.047 | beat 19/9
+  M15 4 BB-Stop palta 1:2                                            n= 2067 win= 35.7 be= 36.5 avg=-0.021 sum=  -43.2 dd=  86.3 | -0.010 -0.034 | stress -0.046 -0.050 | beat 13/7
+  M15 4 BB-Stop palta, agle palte tak hold                           n= 2558 win= 29.3 be= 30.0 avg=-0.020 sum=  -51.6 dd= 123.3 | +0.015 -0.063 | stress -0.030 -0.084 | beat 18/2
+  M15 5 Best Indicator box 1:1                                       n= 2801 win= 46.4 be= 49.5 avg=-0.062 sum= -173.8 dd= 185.3 | -0.078 -0.042 | stress -0.110 -0.070 | beat 12/5
+  M15 5 Best Indicator box 1:2                                       n= 2658 win= 32.2 be= 34.9 avg=-0.077 sum= -203.8 dd= 216.7 | -0.100 -0.048 | stress -0.151 -0.066 | beat 8/1
+  M15 6 3DMA ribbon line-up 1:1                                      n= 1575 win= 47.4 be= 49.8 avg=-0.046 sum=  -72.9 dd=  99.1 | -0.061 -0.029 | stress -0.094 -0.044 | beat 11/10
+  M15 6 3DMA ribbon line-up 1:2                                      n= 1443 win= 34.2 be= 35.2 avg=-0.026 sum=  -37.8 dd=  81.2 | -0.063 +0.018 | stress -0.079 +0.005 | beat 18/14
+  M15 1 AFStar asli (candle band) 1:1 + ribbon filter                n=  659 win= 48.0 be= 49.8 avg=-0.036 sum=  -24.0 dd=  39.7 | -0.041 -0.032 | stress -0.088 -0.042 | beat 16/14
+  M15 1 AFStar asli (candle band) 1:2 + ribbon filter                n=  627 win= 34.1 be= 34.1 avg=+0.001 sum=   +0.5 dd=  30.7 | -0.003 +0.005 | stress -0.035 -0.023 | beat 14/8
+  M15 3 Auto Targets STOP 0.318, T1 + ribbon filter                  n=  162 win= 53.7 be= 56.9 avg=-0.056 sum=   -9.0 dd=  18.9 | -0.066 -0.044 | stress -0.129 -0.044 | beat 6/11
+  M15 3 Auto Targets STOP 0.318, T2 + ribbon filter                  n=  156 win= 34.6 be= 38.3 avg=-0.094 sum=  -14.7 dd=  26.5 | -0.081 -0.109 | stress -0.129 -0.093 | beat 2/4
++ M15 3 Auto Targets STOP 0.318, T3 + ribbon filter                  n=  154 win= 31.8 be= 28.4 avg=+0.120 sum=  +18.5 dd=  18.7 | +0.083 +0.163 | stress +0.030 +0.157 | beat 3/7
+  M15 4 BB-Stop palta 1:1 + ribbon filter                            n=   22 win= 50.0 be= 50.0 avg=+0.000 sum=   +0.0 dd=   3.0 | +0.200 -0.429 | stress +0.067 -0.429 | beat 15/0
+  M15 4 BB-Stop palta 1:2 + ribbon filter                            n=   22 win= 40.9 be= 36.4 avg=+0.125 sum=   +2.7 dd=   4.0 | +0.250 -0.143 | stress +0.247 -0.143 | beat 12/10
++ M15 4 BB-Stop palta, agle palte tak hold + ribbon filter           n=   22 win= 40.9 be= 31.4 avg=+0.270 sum=   +5.9 dd=   3.0 | +0.179 +0.465 | stress +0.163 +0.454 | beat 13/11
+  M15 5 Best Indicator box 1:1 + ribbon filter                       n=  370 win= 47.6 be= 49.7 avg=-0.040 sum=  -14.8 dd=  26.1 | -0.066 -0.009 | stress -0.094 -0.028 | beat 8/12
+  M15 5 Best Indicator box 1:2 + ribbon filter                       n=  356 win= 34.6 be= 35.0 avg=-0.013 sum=   -4.7 dd=  37.1 | -0.093 +0.083 | stress -0.140 +0.056 | beat 10/16
+H1 Best Indicator screen win%: 87.6 (1943, 275, 71)
+  H1  1 AFStar asli (candle band) 1:1                                n= 1696 win= 49.6 be= 50.1 avg=-0.010 sum=  -16.8 dd=  48.9 | -0.023 +0.006 | stress -0.049 -0.014 | beat 17/16
+**H1  1x AFStar NAKLI (teer wali candle par entry) 1:1               n= 1733 win= 59.2 be= 50.1 avg=+0.182 sum= +314.8 dd=  18.0 | +0.148 +0.223 | stress +0.118 +0.202 | beat 20/20
+  H1  1 AFStar asli (candle band) 1:2                                n= 1367 win= 34.8 be= 34.7 avg=+0.002 sum=   +3.3 dd=  78.2 | -0.057 +0.076 | stress -0.102 +0.059 | beat 6/17
+**H1  1x AFStar NAKLI (teer wali candle par entry) 1:2               n= 1323 win= 40.8 be= 34.3 avg=+0.189 sum= +250.7 dd=  22.0 | +0.124 +0.272 | stress +0.104 +0.258 | beat 20/20
+  H1  2a ATR Bands LIMIT ulta, TP beech ki line, SL aadhi doori (2:1) n= 1463 win= 32.3 be= 33.8 avg=-0.044 sum=  -65.0 dd= 106.9 | -0.009 -0.085 | stress -0.028 -0.101 | beat 14/2
+  H1  2a ATR Bands LIMIT ulta, TP aadhi, SL aadhi (1:1)              n= 1565 win= 46.1 be= 50.1 avg=-0.080 sum= -124.9 dd= 126.9 | -0.044 -0.122 | stress -0.066 -0.139 | beat 9/0
+  H1  2a ATR Bands LIMIT ulta, TP aadhi, SL poori (0.5:1)            n= 1376 win= 62.8 be= 66.4 avg=-0.053 sum=  -73.4 dd=  75.4 | -0.046 -0.062 | stress -0.059 -0.069 | beat 10/3
+  H1  2b ATR Bands STOP breakout 1:1                                 n= 1550 win= 48.3 be= 50.1 avg=-0.036 sum=  -55.8 dd= 119.0 | -0.079 +0.014 | stress -0.110 -0.007 | beat 2/16
+  H1  2b ATR Bands STOP breakout 1:2                                 n= 1314 win= 34.6 be= 34.5 avg=+0.005 sum=   +6.6 dd=  79.9 | -0.033 +0.050 | stress -0.079 +0.038 | beat 18/20
+  H1  3 Auto Targets STOP 0.318, T1                                  n= 1747 win= 51.6 be= 55.1 avg=-0.063 sum= -110.4 dd= 115.6 | -0.051 -0.079 | stress -0.069 -0.092 | beat 10/3
+  H1  3 Auto Targets STOP 0.318, T2                                  n= 1481 win= 34.0 be= 36.9 avg=-0.079 sum= -116.3 dd= 149.2 | -0.066 -0.095 | stress -0.088 -0.107 | beat 10/0
+  H1  3 Auto Targets STOP 0.318, T3                                  n= 1276 win= 27.1 be= 28.3 avg=-0.041 sum=  -52.6 dd= 116.0 | -0.018 -0.072 | stress -0.059 -0.077 | beat 8/0
+  H1  4 BB-Stop palta 1:1                                            n=  751 win= 49.0 be= 49.6 avg=-0.011 sum=   -8.6 dd=  29.4 | -0.041 +0.027 | stress -0.069 +0.021 | beat 6/16
+  H1  4 BB-Stop palta 1:2                                            n=  649 win= 39.8 be= 39.1 avg=+0.014 sum=   +9.4 dd=  32.1 | +0.025 +0.001 | stress -0.019 -0.005 | beat 13/11
++ H1  4 BB-Stop palta, agle palte tak hold                           n=  940 win= 34.0 be= 29.2 avg=+0.125 sum= +117.1 dd=  27.8 | +0.074 +0.190 | stress +0.036 +0.183 | beat 16/20
+  H1  5 Best Indicator box 1:1                                       n= 1267 win= 49.0 be= 49.9 avg=-0.016 sum=  -20.6 dd=  53.3 | -0.060 +0.042 | stress -0.085 +0.029 | beat 2/18
+  H1  5 Best Indicator box 1:2                                       n= 1014 win= 36.2 be= 37.7 avg=-0.038 sum=  -38.8 dd= 105.1 | -0.145 +0.109 | stress -0.162 +0.100 | beat 2/11
++ H1  6 3DMA ribbon line-up 1:1                                      n=  423 win= 51.8 be= 49.8 avg=+0.039 sum=  +16.7 dd=  16.0 | +0.029 +0.052 | stress +0.025 +0.057 | beat 14/19
++ H1  6 3DMA ribbon line-up 1:2                                      n=  376 win= 37.8 be= 34.2 avg=+0.101 sum=  +38.0 dd=  15.4 | +0.046 +0.168 | stress +0.031 +0.168 | beat 13/19
+  H1  1 AFStar asli (candle band) 1:1 + ribbon filter                n=  137 win= 49.6 be= 50.0 avg=-0.007 sum=   -1.0 dd=  16.0 | -0.014 +0.000 | stress -0.068 -0.031 | beat 12/10
+  H1  1 AFStar asli (candle band) 1:2 + ribbon filter                n=  128 win= 31.2 be= 34.4 avg=-0.093 sum=  -11.9 dd=  22.9 | -0.186 +0.020 | stress -0.206 +0.020 | beat 5/7
++ H1  3 Auto Targets STOP 0.318, T1 + ribbon filter                  n=   33 win= 60.6 be= 53.0 avg=+0.135 sum=   +4.5 dd=   3.5 | +0.111 +0.164 | stress +0.111 +0.164 | beat 12/19
++ H1  3 Auto Targets STOP 0.318, T2 + ribbon filter                  n=   32 win= 53.1 be= 33.8 avg=+0.546 sum=  +17.5 dd=   2.7 | +0.555 +0.535 | stress +0.555 +0.535 | beat 17/17
++ H1  3 Auto Targets STOP 0.318, T3 + ribbon filter                  n=   32 win= 46.9 be= 26.6 avg=+0.701 sum=  +22.4 dd=   2.7 | +0.789 +0.586 | stress +0.555 +0.585 | beat 19/16
+  H1  4 BB-Stop palta 1:1 + ribbon filter                            n=    7 win= 42.9 be= 50.0 avg=-0.143 sum=   -1.0 dd=   3.0 | +0.200 -1.000 | stress +0.200 -1.000 | beat 11/9
+  H1  4 BB-Stop palta 1:2 + ribbon filter                            n=    7 win= 28.6 be= 29.2 avg=-0.018 sum=   -0.1 dd=   2.1 | +0.375 -1.000 | stress +0.373 -1.000 | beat 15/13
+  H1  4 BB-Stop palta, agle palte tak hold + ribbon filter           n=    7 win= 28.6 be= 32.3 avg=-0.097 sum=   -0.7 dd=   2.7 | +0.265 -1.000 | stress +0.254 -1.000 | beat 15/9
+  H1  5 Best Indicator box 1:1 + ribbon filter                       n=   90 win= 47.8 be= 49.7 avg=-0.036 sum=   -3.3 dd=  16.7 | +0.034 -0.142 | stress +0.034 -0.143 | beat 11/6
++ H1  5 Best Indicator box 1:2 + ribbon filter                       n=   90 win= 36.7 be= 35.4 avg=+0.033 sum=   +3.0 dd=  18.2 | +0.012 +0.065 | stress +0.010 +0.064 | beat 13/12
+BTC 2021-01-01 00:00:00 2026-11-30 23:55:00 621867
+M15 Best Indicator screen win%: 86.9 (12560, 1895, 440)
+  M15 1 AFStar asli (candle band) 1:1                                n= 4301 win= 45.5 be= 50.0 avg=-0.089 sum= -384.0 dd= 414.0 | -0.122 -0.056 | stress -0.223 -0.087 | beat 18/14
+  M15 1x AFStar NAKLI (teer wali candle par entry) 1:1               n= 4304 win= 53.9 be= 50.0 avg=+0.078 sum= +334.1 dd=  67.1 | +0.049 +0.107 | stress -0.051 +0.077 | beat 20/20
+  M15 1 AFStar asli (candle band) 1:2                                n= 4241 win= 30.7 be= 33.7 avg=-0.091 sum= -384.0 dd= 420.0 | -0.128 -0.052 | stress -0.229 -0.100 | beat 18/14
+  M15 1x AFStar NAKLI (teer wali candle par entry) 1:2               n= 4233 win= 36.2 be= 33.6 avg=+0.077 sum= +324.1 dd=  85.6 | +0.036 +0.118 | stress -0.063 +0.070 | beat 20/20
+  M15 2a ATR Bands LIMIT ulta, TP beech ki line, SL aadhi doori (2:1) n= 4233 win= 27.5 be= 33.4 avg=-0.174 sum= -737.1 dd= 745.1 | -0.215 -0.133 | stress -0.315 -0.186 | beat 0/0
+  M15 2a ATR Bands LIMIT ulta, TP aadhi, SL aadhi (1:1)              n= 4249 win= 41.6 be= 50.0 avg=-0.167 sum= -711.0 dd= 717.0 | -0.228 -0.106 | stress -0.326 -0.162 | beat 1/4
+  M15 2a ATR Bands LIMIT ulta, TP aadhi, SL poori (0.5:1)            n= 4225 win= 60.9 be= 66.6 avg=-0.086 sum= -364.9 dd= 371.9 | -0.110 -0.062 | stress -0.172 -0.095 | beat 20/11
+  M15 2b ATR Bands STOP breakout 1:1                                 n= 4278 win= 36.3 be= 50.0 avg=-0.274 sum=-1173.0 dd=1177.0 | -0.363 -0.183 | stress -0.451 -0.232 | beat 0/0
+  M15 2b ATR Bands STOP breakout 1:2                                 n= 4251 win= 24.3 be= 33.4 avg=-0.274 sum=-1163.3 dd=1166.3 | -0.385 -0.159 | stress -0.461 -0.216 | beat 0/0
+  M15 3 Auto Targets STOP 0.318, T1                                  n= 4219 win= 54.3 be= 59.9 avg=-0.093 sum= -393.1 dd= 393.1 | -0.119 -0.067 | stress -0.161 -0.101 | beat 0/5
+  M15 3 Auto Targets STOP 0.318, T2                                  n= 4078 win= 36.2 be= 39.3 avg=-0.079 sum= -322.4 dd= 327.3 | -0.106 -0.051 | stress -0.162 -0.075 | beat 7/8
+  M15 3 Auto Targets STOP 0.318, T3                                  n= 3842 win= 26.4 be= 28.2 avg=-0.062 sum= -237.1 dd= 257.3 | -0.086 -0.037 | stress -0.129 -0.055 | beat 9/5
+  M15 4 BB-Stop palta 1:1                                            n= 3527 win= 46.6 be= 49.9 avg=-0.066 sum= -231.7 dd= 245.9 | -0.117 -0.013 | stress -0.187 -0.036 | beat 3/13
+  M15 4 BB-Stop palta 1:2                                            n= 3154 win= 33.9 be= 35.6 avg=-0.047 sum= -148.8 dd= 171.3 | -0.099 +0.007 | stress -0.181 -0.022 | beat 8/15
+  M15 4 BB-Stop palta, agle palte tak hold                           n= 3969 win= 26.4 be= 28.6 avg=-0.058 sum= -231.3 dd= 258.0 | -0.092 -0.023 | stress -0.165 -0.048 | beat 3/10
+  M15 5 Best Indicator box 1:1                                       n= 4185 win= 45.4 be= 50.0 avg=-0.093 sum= -388.6 dd= 402.6 | -0.093 -0.092 | stress -0.163 -0.124 | beat 12/0
+  M15 5 Best Indicator box 1:2                                       n= 3858 win= 33.0 be= 35.5 avg=-0.070 sum= -271.4 dd= 306.4 | -0.105 -0.036 | stress -0.181 -0.064 | beat 6/3
+  M15 6 3DMA ribbon line-up 1:1                                      n= 2406 win= 45.8 be= 50.0 avg=-0.083 sum= -200.5 dd= 214.5 | -0.094 -0.073 | stress -0.147 -0.100 | beat 7/3
+  M15 6 3DMA ribbon line-up 1:2                                      n= 2172 win= 31.9 be= 34.3 avg=-0.069 sum= -150.2 dd= 174.2 | -0.064 -0.074 | stress -0.123 -0.110 | beat 14/3
+  M15 1 AFStar asli (candle band) 1:1 + ribbon filter                n=  880 win= 42.5 be= 50.1 avg=-0.151 sum= -132.9 dd= 143.9 | -0.149 -0.153 | stress -0.222 -0.178 | beat 3/1
+  M15 1 AFStar asli (candle band) 1:2 + ribbon filter                n=  845 win= 27.3 be= 33.6 avg=-0.187 sum= -157.9 dd= 157.9 | -0.230 -0.150 | stress -0.316 -0.165 | beat 2/5
+  M15 3 Auto Targets STOP 0.318, T1 + ribbon filter                  n=  170 win= 57.6 be= 58.8 avg=-0.019 sum=   -3.3 dd=  14.3 | -0.153 +0.097 | stress -0.266 +0.014 | beat 4/17
+  M15 3 Auto Targets STOP 0.318, T2 + ribbon filter                  n=  168 win= 37.5 be= 38.9 avg=-0.034 sum=   -5.7 dd=  17.4 | -0.158 +0.074 | stress -0.269 -0.018 | beat 11/17
+  M15 3 Auto Targets STOP 0.318, T3 + ribbon filter                  n=  163 win= 28.8 be= 28.4 avg=+0.016 sum=   +2.6 dd=  13.4 | -0.054 +0.078 | stress -0.190 +0.012 | beat 11/16
++ M15 4 BB-Stop palta 1:1 + ribbon filter                            n=   29 win= 58.6 be= 50.0 avg=+0.172 sum=   +5.0 dd=   4.0 | +0.125 +0.231 | stress +0.125 +0.231 | beat 11/18
+  M15 4 BB-Stop palta 1:2 + ribbon filter                            n=   29 win= 41.4 be= 35.5 avg=+0.166 sum=   +4.8 dd=   5.3 | -0.146 +0.551 | stress -0.147 +0.319 | beat 6/19
++ M15 4 BB-Stop palta, agle palte tak hold + ribbon filter           n=   29 win= 34.5 be= 20.2 avg=+0.494 sum=  +14.3 dd=   4.8 | +0.374 +0.642 | stress +0.351 +0.626 | beat 13/19
+  M15 5 Best Indicator box 1:1 + ribbon filter                       n=  468 win= 41.0 be= 50.0 avg=-0.177 sum=  -82.9 dd=  83.9 | -0.170 -0.183 | stress -0.249 -0.212 | beat 4/0
+  M15 5 Best Indicator box 1:2 + ribbon filter                       n=  447 win= 28.4 be= 34.4 avg=-0.172 sum=  -76.7 dd=  82.7 | -0.198 -0.151 | stress -0.250 -0.173 | beat 8/3
+H1 Best Indicator screen win%: 85.4 (2832, 483, 157)
+  H1  1 AFStar asli (candle band) 1:1                                n= 2502 win= 50.0 be= 50.0 avg=-0.001 sum=   -1.8 dd=  70.1 | -0.019 +0.018 | stress -0.088 -0.008 | beat 15/17
+**H1  1x AFStar NAKLI (teer wali candle par entry) 1:1               n= 2512 win= 58.5 be= 50.0 avg=+0.171 sum= +428.6 dd=  24.0 | +0.138 +0.203 | stress +0.090 +0.178 | beat 20/20
+  H1  1 AFStar asli (candle band) 1:2                                n= 1934 win= 31.7 be= 33.6 avg=-0.057 sum= -111.0 dd= 122.6 | -0.075 -0.040 | stress -0.173 -0.064 | beat 5/14
+**H1  1x AFStar NAKLI (teer wali candle par entry) 1:2               n= 1871 win= 38.6 be= 33.7 avg=+0.143 sum= +268.1 dd=  23.0 | +0.113 +0.173 | stress +0.064 +0.155 | beat 20/20
+  H1  2a ATR Bands LIMIT ulta, TP beech ki line, SL aadhi doori (2:1) n= 2179 win= 30.3 be= 33.6 avg=-0.099 sum= -215.8 dd= 217.8 | -0.070 -0.127 | stress -0.126 -0.133 | beat 14/0
+  H1  2a ATR Bands LIMIT ulta, TP aadhi, SL aadhi (1:1)              n= 2354 win= 45.3 be= 50.0 avg=-0.093 sum= -220.0 dd= 225.0 | -0.072 -0.115 | stress -0.128 -0.131 | beat 12/0
+  H1  2a ATR Bands LIMIT ulta, TP aadhi, SL poori (0.5:1)            n= 2087 win= 62.2 be= 66.6 avg=-0.066 sum= -136.8 dd= 138.3 | -0.059 -0.072 | stress -0.085 -0.082 | beat 3/2
+  H1  2b ATR Bands STOP breakout 1:1                                 n= 2334 win= 45.9 be= 50.0 avg=-0.081 sum= -190.0 dd= 199.0 | -0.147 -0.016 | stress -0.204 -0.036 | beat 0/15
+  H1  2b ATR Bands STOP breakout 1:2                                 n= 2022 win= 31.8 be= 33.6 avg=-0.052 sum= -105.9 dd= 137.1 | -0.089 -0.015 | stress -0.142 -0.026 | beat 4/5
+  H1  3 Auto Targets STOP 0.318, T1                                  n= 2506 win= 49.4 be= 55.6 avg=-0.112 sum= -279.6 dd= 283.9 | -0.123 -0.100 | stress -0.138 -0.113 | beat 0/0
+  H1  3 Auto Targets STOP 0.318, T2                                  n= 2074 win= 32.5 be= 36.0 avg=-0.095 sum= -197.1 dd= 225.8 | -0.116 -0.074 | stress -0.138 -0.089 | beat 2/2
+  H1  3 Auto Targets STOP 0.318, T3                                  n= 1760 win= 24.2 be= 26.0 avg=-0.066 sum= -117.0 dd= 171.5 | -0.095 -0.038 | stress -0.109 -0.061 | beat 7/2
+  H1  4 BB-Stop palta 1:1                                            n= 1122 win= 50.4 be= 49.3 avg=+0.022 sum=  +24.6 dd=  32.8 | +0.016 +0.028 | stress -0.006 +0.021 | beat 19/18
+  H1  4 BB-Stop palta 1:2                                            n=  924 win= 37.2 be= 36.6 avg=+0.015 sum=  +13.8 dd=  32.3 | -0.001 +0.032 | stress -0.020 +0.029 | beat 16/18
++ H1  4 BB-Stop palta, agle palte tak hold                           n= 1571 win= 31.6 be= 29.2 avg=+0.063 sum=  +99.1 dd=  37.9 | +0.100 +0.025 | stress +0.081 +0.018 | beat 20/15
+  H1  5 Best Indicator box 1:1                                       n= 1724 win= 45.9 be= 49.9 avg=-0.079 sum= -135.8 dd= 150.4 | -0.103 -0.055 | stress -0.124 -0.057 | beat 0/5
+  H1  5 Best Indicator box 1:2                                       n= 1304 win= 33.4 be= 36.8 avg=-0.089 sum= -115.5 dd= 115.7 | -0.123 -0.053 | stress -0.150 -0.068 | beat 0/5
+  H1  6 3DMA ribbon line-up 1:1                                      n=  645 win= 53.2 be= 50.0 avg=+0.063 sum=  +40.3 dd=  15.0 | -0.006 +0.132 | stress -0.053 +0.117 | beat 14/19
++ H1  6 3DMA ribbon line-up 1:2                                      n=  558 win= 35.3 be= 34.4 avg=+0.026 sum=  +14.6 dd=  18.8 | +0.020 +0.032 | stress +0.001 +0.016 | beat 18/18
+  H1  1 AFStar asli (candle band) 1:1 + ribbon filter                n=  215 win= 46.0 be= 50.0 avg=-0.079 sum=  -17.0 dd=  18.0 | -0.135 -0.027 | stress -0.154 -0.089 | beat 0/8
+  H1  1 AFStar asli (candle band) 1:2 + ribbon filter                n=  209 win= 27.8 be= 34.2 avg=-0.188 sum=  -39.2 dd=  41.2 | -0.300 -0.076 | stress -0.330 -0.113 | beat 1/5
++ H1  3 Auto Targets STOP 0.318, T1 + ribbon filter                  n=   51 win= 62.7 be= 54.6 avg=+0.148 sum=   +7.6 dd=   5.3 | +0.199 +0.103 | stress +0.199 +0.103 | beat 17/16
++ H1  3 Auto Targets STOP 0.318, T2 + ribbon filter                  n=   51 win= 45.1 be= 37.6 avg=+0.200 sum=  +10.2 dd=   6.4 | +0.245 +0.160 | stress +0.183 +0.160 | beat 18/17
++ H1  3 Auto Targets STOP 0.318, T3 + ribbon filter                  n=   51 win= 41.2 be= 29.3 avg=+0.403 sum=  +20.6 dd=   6.2 | +0.407 +0.400 | stress +0.404 +0.400 | beat 18/19
++ H1  4 BB-Stop palta 1:1 + ribbon filter                            n=    9 win= 66.7 be= 50.0 avg=+0.333 sum=   +3.0 dd=   1.0 | +0.500 +0.200 | stress +0.500 +0.200 | beat 16/14
+  H1  4 BB-Stop palta 1:2 + ribbon filter                            n=    9 win= 22.2 be= 30.7 avg=-0.245 sum=   -2.2 dd=   4.2 | -0.052 -0.400 | stress -0.072 -0.400 | beat 12/2
+  H1  4 BB-Stop palta, agle palte tak hold + ribbon filter           n=    9 win= 22.2 be= 34.6 avg=-0.285 sum=   -2.6 dd=   3.7 | -0.244 -0.319 | stress -0.278 -0.326 | beat 11/8
+  H1  5 Best Indicator box 1:1 + ribbon filter                       n=  111 win= 45.9 be= 49.5 avg=-0.071 sum=   -7.8 dd=  11.3 | -0.120 -0.026 | stress -0.281 -0.026 | beat 4/9
+  H1  5 Best Indicator box 1:2 + ribbon filter                       n=  110 win= 28.2 be= 34.1 avg=-0.167 sum=  -18.4 dd=  18.5 | -0.082 -0.243 | stress -0.210 -0.244 | beat 8/9

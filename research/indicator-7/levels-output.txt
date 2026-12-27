@@ -1,0 +1,52 @@
+== GOLD
+Normal N=10 H1 candle (Pine)           n=  767 (  140/saal) win= 34.3/ 33.3 avg=+0.029 sum=  +22.0 dd=  49.0 | -0.029 +0.097
+Normal N=10 M1 par                     n=  767 (  140/saal) win= 35.3/ 33.4 avg=+0.058 sum=  +44.4 dd=  36.0 | -0.001 +0.127
+Normal N=20 H1 candle (Pine)           n=  611 (  111/saal) win= 35.2/ 33.3 avg=+0.056 sum=  +34.0 dd=  25.0 | +0.009 +0.109
+Normal N=20 M1 par                     n=  605 (  110/saal) win= 36.2/ 33.4 avg=+0.084 sum=  +50.9 dd=  22.0 | +0.014 +0.164
+Strong H1 candle (Pine)                n=   32 (    6/saal) win= 34.4/ 20.8 avg=+0.651 sum=  +20.8 dd=   4.0 | +0.574 +0.749
+Strong M1 par                          n=   32 (    6/saal) win= 34.4/ 20.5 avg=+0.662 sum=  +21.2 dd=   4.0 | +0.574 +0.776
+== BTC
+Normal N=10 H1 candle (Pine)           n= 1170 (  198/saal) win= 34.0/ 33.3 avg=+0.021 sum=  +24.0 dd=  43.0 | -0.037 +0.080
+Normal N=10 M1 par                     n= 1154 (  195/saal) win= 34.8/ 33.3 avg=+0.046 sum=  +52.7 dd=  35.0 | -0.012 +0.106
+Normal N=20 H1 candle (Pine)           n=  869 (  147/saal) win= 34.2/ 33.3 avg=+0.025 sum=  +22.0 dd=  23.0 | +0.007 +0.043
+Normal N=20 M1 par                     n=  857 (  145/saal) win= 35.1/ 33.3 avg=+0.054 sum=  +46.0 dd=  20.0 | +0.024 +0.083
+Strong H1 candle (Pine)                n=   53 (    9/saal) win= 26.4/ 20.8 avg=+0.273 sum=  +14.4 dd=   9.5 | +0.295 +0.251
+Strong M1 par                          n=   53 (    9/saal) win= 26.4/ 20.8 avg=+0.273 sum=  +14.4 dd=   9.5 | +0.295 +0.251
+== OIL
+Normal N=10 H1 candle (Pine)           n=  250 (  143/saal) win= 32.4/ 34.2 avg=-0.053 sum=  -13.2 dd=  26.5 | -0.137 +0.036
+Normal N=10 M1 par                     n=  259 (  148/saal) win= 32.8/ 35.3 avg=-0.074 sum=  -19.2 dd=  32.9 | -0.196 +0.068
+Normal N=20 H1 candle (Pine)           n=  194 (  111/saal) win= 32.0/ 34.0 avg=-0.060 sum=  -11.7 dd=  30.5 | -0.270 +0.172
+Normal N=20 M1 par                     n=  185 (  106/saal) win= 33.0/ 35.9 avg=-0.087 sum=  -16.2 dd=  33.7 | -0.299 +0.197
+Strong H1 candle (Pine)                n=   14 (    8/saal) win= 21.4/ 20.6 avg=+0.041 sum=   +0.6 dd=   9.0 | -0.387 +0.611
+Strong M1 par                          n=   14 (    8/saal) win= 21.4/ 21.3 avg=+0.008 sum=   +0.1 dd=   9.5 | -0.453 +0.623
+== OILH1
+Normal N=10 H1 candle (Pine)           n= 1987 (  156/saal) win= 33.5/ 33.6 avg=-0.003 sum=   -5.3 dd= 111.2 | +0.070 -0.091
+Normal N=10 M1 par                     n= 1996 (  157/saal) win= 33.5/ 34.7 avg=-0.038 sum=  -75.9 dd= 135.3 | +0.028 -0.118
+Normal N=20 H1 candle (Pine)           n= 1420 (  111/saal) win= 33.7/ 33.5 avg=+0.007 sum=  +10.5 dd=  45.1 | +0.035 -0.028
+Normal N=20 M1 par                     n= 1403 (  110/saal) win= 33.9/ 35.1 avg=-0.038 sum=  -52.8 dd=  87.6 | -0.017 -0.064
+Strong H1 candle (Pine)                n=  112 (    9/saal) win= 22.3/ 22.0 avg=+0.015 sum=   +1.7 dd=  26.2 | +0.032 -0.006
+Strong M1 par                          n=  109 (    9/saal) win= 21.1/ 21.6 avg=-0.023 sum=   -2.5 dd=  26.9 | -0.005 -0.046
+EURGBP ['time', 'o', 'h', 'l', 'c']
+== EURGBP
+Normal N=10 H1 candle (Pine)           n=  742 (  135/saal) win= 26.0/ 33.4 avg=-0.222 sum= -164.7 dd= 174.7 | -0.163 -0.292
+Normal N=10 M1 par                     n=  721 (  131/saal) win= 26.8/ 33.4 avg=-0.200 sum= -144.3 dd= 155.1 | -0.147 -0.266
+Normal N=20 H1 candle (Pine)           n=  579 (  106/saal) win= 24.9/ 33.5 avg=-0.257 sum= -148.7 dd= 153.7 | -0.207 -0.322
+Normal N=20 M1 par                     n=  555 (  101/saal) win= 26.1/ 33.4 avg=-0.218 sum= -121.0 dd= 126.0 | -0.186 -0.261
+Strong H1 candle (Pine)                n=   65 (   12/saal) win= 21.5/ 21.6 avg=-0.003 sum=   -0.2 dd=  13.8 | +0.136 -0.146
+Strong M1 par                          n=   64 (   12/saal) win= 25.0/ 21.7 avg=+0.153 sum=   +9.8 dd=  10.5 | +0.136 +0.171
+EURCHF ['time', 'o', 'h', 'l', 'c']
+== EURCHF
+Normal N=10 H1 candle (Pine)           n=  753 (  137/saal) win= 28.6/ 33.5 avg=-0.147 sum= -110.4 dd= 118.4 | -0.121 -0.178
+Normal N=10 M1 par                     n=  733 (  134/saal) win= 29.2/ 33.5 avg=-0.130 sum=  -95.2 dd= 103.2 | -0.117 -0.145
+Normal N=20 H1 candle (Pine)           n=  539 (   98/saal) win= 32.3/ 33.5 avg=-0.035 sum=  -18.9 dd=  42.1 | -0.028 -0.043
+Normal N=20 M1 par                     n=  525 (   96/saal) win= 33.5/ 33.5 avg=+0.002 sum=   +0.9 dd=  38.2 | -0.006 +0.010
+Strong H1 candle (Pine)                n=   50 (    9/saal) win= 28.0/ 22.0 avg=+0.272 sum=  +13.6 dd=  12.4 | +0.163 +0.660
+Strong M1 par                          n=   62 (   11/saal) win= 24.2/ 23.2 avg=+0.044 sum=   +2.7 dd=  12.3 | +0.183 -0.177
+AUDCAD ['time', 'o', 'h', 'l', 'c']
+== AUDCAD
+Normal N=10 H1 candle (Pine)           n=  748 (  136/saal) win= 25.9/ 33.5 avg=-0.225 sum= -168.4 dd= 172.4 | -0.196 -0.259
+Normal N=10 M1 par                     n=  742 (  135/saal) win= 26.4/ 33.6 avg=-0.216 sum= -160.0 dd= 161.5 | -0.179 -0.257
+Normal N=20 H1 candle (Pine)           n=  566 (  103/saal) win= 26.3/ 33.4 avg=-0.212 sum= -120.2 dd= 121.2 | -0.203 -0.224
+Normal N=20 M1 par                     n=  557 (  102/saal) win= 26.6/ 33.3 avg=-0.203 sum= -113.1 dd= 113.7 | -0.196 -0.213
+Strong H1 candle (Pine)                n=   25 (    5/saal) win= 24.0/ 21.4 avg=+0.120 sum=   +3.0 dd=  10.0 | +0.264 +0.007
+Strong M1 par                          n=   25 (    5/saal) win= 24.0/ 21.4 avg=+0.120 sum=   +3.0 dd=  10.0 | +0.264 +0.007
