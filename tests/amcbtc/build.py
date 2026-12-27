@@ -13,6 +13,16 @@ o = '#include "shim.h"\n' + D + '\n' + '\n'.join(f'static {t} {n} = {ov.get(n, v
 o += '\nENUM_TIMEFRAMES TF[NT] = {PERIOD_M15, PERIOD_M30, PERIOD_H1};\nstring TFN[NT] = {"M15", "M30", "H1"};\nbool g_on[NT];\n' + L
 o += '''
 static void OnFill(long mg, bool buy, double lv) { g_dirty = true; KillUpTo(TfOfMagic(mg), buy, lv); }
+#include <set>
+static std::set<std::pair<long long, int>> DUP_; static long dupTicks = 0;
+static void dupCheck() {
+  struct It { double px; int side; }; It it[64]; int n = 0;
+  for (auto &o : OR) if (n < 64) it[n++] = {o.px, o.ty == ORDER_TYPE_BUY_STOP ? 0 : 1};
+  for (auto &p : PS) if (n < 64) it[n++] = {p.lv, p.ty == 0 ? 0 : 1};
+  bool any = false;
+  for (int a = 0; a < n; a++) for (int b = a + 1; b < n; b++) if (it[a].side == it[b].side && fabs(it[a].px - it[b].px) < 20) { any = true; DUP_.insert({llround(it[a].px), it[a].side}); }
+  if (any) dupTicks++;
+}
 #pragma pack(push, 1)
 struct Tick { uint32_t t; uint16_t ms, z; float p; };
 #pragma pack(pop)
@@ -25,11 +35,11 @@ int main(int c, char **v) {
     feed(SM1); feed(S15); feed(S30); feed(S60);
     if (b[i].t < from) continue;
     if (restart) { if (!nextR) nextR = gNow + restart; if (gNow >= nextR) { nextR = gNow + restart; nR++; for (int k = 0; k < NT; k++) { g_nl[k] = 0; g_bar[k] = 0; g_seenH[k] = g_seenL[k] = 0; } g_day = -1; g_dirty = true; } }   // EA band karke dobara chalu
-    broker(); Engine(); cnt++;
+    broker(); Engine(); dupCheck(); cnt++;
   }
   printf("open,close,tf,side,entry,exit,pl\\n"); double net = 0, pk = 0, dd = 0;
   for (auto &t : TR_) { net += t.pl; pk = std::max(pk, net); dd = std::max(dd, pk - net); printf("%lld,%lld,%s,%s,%.2f,%.2f,%.4f\\n", t.a, t.b, TFN[t.mg - InpMagic - 1].c_str(), t.buy ? "BUY" : "SELL", t.op, t.cl, t.pl); }
-  fprintf(stderr, "EA: %zu trade $%.2f DD $%.2f | tick %ld | request %ld (lagaye %ld, hataye %ld, SL %ld), error %ld, restart %ld\\n", TR_.size(), net, dd, cnt, nReq, nPl, nDel, nMod, nErr, nR);
+  fprintf(stderr, "EA: %zu trade $%.2f DD $%.2f | tick %ld | request %ld (lagaye %ld, hataye %ld, SL %ld), error %ld, restart %ld | EK BHAAV PAR 2+ (20 ke andar): %zu bhaav, %ld tick\\n", TR_.size(), net, dd, cnt, nReq, nPl, nDel, nMod, nErr, nR, DUP_.size(), dupTicks);
 }
 '''
 open(sys.argv[2], 'w').write(o)

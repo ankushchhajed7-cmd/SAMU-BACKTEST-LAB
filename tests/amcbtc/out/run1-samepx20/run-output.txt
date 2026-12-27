@@ -1,0 +1,18 @@
+trade shuru (UTC): Wed Sep  2 00:00:00 UTC 2026
+== old
+EA: 758 trade $385.42 DD $9.05 | tick 88055371 | request 400529 (lagaye 2381, hataye 1598, SL 396550), error 0, restart 0 | EK BHAAV PAR 2+ (20 ke andar): 307 bhaav, 77337576 tick
+0
+== new
+EA: 510 trade $221.97 DD $4.00 | tick 88055371 | request 242171 (lagaye 1524, hataye 1000, SL 239647), error 0, restart 0 | EK BHAAV PAR 2+ (20 ke andar): 0 bhaav, 0 tick
+0
+== newr
+EA: 510 trade $221.97 DD $4.00 | tick 88055371 | request 242171 (lagaye 1524, hataye 1000, SL 239647), error 0, restart 2759 | EK BHAAV PAR 2+ (20 ke andar): 0 bhaav, 0 tick
+0
+== new50
+EA: 497 trade $213.22 DD $4.18 | tick 88055371 | request 235223 (lagaye 1485, hataye 974, SL 232764), error 0, restart 0 | EK BHAAV PAR 2+ (20 ke andar): 0 bhaav, 0 tick
+0
+== naya: restart har ghante vs bina restart
+backtest 510 trade $221.97 | EA 510 trade $221.97 | dono me 510, P/L bhi same 510 (100.0%)
+purana: 758 trade, net $385.42, DD $9.05, jeet 81.0%, ek saath double/triple bhare (extra trade): 263
+naya (20): 510 trade, net $221.97, DD $4.00, jeet 80.0%, ek saath double/triple bhare (extra trade): 5
+naya (50): 497 trade, net $213.22, DD $4.18, jeet 79.5%, ek saath double/triple bhare (extra trade): 0
