@@ -1,0 +1,375 @@
+{
+ "statesAll": {
+  "n": 11476,
+  "winPct": 49.7,
+  "avgR": -0.14
+ },
+ "groups2plus": 2681,
+ "byFeat": {
+  "adx": {
+   "name": "1H ADX (ताक़त)",
+   "no1": {
+    "n": 2681,
+    "winPct": 47,
+    "avgR": -0.187
+   },
+   "others": {
+    "n": 6772,
+    "winPct": 51.1,
+    "avgR": -0.118
+   },
+   "no1_A": {
+    "n": 1054,
+    "winPct": 48.4,
+    "avgR": -0.152
+   },
+   "others_A": {
+    "n": 2858,
+    "winPct": 52.6,
+    "avgR": -0.075
+   },
+   "no1_B": {
+    "n": 1627,
+    "winPct": 46.2,
+    "avgR": -0.21
+   },
+   "others_B": {
+    "n": 3914,
+    "winPct": 49.9,
+    "avgR": -0.15
+   },
+   "topThird": {
+    "n": 3825,
+    "winPct": 50.9,
+    "avgR": -0.101
+   },
+   "bottomThird": {
+    "n": 3825,
+    "winPct": 49.2,
+    "avgR": -0.166
+   },
+   "last": {
+    "n": 2681,
+    "winPct": 50.2,
+    "avgR": -0.144
+   },
+   "last_A": {
+    "n": 1054,
+    "winPct": 53,
+    "avgR": -0.076
+   },
+   "last_B": {
+    "n": 1627,
+    "winPct": 48.5,
+    "avgR": -0.188
+   }
+  },
+  "er": {
+   "name": "साफ़ चाल (24 घंटे, efficiency)",
+   "no1": {
+    "n": 2681,
+    "winPct": 48.4,
+    "avgR": -0.161
+   },
+   "others": {
+    "n": 6772,
+    "winPct": 50.5,
+    "avgR": -0.129
+   },
+   "no1_A": {
+    "n": 1054,
+    "winPct": 48.8,
+    "avgR": -0.14
+   },
+   "others_A": {
+    "n": 2858,
+    "winPct": 52.5,
+    "avgR": -0.079
+   },
+   "no1_B": {
+    "n": 1627,
+    "winPct": 48.2,
+    "avgR": -0.175
+   },
+   "others_B": {
+    "n": 3914,
+    "winPct": 49.1,
+    "avgR": -0.165
+   },
+   "topThird": {
+    "n": 3825,
+    "winPct": 49.2,
+    "avgR": -0.138
+   },
+   "bottomThird": {
+    "n": 3825,
+    "winPct": 49.7,
+    "avgR": -0.153
+   },
+   "last": {
+    "n": 2681,
+    "winPct": 49.1,
+    "avgR": -0.167
+   },
+   "last_A": {
+    "n": 1054,
+    "winPct": 50.6,
+    "avgR": -0.123
+   },
+   "last_B": {
+    "n": 1627,
+    "winPct": 48.1,
+    "avgR": -0.196
+   }
+  },
+  "mom": {
+   "name": "24 घंटे की चाल (ATR में)",
+   "no1": {
+    "n": 2681,
+    "winPct": 48.2,
+    "avgR": -0.165
+   },
+   "others": {
+    "n": 6772,
+    "winPct": 50.6,
+    "avgR": -0.127
+   },
+   "no1_A": {
+    "n": 1054,
+    "winPct": 49.1,
+    "avgR": -0.131
+   },
+   "others_A": {
+    "n": 2858,
+    "winPct": 52.4,
+    "avgR": -0.082
+   },
+   "no1_B": {
+    "n": 1627,
+    "winPct": 47.6,
+    "avgR": -0.186
+   },
+   "others_B": {
+    "n": 3914,
+    "winPct": 49.3,
+    "avgR": -0.16
+   },
+   "topThird": {
+    "n": 3825,
+    "winPct": 48.8,
+    "avgR": -0.144
+   },
+   "bottomThird": {
+    "n": 3825,
+    "winPct": 49.6,
+    "avgR": -0.157
+   },
+   "last": {
+    "n": 2681,
+    "winPct": 48.8,
+    "avgR": -0.174
+   },
+   "last_A": {
+    "n": 1054,
+    "winPct": 51.1,
+    "avgR": -0.117
+   },
+   "last_B": {
+    "n": 1627,
+    "winPct": 47.4,
+    "avgR": -0.211
+   }
+  },
+  "dist": {
+   "name": "EMA50 से दूरी (ATR में)",
+   "no1": {
+    "n": 2681,
+    "winPct": 48.3,
+    "avgR": -0.159
+   },
+   "others": {
+    "n": 6772,
+    "winPct": 50.6,
+    "avgR": -0.129
+   },
+   "no1_A": {
+    "n": 1054,
+    "winPct": 48.8,
+    "avgR": -0.135
+   },
+   "others_A": {
+    "n": 2858,
+    "winPct": 52.5,
+    "avgR": -0.081
+   },
+   "no1_B": {
+    "n": 1627,
+    "winPct": 48,
+    "avgR": -0.175
+   },
+   "others_B": {
+    "n": 3914,
+    "winPct": 49.2,
+    "avgR": -0.165
+   },
+   "topThird": {
+    "n": 3825,
+    "winPct": 49.9,
+    "avgR": -0.118
+   },
+   "bottomThird": {
+    "n": 3825,
+    "winPct": 50.3,
+    "avgR": -0.147
+   },
+   "last": {
+    "n": 2681,
+    "winPct": 49.2,
+    "avgR": -0.169
+   },
+   "last_A": {
+    "n": 1054,
+    "winPct": 51,
+    "avgR": -0.119
+   },
+   "last_B": {
+    "n": 1627,
+    "winPct": 48,
+    "avgR": -0.201
+   }
+  },
+  "rsi": {
+   "name": "15m RSI 50 से कितना दूर",
+   "no1": {
+    "n": 2681,
+    "winPct": 48.7,
+    "avgR": -0.161
+   },
+   "others": {
+    "n": 6772,
+    "winPct": 50.4,
+    "avgR": -0.129
+   },
+   "no1_A": {
+    "n": 1054,
+    "winPct": 49.7,
+    "avgR": -0.13
+   },
+   "others_A": {
+    "n": 2858,
+    "winPct": 52.2,
+    "avgR": -0.083
+   },
+   "no1_B": {
+    "n": 1627,
+    "winPct": 48.1,
+    "avgR": -0.181
+   },
+   "others_B": {
+    "n": 3914,
+    "winPct": 49.1,
+    "avgR": -0.162
+   },
+   "topThird": {
+    "n": 3825,
+    "winPct": 49.5,
+    "avgR": -0.14
+   },
+   "bottomThird": {
+    "n": 3825,
+    "winPct": 49.3,
+    "avgR": -0.153
+   },
+   "last": {
+    "n": 2681,
+    "winPct": 49,
+    "avgR": -0.165
+   },
+   "last_A": {
+    "n": 1054,
+    "winPct": 50,
+    "avgR": -0.129
+   },
+   "last_B": {
+    "n": 1627,
+    "winPct": 48.4,
+    "avgR": -0.188
+   }
+  },
+  "combo": {
+   "name": "मिला-जुला (ADX + साफ़ चाल + 24h चाल का rank)",
+   "no1": {
+    "n": 2681,
+    "winPct": 48.1,
+    "avgR": -0.168
+   },
+   "others": {
+    "n": 6772,
+    "winPct": 50.7,
+    "avgR": -0.126
+   },
+   "no1_A": {
+    "n": 1054,
+    "winPct": 49.3,
+    "avgR": -0.13
+   },
+   "others_A": {
+    "n": 2858,
+    "winPct": 52.3,
+    "avgR": -0.083
+   },
+   "no1_B": {
+    "n": 1627,
+    "winPct": 47.3,
+    "avgR": -0.193
+   },
+   "others_B": {
+    "n": 3914,
+    "winPct": 49.5,
+    "avgR": -0.157
+   },
+   "topThird": {
+    "n": 3825,
+    "winPct": 49.3,
+    "avgR": -0.143
+   },
+   "bottomThird": {
+    "n": 3825,
+    "winPct": 50.3,
+    "avgR": -0.143
+   },
+   "last": {
+    "n": 2681,
+    "winPct": 49.6,
+    "avgR": -0.156
+   },
+   "last_A": {
+    "n": 1054,
+    "winPct": 52.2,
+    "avgR": -0.089
+   },
+   "last_B": {
+    "n": 1627,
+    "winPct": 47.8,
+    "avgR": -0.199
+   }
+  }
+ },
+ "singlePick": {
+  "no1": {
+   "n": 2283,
+   "winPct": 46.3,
+   "avgR": -0.201
+  },
+  "others": {
+   "n": 8278,
+   "winPct": 50.6,
+   "avgR": -0.127
+  },
+  "last": {
+   "n": 2283,
+   "winPct": 49.1,
+   "avgR": -0.166
+  }
+ }
+}
