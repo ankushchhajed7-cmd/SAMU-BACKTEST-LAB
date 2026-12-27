@@ -1,0 +1,120 @@
+EXNESS 100000 bars 2026-08-10T20:26 -> 2026-11-19T14:24 | WF cut 2026-10-09
+v1.13 baseline           ALL {"net":5659,"maxDD":3772,"maxDDpct":34.2,"hard":0,"blown":0,"maxLv":8,"worstBasket":-19,"baskets":308,"UI":2.58,"es5Basket":-8,"es5Week":270}
+                         WF-1 {"net":3566,"maxDD":3772,"hard":0} | WF-2 {"net":2092,"maxDD":2781,"hard":0}
+D0 floor (no restart)    ALL {"net":5933,"maxDD":3176,"maxDDpct":28.6,"hard":0,"blown":0,"maxLv":8,"worstBasket":-19,"baskets":308,"UI":2.18,"dmTrig":152,"dmRestart":0,"dmAvgS":1,"dmLow":46,"es5Basket":-8,"es5Week":289}
+                         WF-1 {"net":3658,"maxDD":3176,"hard":0} | WF-2 {"net":2132,"maxDD":2289,"hard":0}
+D1 restart now           ALL {"net":5933,"maxDD":3176,"maxDDpct":28.6,"hard":0,"blown":0,"maxLv":8,"worstBasket":-19,"baskets":308,"UI":2.18,"dmTrig":6,"dmRestart":6,"dmAvgS":1,"dmLow":46,"es5Basket":-8,"es5Week":289}
+                         WF-1 {"net":3658,"maxDD":3176,"hard":0} | WF-2 {"net":2132,"maxDD":2289,"hard":0}
+D2 restart +7d           ALL {"net":5236,"maxDD":3176,"maxDDpct":28.6,"hard":0,"blown":0,"maxLv":8,"worstBasket":-19,"baskets":273,"UI":2.2,"dmTrig":2,"dmRestart":2,"dmAvgS":1,"dmLow":48,"es5Basket":-7,"es5Week":71}
+                         WF-1 {"net":3202,"maxDD":3176,"hard":0} | WF-2 {"net":1783,"maxDD":2289,"hard":0}
+RAND1 lot-cut            ALL {"net":5622,"maxDD":3772,"maxDDpct":34.2,"hard":0,"blown":0,"maxLv":8,"worstBasket":-19,"baskets":308,"UI":2.58,"es5Basket":-8,"es5Week":262}
+                         WF-1 {"net":3533,"maxDD":3772,"hard":0} | WF-2 {"net":2089,"maxDD":2781,"hard":0}
+RAND2 lot-cut            ALL {"net":5615,"maxDD":3772,"maxDDpct":34.2,"hard":0,"blown":0,"maxLv":8,"worstBasket":-19,"baskets":308,"UI":2.58,"es5Basket":-8,"es5Week":270}
+                         WF-1 {"net":3547,"maxDD":3772,"hard":0} | WF-2 {"net":2076,"maxDD":2781,"hard":0}
+RAND3 lot-cut            ALL {"net":5633,"maxDD":3772,"maxDDpct":34.2,"hard":0,"blown":0,"maxLv":8,"worstBasket":-19,"baskets":308,"UI":2.58,"es5Basket":-8,"es5Week":270}
+                         WF-1 {"net":3526,"maxDD":3661,"hard":0} | WF-2 {"net":2078,"maxDD":2781,"hard":0}
+DUKASCOPY 2021 437923 bars 2021-01-03T00:00 -> 2021-12-31T21:59
+own   v1.13 baseline           {"net":-3985,"maxDD":8514,"maxDDpct":72.8,"hard":2,"blown":0,"maxLv":8,"worstBasket":-4017,"baskets":777,"UI":38.3,"es5Basket":-211,"es5Week":-2641}
+own   D0 floor (no restart)    {"net":-2383,"maxDD":4014,"maxDDpct":34.5,"hard":1,"blown":0,"maxLv":8,"worstBasket":-4044,"baskets":347,"UI":27.07,"dmTrig":18,"dmRestart":0,"dmAvgS":1,"dmLow":7,"es5Basket":-230,"es5Week":-2007}
+own   D1 restart now           {"net":-2250,"maxDD":6643,"maxDDpct":57.1,"hard":1,"blown":0,"maxLv":8,"worstBasket":-4044,"baskets":388,"UI":31.93,"dmTrig":10,"dmRestart":10,"dmAvgS":0.9,"dmLow":49,"es5Basket":-208,"es5Week":-1996}
+own   D2 restart +7d           {"net":-6211,"maxDD":9279,"maxDDpct":79.8,"hard":2,"blown":0,"maxLv":8,"worstBasket":-4962,"baskets":595,"UI":49.37,"dmTrig":7,"dmRestart":7,"dmAvgS":0.65,"dmLow":257,"es5Basket":-306,"es5Week":-2999}
+own   RAND1 lot-cut            {"net":-3984,"maxDD":8475,"maxDDpct":72.7,"hard":2,"blown":0,"maxLv":8,"worstBasket":-4017,"baskets":770,"UI":38.18,"es5Basket":-211,"es5Week":-2641}
+own   RAND2 lot-cut            {"net":-4013,"maxDD":8518,"maxDDpct":73,"hard":2,"blown":0,"maxLv":8,"worstBasket":-4017,"baskets":769,"UI":38.4,"es5Basket":-211,"es5Week":-2641}
+own   RAND3 lot-cut            {"net":126,"maxDD":5238,"maxDDpct":41.8,"hard":1,"blown":0,"maxLv":8,"worstBasket":-4017,"baskets":790,"UI":16.38,"es5Basket":-106,"es5Week":-1303}
+0.26  v1.13 baseline           {"net":-65,"maxDD":4945,"maxDDpct":40.2,"hard":1,"blown":0,"maxLv":8,"worstBasket":-4007,"baskets":815,"UI":16.48,"es5Basket":-103,"es5Week":-1299}
+0.26  D0 floor (no restart)    {"net":-2696,"maxDD":4062,"maxDDpct":35.7,"hard":1,"blown":0,"maxLv":8,"worstBasket":-4092,"baskets":353,"UI":28.04,"dmTrig":20,"dmRestart":0,"dmAvgS":1,"dmLow":8,"es5Basket":-233,"es5Week":-2031}
+0.26  D1 restart now           {"net":-2574,"maxDD":6304,"maxDDpct":55.5,"hard":1,"blown":0,"maxLv":8,"worstBasket":-4092,"baskets":392,"UI":32.26,"dmTrig":10,"dmRestart":10,"dmAvgS":0.91,"dmLow":48,"es5Basket":-210,"es5Week":-2017}
+0.26  D2 restart +7d           {"net":-1130,"maxDD":5505,"maxDDpct":48.4,"hard":1,"blown":0,"maxLv":8,"worstBasket":-4092,"baskets":680,"UI":23.95,"dmTrig":6,"dmRestart":6,"dmAvgS":0.62,"dmLow":337,"es5Basket":-127,"es5Week":-1348}
+0.26  RAND1 lot-cut            {"net":-61,"maxDD":4945,"maxDDpct":40.2,"hard":1,"blown":0,"maxLv":8,"worstBasket":-4007,"baskets":799,"UI":16.48,"es5Basket":-106,"es5Week":-1299}
+0.26  RAND2 lot-cut            {"net":-130,"maxDD":4945,"maxDDpct":40.4,"hard":1,"blown":0,"maxLv":8,"worstBasket":-4007,"baskets":804,"UI":16.57,"es5Basket":-103,"es5Week":-1299}
+0.26  RAND3 lot-cut            {"net":-26,"maxDD":4945,"maxDDpct":40.1,"hard":1,"blown":0,"maxLv":8,"worstBasket":-4007,"baskets":807,"UI":16.43,"es5Basket":-104,"es5Week":-1299}
+DUKASCOPY 2022 437921 bars 2022-01-02T00:00 -> 2022-12-30T21:58
+own   v1.13 baseline           {"net":1039,"maxDD":5673,"maxDDpct":38.9,"hard":1,"blown":0,"maxLv":8,"worstBasket":-4151,"baskets":878,"UI":10.35,"es5Basket":-99,"es5Week":-1312}
+own   D0 floor (no restart)    {"net":475,"maxDD":4036,"maxDDpct":27.8,"hard":1,"blown":0,"maxLv":8,"worstBasket":-4064,"baskets":718,"UI":10.91,"dmTrig":271,"dmRestart":0,"dmAvgS":1,"dmLow":17,"es5Basket":-118,"es5Week":-1327}
+own   D1 restart now           {"net":935,"maxDD":4061,"maxDDpct":28,"hard":1,"blown":0,"maxLv":8,"worstBasket":-4064,"baskets":848,"UI":10.35,"dmTrig":8,"dmRestart":8,"dmAvgS":0.89,"dmLow":147,"es5Basket":-99,"es5Week":-1312}
+own   D2 restart +7d           {"net":564,"maxDD":4246,"maxDDpct":29.9,"hard":1,"blown":0,"maxLv":8,"worstBasket":-4076,"baskets":822,"UI":10.71,"dmTrig":3,"dmRestart":3,"dmAvgS":0.96,"dmLow":134,"es5Basket":-102,"es5Week":-1337}
+own   RAND1 lot-cut            {"net":737,"maxDD":5678,"maxDDpct":39.7,"hard":1,"blown":0,"maxLv":8,"worstBasket":-4151,"baskets":875,"UI":10.57,"es5Basket":-99,"es5Week":-1315}
+own   RAND2 lot-cut            {"net":499,"maxDD":5673,"maxDDpct":40.3,"hard":1,"blown":0,"maxLv":8,"worstBasket":-4151,"baskets":825,"UI":11.2,"es5Basket":-104,"es5Week":-1316}
+own   RAND3 lot-cut            {"net":689,"maxDD":4200,"maxDDpct":29.4,"hard":1,"blown":0,"maxLv":8,"worstBasket":-4151,"baskets":879,"UI":10.33,"es5Basket":-100,"es5Week":-1320}
+0.26  v1.13 baseline           {"net":5412,"maxDD":1837,"maxDDpct":12.1,"hard":0,"blown":0,"maxLv":8,"worstBasket":-14,"baskets":915,"UI":1.08,"es5Basket":-5,"es5Week":43}
+0.26  D0 floor (no restart)    {"net":-626,"maxDD":4003,"maxDDpct":29.9,"hard":1,"blown":0,"maxLv":8,"worstBasket":-4001,"baskets":524,"UI":19.11,"dmTrig":140,"dmRestart":0,"dmAvgS":1,"dmLow":17,"es5Basket":-154,"es5Week":-1978}
+0.26  D1 restart now           {"net":-2732,"maxDD":6265,"maxDDpct":46.8,"hard":1,"blown":0,"maxLv":8,"worstBasket":-4001,"baskets":707,"UI":20.72,"dmTrig":7,"dmRestart":7,"dmAvgS":0.78,"dmLow":201,"es5Basket":-117,"es5Week":-1296}
+0.26  D2 restart +7d           {"net":-3441,"maxDD":7666,"maxDDpct":57.3,"hard":2,"blown":0,"maxLv":8,"worstBasket":-4040,"baskets":803,"UI":24.25,"dmTrig":3,"dmRestart":3,"dmAvgS":0.8,"dmLow":296,"es5Basket":-202,"es5Week":-2656}
+0.26  RAND1 lot-cut            {"net":5061,"maxDD":1837,"maxDDpct":12.4,"hard":0,"blown":0,"maxLv":8,"worstBasket":-9,"baskets":895,"UI":0.9,"es5Basket":-5,"es5Week":43}
+0.26  RAND2 lot-cut            {"net":4554,"maxDD":1837,"maxDDpct":12.8,"hard":0,"blown":0,"maxLv":8,"worstBasket":-14,"baskets":820,"UI":1.76,"es5Basket":-5,"es5Week":41}
+0.26  RAND3 lot-cut            {"net":1078,"maxDD":2693,"maxDDpct":19.8,"hard":0,"blown":0,"maxLv":8,"worstBasket":-12,"baskets":699,"UI":5.7,"es5Basket":-5,"es5Week":37}
+DUKASCOPY 2023 436420 bars 2023-01-02T00:00 -> 2023-12-29T21:58
+own   v1.13 baseline           {"net":-9419,"maxDD":11129,"maxDDpct":100.4,"hard":3,"blown":1,"maxLv":8,"worstBasket":-4067,"baskets":805,"UI":37.8,"es5Basket":-332,"es5Week":-3959}
+own   D0 floor (no restart)    {"net":-2930,"maxDD":4075,"maxDDpct":36.6,"hard":1,"blown":0,"maxLv":8,"worstBasket":-4102,"baskets":238,"UI":31.21,"dmTrig":76,"dmRestart":0,"dmAvgS":1,"dmLow":6,"es5Basket":-347,"es5Week":-4102}
+own   D1 restart now           {"net":-1112,"maxDD":4283,"maxDDpct":38.4,"hard":1,"blown":0,"maxLv":8,"worstBasket":-4102,"baskets":599,"UI":24.9,"dmTrig":9,"dmRestart":9,"dmAvgS":0.44,"dmLow":367,"es5Basket":-143,"es5Week":-1352}
+own   D2 restart +7d           {"net":-1032,"maxDD":5179,"maxDDpct":46.4,"hard":1,"blown":0,"maxLv":8,"worstBasket":-4102,"baskets":584,"UI":25.36,"dmTrig":6,"dmRestart":6,"dmAvgS":0.58,"dmLow":364,"es5Basket":-144,"es5Week":-1359}
+own   RAND1 lot-cut            {"net":-1808,"maxDD":3557,"maxDDpct":33.1,"hard":0,"blown":0,"maxLv":8,"worstBasket":-13,"baskets":174,"UI":10.92,"es5Basket":-5,"es5Week":19}
+own   RAND2 lot-cut            {"net":-1770,"maxDD":3557,"maxDDpct":33,"hard":0,"blown":0,"maxLv":8,"worstBasket":-8,"baskets":181,"UI":10.88,"es5Basket":-5,"es5Week":23}
+own   RAND3 lot-cut            {"net":-4604,"maxDD":7287,"maxDDpct":62.4,"hard":1,"blown":0,"maxLv":8,"worstBasket":-4067,"baskets":455,"UI":26.03,"es5Basket":-184,"es5Week":-2011}
+0.26  v1.13 baseline           {"net":-4363,"maxDD":10028,"maxDDpct":81.3,"hard":2,"blown":0,"maxLv":8,"worstBasket":-4064,"baskets":823,"UI":30.09,"es5Basket":-198,"es5Week":-2639}
+0.26  D0 floor (no restart)    {"net":-1670,"maxDD":3972,"maxDDpct":32.3,"hard":1,"blown":0,"maxLv":8,"worstBasket":-4002,"baskets":540,"UI":20.06,"dmTrig":65,"dmRestart":0,"dmAvgS":1,"dmLow":15,"es5Basket":-153,"es5Week":-1983}
+0.26  D1 restart now           {"net":-768,"maxDD":5548,"maxDDpct":45.1,"hard":1,"blown":0,"maxLv":8,"worstBasket":-4002,"baskets":696,"UI":19.24,"dmTrig":8,"dmRestart":8,"dmAvgS":0.81,"dmLow":171,"es5Basket":-120,"es5Week":-1319}
+0.26  D2 restart +7d           {"net":-653,"maxDD":6256,"maxDDpct":51,"hard":1,"blown":0,"maxLv":8,"worstBasket":-4002,"baskets":711,"UI":19.57,"dmTrig":5,"dmRestart":5,"dmAvgS":0.84,"dmLow":196,"es5Basket":-118,"es5Week":-1319}
+0.26  RAND1 lot-cut            {"net":-513,"maxDD":6141,"maxDDpct":49.9,"hard":1,"blown":0,"maxLv":8,"worstBasket":-4064,"baskets":768,"UI":18.96,"es5Basket":-110,"es5Week":-1323}
+0.26  RAND2 lot-cut            {"net":-767,"maxDD":5001,"maxDDpct":41.6,"hard":1,"blown":0,"maxLv":8,"worstBasket":-4004,"baskets":752,"UI":19.01,"es5Basket":-112,"es5Week":-1321}
+0.26  RAND3 lot-cut            {"net":-1586,"maxDD":3651,"maxDDpct":33.5,"hard":0,"blown":0,"maxLv":8,"worstBasket":-9,"baskets":214,"UI":11.23,"es5Basket":-5,"es5Week":42}
+DUKASCOPY 2024 441810 bars 2024-01-01T00:00 -> 2024-12-31T21:58
+own   v1.13 baseline           {"net":-7080,"maxDD":10425,"maxDDpct":91.1,"hard":3,"blown":0,"maxLv":8,"worstBasket":-4242,"baskets":944,"UI":47.78,"es5Basket":-264,"es5Week":-4035}
+own   D0 floor (no restart)    {"net":-1105,"maxDD":4003,"maxDDpct":31,"hard":1,"blown":0,"maxLv":8,"worstBasket":-4018,"baskets":518,"UI":20.63,"dmTrig":198,"dmRestart":0,"dmAvgS":1,"dmLow":30,"es5Basket":-160,"es5Week":-1984}
+own   D1 restart now           {"net":508,"maxDD":5998,"maxDDpct":46.5,"hard":1,"blown":0,"maxLv":8,"worstBasket":-4018,"baskets":821,"UI":18.65,"dmTrig":12,"dmRestart":12,"dmAvgS":0.69,"dmLow":335,"es5Basket":-101,"es5Week":-1318}
+own   D2 restart +7d           {"net":-3726,"maxDD":7134,"maxDDpct":57.3,"hard":2,"blown":0,"maxLv":8,"worstBasket":-4024,"baskets":812,"UI":27.53,"dmTrig":7,"dmRestart":7,"dmAvgS":0.74,"dmLow":379,"es5Basket":-202,"es5Week":-2666}
+own   RAND1 lot-cut            {"net":-3359,"maxDD":7983,"maxDDpct":63.1,"hard":2,"blown":0,"maxLv":8,"worstBasket":-4242,"baskets":922,"UI":28.22,"es5Basket":-182,"es5Week":-2736}
+own   RAND2 lot-cut            {"net":-4667,"maxDD":9586,"maxDDpct":85.2,"hard":2,"blown":0,"maxLv":8,"worstBasket":-4120,"baskets":593,"UI":41.58,"es5Basket":-277,"es5Week":-3912}
+own   RAND3 lot-cut            {"net":-3066,"maxDD":6409,"maxDDpct":55.7,"hard":2,"blown":0,"maxLv":8,"worstBasket":-4120,"baskets":862,"UI":27.82,"es5Basket":-191,"es5Week":-2604}
+0.26  v1.13 baseline           {"net":-2200,"maxDD":5754,"maxDDpct":50,"hard":2,"blown":0,"maxLv":8,"worstBasket":-4113,"baskets":952,"UI":23.29,"es5Basket":-174,"es5Week":-2611}
+0.26  D0 floor (no restart)    {"net":409,"maxDD":4011,"maxDDpct":27.8,"hard":1,"blown":0,"maxLv":8,"worstBasket":-4045,"baskets":749,"UI":12.83,"dmTrig":343,"dmRestart":0,"dmAvgS":1,"dmLow":25,"es5Basket":-112,"es5Week":-1314}
+0.26  D1 restart now           {"net":1439,"maxDD":4135,"maxDDpct":28.7,"hard":1,"blown":0,"maxLv":8,"worstBasket":-4045,"baskets":947,"UI":11.17,"dmTrig":12,"dmRestart":12,"dmAvgS":0.85,"dmLow":225,"es5Basket":-90,"es5Week":-1320}
+0.26  D2 restart +7d           {"net":1125,"maxDD":4416,"maxDDpct":31.6,"hard":1,"blown":0,"maxLv":8,"worstBasket":-4048,"baskets":911,"UI":11.2,"dmTrig":4,"dmRestart":4,"dmAvgS":0.93,"dmLow":227,"es5Basket":-93,"es5Week":-1321}
+0.26  RAND1 lot-cut            {"net":-2772,"maxDD":6061,"maxDDpct":53.2,"hard":2,"blown":0,"maxLv":8,"worstBasket":-4113,"baskets":922,"UI":26.2,"es5Basket":-178,"es5Week":-2642}
+0.26  RAND2 lot-cut            {"net":-2493,"maxDD":5754,"maxDDpct":50.9,"hard":2,"blown":0,"maxLv":8,"worstBasket":-4113,"baskets":935,"UI":24.34,"es5Basket":-178,"es5Week":-2610}
+0.26  RAND3 lot-cut            {"net":5271,"maxDD":3101,"maxDDpct":23.5,"hard":0,"blown":0,"maxLv":8,"worstBasket":-13,"baskets":876,"UI":3.75,"es5Basket":-5,"es5Week":38}
+DUKASCOPY 2025 440185 bars 2025-01-01T00:00 -> 2025-12-31T21:58
+own   v1.13 baseline           {"net":-22331,"maxDD":11286,"maxDDpct":100.5,"hard":8,"blown":2,"maxLv":8,"worstBasket":-4230,"baskets":1009,"UI":34.16,"es5Basket":-669,"es5Week":-4120}
+own   D0 floor (no restart)    {"net":-2779,"maxDD":3984,"maxDDpct":35.6,"hard":1,"blown":0,"maxLv":8,"worstBasket":-4011,"baskets":226,"UI":30.93,"dmTrig":178,"dmRestart":0,"dmAvgS":1,"dmLow":18,"es5Basket":-339,"es5Week":-4011}
+own   D1 restart now           {"net":-3094,"maxDD":9016,"maxDDpct":80.5,"hard":2,"blown":0,"maxLv":8,"worstBasket":-4011,"baskets":570,"UI":34.1,"dmTrig":62,"dmRestart":62,"dmAvgS":0.4,"dmLow":362,"es5Basket":-283,"es5Week":-2584}
+own   D2 restart +7d           {"net":-2832,"maxDD":8875,"maxDDpct":80.1,"hard":2,"blown":0,"maxLv":8,"worstBasket":-4001,"baskets":581,"UI":32.17,"dmTrig":15,"dmRestart":15,"dmAvgS":0.46,"dmLow":402,"es5Basket":-274,"es5Week":-2596}
+own   RAND1 lot-cut            {"net":-11985,"maxDD":13102,"maxDDpct":101.2,"hard":5,"blown":1,"maxLv":8,"worstBasket":-4044,"baskets":884,"UI":34.77,"es5Basket":-503,"es5Week":-3877}
+own   RAND2 lot-cut            {"net":-11875,"maxDD":11288,"maxDDpct":100.5,"hard":4,"blown":1,"maxLv":8,"worstBasket":-4054,"baskets":678,"UI":30.29,"es5Basket":-585,"es5Week":-3875}
+own   RAND3 lot-cut            {"net":-12256,"maxDD":13215,"maxDDpct":100.5,"hard":5,"blown":1,"maxLv":8,"worstBasket":-4230,"baskets":809,"UI":29.32,"es5Basket":-517,"es5Week":-3875}
+0.26  v1.13 baseline           {"net":-12592,"maxDD":11296,"maxDDpct":100.1,"hard":6,"blown":1,"maxLv":8,"worstBasket":-4057,"baskets":1039,"UI":34.97,"es5Basket":-476,"es5Week":-5166}
+0.26  D0 floor (no restart)    {"net":-2761,"maxDD":3998,"maxDDpct":35.6,"hard":1,"blown":0,"maxLv":8,"worstBasket":-4024,"baskets":244,"UI":30.9,"dmTrig":20,"dmRestart":0,"dmAvgS":1,"dmLow":26,"es5Basket":-315,"es5Week":-4024}
+0.26  D1 restart now           {"net":-6159,"maxDD":10338,"maxDDpct":92,"hard":3,"blown":0,"maxLv":8,"worstBasket":-4024,"baskets":696,"UI":39.47,"dmTrig":103,"dmRestart":103,"dmAvgS":0.36,"dmLow":478,"es5Basket":-350,"es5Week":-3800}
+0.26  D2 restart +7d           {"net":-16496,"maxDD":11155,"maxDDpct":100.1,"hard":5,"blown":1,"maxLv":8,"worstBasket":-4217,"baskets":720,"UI":47.63,"dmTrig":15,"dmRestart":14,"dmAvgS":0.54,"dmLow":505,"es5Basket":-622,"es5Week":-4101}
+0.26  RAND1 lot-cut            {"net":-10432,"maxDD":10314,"maxDDpct":100,"hard":4,"blown":1,"maxLv":8,"worstBasket":-4052,"baskets":683,"UI":41.7,"es5Basket":-515,"es5Week":-3896}
+0.26  RAND2 lot-cut            {"net":2458,"maxDD":5349,"maxDDpct":38.3,"hard":1,"blown":0,"maxLv":8,"worstBasket":-4007,"baskets":680,"UI":12.32,"es5Basket":-125,"es5Week":-1138}
+0.26  RAND3 lot-cut            {"net":1872,"maxDD":5529,"maxDDpct":41.1,"hard":1,"blown":0,"maxLv":8,"worstBasket":-4007,"baskets":665,"UI":12.56,"es5Basket":-125,"es5Week":-1205}
+DUKASCOPY 2026 407619 bars 2026-01-01T00:00 -> 2026-12-04T21:59
+own   v1.13 baseline           {"net":10900,"maxDD":7518,"maxDDpct":63.7,"hard":2,"blown":0,"maxLv":8,"worstBasket":-4099,"baskets":982,"UI":14,"es5Basket":-173,"es5Week":-2454}
+own   D0 floor (no restart)    {"net":-3513,"maxDD":4027,"maxDDpct":38.3,"hard":1,"blown":0,"maxLv":8,"worstBasket":-4051,"baskets":52,"UI":37.18,"dmTrig":27,"dmRestart":0,"dmAvgS":1,"dmLow":13,"es5Basket":-1360,"es5Week":-4001}
+own   D1 restart now           {"net":-5626,"maxDD":6792,"maxDDpct":64.6,"hard":3,"blown":0,"maxLv":8,"worstBasket":-4077,"baskets":731,"UI":25.52,"dmTrig":44,"dmRestart":44,"dmAvgS":0.13,"dmLow":687,"es5Basket":-340,"es5Week":-3865}
+own   D2 restart +7d           {"net":-3670,"maxDD":7247,"maxDDpct":70.1,"hard":3,"blown":0,"maxLv":8,"worstBasket":-4217,"baskets":652,"UI":26.61,"dmTrig":13,"dmRestart":13,"dmAvgS":0.28,"dmLow":629,"es5Basket":-382,"es5Week":-4025}
+own   RAND1 lot-cut            {"net":-2134,"maxDD":6817,"maxDDpct":65.5,"hard":2,"blown":0,"maxLv":8,"worstBasket":-4068,"baskets":704,"UI":24.61,"es5Basket":-236,"es5Week":-2630}
+own   RAND2 lot-cut            {"net":-8323,"maxDD":10477,"maxDDpct":100.5,"hard":3,"blown":1,"maxLv":8,"worstBasket":-4053,"baskets":720,"UI":25.97,"es5Basket":-423,"es5Week":-3798}
+own   RAND3 lot-cut            {"net":-2523,"maxDD":7276,"maxDDpct":69.2,"hard":2,"blown":0,"maxLv":8,"worstBasket":-4048,"baskets":699,"UI":25.17,"es5Basket":-242,"es5Week":-2568}
+0.26  v1.13 baseline           {"net":5360,"maxDD":10490,"maxDDpct":99,"hard":3,"blown":0,"maxLv":8,"worstBasket":-4172,"baskets":988,"UI":27.18,"es5Basket":-254,"es5Week":-3681}
+0.26  D0 floor (no restart)    {"net":-3372,"maxDD":3984,"maxDDpct":37.5,"hard":1,"blown":0,"maxLv":8,"worstBasket":-4014,"baskets":53,"UI":36.44,"dmTrig":29,"dmRestart":0,"dmAvgS":1,"dmLow":9,"es5Basket":-1347,"es5Week":-3936}
+0.26  D1 restart now           {"net":10675,"maxDD":4048,"maxDDpct":38.1,"hard":1,"blown":0,"maxLv":8,"worstBasket":-4014,"baskets":944,"UI":13.78,"dmTrig":15,"dmRestart":15,"dmAvgS":0.7,"dmLow":395,"es5Basket":-93,"es5Week":-1224}
+0.26  D2 restart +7d           {"net":2141,"maxDD":5173,"maxDDpct":49.7,"hard":2,"blown":0,"maxLv":8,"worstBasket":-4080,"baskets":804,"UI":25.28,"dmTrig":7,"dmRestart":7,"dmAvgS":0.45,"dmLow":672,"es5Basket":-209,"es5Week":-2628}
+0.26  RAND1 lot-cut            {"net":2659,"maxDD":7433,"maxDDpct":66.7,"hard":3,"blown":0,"maxLv":8,"worstBasket":-4116,"baskets":944,"UI":26.05,"es5Basket":-263,"es5Week":-3796}
+0.26  RAND2 lot-cut            {"net":9610,"maxDD":4511,"maxDDpct":42.9,"hard":1,"blown":0,"maxLv":8,"worstBasket":-4072,"baskets":904,"UI":10.93,"es5Basket":-97,"es5Week":-1198}
+0.26  RAND3 lot-cut            {"net":-4490,"maxDD":10578,"maxDDpct":100.2,"hard":4,"blown":1,"maxLv":8,"worstBasket":-4172,"baskets":937,"UI":16.85,"es5Basket":-427,"es5Week":-4937}
+=== 6 SAAL KUL ===
+own|v1.13 baseline               {"net":-30876,"worstYearDD":11286,"hard":19,"blown":3,"maxLv":8,"trig":0,"rs":0,"es5BasketMin":-669,"es5WeekMin":-4120,"yrs":{"2021":-3985,"2022":1039,"2023":-9419,"2024":-7080,"2025":-22331,"2026":10900},"dd":{"2021":8514,"2022":5673,"2023":11129,"2024":10425,"2025":11286,"2026":7518}}
+own|D0 floor (no restart)        {"net":-12235,"worstYearDD":4075,"hard":6,"blown":0,"maxLv":8,"trig":768,"rs":0,"es5BasketMin":-1360,"es5WeekMin":-4102,"yrs":{"2021":-2383,"2022":475,"2023":-2930,"2024":-1105,"2025":-2779,"2026":-3513},"dd":{"2021":4014,"2022":4036,"2023":4075,"2024":4003,"2025":3984,"2026":4027}}
+own|D1 restart now               {"net":-10639,"worstYearDD":9016,"hard":9,"blown":0,"maxLv":8,"trig":145,"rs":145,"es5BasketMin":-340,"es5WeekMin":-3865,"yrs":{"2021":-2250,"2022":935,"2023":-1112,"2024":508,"2025":-3094,"2026":-5626},"dd":{"2021":6643,"2022":4061,"2023":4283,"2024":5998,"2025":9016,"2026":6792}}
+own|D2 restart +7d               {"net":-16907,"worstYearDD":9279,"hard":11,"blown":0,"maxLv":8,"trig":51,"rs":51,"es5BasketMin":-382,"es5WeekMin":-4025,"yrs":{"2021":-6211,"2022":564,"2023":-1032,"2024":-3726,"2025":-2832,"2026":-3670},"dd":{"2021":9279,"2022":4246,"2023":5179,"2024":7134,"2025":8875,"2026":7247}}
+own|RAND1 lot-cut                {"net":-22533,"worstYearDD":13102,"hard":12,"blown":1,"maxLv":8,"trig":0,"rs":0,"es5BasketMin":-503,"es5WeekMin":-3877,"yrs":{"2021":-3984,"2022":737,"2023":-1808,"2024":-3359,"2025":-11985,"2026":-2134},"dd":{"2021":8475,"2022":5678,"2023":3557,"2024":7983,"2025":13102,"2026":6817}}
+own|RAND2 lot-cut                {"net":-30149,"worstYearDD":11288,"hard":12,"blown":2,"maxLv":8,"trig":0,"rs":0,"es5BasketMin":-585,"es5WeekMin":-3912,"yrs":{"2021":-4013,"2022":499,"2023":-1770,"2024":-4667,"2025":-11875,"2026":-8323},"dd":{"2021":8518,"2022":5673,"2023":3557,"2024":9586,"2025":11288,"2026":10477}}
+own|RAND3 lot-cut                {"net":-21634,"worstYearDD":13215,"hard":12,"blown":1,"maxLv":8,"trig":0,"rs":0,"es5BasketMin":-517,"es5WeekMin":-3875,"yrs":{"2021":126,"2022":689,"2023":-4604,"2024":-3066,"2025":-12256,"2026":-2523},"dd":{"2021":5238,"2022":4200,"2023":7287,"2024":6409,"2025":13215,"2026":7276}}
+0.26|v1.13 baseline              {"net":-8448,"worstYearDD":11296,"hard":14,"blown":1,"maxLv":8,"trig":0,"rs":0,"es5BasketMin":-476,"es5WeekMin":-5166,"yrs":{"2021":-65,"2022":5412,"2023":-4363,"2024":-2200,"2025":-12592,"2026":5360},"dd":{"2021":4945,"2022":1837,"2023":10028,"2024":5754,"2025":11296,"2026":10490}}
+0.26|D0 floor (no restart)       {"net":-10716,"worstYearDD":4062,"hard":6,"blown":0,"maxLv":8,"trig":617,"rs":0,"es5BasketMin":-1347,"es5WeekMin":-4024,"yrs":{"2021":-2696,"2022":-626,"2023":-1670,"2024":409,"2025":-2761,"2026":-3372},"dd":{"2021":4062,"2022":4003,"2023":3972,"2024":4011,"2025":3998,"2026":3984}}
+0.26|D1 restart now              {"net":-119,"worstYearDD":10338,"hard":8,"blown":0,"maxLv":8,"trig":155,"rs":155,"es5BasketMin":-350,"es5WeekMin":-3800,"yrs":{"2021":-2574,"2022":-2732,"2023":-768,"2024":1439,"2025":-6159,"2026":10675},"dd":{"2021":6304,"2022":6265,"2023":5548,"2024":4135,"2025":10338,"2026":4048}}
+0.26|D2 restart +7d              {"net":-18454,"worstYearDD":11155,"hard":12,"blown":1,"maxLv":8,"trig":40,"rs":39,"es5BasketMin":-622,"es5WeekMin":-4101,"yrs":{"2021":-1130,"2022":-3441,"2023":-653,"2024":1125,"2025":-16496,"2026":2141},"dd":{"2021":5505,"2022":7666,"2023":6256,"2024":4416,"2025":11155,"2026":5173}}
+0.26|RAND1 lot-cut               {"net":-6058,"worstYearDD":10314,"hard":11,"blown":1,"maxLv":8,"trig":0,"rs":0,"es5BasketMin":-515,"es5WeekMin":-3896,"yrs":{"2021":-61,"2022":5061,"2023":-513,"2024":-2772,"2025":-10432,"2026":2659},"dd":{"2021":4945,"2022":1837,"2023":6141,"2024":6061,"2025":10314,"2026":7433}}
+0.26|RAND2 lot-cut               {"net":13232,"worstYearDD":5754,"hard":6,"blown":0,"maxLv":8,"trig":0,"rs":0,"es5BasketMin":-178,"es5WeekMin":-2610,"yrs":{"2021":-130,"2022":4554,"2023":-767,"2024":-2493,"2025":2458,"2026":9610},"dd":{"2021":4945,"2022":1837,"2023":5001,"2024":5754,"2025":5349,"2026":4511}}
+0.26|RAND3 lot-cut               {"net":2119,"worstYearDD":10578,"hard":6,"blown":1,"maxLv":8,"trig":0,"rs":0,"es5BasketMin":-427,"es5WeekMin":-4937,"yrs":{"2021":-26,"2022":1078,"2023":-1586,"2024":5271,"2025":1872,"2026":-4490},"dd":{"2021":4945,"2022":2693,"2023":3651,"2024":3101,"2025":5529,"2026":10578}}

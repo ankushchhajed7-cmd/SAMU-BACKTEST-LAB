@@ -805,3 +805,53 @@ Hard $4,000 = $10k ka **40%**. Saal-wise hard / blown: 2021 2/0 · 2022 1/0 · 2
 - **Par ab tak ka sabse saaf "asli jaankari" wala saboot:** count-matched random Mon–Thu exit (same niyam, same ginti) 3 me se 3 baar W1 se bura (−$30.6k … −$45.3k; $0.26 par −$11.7k … −$19.6k) → W1 random ke ausat (−$36.1k) se **+$12.2k** behtar, hard 19 → 9 (random 12–16). Matlab "weekend se pehle gehri basket band" me kuch asli hai, sirf "kabhi bhi kaato" nahi. W2 (L8+) ≈ W1 → fayda deep-bounce wali basket se hi aata.
 - **Score:** B153 ⭐ → **⭐⭐** (Lab me net + hard sudhra, random se behtar; DD shart aur Exness saboot baaki).
 - **Agla (sujhaav):** W1 ko B165 restart / B14 floor ke saath nahi — pehle 2024 ka blown samjho (kat ke baad nayi basket kyun blown hui) aur Exness ka lamba data aane par W1 dobara. Dhyan: sirf 35 kate (6 saal) → chhota namoona; Shukravaar 20:00 ka bhaav M1 OPEN (asli spread weekend se pehle zyada hota — $0.26 run me bhi fayda tika); news filter nahi; Dukascopy ≠ Exness feed.
+
+---
+
+# Test 19 — B165 drawdown modulation + restart: "DD jitna gehra, lot utna chhota; had par rok ke chhote lot se dobara" + count-matched random lot-cut control + B173 ES-5% column (27 Dec 2026, Lab v0.9.77)
+
+**Data:** (1) Exness — INVESTOR-ID `data/m1/XAUUSDm_M1.csv.gz` 27 Dec 17:15 ko dobara li, md5 same `47b75359…` → **10 Aug 2026 20:26 → 19 Nov 2026 14:24 UTC** (naya data nahi; sirf CSV, `.json` nahi). (2) Dukascopy XAUUSD M1 2021-01-03 → 2026-12-04. Raw: `shield-result-b165.txt` (`node b165.mjs`, ~105 sec). Baseline pichhle test jaisa (6 saal −$30,876 / Exness $5,659 · DD $3,772) → naya `dm` / `lsf` / `lsf5` option baseline nahi chhedta.
+**Source:** Idea Bank B165 (Hsieh arXiv 2303.02613 — DD modulation + restart; Yuhara MQL5 786190 — "kab wapas" ka niyam keemat tay karta) + test 18 naap (v1.13 equity DD ≥ 13.5%: 6 saal 15 episode, Exness 2) + B173 (ES-5% scorecard column).
+**Niyam (`b165.mjs`, test se pehle tay — IDEAS B165 line, 26 Dec; koi optimize nahi):** d = equity DD (peak se, har price point), d_max 15%, ε 1.5% (trigger d > 13.5%). Lot scalar s = base × (d_max − d) ÷ (1 − d) ÷ d_max (d = 0 par 1). Nayi basket par lock; L5+ / deep par min(lock, abhi ka s). Lot = max(0.01, round2(lot × s)).
+- **D0** (B14 floor, restart nahi): trigger par naya START band jab tak d had ke neeche na aaye.
+- **D1 (mukhya, Hsieh):** trigger par peak = abhi ki equity, base × 0.7; asli equity high paar → base 1.
+- **D2** (Yuhara samay-wapsi): trigger par 7 din naya START nahi, phir restart (base × 0.7).
+- **RANDOM control:** D1 ne har basket ko jo scalar diya (shuru + L5+ par sabse chhota) — wahi jode shuffle karke random basket ko (seed 1651 / 1652 / 1653) → same cut, samay DD se juda nahi.
+
+## Exness 101 din, $10k
+| Variant | Net $ | Max DD $ | WF-1 net / DD | WF-2 net / DD | ES-5% hafta |
+|---|---|---|---|---|---|
+| **v1.13** | **5,659** | 3,772 | 3,566 / 3,772 | 2,092 / 2,781 | +270 |
+| D0 floor | 5,933 | 3,176 | 3,658 / 3,176 | 2,132 / 2,289 | +289 |
+| **D1 restart** | **5,933** | **3,176** | **3,658 / 3,176** | **2,132 / 2,289** | +289 |
+| D2 +7 din | 5,236 | 3,176 | 3,202 / 3,176 | 1,783 / 2,289 | +71 |
+| RAND (3 seed) | 5,622 / 5,615 / 5,633 | 3,772 | ~3,530 / 3,661–3,772 | ~2,080 / 2,781 | +262–270 |
+- Exness par D1: net +$274, DD −$596 (−16%), dono WF aadhe me net zyada + DD kam. Random cut (same ginti / maap) ≈ baseline → fayda "DD ke waqt" lot chhota karne se, sirf "kuch lot chhota" se nahi.
+
+## 6 saal (Dukascopy, $10k har saal alag)
+| Variant | Kul net (apna) | Saal-DD | hard / blown | Kul net ($0.26) | Saal-DD ($0.26) | hard ($0.26) |
+|---|---|---|---|---|---|---|
+| **v1.13** | **−30,876** | **11,286** | 19 / 3 | **−8,448** | 11,296 | 14 / 1 |
+| D0 floor | −12,235 | 4,075 | 6 / 0 | −10,716 | 4,062 | 6 / 0 |
+| **D1 restart** | **−10,639** | **9,016** | **9 / 0** | **−119** | **10,338** | 8 / 0 |
+| D2 +7 din | −16,907 | 9,279 | 11 / 0 | −18,454 | 11,155 | 12 / 1 |
+| RAND1 | −22,533 | 13,102 | 12 / 1 | −6,058 | 10,314 | 11 / 1 |
+| RAND2 | −30,149 | 11,288 | 12 / 2 | **+13,232** | 5,754 | 6 / 0 |
+| RAND3 | −21,634 | 13,215 | 12 / 1 | +2,119 | 10,578 | 6 / 1 |
+- D1 saal-wise net (apna; v1.13 bracket me): 2021 −2,250 (−3,985) · 2022 +935 (+1,039) · 2023 −1,112 (−9,419) · 2024 +508 (−7,080) · 2025 −3,094 (−22,331) · **2026 −5,626 (+10,900)**.
+- D1 saal-wise net ($0.26): 2021 −2,574 (−65) · **2022 −2,732 (+5,412)** · 2023 −768 (−4,363) · 2024 +1,439 (−2,200) · 2025 −6,159 (−12,592) · 2026 +10,675 (+5,360).
+- Aadhe: apna 2021–23 −2,427 vs −12,365, 2024–26 −8,212 vs −18,511 (dono behtar); $0.26 2021–23 **−6,074 vs +984 (kharab)**, 2024–26 +5,955 vs −9,432.
+- D0 har saal DD ~$4,000 par ruk jaata (trigger ke baad saal bhar band, khuli basket hard tak) → 2026 −3,513 vs +10,900, $0.26 kul −10,716 (baseline se kharab). D2: apna −16.9k, $0.26 −18.5k → kharab.
+
+## B173 ES-5% column (sabse bure 5% ka ausat)
+| | Basket ES-5% (sabse bura saal) | Hafta ES-5% (sabse bura saal) |
+|---|---|---|
+| v1.13 apna / $0.26 | −669 / −476 | −4,120 / −5,166 |
+| D1 apna / $0.26 | −340 / −350 | −3,865 / −3,800 |
+| RAND apna / $0.26 | −503…−585 / −427…−515 | −3,875…−3,912 / −2,610…−4,937 |
+
+## Faisla
+- **B165 D1: ⭐⭐⭐ (README shart: Lab me DD kam + net kam nahi — teeno set me).** Exness DD $3,176 vs $3,772 + net $5,933 vs $5,659 (WF-1 / WF-2 dono behtar); 6 saal apna: saal-DD $9,016 vs $11,286, net +$20.2k, blown 3 → 0, hard 19 → 9, random ausat (−$24.8k) se **+$14.2k** (test 9 shor had ~$10k paar); $0.26: saal-DD $10,338 vs $11,296, net +$8.3k.
+- **⭐⭐⭐⭐ nahi:** (1) $0.26 par random control ka ausat (+$3.1k) D1 (−$0.1k) se behtar, aur RAND2 ka saal-DD $5,754 — yahan "DD-time cut" random cut se saaf behtar nahi; (2) $0.26 2021–23 aadha baseline se kharab (−$6.1k vs +$1.0k; 2022 shaant saal me restart ne nuksaan kiya); (3) apne spread par 2026 (GK ka sabse achha saal) −$5.6k vs +$10.9k — chhota lot = recovery dheemi (B14 chetavni sach).
+- **Bacha khatra:** D1 me bhi $4,000 hard basket aati hai (worst −$4,011…−$4,092); saal-DD $9–10k = $10k account ka 80–90% → ye account-bachaav nahi, sirf poonch thodi patli. Restart bahut baar (6 saal 145 apna / 155 $0.26; 2025 me 62–103) — ε / d_max par number tike hain, 1 hi setting aazmayi (koi optimize nahi, par pathaar map bhi nahi).
+- **Agla (sujhaav):** (a) D1 ka pathaar map (d_max 12 / 15 / 18%, cut 0.6 / 0.7 / 0.8) — padosi setting par bhi same disha ho tabhi bharosa; (b) random control 10 seed (abhi 3 — $0.26 par phailaav bahut); (c) Exness lamba data aane par D1 dobara.
