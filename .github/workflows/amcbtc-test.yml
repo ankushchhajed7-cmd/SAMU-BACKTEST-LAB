@@ -1,0 +1,56 @@
+# SAMU Backtest Lab — AMCBTC EA ki jaanch asli BTC tick par (v0.9.79, 28 Dec 2026)
+# EA file ka <LOGIC> hissa C++ me (tests/amcbtc/build.py + shim.h = nakli MT5 broker) Binance BTCUSDT aggTrades par chalata hai.
+# Purana (ea_old) vs naya (ea_new): trade, P/L, DD, aur "ek bhaav par 2+ order/trade" ki ginti; naya EA har ghante restart par bhi.
+# Kaise: branch feature-v* par tests/amcbtc/run.json badal kar push. Nateeja: tests/amcbtc/out/
+name: AMCBTC EA test
+on:
+  push:
+    branches: ['feature-v*']
+    paths: ['tests/amcbtc/run.json']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        run: |
+          W=$RUNNER_TEMP/w; mkdir -p $W; R=tests/amcbtc/run.json
+          gcc -O2 -o $W/conv research/btc-swing-trail/conv.c
+          python3 -I tests/amcbtc/build.py "$(jq -r .ea_old $R)" $W/old.cpp InpTrailStep=0.01 InpMaxDDUsd=0 InpMaxSpread=0
+          python3 -I tests/amcbtc/build.py "$(jq -r .ea_new $R)" $W/new.cpp InpTrailStep=0.01 InpMaxDDUsd=0 InpMaxSpread=0
+          python3 -I tests/amcbtc/build.py "$(jq -r .ea_new $R)" $W/new50.cpp InpTrailStep=0.01 InpMaxDDUsd=0 InpMaxSpread=0 InpSamePx=50
+          g++ -O2 -I tests/amcbtc -o $W/old $W/old.cpp; g++ -O2 -I tests/amcbtc -o $W/new $W/new.cpp; g++ -O2 -I tests/amcbtc -o $W/new50 $W/new50.cpp
+      - name: Download data.binance.vision aggTrades
+        run: |
+          W=$RUNNER_TEMP/w; R=tests/amcbtc/run.json; B=https://data.binance.vision/data/spot; P=aggTrades/BTCUSDT/BTCUSDT-aggTrades
+          F=$(jq -r .from $R); T=$(jq -r .to $R); DM=$(jq -r '.days_month // ""' $R); DT=$(jq -r '.days_to // 0' $R)
+          list() { d="$F-01"; while [ ! "$(date -d "$d" +%Y-%m)" \> "$T" ]; do echo "monthly/$P-$(date -d "$d" +%Y-%m).zip"; d=$(date -d "$d +1 month" +%Y-%m-01); done
+            if [ -n "$DM" ]; then for i in $(seq -w 1 $DT); do echo "daily/$P-$DM-$i.zip"; done; fi; }
+          : > $W/miss.txt
+          list | while read u; do if curl -sfL --retry 3 -o $W/z.zip "$B/$u"; then unzip -p $W/z.zip; echo "ok $(stat -c %s $W/z.zip) $u" >&2; else echo "$u" >> $W/miss.txt; echo "MISS $u" >&2; fi; rm -f $W/z.zip; done | $W/conv t > $W/d.bin
+          ls -la $W/d.bin; echo "miss: $(wc -l < $W/miss.txt)"; test ! -s $W/miss.txt
+      - name: Run
+        run: |
+          W=$RUNNER_TEMP/w; R=tests/amcbtc/run.json; O=tests/amcbtc/out; mkdir -p $O
+          FROM=$(( $(date -ud "$(jq -r .from $R)-01" +%s) + $(jq -r .warm_days $R) * 86400 ))
+          echo "trade shuru (UTC): $(date -ud @$FROM)" | tee $O/run-output.txt
+          ( $W/old $W/d.bin $FROM 0 7 > $W/old.csv 2> $W/old.err; $W/new $W/d.bin $FROM 0 7 > $W/new.csv 2> $W/new.err ) &
+          ( $W/new $W/d.bin $FROM 3600 7 > $W/newr.csv 2> $W/newr.err ) &
+          $W/new50 $W/d.bin $FROM 0 7 > $W/new50.csv 2> $W/new50.err; wait
+          for x in old new newr new50; do echo "== $x"; grep -v '^ERR' $W/$x.err; grep -c '^ERR' $W/$x.err || true; done | tee -a $O/run-output.txt
+          echo "== naya: restart har ghante vs bina restart" | tee -a $O/run-output.txt; python3 -I tests/amcbtc/cmp.py $W/new.csv $W/newr.csv | tee -a $O/run-output.txt
+          python3 -I tests/amcbtc/dup.py $W/old.csv $W/new.csv $W/new50.csv | tee -a $O/run-output.txt
+          gzip -9 -c $W/old.csv > $O/trades-old.csv.gz; gzip -9 -c $W/new.csv > $O/trades-new.csv.gz
+      - name: Commit
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add tests/amcbtc/out || true
+          git commit -m "amcbtc test: results" || echo nothing
+          git pull --rebase origin ${{ github.ref_name }} || true
+          git push origin HEAD:${{ github.ref_name }}
