@@ -1,6 +1,6 @@
 # SAMU Backtest Lab — Screener ka 6th niyam (order flow) jaanch (Ankush 27 Dec 2026: "हाँ, जाँच करो")
-# Binance USDT-M futures 15m klines (data.binance.vision, public): BTCUSDT, XAUUSDT, CLUSDT — taker-buy volume (app ka order flow isi se)
-# -> data/binance-flow/<SYM>_15m.csv.gz : time(sec),volume,takerBuyVolume   (sirf data-screener-flow branch par commit)
+# Binance USDT-M futures 5m klines (data.binance.vision, public): BTCUSDT, XAUUSDT, CLUSDT — taker-buy volume (app ka order flow isi se)
+# -> data/binance-flow/<SYM>_5m.csv.gz : time(sec),volume,takerBuyVolume   (sirf data-screener-flow branch par commit)
 name: Screener flow data
 on:
   push:
@@ -23,18 +23,18 @@ jobs:
             mkdir -p dl/$S; d=2024-07-01
             while [ "$(date -d "$d" +%Y-%m)" \< "2026-12" ]; do
               m=$(date -d "$d" +%Y-%m)
-              curl -sfL -o dl/$S/$m.zip "$B/monthly/klines/$S/15m/$S-15m-$m.zip" && echo "ok $S $m" || echo "miss $S $m"
+              curl -sfL -o dl/$S/$m.zip "$B/monthly/klines/$S/5m/$S-5m-$m.zip" && echo "ok $S $m" || echo "miss $S $m"
               d=$(date -d "$d +1 month" +%Y-%m-01)
             done
             d=2026-12-01
             while [ "$d" \< "2026-12-27" ]; do
-              curl -sfL -o dl/$S/d-$d.zip "$B/daily/klines/$S/15m/$S-15m-$d.zip" && echo "ok $S $d" || echo "miss $S $d"
+              curl -sfL -o dl/$S/d-$d.zip "$B/daily/klines/$S/5m/$S-5m-$d.zip" && echo "ok $S $d" || echo "miss $S $d"
               d=$(date -d "$d +1 day" +%Y-%m-%d)
             done
             ls dl/$S/*.zip >/dev/null 2>&1 || { echo "NO DATA $S"; continue; }
             for z in dl/$S/*.zip; do unzip -p "$z"; done | awk -F, '$1 ~ /^[0-9]+$/ { t=$1; if (t>1e14) t=int(t/1e6); else t=int(t/1000); print t","$6","$10 }' | sort -t, -k1,1n -u > data/binance-flow/$S.csv
             wc -l data/binance-flow/$S.csv; head -1 data/binance-flow/$S.csv; tail -1 data/binance-flow/$S.csv
-            (echo "time,vol,takerBuy"; cat data/binance-flow/$S.csv) | gzip -n > data/binance-flow/${S}_15m.csv.gz; rm data/binance-flow/$S.csv
+            (echo "time,vol,takerBuy"; cat data/binance-flow/$S.csv) | gzip -n > data/binance-flow/${S}_5m.csv.gz; rm data/binance-flow/$S.csv
           done
           ls -la data/binance-flow
       - name: Commit
@@ -42,5 +42,6 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add data/binance-flow
-          git commit -m "data: Binance futures 15m taker-buy (BTC, XAU, CL) for Screener order-flow test" || echo nothing
+          git commit -m "data: Binance futures 5m taker-buy (BTC, XAU, CL) for Screener order-flow test" || echo nothing
+          git pull --rebase origin data-screener-flow || true
           git push origin HEAD:data-screener-flow

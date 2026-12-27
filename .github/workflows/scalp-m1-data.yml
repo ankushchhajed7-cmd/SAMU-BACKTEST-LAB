@@ -1,0 +1,81 @@
+# SAMU Backtest Lab — Scalping (1m / 5m) jaanch ke liye M1 data (Ankush 27 Dec 2026: "$0.25 लेके $0.50 ... 1 मिनट से लेके 5 मिनट की कैंडल पे")
+# Branch data-screener-flow par push -> Dukascopy M1 bid, 1 Jul 2025 -> 27 Dec 2026 -> data/dukascopy-m1/<PAIR>_M1.csv.gz
+name: Scalp M1 data
+on:
+  push:
+    branches: [data-screener-flow]
+    paths: ['.github/workflows/scalp-m1-data.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: scalp-m1-data
+  cancel-in-progress: true
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 9
+      matrix:
+        pair: [xauusd, lightcmdusd, btcusd, eurusd, gbpusd, usa30idxusd]
+        part: [a, b, c]
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Download
+        run: |
+          P=${{ matrix.pair }}; case "${{ matrix.part }}" in a) F=2025-07-01; T=2026-01-01;; b) F=2026-01-01; T=2026-07-01;; c) F=2026-07-01; T=2026-12-27;; esac
+          for i in 1 2 3; do
+            npx -y dukascopy-node@1.52.0 -i $P -from "$F" -to "$T" -t m1 -p bid -f csv -dir out -fn "$P-${{ matrix.part }}" -r 10 -rp 2000 -bs 8 -bp 1200 && break
+            echo "retry $i"; sleep 30
+          done
+          wc -l out/*.csv; tail -1 out/*.csv
+      - uses: actions/upload-artifact@v4
+        with:
+          name: m1-${{ matrix.pair }}-${{ matrix.part }}
+          path: out/*.csv
+          retention-days: 3
+  merge:
+    needs: fetch
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: raw
+          merge-multiple: true
+      - name: Merge parts
+        run: |
+          mkdir -p data/dukascopy-m1
+          python3 - <<'PY'
+          import csv, glob, gzip, json, os
+          NAME = {'usa30idxusd': 'US30', 'lightcmdusd': 'USOIL'}
+          S = {}
+          for f0 in sorted(set(os.path.basename(x).rsplit('-', 1)[0] for x in glob.glob('raw/*.csv'))):
+              rows = {}
+              for fs in glob.glob(f'raw/{f0}-*.csv'):
+                  for r in csv.reader(open(fs)):
+                      if len(r) < 5 or not r[0].isdigit(): continue
+                      rows[int(r[0])//1000] = r[1:5]
+              prev = None; out = ['time,o,h,l,c']
+              for t in sorted(rows):
+                  o, h, l, c = rows[t]
+                  if h == l and o == c and c == prev: continue
+                  out.append(','.join([str(t), o, h, l, c])); prev = c
+              nm = NAME.get(f0, f0.upper())
+              with gzip.GzipFile(f'data/dukascopy-m1/{nm}_M1.csv.gz', 'wb', mtime=0) as f: f.write('\n'.join(out).encode())
+              S[nm] = len(out) - 1
+          json.dump(S, open('data/dukascopy-m1/summary.json', 'w'), indent=1); print(S)
+          PY
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/dukascopy-m1
+          git commit -m "data: Dukascopy M1 bid 6 instruments (Jul 2025 - Dec 2026) for scalp test" || echo nothing
+          git pull --rebase origin data-screener-flow || true
+          git push origin HEAD:data-screener-flow
