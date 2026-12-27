@@ -1,0 +1,177 @@
+//@version=6
+// SAMU Levels v1.00 - BUY upar / SELL niche level, SL aur Target. Mobile paste ke liye koi line indent nahi.
+indicator("SAMU Levels v1.00", overlay = true)
+boxN = input.int(20, "Box candles", minval = 5)
+htf = input.timeframe("240", "Trend timeframe")
+tpR = input.float(2.0, "Target = SL x", minval = 0.5, step = 0.5)
+spIn = input.float(0.0, "Spread (0 = auto)", minval = 0.0)
+showTb = input.bool(true, "Score table")
+bool isGold = str.contains(syminfo.ticker, "XAU") or str.contains(syminfo.ticker, "GOLD")
+float spr = spIn > 0 ? spIn : isGold ? 0.25 : str.contains(syminfo.ticker, "BTC") ? 18.0 : str.contains(syminfo.ticker, "OIL") ? 0.014 : syminfo.mintick * 15
+float atr = ta.atr(14)
+// 1) Trend: H4 Bollinger, sirf band ho chuki H4 candle
+[hC, hM, hS, hT] = request.security(syminfo.tickerid, htf, [close[1], ta.sma(close, 20)[1], ta.stdev(close, 20)[1], time[1]], lookahead = barmerge.lookahead_on)
+var float bandU = na
+var float bandD = na
+var int trend = 0
+bool newH = nz(hT) != nz(hT[1])
+int trNow = newH ? (hC > bandU ? 1 : hC < bandD ? -1 : trend) : trend
+float rawU = hM + 2 * hS
+float rawD = hM - 2 * hS
+float nextU = trNow < 0 and rawU > bandU ? bandU : rawU
+float nextD = trNow > 0 and rawD < bandD ? bandD : rawD
+bandU := newH ? nextU : bandU
+bandD := newH ? nextD : bandD
+trend := trNow
+// 2) Normal level: box ke upar BUY, niche SELL
+float top = ta.highest(high, boxN)
+float bot = ta.lowest(low, boxN)
+float bE = top + spr
+float bD = math.min(math.max(bE - bot, atr), 3 * atr)
+float sE = bot
+float sD = math.min(math.max(top - sE, atr), 3 * atr)
+// 3) Strong level: ZigZag A-B-C + MA ribbon + trend
+float m1 = ta.sma(close, 10)
+float m2 = ta.sma(close, 20)
+float m3 = ta.sma(close, 30)
+float m4 = ta.sma(close, 40)
+float m5 = ta.sma(close, 50)
+float m6 = ta.sma(close, 60)
+float m7 = ta.sma(close, 70)
+float m8 = ta.sma(close, 80)
+float m9 = ta.sma(close, 90)
+float m10 = ta.sma(close, 100)
+bool ribUp = m1 > m2 and m2 > m3 and m3 > m4 and m4 > m5 and m5 > m6 and m6 > m7 and m7 > m8 and m8 > m9 and m9 > m10
+bool ribDn = m1 < m2 and m2 < m3 and m3 < m4 and m4 < m5 and m5 < m6 and m6 < m7 and m7 < m8 and m8 < m9 and m9 < m10
+var int pType = 0
+var float pA = na
+var float pB = na
+var float pC = na
+var int pIdx = 0
+bool isHi = high >= ta.highest(high, 15)
+bool isLo = low <= ta.lowest(low, 15)
+bool hiNew = isHi and pType != 1
+bool hiUp = isHi and pType == 1 and high > pC
+pA := hiNew ? pB : pA
+pB := hiNew ? pC : pB
+pC := hiNew or hiUp ? high : pC
+pIdx := hiNew or hiUp ? bar_index : pIdx
+pType := hiNew ? 1 : pType
+bool loNew = isLo and pType != -1
+bool loDn = isLo and pType == -1 and low < pC
+pA := loNew ? pB : pA
+pB := loNew ? pC : pB
+pC := loNew or loDn ? low : pC
+pIdx := loNew or loDn ? bar_index : pIdx
+pType := loNew ? -1 : pType
+int xDir = -pType
+float ab = (pB - pA) * xDir
+float xE = pC + xDir * 0.318 * ab + (xDir > 0 ? spr : 0.0)
+float xS = pC - xDir * 0.05 * atr + (xDir > 0 ? 0.0 : spr)
+float xT = pC + xDir * 1.618 * ab
+bool xOk = ab > 0 and xDir == trend and (xDir > 0 ? ribUp : ribDn) and (xE - close) * xDir > (xDir > 0 ? spr : 0.0)
+// 4) Is candle ke level = pichhli band candle se, isliye badalte nahi
+int side = nz(trend[1])
+float buyE = bE[1]
+float buyS = bE[1] - bD[1]
+float buyT = bE[1] + tpR * bD[1]
+float selE = sE[1]
+float selS = sE[1] + sD[1]
+float selT = sE[1] - tpR * sD[1]
+bool strB = xOk[1] and xDir[1] > 0
+bool strS = xOk[1] and xDir[1] < 0
+int xSide = strB ? 1 : strS ? -1 : 0
+float vBE = strB ? xE[1] : buyE
+float vBS = strB ? xS[1] : buyS
+float vBT = strB ? xT[1] : buyT
+float vSE = strS ? xE[1] : selE
+float vSS = strS ? xS[1] : selS
+float vST = strS ? xT[1] : selT
+// 5) Score: spread kaat kar, ek candle me SL aur Target dono lage to SL
+bool warm = bar_index > 100
+var int pos = 0
+var float ent = na
+var float slp = na
+var float tgt = na
+var int nTr = 0
+var int nWin = 0
+var float sumR = 0.0
+float oE = side > 0 ? buyE : selE
+float oS = side > 0 ? buyS : selS
+float oT = side > 0 ? buyT : selT
+float fE = side > 0 ? math.max(oE, open + spr) : math.min(oE, open)
+bool hitE = warm and pos == 0 and side != 0 and (side > 0 ? high + spr >= oE : low <= oE) and (oT - fE) * side > 0
+pos := hitE ? side : pos
+ent := hitE ? fE : ent
+slp := hitE ? oS : slp
+tgt := hitE ? oT : tgt
+bool hitS = pos > 0 ? low <= slp : pos < 0 ? high + spr >= slp : false
+bool hitT = not hitS and (pos > 0 ? high >= tgt : pos < 0 ? low + spr <= tgt : false)
+int posIn = pos
+nTr := nTr + (hitS or hitT ? 1 : 0)
+nWin := nWin + (hitT ? 1 : 0)
+sumR := sumR + (hitT ? (tgt - ent) / (ent - slp) : hitS ? -1.0 : 0.0)
+pos := hitS or hitT ? 0 : pos
+var int qos = 0
+var float qE = na
+var float qS = na
+var float qT = na
+var int qUsed = -1
+var int qTr = 0
+var int qWin = 0
+var float qSum = 0.0
+float gE = xSide > 0 ? math.max(xE[1], open + spr) : math.min(xE[1], open)
+bool qTouch = warm and qos == 0 and xSide != 0 and pIdx[1] != qUsed and (xSide > 0 ? high + spr >= xE[1] : low <= xE[1])
+bool qHitE = qTouch and (xT[1] - gE) * xSide > 0
+qUsed := qTouch ? pIdx[1] : qUsed
+qos := qHitE ? xSide : qos
+qE := qHitE ? gE : qE
+qS := qHitE ? xS[1] : qS
+qT := qHitE ? xT[1] : qT
+bool qHitS = qos > 0 ? low <= qS : qos < 0 ? high + spr >= qS : false
+bool qHitT = not qHitS and (qos > 0 ? high >= qT : qos < 0 ? low + spr <= qT : false)
+int qosIn = qos
+qTr := qTr + (qHitS or qHitT ? 1 : 0)
+qWin := qWin + (qHitT ? 1 : 0)
+qSum := qSum + (qHitT ? (qT - qE) / (qE - qS) : qHitS ? -1.0 : 0.0)
+qos := qHitS or qHitT ? 0 : qos
+// 6) Chart
+float aE = posIn != 0 ? ent : qosIn != 0 ? qE : na
+float aS = posIn != 0 ? slp : qosIn != 0 ? qS : na
+float aT = posIn != 0 ? tgt : qosIn != 0 ? qT : na
+plot(aE, "Entry", color = color.blue, style = plot.style_linebr)
+plot(aS, "SL", color = color.red, style = plot.style_linebr)
+plot(aT, "Target", color = color.green, style = plot.style_linebr)
+plotshape(hitE and side > 0, "BUY", shape.triangleup, location.belowbar, color.green, text = "BUY", textcolor = color.green, size = size.tiny)
+plotshape(hitE and side < 0, "SELL", shape.triangledown, location.abovebar, color.red, text = "SELL", textcolor = color.red, size = size.tiny)
+plotshape(qHitE and xSide > 0, "STRONG BUY", shape.labelup, location.belowbar, color.orange, text = "S-BUY", textcolor = color.white, size = size.tiny)
+plotshape(qHitE and xSide < 0, "STRONG SELL", shape.labeldown, location.abovebar, color.orange, text = "S-SELL", textcolor = color.white, size = size.tiny)
+color cB = strB ? color.orange : side > 0 ? color.green : color.gray
+color cS = strS ? color.orange : side < 0 ? color.red : color.gray
+plot(vBE, "BUY level", color = cB, linewidth = 2, style = plot.style_stepline, show_last = 30)
+plot(vSE, "SELL level", color = cS, linewidth = 2, style = plot.style_stepline, show_last = 30)
+var label lbB = label.new(0, 0.0, "", style = label.style_label_left, textcolor = color.white, size = size.small)
+var label lbS = label.new(0, 0.0, "", style = label.style_label_left, textcolor = color.white, size = size.small)
+label.set_xy(lbB, bar_index + 3, vBE)
+label.set_xy(lbS, bar_index + 3, vSE)
+label.set_color(lbB, cB)
+label.set_color(lbS, cS)
+string tB = (strB ? "STRONG BUY > " : "BUY > ") + str.tostring(vBE, format.mintick) + "\nSL " + str.tostring(vBS, format.mintick) + "\nTarget " + str.tostring(vBT, format.mintick)
+string tS = (strS ? "STRONG SELL < " : "SELL < ") + str.tostring(vSE, format.mintick) + "\nSL " + str.tostring(vSS, format.mintick) + "\nTarget " + str.tostring(vST, format.mintick)
+label.set_text(lbB, tB)
+label.set_text(lbS, tS)
+// 7) Table
+string t1 = "SAMU Levels v1.00  Trend " + (side > 0 ? "UP" : side < 0 ? "DOWN" : "-") + (timeframe.period == "60" ? "" : "  (1 ghante ka chart lagao)")
+string t2 = "Normal: " + str.tostring(nTr) + " trade, jeet " + str.tostring(nTr > 0 ? 100.0 * nWin / nTr : 0.0, "#.0") + "% (chahiye " + str.tostring(100.0 / (1.0 + tpR), "#") + "%), " + str.tostring(sumR, "#.0") + "R"
+string t3 = "Strong: " + str.tostring(qTr) + " trade, jeet " + str.tostring(qTr > 0 ? 100.0 * qWin / qTr : 0.0, "#.0") + "%, " + str.tostring(qSum, "#.0") + "R"
+string t4 = "Chalu: " + (pos > 0 ? "BUY " + str.tostring(ent, format.mintick) : pos < 0 ? "SELL " + str.tostring(ent, format.mintick) : qos > 0 ? "S-BUY " + str.tostring(qE, format.mintick) : qos < 0 ? "S-SELL " + str.tostring(qE, format.mintick) : "koi nahi")
+var table tb = table.new(position.top_right, 1, 4, bgcolor = color.new(color.black, 20))
+table.cell(tb, 0, 0, showTb ? t1 : "", text_color = side > 0 ? color.lime : side < 0 ? color.red : color.white, text_size = size.small, text_halign = text.align_left)
+table.cell(tb, 0, 1, showTb ? t2 : "", text_color = sumR >= 0 ? color.lime : color.red, text_size = size.small, text_halign = text.align_left)
+table.cell(tb, 0, 2, showTb ? t3 : "", text_color = qSum >= 0 ? color.lime : color.red, text_size = size.small, text_halign = text.align_left)
+table.cell(tb, 0, 3, showTb ? t4 : "", text_color = color.white, text_size = size.small, text_halign = text.align_left)
+alertcondition(hitE and side > 0, "SAMU BUY", 'BUY {{ticker}} Entry {{plot("Entry")}} SL {{plot("SL")}} Target {{plot("Target")}}')
+alertcondition(hitE and side < 0, "SAMU SELL", 'SELL {{ticker}} Entry {{plot("Entry")}} SL {{plot("SL")}} Target {{plot("Target")}}')
+alertcondition(qHitE and xSide > 0, "SAMU STRONG BUY", 'STRONG BUY {{ticker}} bhaav {{close}}')
+alertcondition(qHitE and xSide < 0, "SAMU STRONG SELL", 'STRONG SELL {{ticker}} bhaav {{close}}')
+// SAMU LEVELS KHATAM - yahi aakhri line hai

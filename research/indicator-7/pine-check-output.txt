@@ -1,0 +1,50 @@
+GOLD Pine normal 222 py 222 same 222 | strong 12 py 12 same 12
+[
+  'Entry',         'SL',
+  'Target',        'BUY',
+  'SELL',          'STRONG BUY',
+  'STRONG SELL',   'BUY level',
+  'SELL level',    '__labels__',
+  '__lines__',     '__boxes__',
+  '__linefills__', '__polylines__',
+  '__tables__'
+]
+ table: [
+  '222 trade, jeet 38.7% (chahiye 33%), 36.0R',
+  '12 trade, jeet 33.3%, 7.6R'
+]
+ label: [
+  'BUY > 4063.46\\nSL 4010.89\\nTarget 4168.59',
+  'SELL < 3952.02\\nSL 4004.58\\nTarget 3846.88'
+]
+ py R 36.0 7.6
+BTC Pine normal 217 py 217 same 217 | strong 7 py 7 same 7
+ table: [
+  '217 trade, jeet 33.6% (chahiye 33%), 2.0R',
+  '7 trade, jeet 42.9%, 7.3R'
+]
+ label: [
+  'BUY > 60670.01\\nSL 58939.29\\nTarget 64131.45',
+  'SELL < 57873.00\\nSL 59603.72\\nTarget 54411.56'
+]
+ py R 2.0 7.3
+OILH1 Pine normal 217 py 216 same 216 | strong 16 py 16 same 16
+ table: [
+  '216 trade, jeet 31.9% (chahiye 33%), -11.6R',
+  '16 trade, jeet 31.3%, 8.3R'
+]
+ label: [
+  'BUY > 91.942\\nSL 89.883\\nTarget 96.059',
+  'SELL < 88.565\\nSL 90.624\\nTarget 84.448'
+]
+ py R -11.6 8.3
+EURGBP Pine normal 186 py 185 same 185 | strong 28 py 28 same 28
+ table: [
+  '185 trade, jeet 23.2% (chahiye 33%), -56.0R',
+  '28 trade, jeet 14.3%, -10.0R'
+]
+ label: [
+  'BUY > 0.86256\\nSL 0.86091\\nTarget 0.86586',
+  'SELL < 0.86044\\nSL 0.86209\\nTarget 0.85714'
+]
+ py R -56.0 -10.0
