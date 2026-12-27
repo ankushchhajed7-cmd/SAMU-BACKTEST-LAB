@@ -9,6 +9,7 @@ export default {
     'DD बढ़े तो': 'budget घटा → सबसे नए trade पहले कटते हैं',
     'Profit': 'कोई TP नहीं; सबका SL = सबसे अच्छा भाव − 2 D1 ATR, रोज़ आगे खिसकता है',
     'Loss की हद': 'SL लगे तो 5 दिन छुट्टी। budget में एक भी SL न समाए → 20 दिन पूरी छुट्टी, फिर दीवार नई जगह से शुरू' },
+  sabak: 'DD $1,000 के अंदर रहा ($916) और profit ÷ DD अब तक का सबसे अच्छा, पर 2021–23 में −$357, इसलिए फेल। दीवार से असल फ़ायदा नहीं हुआ: वही सीढ़ी बिना दीवार +$7,233 और DD $1,104 देती है।',
   params: { n: 100, trail: 2, cap: 1000, frac: 0.3333, maxU: 10, cool: 5, rest: 20 }, vary: ['n', 'trail', 'cap', 'frac'],
   make(P) { let D, A, M, dd = -1, best = 0, sl = 0, until = 0, peak = 0, wall = 0; return {
     init(x) { D = resample(x.B, 1440); A = atr(D, 14); M = sma(D.c, Math.round(P.n)); },

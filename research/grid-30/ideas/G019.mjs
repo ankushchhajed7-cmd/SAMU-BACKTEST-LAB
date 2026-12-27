@@ -10,6 +10,7 @@ export default {
     'Hedge कब हटे': 'D1 पिछले दिन के high के ऊपर बंद हो, या hedge का अपना SL (1.5 D1 ATR) लगे, या मुख्य basket बंद हो। एक basket में ज़्यादा से ज़्यादा 3 बार',
     'Profit': 'कोई TP नहीं; मुख्य basket का SL रोज़ आगे खिसकता है',
     'Loss की हद': 'मुख्य basket का SL = सबसे अच्छा भाव − 3 D1 ATR, सबका एक' },
+  sabak: 'बीमा महँगा पड़ा: 26 hedge में सिर्फ़ 7 जीतीं, कुल −$717। बिना hedge यही सीढ़ी +$3,352 देती, और DD $3,083 दोनों में बिल्कुल बराबर रहा, यानी hedge ने DD घटाया ही नहीं।',
   params: { don: 50, step: 1, trail: 3, hsl: 1.5, maxH: 3 }, vary: ['don', 'step', 'trail', 'hsl'],
   make(P) { let D, A, HI, LO, dd = -1, side = 0, best = 0, sl = 0, nh = 0; const n = Math.round(P.don); return {
     init(x) { D = resample(x.B, 1440); A = atr(D, 14); HI = highest(D.c, n); LO = lowest(D.c, n); },

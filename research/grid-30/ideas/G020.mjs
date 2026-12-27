@@ -10,6 +10,7 @@ export default {
     'Profit': 'हर लाइन वाला trade 1 gap ऊपर अपना profit लेता है, फिर उसी लाइन पर LIMIT दोबारा लगती है',
     'Grid खिसकना': 'भाव 1 gap और ऊपर → सब लाइनें और SL भी 1 gap ऊपर',
     'Loss की हद': 'सबका SL सबसे ऊँची लाइन से 4 gap (2 D1 ATR) नीचे। D1 trend पलटे तो सब बंद। SL लगे तो 3 दिन छुट्टी' },
+  sabak: 'लाइनों वाले 728 में से 479 trade जीते (66%), फिर भी उनकी कुल कमाई सिर्फ़ +$15। लगभग सारा profit अकेले core trade का है (+$2,035)। छोटी-छोटी जीत दिखती अच्छी है, पैसा trend से आता है। DD $2,109।',
   params: { emaD: 50, slope: 10, gapA: 0.5, slG: 4, cool: 3 }, vary: ['emaD', 'gapA', 'slG'],
   make(P) { let H4, D, E, A, last = -1, side = 0, p0 = 0, g = 0, top = 0, until = 0; const S = Math.round(P.slG), sp = Math.round(P.slope); const lv = (k) => p0 + side * g * k;
     const line = (x, k) => { const have = (o) => o.tag === k; if (x.basket().pos.some(have) || x.pendings.some((p) => have(p.o))) return; x.pend(side, lv(k), 1, { tag: k, tp: lv(k + 1), sl: lv(top - S) }); };
