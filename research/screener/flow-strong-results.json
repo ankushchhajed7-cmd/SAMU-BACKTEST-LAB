@@ -1,0 +1,71 @@
+{
+ "XAUUSD": {
+  "flowFrom": "2025-12-11",
+  "strong": {
+   "n": 269,
+   "winPct": 49.4,
+   "avgR": -0.023
+  },
+  "strongOF": {
+   "n": 53,
+   "winPct": 54,
+   "avgR": 0.066
+  },
+  "strongAgainst": {
+   "n": 24,
+   "winPct": 45.5,
+   "avgR": -0.075
+  },
+  "randomAll": {
+   "n": 3316,
+   "winPct": 49.9,
+   "avgR": -0.012
+  }
+ },
+ "USOIL": {
+  "flowFrom": "2026-04-01",
+  "strong": {
+   "n": 197,
+   "winPct": 48.4,
+   "avgR": -0.044
+  },
+  "strongOF": {
+   "n": 45,
+   "winPct": 45.2,
+   "avgR": -0.103
+  },
+  "strongAgainst": {
+   "n": 16,
+   "winPct": 37.5,
+   "avgR": -0.269
+  },
+  "randomAll": {
+   "n": 2356,
+   "winPct": 50,
+   "avgR": -0.02
+  }
+ },
+ "BTCUSD": {
+  "flowFrom": "2024-07-01",
+  "strong": {
+   "n": 865,
+   "winPct": 52.4,
+   "avgR": 0.034
+  },
+  "strongOF": {
+   "n": 240,
+   "winPct": 51,
+   "avgR": 0.006
+  },
+  "strongAgainst": {
+   "n": 49,
+   "winPct": 42.9,
+   "avgR": -0.156
+  },
+  "randomAll": {
+   "n": 10782,
+   "winPct": 50,
+   "avgR": -0.014
+  }
+ }
+}
