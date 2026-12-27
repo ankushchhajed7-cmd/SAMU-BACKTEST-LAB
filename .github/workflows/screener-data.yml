@@ -1,0 +1,87 @@
+# SAMU Backtest Lab — SAMU FX PRIME Screener (Ankush 27 Dec 2026: "सारी पेयर्स ... सिर्फ स्ट्रॉन्ग बुलिश या स्ट्रॉन्ग बेरिश")
+# Branch data-screener par push -> Dukascopy M15 bid (1 Jul 2024 -> 26 Dec 2026), 28 forex + gold + BTC + US30 + US OIL
+# -> data/dukascopy-scr/<PAIR>_M15.csv.gz (sirf data-screener branch par commit)
+name: Screener data
+on:
+  push:
+    branches: [data-screener]
+    paths: ['.github/workflows/screener-data.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: screener-data
+  cancel-in-progress: true
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        pair: [eurusd, gbpusd, usdjpy, usdchf, usdcad, audusd, nzdusd, eurjpy, eurgbp, eurchf, eurcad, euraud, eurnzd, gbpjpy, gbpchf, gbpcad, gbpaud, gbpnzd, audjpy, audchf, audcad, audnzd, nzdjpy, nzdchf, nzdcad, cadchf, cadjpy, chfjpy, xauusd, btcusd, usa30idxusd, lightcmdusd]
+        part: [a, b, c]
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Download
+        run: |
+          P=${{ matrix.pair }}; case "${{ matrix.part }}" in a) F=2024-07-01; T=2025-04-01;; b) F=2025-04-01; T=2026-01-01;; c) F=2026-01-01; T=2026-12-27;; esac
+          for i in 1 2 3; do
+            npx -y dukascopy-node@1.52.0 -i $P -from "$F" -to "$T" -t m15 -p bid -f csv -dir out -fn "$P-${{ matrix.part }}" -r 10 -rp 2000 -bs 8 -bp 1200 && break
+            echo "retry $i"; sleep 30
+          done
+          wc -l out/*.csv; head -2 out/*.csv; tail -1 out/*.csv
+      - uses: actions/upload-artifact@v4
+        with:
+          name: scr-${{ matrix.pair }}-${{ matrix.part }}
+          path: out/*.csv
+          retention-days: 3
+  merge:
+    needs: fetch
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: raw
+          merge-multiple: true
+      - name: Merge parts
+        run: |
+          mkdir -p data/dukascopy-scr
+          python3 - <<'PY'
+          import csv, glob, gzip, json, datetime as dt, os
+          NAME = {'usa30idxusd': 'US30', 'lightcmdusd': 'USOIL'}
+          S = {}
+          for f0 in sorted(set(os.path.basename(x).rsplit('-', 1)[0] for x in glob.glob('raw/*.csv'))):
+              rows = {}; parts = {}
+              for part in 'abc':
+                  fs = glob.glob(f'raw/{f0}-{part}*.csv')
+                  if not fs: parts[part] = 'MISSING'; continue
+                  n = 0
+                  for r in csv.reader(open(fs[0])):
+                      if len(r) < 5 or not r[0].isdigit(): continue
+                      rows[int(r[0])//1000] = r[1:5]; n += 1
+                  parts[part] = n
+              prev = None; out = ['time,o,h,l,c']; flat = 0
+              for t in sorted(rows):
+                  o, h, l, c = rows[t]
+                  if h == l and o == c and c == prev: flat += 1; continue
+                  out.append(','.join([str(t), o, h, l, c])); prev = c
+              nm = NAME.get(f0, f0.upper())
+              with gzip.GzipFile(f'data/dukascopy-scr/{nm}_M15.csv.gz', 'wb', mtime=0) as f: f.write('\n'.join(out).encode())
+              ts = sorted(rows)
+              S[nm] = dict(rows=len(out)-1, flatRemoved=flat, parts=parts, first=str(dt.datetime.utcfromtimestamp(ts[0])) if ts else None, last=str(dt.datetime.utcfromtimestamp(ts[-1])) if ts else None)
+          json.dump(S, open('data/dukascopy-scr/summary.json','w'), indent=1); print(json.dumps(S, indent=1))
+          PY
+          ls -la data/dukascopy-scr
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/dukascopy-scr
+          git commit -m "data: Dukascopy M15 bid 32 instruments (Jul 2024 - Dec 2026) for FX PRIME Screener" || echo "nothing"
+          git push origin HEAD:data-screener
