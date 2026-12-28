@@ -1,0 +1,211 @@
+EXNESS 100000 bars 2026-08-10T20:26 -> 2026-11-19T14:24 | WF cut 2026-10-09
+EX v1.13 baseline         {"net":5659,"maxDD":3772,"hard":0,"blown":0,"maxLv":8,"worstBasket":-19,"baskets":308} | WF-1 3566 3772 | WF-2 2092 2781
+EX D1 dm12 c0.6           {"net":5098,"maxDD":3022,"hard":0,"blown":0,"maxLv":8,"worstBasket":-19,"baskets":308,"dmRestart":13} | WF-1 3069 3022 | WF-2 2188 2237
+EX D1 dm12 c0.7           {"net":5098,"maxDD":3022,"hard":0,"blown":0,"maxLv":8,"worstBasket":-19,"baskets":308,"dmRestart":13} | WF-1 3069 3022 | WF-2 2188 2237
+EX D1 dm12 c0.8           {"net":5098,"maxDD":3022,"hard":0,"blown":0,"maxLv":8,"worstBasket":-19,"baskets":308,"dmRestart":13} | WF-1 3069 3022 | WF-2 2188 2237
+EX D1 dm15 c0.6           {"net":5933,"maxDD":3176,"hard":0,"blown":0,"maxLv":8,"worstBasket":-19,"baskets":308,"dmRestart":6} | WF-1 3658 3176 | WF-2 2132 2289
+EX D1 dm15 c0.7           {"net":5933,"maxDD":3176,"hard":0,"blown":0,"maxLv":8,"worstBasket":-19,"baskets":308,"dmRestart":6} | WF-1 3658 3176 | WF-2 2132 2289
+EX D1 dm15 c0.8           {"net":5933,"maxDD":3176,"hard":0,"blown":0,"maxLv":8,"worstBasket":-19,"baskets":308,"dmRestart":6} | WF-1 3658 3176 | WF-2 2132 2289
+EX D1 dm18 c0.6           {"net":5474,"maxDD":3493,"hard":0,"blown":0,"maxLv":8,"worstBasket":-19,"baskets":308,"dmRestart":5} | WF-1 3398 3493 | WF-2 2399 709
+EX D1 dm18 c0.7           {"net":5474,"maxDD":3493,"hard":0,"blown":0,"maxLv":8,"worstBasket":-19,"baskets":308,"dmRestart":5} | WF-1 3398 3493 | WF-2 2399 709
+EX D1 dm18 c0.8           {"net":5474,"maxDD":3493,"hard":0,"blown":0,"maxLv":8,"worstBasket":-19,"baskets":308,"dmRestart":5} | WF-1 3398 3493 | WF-2 2399 709
+EX D1 + W1 (Fri20 L6+)    {"net":5933,"maxDD":3176,"hard":0,"blown":0,"maxLv":8,"worstBasket":-19,"baskets":308,"dmRestart":6,"wxCut":0} | WF-1 3658 3176 | WF-2 2132 2289
+EX RAND s1661             {"net":5615,"maxDD":3772,"hard":0,"blown":0,"maxLv":8,"worstBasket":-19,"baskets":308} | WF-1 3536 3772 | WF-2 2077 2781
+EX RAND s1662             {"net":5620,"maxDD":3772,"hard":0,"blown":0,"maxLv":8,"worstBasket":-19,"baskets":308} | WF-1 3528 3661 | WF-2 2068 2781
+EX RAND s1663             {"net":5625,"maxDD":3661,"hard":0,"blown":0,"maxLv":8,"worstBasket":-19,"baskets":308} | WF-1 3536 3772 | WF-2 2075 2781
+EX RAND s1664             {"net":5628,"maxDD":3772,"hard":0,"blown":0,"maxLv":8,"worstBasket":-19,"baskets":308} | WF-1 3547 3772 | WF-2 2075 2781
+EX RAND s1665             {"net":5619,"maxDD":3661,"hard":0,"blown":0,"maxLv":8,"worstBasket":-19,"baskets":308} | WF-1 3532 3772 | WF-2 2075 2781
+EX RAND s1666             {"net":5639,"maxDD":3661,"hard":0,"blown":0,"maxLv":8,"worstBasket":-19,"baskets":308} | WF-1 3530 3772 | WF-2 2077 2781
+EX RAND s1667             {"net":5609,"maxDD":3772,"hard":0,"blown":0,"maxLv":8,"worstBasket":-19,"baskets":308} | WF-1 3526 3772 | WF-2 2070 2781
+EX RAND s1668             {"net":5625,"maxDD":3772,"hard":0,"blown":0,"maxLv":8,"worstBasket":-19,"baskets":308} | WF-1 3559 3772 | WF-2 2077 2781
+EX RAND s1669             {"net":5634,"maxDD":3772,"hard":0,"blown":0,"maxLv":8,"worstBasket":-19,"baskets":308} | WF-1 3555 3772 | WF-2 2072 2781
+EX RAND s1670             {"net":5623,"maxDD":3661,"hard":0,"blown":0,"maxLv":8,"worstBasket":-19,"baskets":308} | WF-1 3548 3772 | WF-2 2078 2781
+DUKASCOPY 2021 437923 bars 2021-01-03T00:00 -> 2021-12-31T21:59 (7s)
+own   v1.13 baseline         {"net":-3985,"maxDD":8514,"hard":2,"blown":0,"maxLv":8,"worstBasket":-4017,"baskets":777}
+own   D1 dm12 c0.6           {"net":-2423,"maxDD":5859,"hard":1,"blown":0,"maxLv":8,"worstBasket":-4024,"baskets":384,"dmRestart":14}
+own   D1 dm12 c0.7           {"net":-2423,"maxDD":5859,"hard":1,"blown":0,"maxLv":8,"worstBasket":-4024,"baskets":384,"dmRestart":14}
+own   D1 dm12 c0.8           {"net":-2440,"maxDD":6451,"hard":1,"blown":0,"maxLv":8,"worstBasket":-4024,"baskets":384,"dmRestart":17}
+own   D1 dm15 c0.6           {"net":-2260,"maxDD":5878,"hard":1,"blown":0,"maxLv":8,"worstBasket":-4044,"baskets":384,"dmRestart":8}
+own   D1 dm15 c0.7           {"net":-2250,"maxDD":6643,"hard":1,"blown":0,"maxLv":8,"worstBasket":-4044,"baskets":388,"dmRestart":10}
+own   D1 dm15 c0.8           {"net":-816,"maxDD":5568,"hard":1,"blown":0,"maxLv":8,"worstBasket":-4044,"baskets":659,"dmRestart":9}
+own   D1 dm18 c0.6           {"net":-2426,"maxDD":6248,"hard":1,"blown":0,"maxLv":8,"worstBasket":-4011,"baskets":384,"dmRestart":7}
+own   D1 dm18 c0.7           {"net":-2385,"maxDD":6608,"hard":1,"blown":0,"maxLv":8,"worstBasket":-4011,"baskets":388,"dmRestart":8}
+own   D1 dm18 c0.8           {"net":-2210,"maxDD":7038,"hard":1,"blown":0,"maxLv":8,"worstBasket":-4011,"baskets":406,"dmRestart":10}
+own   D1 + W1 (Fri20 L6+)    {"net":-2544,"maxDD":4761,"hard":1,"blown":0,"maxLv":8,"worstBasket":-4135,"baskets":795,"dmRestart":6,"wxCut":8}
+0.26  v1.13 baseline         {"net":-65,"maxDD":4945,"hard":1,"blown":0,"maxLv":8,"worstBasket":-4007,"baskets":815}
+0.26  D1 dm12 c0.6           {"net":-2449,"maxDD":5843,"hard":1,"blown":0,"maxLv":8,"worstBasket":-4018,"baskets":378,"dmRestart":17}
+0.26  D1 dm12 c0.7           {"net":-2449,"maxDD":5843,"hard":1,"blown":0,"maxLv":8,"worstBasket":-4018,"baskets":378,"dmRestart":17}
+0.26  D1 dm12 c0.8           {"net":-2444,"maxDD":6228,"hard":1,"blown":0,"maxLv":8,"worstBasket":-4018,"baskets":382,"dmRestart":20}
+0.26  D1 dm15 c0.6           {"net":-2575,"maxDD":5915,"hard":1,"blown":0,"maxLv":8,"worstBasket":-4092,"baskets":392,"dmRestart":9}
+0.26  D1 dm15 c0.7           {"net":-2574,"maxDD":6304,"hard":1,"blown":0,"maxLv":8,"worstBasket":-4092,"baskets":392,"dmRestart":10}
+0.26  D1 dm15 c0.8           {"net":-1173,"maxDD":5353,"hard":1,"blown":0,"maxLv":8,"worstBasket":-4092,"baskets":682,"dmRestart":9}
+0.26  D1 dm18 c0.6           {"net":-2449,"maxDD":6032,"hard":1,"blown":0,"maxLv":8,"worstBasket":-4001,"baskets":386,"dmRestart":7}
+0.26  D1 dm18 c0.7           {"net":-2411,"maxDD":6582,"hard":1,"blown":0,"maxLv":8,"worstBasket":-4001,"baskets":390,"dmRestart":8}
+0.26  D1 dm18 c0.8           {"net":-960,"maxDD":5558,"hard":1,"blown":0,"maxLv":8,"worstBasket":-4001,"baskets":678,"dmRestart":8}
+0.26  D1 + W1 (Fri20 L6+)    {"net":-1377,"maxDD":3244,"hard":0,"blown":0,"maxLv":8,"worstBasket":-2370,"baskets":829,"dmRestart":2,"wxCut":7}
+DUKASCOPY 2022 437921 bars 2022-01-02T00:00 -> 2022-12-30T21:58 (55s)
+own   v1.13 baseline         {"net":1039,"maxDD":5673,"hard":1,"blown":0,"maxLv":8,"worstBasket":-4151,"baskets":878}
+own   D1 dm12 c0.6           {"net":846,"maxDD":4027,"hard":1,"blown":0,"maxLv":8,"worstBasket":-4030,"baskets":876,"dmRestart":4}
+own   D1 dm12 c0.7           {"net":863,"maxDD":4034,"hard":1,"blown":0,"maxLv":8,"worstBasket":-4030,"baskets":878,"dmRestart":4}
+own   D1 dm12 c0.8           {"net":923,"maxDD":4124,"hard":1,"blown":0,"maxLv":8,"worstBasket":-4030,"baskets":878,"dmRestart":4}
+own   D1 dm15 c0.6           {"net":918,"maxDD":4061,"hard":1,"blown":0,"maxLv":8,"worstBasket":-4064,"baskets":846,"dmRestart":8}
+own   D1 dm15 c0.7           {"net":935,"maxDD":4061,"hard":1,"blown":0,"maxLv":8,"worstBasket":-4064,"baskets":848,"dmRestart":8}
+own   D1 dm15 c0.8           {"net":960,"maxDD":4067,"hard":1,"blown":0,"maxLv":8,"worstBasket":-4064,"baskets":848,"dmRestart":8}
+own   D1 dm18 c0.6           {"net":1232,"maxDD":4004,"hard":1,"blown":0,"maxLv":8,"worstBasket":-4006,"baskets":878,"dmRestart":1}
+own   D1 dm18 c0.7           {"net":1233,"maxDD":4025,"hard":1,"blown":0,"maxLv":8,"worstBasket":-4006,"baskets":878,"dmRestart":1}
+own   D1 dm18 c0.8           {"net":1233,"maxDD":4020,"hard":1,"blown":0,"maxLv":8,"worstBasket":-4006,"baskets":878,"dmRestart":1}
+own   D1 + W1 (Fri20 L6+)    {"net":973,"maxDD":3545,"hard":0,"blown":0,"maxLv":8,"worstBasket":-2065,"baskets":787,"dmRestart":6,"wxCut":4}
+0.26  v1.13 baseline         {"net":5412,"maxDD":1837,"hard":0,"blown":0,"maxLv":8,"worstBasket":-14,"baskets":915}
+0.26  D1 dm12 c0.6           {"net":5004,"maxDD":3373,"hard":0,"blown":0,"maxLv":8,"worstBasket":-9,"baskets":865,"dmRestart":11}
+0.26  D1 dm12 c0.7           {"net":5004,"maxDD":3373,"hard":0,"blown":0,"maxLv":8,"worstBasket":-9,"baskets":865,"dmRestart":11}
+0.26  D1 dm12 c0.8           {"net":5004,"maxDD":3373,"hard":0,"blown":0,"maxLv":8,"worstBasket":-9,"baskets":865,"dmRestart":11}
+0.26  D1 dm15 c0.6           {"net":-186,"maxDD":5667,"hard":1,"blown":0,"maxLv":8,"worstBasket":-4001,"baskets":587,"dmRestart":6}
+0.26  D1 dm15 c0.7           {"net":-2732,"maxDD":6265,"hard":1,"blown":0,"maxLv":8,"worstBasket":-4001,"baskets":707,"dmRestart":7}
+0.26  D1 dm15 c0.8           {"net":-3467,"maxDD":7308,"hard":2,"blown":0,"maxLv":8,"worstBasket":-4002,"baskets":767,"dmRestart":9}
+0.26  D1 dm18 c0.6           {"net":5323,"maxDD":1492,"hard":0,"blown":0,"maxLv":8,"worstBasket":-14,"baskets":905,"dmRestart":0}
+0.26  D1 dm18 c0.7           {"net":5323,"maxDD":1492,"hard":0,"blown":0,"maxLv":8,"worstBasket":-14,"baskets":905,"dmRestart":0}
+0.26  D1 dm18 c0.8           {"net":5323,"maxDD":1492,"hard":0,"blown":0,"maxLv":8,"worstBasket":-14,"baskets":905,"dmRestart":0}
+0.26  D1 + W1 (Fri20 L6+)    {"net":3773,"maxDD":1573,"hard":0,"blown":0,"maxLv":8,"worstBasket":-836,"baskets":902,"dmRestart":0,"wxCut":3}
+DUKASCOPY 2023 436420 bars 2023-01-02T00:00 -> 2023-12-29T21:58 (96s)
+own   v1.13 baseline         {"net":-9419,"maxDD":11129,"hard":3,"blown":1,"maxLv":8,"worstBasket":-4067,"baskets":805}
+own   D1 dm12 c0.6           {"net":-1053,"maxDD":4168,"hard":1,"blown":0,"maxLv":8,"worstBasket":-4020,"baskets":579,"dmRestart":12}
+own   D1 dm12 c0.7           {"net":-1053,"maxDD":4168,"hard":1,"blown":0,"maxLv":8,"worstBasket":-4020,"baskets":579,"dmRestart":12}
+own   D1 dm12 c0.8           {"net":-1046,"maxDD":4237,"hard":1,"blown":0,"maxLv":8,"worstBasket":-4020,"baskets":607,"dmRestart":12}
+own   D1 dm15 c0.6           {"net":-1084,"maxDD":4250,"hard":1,"blown":0,"maxLv":8,"worstBasket":-4102,"baskets":579,"dmRestart":9}
+own   D1 dm15 c0.7           {"net":-1112,"maxDD":4283,"hard":1,"blown":0,"maxLv":8,"worstBasket":-4102,"baskets":599,"dmRestart":9}
+own   D1 dm15 c0.8           {"net":-966,"maxDD":4596,"hard":1,"blown":0,"maxLv":8,"worstBasket":-4102,"baskets":596,"dmRestart":11}
+own   D1 dm18 c0.6           {"net":-1162,"maxDD":4312,"hard":1,"blown":0,"maxLv":8,"worstBasket":-4112,"baskets":601,"dmRestart":5}
+own   D1 dm18 c0.7           {"net":-1051,"maxDD":4587,"hard":1,"blown":0,"maxLv":8,"worstBasket":-4112,"baskets":594,"dmRestart":6}
+own   D1 dm18 c0.8           {"net":-884,"maxDD":5732,"hard":1,"blown":0,"maxLv":8,"worstBasket":-4112,"baskets":624,"dmRestart":8}
+own   D1 + W1 (Fri20 L6+)    {"net":-5010,"maxDD":6334,"hard":1,"blown":0,"maxLv":8,"worstBasket":-4078,"baskets":674,"dmRestart":12,"wxCut":18}
+0.26  v1.13 baseline         {"net":-4363,"maxDD":10028,"hard":2,"blown":0,"maxLv":8,"worstBasket":-4064,"baskets":823}
+0.26  D1 dm12 c0.6           {"net":-1080,"maxDD":4901,"hard":1,"blown":0,"maxLv":8,"worstBasket":-4082,"baskets":670,"dmRestart":9}
+0.26  D1 dm12 c0.7           {"net":-1056,"maxDD":4978,"hard":1,"blown":0,"maxLv":8,"worstBasket":-4082,"baskets":699,"dmRestart":9}
+0.26  D1 dm12 c0.8           {"net":-927,"maxDD":6026,"hard":1,"blown":0,"maxLv":8,"worstBasket":-4082,"baskets":697,"dmRestart":11}
+0.26  D1 dm15 c0.6           {"net":-944,"maxDD":5020,"hard":1,"blown":0,"maxLv":8,"worstBasket":-4002,"baskets":704,"dmRestart":6}
+0.26  D1 dm15 c0.7           {"net":-768,"maxDD":5548,"hard":1,"blown":0,"maxLv":8,"worstBasket":-4002,"baskets":696,"dmRestart":8}
+0.26  D1 dm15 c0.8           {"net":-794,"maxDD":6369,"hard":1,"blown":0,"maxLv":8,"worstBasket":-4002,"baskets":718,"dmRestart":10}
+0.26  D1 dm18 c0.6           {"net":-939,"maxDD":5076,"hard":1,"blown":0,"maxLv":8,"worstBasket":-4056,"baskets":703,"dmRestart":6}
+0.26  D1 dm18 c0.7           {"net":-811,"maxDD":6273,"hard":1,"blown":0,"maxLv":8,"worstBasket":-4056,"baskets":699,"dmRestart":7}
+0.26  D1 dm18 c0.8           {"net":-598,"maxDD":6632,"hard":1,"blown":0,"maxLv":8,"worstBasket":-4056,"baskets":711,"dmRestart":7}
+0.26  D1 + W1 (Fri20 L6+)    {"net":-2356,"maxDD":4167,"hard":0,"blown":0,"maxLv":8,"worstBasket":-1421,"baskets":780,"dmRestart":4,"wxCut":10}
+DUKASCOPY 2024 441810 bars 2024-01-01T00:00 -> 2024-12-31T21:58 (141s)
+own   v1.13 baseline         {"net":-7080,"maxDD":10425,"hard":3,"blown":0,"maxLv":8,"worstBasket":-4242,"baskets":944}
+own   D1 dm12 c0.6           {"net":200,"maxDD":5403,"hard":1,"blown":0,"maxLv":8,"worstBasket":-4026,"baskets":756,"dmRestart":16}
+own   D1 dm12 c0.7           {"net":210,"maxDD":5758,"hard":1,"blown":0,"maxLv":8,"worstBasket":-4026,"baskets":756,"dmRestart":18}
+own   D1 dm12 c0.8           {"net":668,"maxDD":6117,"hard":1,"blown":0,"maxLv":8,"worstBasket":-4026,"baskets":824,"dmRestart":20}
+own   D1 dm15 c0.6           {"net":73,"maxDD":5751,"hard":1,"blown":0,"maxLv":8,"worstBasket":-4018,"baskets":759,"dmRestart":12}
+own   D1 dm15 c0.7           {"net":508,"maxDD":5998,"hard":1,"blown":0,"maxLv":8,"worstBasket":-4018,"baskets":821,"dmRestart":12}
+own   D1 dm15 c0.8           {"net":698,"maxDD":6458,"hard":1,"blown":0,"maxLv":8,"worstBasket":-4018,"baskets":831,"dmRestart":15}
+own   D1 dm18 c0.6           {"net":967,"maxDD":5627,"hard":1,"blown":0,"maxLv":8,"worstBasket":-4007,"baskets":824,"dmRestart":7}
+own   D1 dm18 c0.7           {"net":1035,"maxDD":6555,"hard":1,"blown":0,"maxLv":8,"worstBasket":-4007,"baskets":846,"dmRestart":8}
+own   D1 dm18 c0.8           {"net":-2607,"maxDD":7078,"hard":2,"blown":0,"maxLv":8,"worstBasket":-4018,"baskets":910,"dmRestart":9}
+own   D1 + W1 (Fri20 L6+)    {"net":-2372,"maxDD":4943,"hard":0,"blown":0,"maxLv":8,"worstBasket":-1433,"baskets":881,"dmRestart":8,"wxCut":17}
+0.26  v1.13 baseline         {"net":-2200,"maxDD":5754,"hard":2,"blown":0,"maxLv":8,"worstBasket":-4113,"baskets":952}
+0.26  D1 dm12 c0.6           {"net":1662,"maxDD":4074,"hard":1,"blown":0,"maxLv":8,"worstBasket":-4032,"baskets":930,"dmRestart":17}
+0.26  D1 dm12 c0.7           {"net":1675,"maxDD":4074,"hard":1,"blown":0,"maxLv":8,"worstBasket":-4032,"baskets":934,"dmRestart":17}
+0.26  D1 dm12 c0.8           {"net":1764,"maxDD":4104,"hard":1,"blown":0,"maxLv":8,"worstBasket":-4032,"baskets":940,"dmRestart":17}
+0.26  D1 dm15 c0.6           {"net":1444,"maxDD":4095,"hard":1,"blown":0,"maxLv":8,"worstBasket":-4045,"baskets":943,"dmRestart":12}
+0.26  D1 dm15 c0.7           {"net":1439,"maxDD":4135,"hard":1,"blown":0,"maxLv":8,"worstBasket":-4045,"baskets":947,"dmRestart":12}
+0.26  D1 dm15 c0.8           {"net":1427,"maxDD":4170,"hard":1,"blown":0,"maxLv":8,"worstBasket":-4045,"baskets":947,"dmRestart":12}
+0.26  D1 dm18 c0.6           {"net":1783,"maxDD":4095,"hard":1,"blown":0,"maxLv":8,"worstBasket":-4045,"baskets":942,"dmRestart":5}
+0.26  D1 dm18 c0.7           {"net":1822,"maxDD":4114,"hard":1,"blown":0,"maxLv":8,"worstBasket":-4045,"baskets":942,"dmRestart":5}
+0.26  D1 dm18 c0.8           {"net":1755,"maxDD":4118,"hard":1,"blown":0,"maxLv":8,"worstBasket":-4045,"baskets":942,"dmRestart":5}
+0.26  D1 + W1 (Fri20 L6+)    {"net":114,"maxDD":3712,"hard":0,"blown":0,"maxLv":8,"worstBasket":-1332,"baskets":939,"dmRestart":6,"wxCut":12}
+DUKASCOPY 2025 440185 bars 2025-01-01T00:00 -> 2025-12-31T21:58 (178s)
+own   v1.13 baseline         {"net":-22331,"maxDD":11286,"hard":8,"blown":2,"maxLv":8,"worstBasket":-4230,"baskets":1009}
+own   D1 dm12 c0.6           {"net":-1514,"maxDD":9387,"hard":2,"blown":0,"maxLv":8,"worstBasket":-4051,"baskets":650,"dmRestart":58}
+own   D1 dm12 c0.7           {"net":-1507,"maxDD":9380,"hard":2,"blown":0,"maxLv":8,"worstBasket":-4051,"baskets":650,"dmRestart":59}
+own   D1 dm12 c0.8           {"net":-1220,"maxDD":9093,"hard":2,"blown":0,"maxLv":8,"worstBasket":-4051,"baskets":656,"dmRestart":57}
+own   D1 dm15 c0.6           {"net":-3113,"maxDD":9036,"hard":2,"blown":0,"maxLv":8,"worstBasket":-4011,"baskets":570,"dmRestart":61}
+own   D1 dm15 c0.7           {"net":-3094,"maxDD":9016,"hard":2,"blown":0,"maxLv":8,"worstBasket":-4011,"baskets":570,"dmRestart":62}
+own   D1 dm15 c0.8           {"net":-3108,"maxDD":9031,"hard":2,"blown":0,"maxLv":8,"worstBasket":-4011,"baskets":570,"dmRestart":66}
+own   D1 dm18 c0.6           {"net":-3092,"maxDD":9092,"hard":2,"blown":0,"maxLv":8,"worstBasket":-4067,"baskets":570,"dmRestart":40}
+own   D1 dm18 c0.7           {"net":-3084,"maxDD":9084,"hard":2,"blown":0,"maxLv":8,"worstBasket":-4067,"baskets":570,"dmRestart":42}
+own   D1 dm18 c0.8           {"net":-2677,"maxDD":8677,"hard":2,"blown":0,"maxLv":8,"worstBasket":-4067,"baskets":628,"dmRestart":35}
+own   D1 + W1 (Fri20 L6+)    {"net":-7454,"maxDD":8836,"hard":0,"blown":0,"maxLv":8,"worstBasket":-2415,"baskets":813,"dmRestart":59,"wxCut":22}
+0.26  v1.13 baseline         {"net":-12592,"maxDD":11296,"hard":6,"blown":1,"maxLv":8,"worstBasket":-4057,"baskets":1039}
+0.26  D1 dm12 c0.6           {"net":-6079,"maxDD":10365,"hard":3,"blown":0,"maxLv":8,"worstBasket":-4050,"baskets":722,"dmRestart":158}
+0.26  D1 dm12 c0.7           {"net":-6089,"maxDD":10375,"hard":3,"blown":0,"maxLv":8,"worstBasket":-4050,"baskets":724,"dmRestart":161}
+0.26  D1 dm12 c0.8           {"net":-6319,"maxDD":10604,"hard":3,"blown":0,"maxLv":8,"worstBasket":-4050,"baskets":728,"dmRestart":198}
+0.26  D1 dm15 c0.6           {"net":-6172,"maxDD":10351,"hard":3,"blown":0,"maxLv":8,"worstBasket":-4024,"baskets":696,"dmRestart":102}
+0.26  D1 dm15 c0.7           {"net":-6159,"maxDD":10338,"hard":3,"blown":0,"maxLv":8,"worstBasket":-4024,"baskets":696,"dmRestart":103}
+0.26  D1 dm15 c0.8           {"net":-6144,"maxDD":10324,"hard":3,"blown":0,"maxLv":8,"worstBasket":-4024,"baskets":696,"dmRestart":107}
+0.26  D1 dm18 c0.6           {"net":-6133,"maxDD":10362,"hard":3,"blown":0,"maxLv":8,"worstBasket":-4048,"baskets":696,"dmRestart":61}
+0.26  D1 dm18 c0.7           {"net":-6111,"maxDD":10341,"hard":3,"blown":0,"maxLv":8,"worstBasket":-4048,"baskets":696,"dmRestart":66}
+0.26  D1 dm18 c0.8           {"net":-16001,"maxDD":11307,"hard":5,"blown":1,"maxLv":8,"worstBasket":-4212,"baskets":760,"dmRestart":89}
+0.26  D1 + W1 (Fri20 L6+)    {"net":-6496,"maxDD":7624,"hard":0,"blown":0,"maxLv":8,"worstBasket":-2901,"baskets":869,"dmRestart":34,"wxCut":21}
+DUKASCOPY 2026 407619 bars 2026-01-01T00:00 -> 2026-12-04T21:59 (218s)
+own   v1.13 baseline         {"net":10900,"maxDD":7518,"hard":2,"blown":0,"maxLv":8,"worstBasket":-4099,"baskets":982}
+own   D1 dm12 c0.6           {"net":-5288,"maxDD":6777,"hard":3,"blown":0,"maxLv":8,"worstBasket":-4136,"baskets":723,"dmRestart":89}
+own   D1 dm12 c0.7           {"net":-5288,"maxDD":6777,"hard":3,"blown":0,"maxLv":8,"worstBasket":-4136,"baskets":723,"dmRestart":89}
+own   D1 dm12 c0.8           {"net":-2789,"maxDD":6687,"hard":3,"blown":0,"maxLv":8,"worstBasket":-4136,"baskets":743,"dmRestart":63}
+own   D1 dm15 c0.6           {"net":-5341,"maxDD":6823,"hard":3,"blown":0,"maxLv":8,"worstBasket":-4087,"baskets":723,"dmRestart":56}
+own   D1 dm15 c0.7           {"net":-5626,"maxDD":6792,"hard":3,"blown":0,"maxLv":8,"worstBasket":-4077,"baskets":731,"dmRestart":44}
+own   D1 dm15 c0.8           {"net":12308,"maxDD":4137,"hard":1,"blown":0,"maxLv":8,"worstBasket":-4051,"baskets":946,"dmRestart":20}
+own   D1 dm18 c0.6           {"net":-2725,"maxDD":6783,"hard":3,"blown":0,"maxLv":8,"worstBasket":-4083,"baskets":743,"dmRestart":26}
+own   D1 dm18 c0.7           {"net":-2565,"maxDD":6718,"hard":3,"blown":0,"maxLv":8,"worstBasket":-4083,"baskets":743,"dmRestart":28}
+own   D1 dm18 c0.8           {"net":-4731,"maxDD":9206,"hard":3,"blown":0,"maxLv":8,"worstBasket":-4101,"baskets":787,"dmRestart":59}
+own   D1 + W1 (Fri20 L6+)    {"net":-722,"maxDD":4777,"hard":2,"blown":0,"maxLv":8,"worstBasket":-4051,"baskets":879,"dmRestart":18,"wxCut":10}
+0.26  v1.13 baseline         {"net":5360,"maxDD":10490,"hard":3,"blown":0,"maxLv":8,"worstBasket":-4172,"baskets":988}
+0.26  D1 dm12 c0.6           {"net":10611,"maxDD":6721,"hard":1,"blown":0,"maxLv":8,"worstBasket":-4028,"baskets":930,"dmRestart":43}
+0.26  D1 dm12 c0.7           {"net":10611,"maxDD":6721,"hard":1,"blown":0,"maxLv":8,"worstBasket":-4028,"baskets":930,"dmRestart":43}
+0.26  D1 dm12 c0.8           {"net":10223,"maxDD":4059,"hard":1,"blown":0,"maxLv":8,"worstBasket":-4028,"baskets":943,"dmRestart":25}
+0.26  D1 dm15 c0.6           {"net":10526,"maxDD":6707,"hard":1,"blown":0,"maxLv":8,"worstBasket":-4014,"baskets":930,"dmRestart":28}
+0.26  D1 dm15 c0.7           {"net":10675,"maxDD":4048,"hard":1,"blown":0,"maxLv":8,"worstBasket":-4014,"baskets":944,"dmRestart":15}
+0.26  D1 dm15 c0.8           {"net":10658,"maxDD":4369,"hard":1,"blown":0,"maxLv":8,"worstBasket":-4014,"baskets":944,"dmRestart":19}
+0.26  D1 dm18 c0.6           {"net":10361,"maxDD":4114,"hard":1,"blown":0,"maxLv":8,"worstBasket":-4065,"baskets":944,"dmRestart":10}
+0.26  D1 dm18 c0.7           {"net":10354,"maxDD":4534,"hard":1,"blown":0,"maxLv":8,"worstBasket":-4065,"baskets":944,"dmRestart":11}
+0.26  D1 dm18 c0.8           {"net":10639,"maxDD":4865,"hard":1,"blown":0,"maxLv":8,"worstBasket":-4065,"baskets":948,"dmRestart":14}
+0.26  D1 + W1 (Fri20 L6+)    {"net":8757,"maxDD":4048,"hard":1,"blown":0,"maxLv":8,"worstBasket":-4014,"baskets":949,"dmRestart":14,"wxCut":3}
+=== 6 SAAL KUL ===
+own|v1.13 baseline             {"net":-30876,"worstYearDD":11286,"hard":19,"blown":3,"maxLv":8,"rs":0,"h1":-12365,"h2":-18511,"yrs":{"2021":-3985,"2022":1039,"2023":-9419,"2024":-7080,"2025":-22331,"2026":10900}}
+own|D1 dm12 c0.6               {"net":-9232,"worstYearDD":9387,"hard":9,"blown":0,"maxLv":8,"rs":193,"h1":-2630,"h2":-6602,"yrs":{"2021":-2423,"2022":846,"2023":-1053,"2024":200,"2025":-1514,"2026":-5288}}
+own|D1 dm12 c0.7               {"net":-9198,"worstYearDD":9380,"hard":9,"blown":0,"maxLv":8,"rs":196,"h1":-2613,"h2":-6585,"yrs":{"2021":-2423,"2022":863,"2023":-1053,"2024":210,"2025":-1507,"2026":-5288}}
+own|D1 dm12 c0.8               {"net":-5904,"worstYearDD":9093,"hard":9,"blown":0,"maxLv":8,"rs":173,"h1":-2563,"h2":-3341,"yrs":{"2021":-2440,"2022":923,"2023":-1046,"2024":668,"2025":-1220,"2026":-2789}}
+own|D1 dm15 c0.6               {"net":-10807,"worstYearDD":9036,"hard":9,"blown":0,"maxLv":8,"rs":154,"h1":-2426,"h2":-8381,"yrs":{"2021":-2260,"2022":918,"2023":-1084,"2024":73,"2025":-3113,"2026":-5341}}
+own|D1 dm15 c0.7               {"net":-10639,"worstYearDD":9016,"hard":9,"blown":0,"maxLv":8,"rs":145,"h1":-2427,"h2":-8212,"yrs":{"2021":-2250,"2022":935,"2023":-1112,"2024":508,"2025":-3094,"2026":-5626}}
+own|D1 dm15 c0.8               {"net":9076,"worstYearDD":9031,"hard":7,"blown":0,"maxLv":8,"rs":129,"h1":-822,"h2":9898,"yrs":{"2021":-816,"2022":960,"2023":-966,"2024":698,"2025":-3108,"2026":12308}}
+own|D1 dm18 c0.6               {"net":-7206,"worstYearDD":9092,"hard":9,"blown":0,"maxLv":8,"rs":86,"h1":-2356,"h2":-4850,"yrs":{"2021":-2426,"2022":1232,"2023":-1162,"2024":967,"2025":-3092,"2026":-2725}}
+own|D1 dm18 c0.7               {"net":-6817,"worstYearDD":9084,"hard":9,"blown":0,"maxLv":8,"rs":93,"h1":-2203,"h2":-4614,"yrs":{"2021":-2385,"2022":1233,"2023":-1051,"2024":1035,"2025":-3084,"2026":-2565}}
+own|D1 dm18 c0.8               {"net":-11876,"worstYearDD":9206,"hard":10,"blown":0,"maxLv":8,"rs":122,"h1":-1861,"h2":-10015,"yrs":{"2021":-2210,"2022":1233,"2023":-884,"2024":-2607,"2025":-2677,"2026":-4731}}
+own|D1 + W1 (Fri20 L6+)        {"net":-17129,"worstYearDD":8836,"hard":4,"blown":0,"maxLv":8,"rs":109,"h1":-6581,"h2":-10548,"yrs":{"2021":-2544,"2022":973,"2023":-5010,"2024":-2372,"2025":-7454,"2026":-722}}
+own|RAND s1661                 {"net":-23353,"worstYearDD":12054,"hard":12,"blown":1,"maxLv":8,"rs":0,"h1":-1450,"h2":-21903,"yrs":{"2021":-3906,"2022":894,"2023":1562,"2024":-1706,"2025":-18468,"2026":-1729}}
+own|RAND s1662                 {"net":-19038,"worstYearDD":10405,"hard":11,"blown":1,"maxLv":8,"rs":0,"h1":-4908,"h2":-14130,"yrs":{"2021":-3789,"2022":229,"2023":-1348,"2024":-3691,"2025":-12630,"2026":2191}}
+own|RAND s1663                 {"net":-15026,"worstYearDD":10501,"hard":9,"blown":1,"maxLv":8,"rs":0,"h1":-4058,"h2":-10968,"yrs":{"2021":-3990,"2022":1084,"2023":-1152,"2024":-129,"2025":-2522,"2026":-8317}}
+own|RAND s1664                 {"net":-22827,"worstYearDD":10333,"hard":11,"blown":1,"maxLv":8,"rs":0,"h1":-1578,"h2":-21249,"yrs":{"2021":46,"2022":178,"2023":-1802,"2024":-6860,"2025":-11877,"2026":-2512}}
+own|RAND s1665                 {"net":-16925,"worstYearDD":13168,"hard":10,"blown":1,"maxLv":8,"rs":0,"h1":-1435,"h2":-15490,"yrs":{"2021":-4044,"2022":539,"2023":2070,"2024":-4049,"2025":-9579,"2026":-1862}}
+own|RAND s1666                 {"net":-17202,"worstYearDD":9748,"hard":10,"blown":0,"maxLv":8,"rs":0,"h1":-5678,"h2":-11524,"yrs":{"2021":-4238,"2022":395,"2023":-1835,"2024":-722,"2025":-7542,"2026":-3260}}
+own|RAND s1667                 {"net":-18006,"worstYearDD":10349,"hard":11,"blown":1,"maxLv":8,"rs":0,"h1":-4108,"h2":-13898,"yrs":{"2021":-4085,"2022":744,"2023":-767,"2024":929,"2025":-12592,"2026":-2235}}
+own|RAND s1668                 {"net":-24905,"worstYearDD":13381,"hard":10,"blown":2,"maxLv":8,"rs":0,"h1":-1804,"h2":-23101,"yrs":{"2021":-903,"2022":918,"2023":-1819,"2024":-4605,"2025":-9723,"2026":-8773}}
+own|RAND s1669                 {"net":-22075,"worstYearDD":10644,"hard":12,"blown":1,"maxLv":8,"rs":0,"h1":-4225,"h2":-17850,"yrs":{"2021":-3965,"2022":1058,"2023":-1318,"2024":-7379,"2025":-12159,"2026":1688}}
+own|RAND s1670                 {"net":-8034,"worstYearDD":10830,"hard":9,"blown":0,"maxLv":8,"rs":0,"h1":-499,"h2":-7535,"yrs":{"2021":-547,"2022":1068,"2023":-1020,"2024":-3913,"2025":-6965,"2026":3343}}
+0.26|v1.13 baseline            {"net":-8448,"worstYearDD":11296,"hard":14,"blown":1,"maxLv":8,"rs":0,"h1":984,"h2":-9432,"yrs":{"2021":-65,"2022":5412,"2023":-4363,"2024":-2200,"2025":-12592,"2026":5360}}
+0.26|D1 dm12 c0.6              {"net":7669,"worstYearDD":10365,"hard":7,"blown":0,"maxLv":8,"rs":255,"h1":1475,"h2":6194,"yrs":{"2021":-2449,"2022":5004,"2023":-1080,"2024":1662,"2025":-6079,"2026":10611}}
+0.26|D1 dm12 c0.7              {"net":7696,"worstYearDD":10375,"hard":7,"blown":0,"maxLv":8,"rs":258,"h1":1499,"h2":6197,"yrs":{"2021":-2449,"2022":5004,"2023":-1056,"2024":1675,"2025":-6089,"2026":10611}}
+0.26|D1 dm12 c0.8              {"net":7301,"worstYearDD":10604,"hard":7,"blown":0,"maxLv":8,"rs":282,"h1":1633,"h2":5668,"yrs":{"2021":-2444,"2022":5004,"2023":-927,"2024":1764,"2025":-6319,"2026":10223}}
+0.26|D1 dm15 c0.6              {"net":2093,"worstYearDD":10351,"hard":8,"blown":0,"maxLv":8,"rs":163,"h1":-3705,"h2":5798,"yrs":{"2021":-2575,"2022":-186,"2023":-944,"2024":1444,"2025":-6172,"2026":10526}}
+0.26|D1 dm15 c0.7              {"net":-119,"worstYearDD":10338,"hard":8,"blown":0,"maxLv":8,"rs":155,"h1":-6074,"h2":5955,"yrs":{"2021":-2574,"2022":-2732,"2023":-768,"2024":1439,"2025":-6159,"2026":10675}}
+0.26|D1 dm15 c0.8              {"net":507,"worstYearDD":10324,"hard":9,"blown":0,"maxLv":8,"rs":166,"h1":-5434,"h2":5941,"yrs":{"2021":-1173,"2022":-3467,"2023":-794,"2024":1427,"2025":-6144,"2026":10658}}
+0.26|D1 dm18 c0.6              {"net":7946,"worstYearDD":10362,"hard":7,"blown":0,"maxLv":8,"rs":89,"h1":1935,"h2":6011,"yrs":{"2021":-2449,"2022":5323,"2023":-939,"2024":1783,"2025":-6133,"2026":10361}}
+0.26|D1 dm18 c0.7              {"net":8166,"worstYearDD":10341,"hard":7,"blown":0,"maxLv":8,"rs":97,"h1":2101,"h2":6065,"yrs":{"2021":-2411,"2022":5323,"2023":-811,"2024":1822,"2025":-6111,"2026":10354}}
+0.26|D1 dm18 c0.8              {"net":158,"worstYearDD":11307,"hard":9,"blown":1,"maxLv":8,"rs":123,"h1":3765,"h2":-3607,"yrs":{"2021":-960,"2022":5323,"2023":-598,"2024":1755,"2025":-16001,"2026":10639}}
+0.26|D1 + W1 (Fri20 L6+)       {"net":2415,"worstYearDD":7624,"hard":1,"blown":0,"maxLv":8,"rs":60,"h1":40,"h2":2375,"yrs":{"2021":-1377,"2022":3773,"2023":-2356,"2024":114,"2025":-6496,"2026":8757}}
+0.26|RAND s1661                {"net":-8779,"worstYearDD":10447,"hard":10,"blown":2,"maxLv":8,"rs":0,"h1":2186,"h2":-10965,"yrs":{"2021":-24,"2022":4443,"2023":-2233,"2024":868,"2025":-18061,"2026":6228}}
+0.26|RAND s1662                {"net":-3857,"worstYearDD":9889,"hard":10,"blown":0,"maxLv":8,"rs":0,"h1":2731,"h2":-6588,"yrs":{"2021":-110,"2022":4715,"2023":-1874,"2024":-2739,"2025":-6592,"2026":2743}}
+0.26|RAND s1663                {"net":-2688,"worstYearDD":10393,"hard":8,"blown":0,"maxLv":8,"rs":0,"h1":431,"h2":-3119,"yrs":{"2021":-539,"2022":1234,"2023":-264,"2024":679,"2025":-6338,"2026":2540}}
+0.26|RAND s1664                {"net":6212,"worstYearDD":7865,"hard":8,"blown":0,"maxLv":8,"rs":0,"h1":-678,"h2":6890,"yrs":{"2021":-68,"2022":4558,"2023":-5168,"2024":1382,"2025":-1297,"2026":6805}}
+0.26|RAND s1665                {"net":-7778,"worstYearDD":11867,"hard":10,"blown":1,"maxLv":8,"rs":0,"h1":-377,"h2":-7401,"yrs":{"2021":-79,"2022":4336,"2023":-4634,"2024":1715,"2025":-7934,"2026":-1182}}
+0.26|RAND s1666                {"net":-3938,"worstYearDD":10316,"hard":10,"blown":1,"maxLv":8,"rs":0,"h1":2706,"h2":-6644,"yrs":{"2021":-83,"2022":5043,"2023":-2254,"2024":-2490,"2025":-11783,"2026":7629}}
+0.26|RAND s1667                {"net":-1172,"worstYearDD":11365,"hard":10,"blown":0,"maxLv":8,"rs":0,"h1":4468,"h2":-5640,"yrs":{"2021":-45,"2022":4937,"2023":-424,"2024":-2590,"2025":-5041,"2026":1991}}
+0.26|RAND s1668                {"net":-5272,"worstYearDD":10338,"hard":10,"blown":1,"maxLv":8,"rs":0,"h1":6663,"h2":-11935,"yrs":{"2021":-109,"2022":4908,"2023":1864,"2024":-2567,"2025":-11233,"2026":1865}}
+0.26|RAND s1669                {"net":-2297,"worstYearDD":10284,"hard":9,"blown":1,"maxLv":8,"rs":0,"h1":2896,"h2":-5193,"yrs":{"2021":-124,"2022":4845,"2023":-1825,"2024":1252,"2025":-8393,"2026":1948}}
+0.26|RAND s1670                {"net":-2641,"worstYearDD":11017,"hard":10,"blown":1,"maxLv":8,"rs":0,"h1":3871,"h2":-6512,"yrs":{"2021":-96,"2022":5087,"2023":-1120,"2024":-2378,"2025":-10387,"2026":6253}}
+=== B176 skew-ruin + B179 run-on card (6 saal saari basket) ===
+own   v1.13 baseline         B176 {"n":5395,"p":0.814,"W":12,"K":7,"mu":-0.485,"kelly":-0.0695,"ruinMarkovPct":100,"ruinBootPct":94.7,"worst":-4242} | B179 {"L5":{"n":1636,"runOnPct":33.4,"esAage":-2226,"hardPct":1.3},"L8":{"n":546,"runOnPct":0,"esAage":-3871,"hardPct":4}}
+own   D1 dm15 c0.7           B176 {"n":3957,"p":0.796,"W":10,"K":4.9,"mu":-0.208,"kelly":-0.0423,"ruinMarkovPct":100,"ruinBootPct":83.5,"worst":-4102} | B179 {"L5":{"n":1251,"runOnPct":40.5,"esAage":-1878,"hardPct":0.7},"L8":{"n":507,"runOnPct":0,"esAage":-3063,"hardPct":1.8}}
+own   D1 + W1 (Fri20 L6+)    B176 {"n":4829,"p":0.775,"W":10,"K":5,"mu":-0.357,"kelly":-0.0708,"ruinMarkovPct":100,"ruinBootPct":99.5,"worst":-4135} | B179 {"L5":{"n":1649,"runOnPct":41.5,"esAage":-1286,"hardPct":0.2},"L8":{"n":684,"runOnPct":0,"esAage":-2094,"hardPct":0.6}}
+0.26  v1.13 baseline         B176 {"n":5532,"p":0.823,"W":11,"K":5.4,"mu":-0.136,"kelly":-0.0251,"ruinMarkovPct":100,"ruinBootPct":78.4,"worst":-4172} | B179 {"L5":{"n":1588,"runOnPct":30.2,"esAage":-1887,"hardPct":0.9},"L8":{"n":479,"runOnPct":0,"esAage":-3711,"hardPct":3.1}}
+0.26  D1 dm15 c0.7           B176 {"n":4382,"p":0.812,"W":11,"K":4,"mu":0.064,"kelly":0.0162,"ruinMarkovPct":1.5,"ruinBootPct":57.5,"worst":-4092} | B179 {"L5":{"n":1351,"runOnPct":35.5,"esAage":-1616,"hardPct":0.6},"L8":{"n":480,"runOnPct":0,"esAage":-2882,"hardPct":1.7}}
+0.26  D1 + W1 (Fri20 L6+)    B176 {"n":5268,"p":0.792,"W":10,"K":3.6,"mu":0.048,"kelly":0.0133,"ruinMarkovPct":99.3,"ruinBootPct":54.6,"worst":-4014} | B179 {"L5":{"n":1646,"runOnPct":35.1,"esAage":-1170,"hardPct":0.1},"L8":{"n":578,"runOnPct":0,"esAage":-1935,"hardPct":0.2}}
+done 243 s
