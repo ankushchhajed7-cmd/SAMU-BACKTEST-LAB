@@ -48,11 +48,11 @@ BUY 0 (jeet 0, $ 0) · SELL 12 (jeet 7, $ -11.5) · ULTI disha: jeet 12/12, $ 6
 
 ## 2026-12-24 (IST) · 100 bbl/lot · spread nahi
 
-Signal 15 (khule trade ke dauraan gine: 8) · Trade 7: TP 2 · SL 0 · 3 ghante band 4 · **$ 0.76** · ausat MAE $0.36
-BUY 0 (jeet 0, $ 0) · SELL 7 (jeet 2, $ 0.76) · ULTI disha: jeet 2/7, $ 0.85
+Signal 15 (khule trade ke dauraan gine: 8) · Trade 7: TP 2 · SL 0 · 3 ghante band 5 · **$ 0.64** · ausat MAE $0.36
+BUY 0 (jeet 0, $ 0) · SELL 7 (jeet 2, $ 0.64) · ULTI disha: jeet 2/7, $ 0.85
 
 ## 2026-12-24 (IST) · 100 bbl/lot · asli Dukascopy spread (ausat 0.064)
 
-Signal 15 (khule trade ke dauraan gine: 9) · Trade 6: TP 0 · SL 0 · 3 ghante band 5 · **$ -0.1** · ausat MAE $0.38
-BUY 0 (jeet 0, $ 0) · SELL 6 (jeet 0, $ -0.1) · ULTI disha: jeet 1/6, $ 0.01
+Signal 15 (khule trade ke dauraan gine: 9) · Trade 6: TP 0 · SL 0 · 3 ghante band 6 · **$ -0.27** · ausat MAE $0.38
+BUY 0 (jeet 0, $ 0) · SELL 6 (jeet 0, $ -0.27) · ULTI disha: jeet 1/6, $ 0.01
 
