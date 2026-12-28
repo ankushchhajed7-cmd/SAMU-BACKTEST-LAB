@@ -9,6 +9,7 @@ export default {
     'Lot': 'हर level 0.01। एक समय में खुले level = $150 ÷ D1 ATR तक ही। Gold ज़्यादा उछले तो छोटे channel वाला trade पहले बंद',
     'Profit': 'कोई TP नहीं; हर level का अपना SL रोज़ अपने channel के बीच तक ऊपर खिसकता है, नीचे कभी नहीं',
     'Loss की हद': 'हर level का SL = channel का बीच, पर शुरुआत से 3 D1 ATR से ज़्यादा दूर कभी नहीं। SL के बाद उस channel में नई टूट पर ही दोबारा trade' },
+  sabak: '5/6, पर फेल: 2021–23 में −$106। उन सालों में 10, 20 और 40 दिन वाले channel profit में थे (+$236, +$51, +$71), 80 और 160 दिन वाले घाटे में (−$192, −$287)। लगभग सारी कमाई 2024–26 की तेज़ी की है (+$6,161), DD $1,358।',
   params: { n: 10, mid: 0.5, cap: 3, risk: 150 }, vary: ['n', 'mid', 'cap', 'risk'],
   make(P) { let D, A, dd = -1, HI, LO; const NN = [1, 2, 4, 8, 16].map((k) => Math.round(P.n * k)); return {
     init(x) { D = resample(x.B, 1440); A = atr(D, 14); HI = NN.map((n) => highest(D.c, n)); LO = NN.map((n) => lowest(D.c, n)); },

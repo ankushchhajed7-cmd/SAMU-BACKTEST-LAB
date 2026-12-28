@@ -19,6 +19,8 @@ Usi raat: "ग्रिड ये सिर्फ गोल्ड के लि�
 | `check-day04.py` | G016 aur G013 ki alag Python ginti + G013 ki hamesha BUY / ek hi ghante se tulna → `results/G016-check.json`, `results/G013-check.json` |
 | `check-day05.py` | G017 aur G018 ki alag Python ginti + akela engine / hamesha BUY / faisla ka ghanta / bina deewar se tulna → `results/G017-check.json`, `results/G018-check.json` |
 | `check-day05.mjs` | G019 hedge ke saath vs bina hedge, G020 core vs line wale trade → `results/G019-check.json`, `results/G020-check.json` |
+| `check-day06.py` | G021 ki alag Python ginti + akela engine / hamesha BUY / poora lot ek saath / faisle ka ghanta se tulna → `results/G021-check.json` |
+| `check-day06.mjs` | G022 trend grid vs range grid, G023 har channel ka hissa, G024 katai vs bina katai → `results/G022-check.json`, `G023-check.json`, `G024-check.json` |
 | `check-data.mjs` | sirf jaanch: purana data (nakli candle ke saath) vs saaf data (results/ nahi badalta) |
 
 ## Pakke niyam (23 Dec 2026, badalna mana)
@@ -92,3 +94,21 @@ G018: bina deewar, wahi seedhi (lot = $150 ÷ ATR) +$7,233, 21–23 +$79, DD $1,
 **Dhyan (Day 5 research):** padhe gaye do MQL5 blog (gold kab trend karta hai; Asia / London / NY ki chaal) ke ank Nov–Dec 2026 tak ke the, yaani LOCK ke samay ki gold ki disha ka ishaara dete hain. Unka koi ank, setting ya disha nahi liya gaya; Day 5 ke chaaron ideas ki disha purane IDs (G010, G012, G013, G003) ke niyam se hi hai. FINAL likhte waqt yeh baat batani hai. Aage research me 2026 ke doosre aadhe ke ank wale page se bacho.
 
 **Dhyan (Day 3 research):** padhe gaye do web page (gold ORB, trade management) ke kul ank Jul 2026 ke baad tak ke the. Unka koi ank ya setting nahi liya gaya, sirf G010 ki disha ka vichaar.
+
+**Day 6:** G021 (alag Python) bilkul same: $5,297.28, 795 basket, DD $1,102.26. engine.mjs nahi badla.
+
+| G021 ka sawaal | Net | 21–23 | 24–26 | Max DD |
+|---|---|---|---|---|
+| G021 | $5,297 | $891 | $4,407 | $1,102 |
+| Sirf dheemi seedhi | $3,987 | $241 | $3,746 | $651 |
+| Sirf New York engine | $1,310 | $650 | $660 | $760 |
+| Hamesha BUY (100 din filter nahi) + New York | $4,916 | $936 | $3,980 | $1,642 |
+| Poora lot ek saath (dheemi shuruaat nahi) + New York | $5,473 | $905 | $4,568 | $1,102 |
+| Seedhi ka faisla 10 / 13 UTC | $5,328 / $5,236 | $985 / $993 | $4,343 / $4,243 | $1,076 / $1,116 |
+| Seedhi ka faisla 16 / 19 UTC | $4,746 / $4,898 | $679 / $704 | $4,067 / $4,194 | $1,078 / $1,037 |
+
+**G021 ka PASS ab tak sabse mazboot, par pakka nahi:** (1) 12 / 12 padosi aur 4 / 4 alag ghante par dono hisse plus (G017 me 16 / 19 UTC par 21–23 lagbhag zero tha); (2) hamesha BUY se net zyada aur DD ek tihai kam; (3) **idea ki soch galat nikli:** fayda dheemi shuruaat ka nahi, 100-din filter + 2 ATR trail ka hai; (4) kami: 2021 −$323, Max DD data ke aakhri hafte (26 Jun 2026) me bana, Mar–Jun 2026 chaaron mahine minus, baaki chhahon pair minus; (5) dono hisse (G018 bina deewar, G010) pehle se dekhe hue nateeje se chune, yaani PASS ki ummeed pehle se thi (selection bias). LOCK hi asli jaanch.
+
+G022: tez wali trend grid +$5,178 (21–23 −$934), shaant wali range grid −$299 (21–23 −$444). G023: 21–23 me 10 / 20 / 40 din channel +$236 / +$51 / +$71, 80 / 160 din −$192 / −$287. G024: katai ke saath +$925 DD $1,186, bina katai +$520 DD $1,632.
+
+**Day 6 research (6 web call):** sirf do saar padhe: Zarattini aur saathi (2025, kai lambai ke Donchian channel ek saath, crypto) → G023 ka vichaar; CBS thesis (2019, gold Asia ke samay chadhta hai, kharch ke baad fayda bahut kam) → G024 me Asia daayra sirf naapne ke liye. Dono ka data Jun 2026 se pehle ka; koi ank ya setting nahi li gayi.

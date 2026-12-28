@@ -11,6 +11,7 @@ export default {
     'शांत: Gap / Level': 'आधा ATR और दूर दूसरा level। हर तरफ़ 0.01 के सिर्फ़ 2 level',
     'शांत: Profit': 'औसत भाव पर सब बंद। 5 दिन में न पहुँचे, या मिज़ाज तेज़ हो जाए, तो भी सब बंद',
     'Loss की हद': 'शांत: दूसरे level से 0.75 ATR आगे SL (दोनों मिलाकर 2 ATR)। दोनों मिज़ाज में SL लगे तो 3 दिन छुट्टी' },
+  sabak: 'शांत दिनों वाली range grid घाटे में रही (−$299), सारी कमाई trend grid की है (+$5,178)। 2021, 2022 और 2023 तीनों साल घाटे में (कुल −$1,379), और DD $3,655। Gold में "औसत पर लौटेगा" वाली grid शांत दिनों में भी नहीं चली।',
   params: { n: 20, er: 0.3, step: 0.5, trail: 2, adds: 3, mean: 10, dev: 1, gap: 0.5, slR: 0.75, life: 5, cool: 3 }, vary: ['n', 'er', 'step', 'trail', 'dev', 'slR'],
   make(P) { let D, A, M, ER, dd = -1, mode = '', side = 0, best = 0, a = 0, t0 = 0, until = 0; const N = Math.round(P.n); return {
     init(x) { D = resample(x.B, 1440); A = atr(D, 14); M = sma(D.c, P.mean); ER = new Float64Array(D.n).fill(NaN);
