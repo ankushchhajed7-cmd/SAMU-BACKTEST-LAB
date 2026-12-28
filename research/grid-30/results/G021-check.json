@@ -1,0 +1,92 @@
+{
+ "G021 (wahi niyam)": {
+  "net": 5297.28,
+  "IS": 890.66,
+  "OOS": 4406.61,
+  "dd": 1102.26,
+  "ddAt": "2026-06-26",
+  "baskets": 795,
+  "win": 293,
+  "pf": 1.63
+ },
+ "Sirf dheemi seedhi": {
+  "net": 3987.18,
+  "IS": 240.7,
+  "OOS": 3746.47,
+  "dd": 651.08,
+  "ddAt": "2026-04-21",
+  "baskets": 70,
+  "win": 31,
+  "pf": 2.48
+ },
+ "Sirf New York engine": {
+  "net": 1310.1,
+  "IS": 649.96,
+  "OOS": 660.14,
+  "dd": 760.13,
+  "ddAt": "2026-06-26",
+  "baskets": 725,
+  "win": 262,
+  "pf": 1.23
+ },
+ "Bina 100 din filter (hamesha BUY) + NY": {
+  "net": 4916.23,
+  "IS": 935.84,
+  "OOS": 3980.38,
+  "dd": 1642.08,
+  "ddAt": "2026-06-24",
+  "baskets": 808,
+  "win": 296,
+  "pf": 1.54
+ },
+ "Poora lot ek saath (dheemi shuruaat nahi) + NY": {
+  "net": 5472.6,
+  "IS": 905.08,
+  "OOS": 4567.52,
+  "dd": 1102.26,
+  "ddAt": "2026-06-26",
+  "baskets": 795,
+  "win": 294,
+  "pf": 1.61
+ },
+ "G021, seedhi ka faisla 10 UTC par": {
+  "net": 5328.4,
+  "IS": 985.41,
+  "OOS": 4342.99,
+  "dd": 1075.97,
+  "ddAt": "2026-06-26",
+  "baskets": 795,
+  "win": 292,
+  "pf": 1.65
+ },
+ "G021, seedhi ka faisla 13 UTC par": {
+  "net": 5235.88,
+  "IS": 993.28,
+  "OOS": 4242.59,
+  "dd": 1115.63,
+  "ddAt": "2026-06-26",
+  "baskets": 794,
+  "win": 291,
+  "pf": 1.64
+ },
+ "G021, seedhi ka faisla 16 UTC par": {
+  "net": 4745.55,
+  "IS": 679.04,
+  "OOS": 4066.51,
+  "dd": 1077.8,
+  "ddAt": "2026-06-26",
+  "baskets": 795,
+  "win": 294,
+  "pf": 1.58
+ },
+ "G021, seedhi ka faisla 19 UTC par": {
+  "net": 4898.26,
+  "IS": 704.46,
+  "OOS": 4193.8,
+  "dd": 1036.57,
+  "ddAt": "2026-06-26",
+  "baskets": 794,
+  "win": 296,
+  "pf": 1.61
+ }
+}
