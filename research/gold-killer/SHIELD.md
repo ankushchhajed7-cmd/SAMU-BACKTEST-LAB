@@ -855,3 +855,74 @@ Hard $4,000 = $10k ka **40%**. Saal-wise hard / blown: 2021 2/0 · 2022 1/0 · 2
 - **⭐⭐⭐⭐ nahi:** (1) $0.26 par random control ka ausat (+$3.1k) D1 (−$0.1k) se behtar, aur RAND2 ka saal-DD $5,754 — yahan "DD-time cut" random cut se saaf behtar nahi; (2) $0.26 2021–23 aadha baseline se kharab (−$6.1k vs +$1.0k; 2022 shaant saal me restart ne nuksaan kiya); (3) apne spread par 2026 (GK ka sabse achha saal) −$5.6k vs +$10.9k — chhota lot = recovery dheemi (B14 chetavni sach).
 - **Bacha khatra:** D1 me bhi $4,000 hard basket aati hai (worst −$4,011…−$4,092); saal-DD $9–10k = $10k account ka 80–90% → ye account-bachaav nahi, sirf poonch thodi patli. Restart bahut baar (6 saal 145 apna / 155 $0.26; 2025 me 62–103) — ε / d_max par number tike hain, 1 hi setting aazmayi (koi optimize nahi, par pathaar map bhi nahi).
 - **Agla (sujhaav):** (a) D1 ka pathaar map (d_max 12 / 15 / 18%, cut 0.6 / 0.7 / 0.8) — padosi setting par bhi same disha ho tabhi bharosa; (b) random control 10 seed (abhi 3 — $0.26 par phailaav bahut); (c) Exness lamba data aane par D1 dobara.
+
+---
+
+# Test 20 — B165 D1 ko pakka karna: pathaar map (9 setting) + 10-seed random control + D1 + W1 (B153) jod + B176 skew-ruin card + B179 run-on card (28 Dec 2026, Lab v0.9.80)
+
+**Data:** (1) Exness — INVESTOR-ID `data/m1/XAUUSDm_M1.csv.gz` 28 Dec 17:15 IST ko dobara li, md5 same `47b75359…` → **10 Aug 2026 20:26 → 19 Nov 2026 14:24 UTC** (naya data nahi; sirf CSV, `.json` nahi). (2) Dukascopy XAUUSD M1 2021-01-03 → 2026-12-04. Raw: `shield-result-b165p.txt` (`node b165p.mjs`, ~245 sec). Baseline pichhle test jaisa (6 saal −$30,876 / Exness $5,659 · DD $3,772). Engine (`shield.mjs`) me koi badlaav nahi.
+**Source:** Idea Bank B165 (Hsieh arXiv 2303.02613) + test 19 ka "agla" (pathaar map + 10 seed) + B153 (test 18 W1) + B176 (Whelan skew-ruin) + B179 (Vu run-on).
+**Niyam (`b165p.mjs` header me, run se pehle tay; koi optimize nahi):**
+- Pathaar: D1 'now', ε 1.5% same; d_max {12, 15, 18}% × cut {0.6, 0.7, 0.8}. Cell PASS = Exness (DD < v1.13 + net ≥ v1.13) + 6 saal apna (saal-DD < v1.13 + net ≥ v1.13) + 6 saal $0.26 (same). **Mazboot = 9 me se ≥ 7.**
+- Random 10 seed (1661–1670): beech wale D1 ke scalar shuffle. PASS = dono spread me D1 net > random ausat + saal-DD ≤ random median, apne spread me ≥ 8 / 10 seed se behtar.
+- ⭐⭐⭐⭐ = pathaar mazboot + random pass + Exness WF dono + 2024–26 dono spread behtar.
+- D1 + W1: B153 ⭐⭐⭐ = combo v1.13 ke khilaaf teeno set paas **aur** D1 se bura nahi (dono spread: net ≥ D1, saal-DD ≤ D1).
+
+## Exness 101 din, $10k (cut ka asar shoonya — 101 din me base 1 par hi wapas)
+| Variant | Net $ | Max DD $ | WF-1 net / DD | WF-2 net / DD | Restart |
+|---|---|---|---|---|---|
+| **v1.13** | **5,659** | 3,772 | 3,566 / 3,772 | 2,092 / 2,781 | — |
+| D1 dm12 (c 0.6 / 0.7 / 0.8) | 5,098 | 3,022 | 3,069 / 3,022 | 2,188 / 2,237 | 13 |
+| **D1 dm15 (c 0.6 / 0.7 / 0.8)** | **5,933** | **3,176** | 3,658 / 3,176 | 2,132 / 2,289 | 6 |
+| D1 dm18 (c 0.6 / 0.7 / 0.8) | 5,474 | 3,493 | 3,398 / 3,493 | 2,399 / 709 | 5 |
+| D1 + W1 | 5,933 | 3,176 | same D1 | same D1 | 6 (0 kate) |
+| RAND 10 seed | 5,609 – 5,639 | 3,661 – 3,772 | ~3,530 | ~2,075 / 2,781 | — |
+- dm12 me DD sabse kam (−20%) par net −10%; dm18 net −3% → **Exness par sirf dm15 PASS** (net shart).
+
+## 6 saal (Dukascopy, $10k har saal alag)
+| Variant | Net apna | Saal-DD apna | hard / blown | Net $0.26 | Saal-DD $0.26 | hard ($0.26) | Cell |
+|---|---|---|---|---|---|---|---|
+| **v1.13** | **−30,876** | **11,286** | 19 / 3 | **−8,448** | **11,296** | 14 | — |
+| dm12 c0.6 | −9,232 | 9,387 | 9 / 0 | +7,669 | 10,365 | 7 | Exness ✗ |
+| dm12 c0.7 | −9,198 | 9,380 | 9 / 0 | +7,696 | 10,375 | 7 | Exness ✗ |
+| dm12 c0.8 | −5,904 | 9,093 | 9 / 0 | +7,301 | 10,604 | 7 | Exness ✗ |
+| dm15 c0.6 | −10,807 | 9,036 | 9 / 0 | +2,093 | 10,351 | 8 | **PASS** |
+| **dm15 c0.7 (test 19)** | **−10,639** | **9,016** | 9 / 0 | **−119** | **10,338** | 8 | **PASS** |
+| dm15 c0.8 | **+9,076** | 9,031 | 7 / 0 | +507 | 10,324 | 9 | **PASS** |
+| dm18 c0.6 | −7,206 | 9,092 | 9 / 0 | +7,946 | 10,362 | 7 | Exness ✗ |
+| dm18 c0.7 | −6,817 | 9,084 | 9 / 0 | +8,166 | 10,341 | 7 | Exness ✗ |
+| dm18 c0.8 | −11,876 | 9,206 | 10 / 0 | +158 | **11,307** | 9 (blown 1) | Exness ✗ + $0.26 DD ✗ |
+| **D1 + W1** | −17,129 | **8,836** | **4 / 0** | +2,415 | **7,624** | **1** | (neeche) |
+| RAND 10 seed | −8,034 … −24,905 (ausat −18,739) | 9,748 … 13,381 (median 10,572) | 9–12 / 0–2 | −8,779 … +6,212 (ausat −3,221) | 7,865 … 11,867 (median 10,366) | 8–10 | — |
+- **Pathaar: 3 / 9 PASS** (sirf dm15) → pehle-se-tay "≥ 7" shart **FAIL**. Par sirf 6 saal dekho to 9 me se 8 cell dono spread me v1.13 se behtar (saal-DD $9.1–9.4k apna, $10.3–10.6k $0.26) — fail Exness net ki wajah se.
+- **Naazukta:** dm15 c0.7 → c0.8 par apna net −$10,639 → **+$9,076** ($19.7k jhoola, lagbhag sab 2026 ka: −5,626 → +12,308) — ek setting ka chhota farak bada nateeja = net number par bharosa kam, DD number sthir ($9.0k).
+- **Random (10 seed): PASS** — apna D1 −$10,639 vs ausat −$18,739 (+$8.1k), 9 / 10 seed se behtar (s1670 −$8,034 behtar), saal-DD $9,016 vs median $10,572; $0.26 D1 −$119 vs ausat −$3,221 (+$3.1k), saal-DD $10,338 vs median $10,366 (bas barabar). Test 19 ke 3 seed me $0.26 par random aage tha — 10 seed par D1 thoda aage.
+- 2024–26 aadha: apna −$8,212 vs −$18,511, $0.26 +$5,955 vs −$9,432 → dono behtar. 2021–23 $0.26: −$6,074 vs +$984 → abhi bhi bura (2022 −$2,732 vs +$5,412).
+
+## D1 + W1 (B153 jod)
+- v1.13 ke khilaaf teeno set paas (Exness = D1; apna saal-DD $8,836 / net −$17,129; $0.26 saal-DD **$7,624** / net +$2,415). **Ab tak ke sab test me sabse kam saal-DD** ($0.26) aur hard 19 → 4 (apna), 14 → 1 ($0.26).
+- **Par D1 se tulna:** apna net −$17,129 vs D1 −$10,639 (**−$6.5k bura**; 2023 −5,010 vs −1,112, 2025 −7,454 vs −3,094) → pehle-se-tay shart (D1 se bura nahi) **FAIL** → B153 ⭐⭐ hi. $0.26 par saaf behtar (+$2.5k net, DD −26%).
+
+## B176 skew-ruin card (6 saal saari basket, i.i.d. maan ke)
+| | p (jeet basket) | W ausat jeet | K (haar ÷ jeet) | μ (÷ W) | Bootstrap ruin ($10k → $6k pehle ya $20k pehle) |
+|---|---|---|---|---|---|
+| v1.13 apna / $0.26 | 0.814 / 0.823 | $12 / $11 | 7.0 / 5.4 | −0.49 / −0.14 | **94.7% / 78.4%** |
+| D1 apna / $0.26 | 0.796 / 0.812 | $10 / $11 | 4.9 / 4.0 | −0.21 / **+0.06** | **83.5% / 57.5%** |
+| D1 + W1 apna / $0.26 | 0.775 / 0.792 | $10 / $10 | 5.0 / 3.6 | −0.36 / +0.05 | 99.5% / 54.6% |
+- Whelan ka sabak sach: D1 me jeet % **kam** (81 → 80%) phir bhi K 7.0 → 4.9 se ruin 95 → 84% (apna). Win % se GK achha nahi dikhta — K aur μ dikhate. Do-nateeja Markov (stake = W) me μ < 0 par ruin 100%, $0.26 D1 (μ +0.06) par 1.5% — K ko poora number maan ke, mota; bootstrap zyada sachcha.
+- Dhyan: basket i.i.d. maani (asal me trend me saath haarti → ruin zyada); D1 ke basket alag lot par, mila ke kheencha.
+
+## B179 run-on card (basket ka aakhri level se)
+| | L5 tak pahunchi | run-on L5 → L8 | ES-aage @ L5 (MAE, bure 5%) | ES @ L8 | hard / blown @ L8 |
+|---|---|---|---|---|---|
+| v1.13 apna / $0.26 | 1,636 / 1,588 | 33.4% / 30.2% | −$2,226 / −$1,887 | −$3,871 / −$3,711 | 4.0% / 3.1% |
+| D1 apna / $0.26 | 1,251 / 1,351 | 40.5% / 35.5% | −$1,878 / −$1,616 | −$3,063 / −$2,882 | 1.8% / 1.7% |
+| D1 + W1 apna / $0.26 | 1,649 / 1,646 | 41.5% / 35.1% | −$1,286 / −$1,170 | −$2,094 / −$1,935 | 0.6% / 0.2% |
+- GK me L5 ki basket ka ~1 / 3 L8 (deep bounce) tak jaata — Vu ke gold grid (29–49%) jaisa hi. L8 ke baad level nahi (max L8) → L8 run-on 0 (naap nahi banta). D1 me run-on % **badha** (chhote lot par gap same, basket der tak khuli) par $ tail ghati — fayda lot se, "gehra na jaana" se nahi.
+
+## Faisla
+- **B165 D1: ⭐⭐⭐ hi (⭐⭐⭐⭐ NAHI).** Random 10 seed PASS + WF + 2024–26 paas, **par pathaar 3 / 9** (pehle-se-tay ≥ 7): d_max 12% / 18% Exness ke 101 din me net 3–10% kam. 6 saal me padosi bhi behtar (8 / 9) — DD-side ka fayda tika hai, net-side naazuk (c0.7 → c0.8 par $19.7k jhoola).
+- **B153 W1 (D1 ke saath): ⭐⭐ hi.** Sabse kam saal-DD ($7,624 @ $0.26) aur hard 19 → 4, par apne spread par D1 se −$6.5k.
+- **B176 / B179:** card bane (process) — scorecard me "bootstrap ruin %" aur "ES @ L5 / L8" column; D1 dono me v1.13 se behtar.
+- **Bacha khatra:** saal-DD ab bhi $9k ($10k ka ~90%) — account-bachaav nahi; Exness sirf 101 din (19 Nov ke baad naya data nahi); i.i.d. ruin mota.
+- **Agla (sujhaav):** README ke "3 idea ⭐⭐⭐" ke liye doosra-teesra idea chahiye — D1 + W1 ki apne-spread kami (2023 / 2025) kholo; B180 rectangle / B181 Asia kinara structure naap; Exness lamba data aane par d_max pathaar dobara (Exness net shart sirf 101 din par tiki).
