@@ -87,3 +87,32 @@ turant ek trade. `keep` = purane levels, beech ke paar hue level usi bhaav par.
 
 ## Files
 `engine.mjs` (S7 + ruko niyam), `selftest.mjs` (1027 PASS), `run.mjs` (`node run.mjs BTC 7 4 fresh 14 0`), `agg.mjs`, `agg-output.txt`, `out/*.json`.
+
+## Exness ke asli BTC data par dobara (29 Dec 2026, EA v11.34 banane se pehle)
+Ankush: "नया नियम बीटीसी के लिए जोड़ देना". EA ko MT5 me sirf **tick volume** milta hai, upar ki jaanch Dukascopy bhaav + Binance volume par thi. Isliye Exness ki
+sarvajanik tick history (ticks.ex2archive.com, BTCUSDm, 11.5 crore tick, 1 Jun 2025 → 28 Dec 2026) se M1 + 5m tick ginti banayi (`exness/agg.c`,
+`.github/workflows/exness-ticks.yml`, data branch `data-exness-ticks`). Gold par is ginti ko MT5 ke TICKVOL se milaya: 5m correlation 0.999, 2x wali candle 903 me se 896 same.
+
+**4 start samay, spread 7, 2,752 lock (`exness/sweep-7.txt`):**
+| Niyam | $ / lock | random (5 beej, wahi intezaar) | 14 din me shuru hi nahi | shuru hoke phansi | sabse bura | max lot |
+|---|---|---|---|---|---|---|
+| TURANT (v11.33) | −3.19 | | 0 | 9 | −2,646 | 1.47 |
+| T2 + VOL 1.5x tick | −2.07 | −3.03 | 120 | 8 | −2,607 | 1.38 |
+| T2 + VOL 1.75x tick | −1.48 | −2.00 | 243 | 9 | −1,634 | 1.08 |
+| **T2 + VOL 2x tick (EA v11.34)** | **−0.33** | −2.84 (−5.32…−0.79) | 243 | 9 | **−592** | **0.75** |
+| T2 + VOL 2.5x tick | −1.56 | −3.18 | 452 | 5 | −1,543 | 0.75 |
+| T2 + VOL 2x **Binance volume** (upar wala niyam) | −2.68 | −2.53 | 0 | 11 | −2,607 | 1.38 |
+
+- **Sudhaar:** upar ka "BTC par T2+VOL sabse accha, 4/4" Binance volume ke saath Exness bhaav par **nahi tika** (random se 2/4). MT5 tick volume wala roop tika (4/4), isliye EA me wahi.
+- "Shuru hi nahi" sab Jun–Sep 2025 ke hain, jab Exness ka tick feed alag tha (300–400 tick / min). Oct 2025 se ek bhi nahi.
+- 2x sabse accha dikha, par 1.75x / 2.5x −1.5 ke paas: disha pakki (sab TURANT se behtar), $ ka number kismat bhi.
+
+**Oct 2025 → Dec 2026 (aaj jaisa feed, `exness/recent-7.txt`):**
+| | lock | $ / lock | 14 din baad khuli | sabse bura | max lot | −$100 se neeche |
+|---|---|---|---|---|---|---|
+| TURANT | 2,194 | −2.11 | 5 | −1,687 | 1.22 | 74 |
+| T2+VOL 2x | 2,194 | −0.12 | 5 | −592 | 0.75 | 64 |
+- Dono aadhe behtar: Oct–Apr +0.48 vs −2.26, May–Dec −0.71 vs −1.95. Intezaar median 13 ghante, 90% 53 ghante (Oct–Dec 2026: 17 / 63).
+- **Khatra khatam nahi:** phansne wali cycle utni hi (5), sirf unka ghata chhota. Loss hadd nahi. Sirf demo. Cycle ek-doosre par chadhi hui hain (har ghante nayi), isliye 2,194 alag-alag sabut nahi.
+
+**EA code jaanch:** v11.34 ka asli MQL5 S7 hissa C++ nakli broker par, 440 cycle: lock 440/440, shuru ka samay 440/440, band 427/440 (baaki $0.25 trail ke kinare par), kul Lab −$33 / EA −$29.

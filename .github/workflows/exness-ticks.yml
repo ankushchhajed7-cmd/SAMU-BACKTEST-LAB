@@ -1,0 +1,35 @@
+# SAMU Backtest Lab — Exness ki sarvajanik tick history (ticks.ex2archive.com) -> M1 bid + tick ginti + ausat spread (29 Dec 2026)
+# Kyun: PERSONAL FX S7 ka BTC niyam EA me MT5 tick volume par chalega, Lab ki jaanch Binance volume par thi.
+# Kaise: branch feature-s7-* par research/s7-recovery-start/exness/run.json badal kar push. Nateeja branch data-exness-ticks par.
+name: Exness ticks to M1
+on:
+  push:
+    branches: ['feature-s7-*']
+    paths: ['research/s7-recovery-start/exness/run.json']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  ticks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download + aggregate
+        run: |
+          D=research/s7-recovery-start/exness; W=$RUNNER_TEMP/w; mkdir -p $W/out; gcc -O2 -o $W/agg $D/agg.c; df -h $W | tail -1
+          jq -c '.jobs[]' $D/run.json | while read J; do
+            S=$(echo $J | jq -r .sym); F=$(echo $J | jq -r .from); T=$(echo $J | jq -r .to); G=$(echo $J | jq -r .dg); d="$F-01"; : > $W/$S.csv
+            while [ ! "$(date -d "$d" +%Y-%m)" \> "$T" ]; do Y=$(date -d "$d" +%Y); M=$(date -d "$d" +%m); U="https://ticks.ex2archive.com/ticks/$S/$Y/$M/Exness_${S}_${Y}_${M}.zip"
+              if curl -sfL --retry 3 -o $W/z.zip "$U"; then echo "ok $(stat -c %s $W/z.zip) $U"; unzip -p $W/z.zip | $W/agg $G >> $W/$S.csv
+              else echo "MISS mahina $U"
+                for q in $(seq -w 1 31); do V="https://ticks.ex2archive.com/ticks/$S/$Y/$M/$q/Exness_${S}_${Y}_${M}_$q.zip"; if curl -sfL --retry 2 -o $W/z.zip "$V"; then echo "ok din $q $(stat -c %s $W/z.zip)"; unzip -p $W/z.zip | $W/agg $G >> $W/$S.csv; fi; done
+              fi; rm -f $W/z.zip; d=$(date -d "$d +1 month" +%Y-%m-01); done
+            wc -l $W/$S.csv; (echo time,o,h,l,c,ticks,spread; cat $W/$S.csv) | gzip -9 > $W/out/${S}_M1.csv.gz; ls -la $W/out
+          done
+      - name: Push data branch
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "github-actions[bot]@users.noreply.github.com"
+          git checkout -q --orphan data-exness-ticks; git rm -rfq --cached .; git clean -fdxq
+          cp $RUNNER_TEMP/w/out/* .; echo "Exness tick history (ticks.ex2archive.com) -> M1 bid, tick ginti, ausat spread. Workflow: exness-ticks.yml" > README.md
+          git add -A; git commit -qm "exness ticks M1"; git push -f origin data-exness-ticks
