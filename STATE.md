@@ -2,7 +2,9 @@
 
 ## Current version
 
-**v0.9.88** (branch `feature-v0.9.88`), 29 Dec 2026 — **COUNCIL: app v1.1.13 ka asli 5 group code jaancha** (`run.mjs` me `GRP=1`, feed jaise 300 × 1H/15m, `app/council.js` v1.1.13): पक्का BTC +0.7/−0.7, gold +2.0/+0.9 (purana −1.9/−1.5, −0.7/−1.8) — groups.py design se mel। README bhaag 3.
+**v0.9.89** (branch `feature-v0.9.89`), 29 Dec 2026 — **CONFLUENCE BY NIRAJ (TradingView indicator) ka backtest, BTC + gold 5m, 2 saal** (Ankush: file bheji, "Backtest करो"). Naya `research/confluence-niraj/` (`ind.mjs` signal port, `run.mjs --selftest` 7 PASS, `check.py` alag Python port: BTC 5,456 / 1,955 + gold 3,567 / 1,343 signal bilkul same, `REPORT.md`, `results-*.json`). Entry agli 5m candle ke open par (chart close[1] nahi), spread BTC $7 / gold 0.20, random 20 seed + ULTA. **Nateeja:** chart (close[1], spread 0) par TP1 ~69% jeet, asli ~47–49%. HTF band: BTC random se kamzor (TP1 46.96 vs 47.97, −$497), gold random barabar. HTF 4H: BTC random jaisa; gold teeno TP random se ~1–1.5% behtar, TP3 +$460 DD $555, par 2025 minus (sirf 2026 plus) aur random ki had me → WATCH. Ankush ka +$0.25 / −$2: BTC ~81%, gold 70–80% vs 88.9% zaroori, sab minus. License CC BY-NC-SA (sirf research). App / EA me badlav nahi.
+
+Pichhla: **v0.9.88** (branch `feature-v0.9.88`), 29 Dec 2026 — **COUNCIL: app v1.1.13 ka asli 5 group code jaancha** (`run.mjs` me `GRP=1`, feed jaise 300 × 1H/15m, `app/council.js` v1.1.13): पक्का BTC +0.7/−0.7, gold +2.0/+0.9 (purana −1.9/−1.5, −0.7/−1.8) — groups.py design se mel। README bhaag 3.
 
 Pichhla: **v0.9.87** (branch `feature-v0.9.87-groups`), 29 Dec 2026 — **COUNCIL GROUP VOTE: ek jaise agent ka ek group, group ka ek vote** (Ankush: "जो एक ही भाव मापते ... उनका एक ग्रुप बना के ... एक ही एजेंट")। 5 group (दबाव, चाल, बड़ा timeframe, Level, पीछा रोक) + rok: 3+ group saath = BTC +0.6/−0.6, gold +1.9/+0.8 (aaj ka 5 पक्का −1.9/−1.5, −0.7/−1.8)। Ankush ka niyam +$0.25/−$2: brake-even 88.9%, BTC har tareeke 80–84%, gold 64–77% (random bhi utna) → har trade BTC −$0.12 se −$0.19। `research/council-agents/groups.py`, README bhaag 2. App me badlav nahi.
 
