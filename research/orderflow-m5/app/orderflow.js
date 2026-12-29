@@ -110,7 +110,7 @@ export function settle(e, B, R = OFR){
     if(x.t < e.at) continue;
     if(x.t >= end && lk == null){ const c = last ? last.c : x.o, y = s > 0 ? c : c + sp; return {res: 'TIME', x: y, pnl: s * (y - e.e), at: end} }
     const lo = s > 0 ? x.l - e.e : e.e - (x.h + sp), hi = s > 0 ? x.h - e.e : e.e - (x.l + sp), stop = lk == null ? -e.sld : lk;
-    if(lo <= stop) return {res: lk == null ? 'SL' : 'LOCK', x: e.e + s * stop, pnl: stop, at: x.t};
+    if(lo <= stop){ const op = s > 0 ? x.o - e.e : e.e - (x.o + sp), p = Math.min(stop, op); return {res: lk == null ? 'SL' : 'LOCK', x: e.e + s * p, pnl: p, at: x.t} }   /* second khulte hi bhaav SL ke paar tha = khulne wale bhaav par (SL par nahi) */
     if(hi > peak){ peak = hi; const n = lockAt(peak, R); if(n != null && (lk == null || n > lk)) lk = n }
     last = x; upto = x.t + 1000;
   }
