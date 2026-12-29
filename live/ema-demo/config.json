@@ -1,0 +1,18 @@
+{
+  "naam": "EMA Demo",
+  "start": "2026-12-29T08:00:00Z",
+  "note": "Niyam aur start pehle se tay (29 Dec 2026). Chalu hone ke baad badalna nahi; badalna ho to naya khaata naye id se.",
+  "lot": 0.01,
+  "accounts": [
+    { "id": "h4-oil", "group": "h4", "sym": "USOIL", "bal": 100, "tf": 240, "type": "EMA", "set": [9, 21, 50], "rule": "3A", "sl": 1.5, "tp": 3 },
+    { "id": "h4-gold", "group": "h4", "sym": "XAUUSD", "bal": 100, "tf": 240, "type": "EMA", "set": [9, 21, 50], "rule": "3B", "sl": 1.5, "tp": 3, "htf": 1440 },
+    { "id": "h4-btc", "group": "h4", "sym": "BTCUSD", "bal": 100, "tf": 240, "type": "EMA", "set": [9, 21, 50], "rule": "3A", "sl": 2, "x": true },
+    { "id": "d1-oil", "group": "roz", "sym": "USOIL", "bal": 100, "tf": 30, "type": "DEMA", "set": [5, 13, 50], "rule": "3A", "sl": 2, "tr": 2, "htf": 240 },
+    { "id": "d1-gold", "group": "roz", "sym": "XAUUSD", "bal": 100, "tf": 30, "type": "DEMA", "set": [5, 13, 50], "rule": "3A", "sl": 2, "tr": 2, "htf": 240 }
+  ],
+  "symbols": {
+    "USOIL": { "duka": "lightcmdusd", "uv": 10, "spread": 0.014, "swL": 0, "swS": -0.449, "triple": 5, "dp": 3 },
+    "XAUUSD": { "duka": "xauusd", "uv": 1, "spread": 0.2, "swL": 0, "swS": 0, "triple": 3, "dp": 2 },
+    "BTCUSD": { "duka": "btcusd", "uv": 0.01, "spread": 18, "swL": 0, "swS": 0, "triple": 5, "dp": 1 }
+  }
+}

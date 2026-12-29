@@ -1,0 +1,55 @@
+# EMA DEMO — asli bhaav par $100 ke paper khaate (Ankush 29 Dec 2026: "VPS पे लगाने से अच्छा है ... ऐप में ... लाइव डेमो चेक करो")
+# Kab: har ghante :11 aur :41 par (GitHub aksar late chalata hai; hisaab M1 bhaav se peeche ka bhi sahi nikalta hai) + haath se "Run workflow".
+# Kahan: nateeja branch `ema-demo-data` me state.json (SAMU FX PRIME yahin se padhta hai). main par commit nahi.
+# Koi asli order nahi jaata. Koi secret / key nahi chahiye.
+name: EMA Demo
+on:
+  schedule:
+    - cron: '11,41 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main, 'feature-ema-demo-*']
+    paths: ['live/ema-demo/**', '.github/workflows/ema-demo.yml']
+permissions:
+  contents: write
+concurrency:
+  group: ema-demo
+  cancel-in-progress: false
+jobs:
+  demo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: live
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Data branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          URL="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          if git ls-remote --exit-code --heads "$URL" ema-demo-data >/dev/null; then
+            git clone -q --depth 1 --branch ema-demo-data "$URL" "$RUNNER_TEMP/data"
+          else
+            mkdir -p "$RUNNER_TEMP/data" && cd "$RUNNER_TEMP/data" && git init -q -b ema-demo-data && git remote add origin "$URL"
+            printf '# EMA Demo ka data\n\n`state.json` = SAMU FX PRIME yahin se padhta hai. `m1/` = poore din ke M1 bhaav (Dukascopy bid). Code: main branch, `live/ema-demo/`.\n' > README.md
+          fi
+      - name: Bhaav (Dukascopy M1)
+        run: |
+          D="$RUNNER_TEMP/data"; mkdir -p dl; T=$(date -u -d '+1 day' +%F)
+          get(){ # symbol duka
+            L=$(ls "$D/m1/$1" 2>/dev/null | sort | tail -1 | cut -c1-10); F=${L:-2026-12-24}
+            for i in 1 2 3; do npx -y dukascopy-node@1.52.0 -i "$2" -from "$F" -to "$T" -t m1 -p bid -f csv -dir dl -fn "$1" -r 5 -rp 1500 -bs 8 -bp 1000 && [ -s "dl/$1.csv" ] && break; echo "retry $i $1"; sleep 10; done
+            echo "$1 $F -> $T: $(wc -l < dl/$1.csv 2>/dev/null) line, aakhri $(tail -1 dl/$1.csv 2>/dev/null)"; }
+          get USOIL lightcmdusd; get XAUUSD xauusd; get BTCUSD btcusd
+      - name: Hisaab
+        run: node live/ema-demo/run.mjs --dl dl --data "$RUNNER_TEMP/data"
+      - name: Save
+        run: |
+          cd "$RUNNER_TEMP/data"
+          git config user.name "github-actions[bot]"; git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A; git commit -q -m "EMA demo $(date -u +'%F %H:%M') UTC"
+          for i in 1 2 3; do git push -q origin HEAD:ema-demo-data && exit 0; sleep 5; git pull -q --rebase origin ema-demo-data; done; exit 1
