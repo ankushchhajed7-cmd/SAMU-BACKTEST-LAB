@@ -1,0 +1,360 @@
+{
+ "USOIL": {
+  "base": {
+   "pehle": {
+    "n": 402,
+    "perDay": 1.03,
+    "win": 34.08,
+    "net": 190.61,
+    "dd": 203.93,
+    "pf": 1.15,
+    "parts": [
+     67.16,
+     -131.82,
+     255.27
+    ]
+   },
+   "six": {
+    "n": 142,
+    "perDay": 1.12,
+    "win": 40.14,
+    "net": 62.51,
+    "dd": 76.74,
+    "pf": 1.14,
+    "parts": [
+     -35.82,
+     26.1,
+     72.22
+    ]
+   },
+   "dbl": {
+    "pehle": 127.63,
+    "six": 43.33
+   }
+  },
+  "padosiEMA": {
+   "n": 48,
+   "pehlePlus": 43,
+   "sixPlus": 38,
+   "donoPlus": 33
+  },
+  "padosiSL": {
+   "n": 9,
+   "donoPlus": 7
+  },
+  "years": {
+   "2025": -65,
+   "2026": 318.05
+  },
+  "khaata": {
+   "100": {
+    "shuru": 21,
+    "khatam3mahine": 1
+   },
+   "200": {
+    "shuru": 21,
+    "khatam3mahine": 0
+   },
+   "300": {
+    "shuru": 21,
+    "khatam3mahine": 0
+   }
+  },
+  "mahina": {
+   "n": 23,
+   "plus": 10,
+   "bura10": -29.6,
+   "aam": -3.54,
+   "achha10": 52.46,
+   "sabseBura": -47.46
+  }
+ },
+ "XAUUSD": {
+  "base": {
+   "pehle": {
+    "n": 1617,
+    "perDay": 1.13,
+    "win": 37.79,
+    "net": 2265.27,
+    "dd": 237.21,
+    "pf": 1.36,
+    "parts": [
+     289.98,
+     65.84,
+     1909.45
+    ]
+   },
+   "six": {
+    "n": 146,
+    "perDay": 1.16,
+    "win": 36.99,
+    "net": 273.1,
+    "dd": 175.75,
+    "pf": 1.21,
+    "parts": [
+     45.89,
+     12.21,
+     215
+    ]
+   },
+   "dbl": {
+    "pehle": 1954.69,
+    "six": 245.5
+   }
+  },
+  "padosiEMA": {
+   "n": 48,
+   "pehlePlus": 48,
+   "sixPlus": 43,
+   "donoPlus": 43
+  },
+  "padosiSL": {
+   "n": 9,
+   "donoPlus": 9
+  },
+  "years": {
+   "2021": 164.53,
+   "2022": 130.97,
+   "2023": -51.35,
+   "2024": 101.37,
+   "2025": 336.21,
+   "2026": 1856.67
+  },
+  "khaata": {
+   "100": {
+    "shuru": 69,
+    "khatam3mahine": 7
+   },
+   "200": {
+    "shuru": 69,
+    "khatam3mahine": 0
+   },
+   "300": {
+    "shuru": 69,
+    "khatam3mahine": 0
+   }
+  },
+  "mahina": {
+   "n": 71,
+   "plus": 44,
+   "bura10": -40.93,
+   "aam": 9.42,
+   "achha10": 108.61,
+   "sabseBura": -130.1
+  }
+ },
+ "BTCUSD": {
+  "base": {
+   "pehle": {
+    "n": 2355,
+    "perDay": 1.17,
+    "win": 34.18,
+    "net": -695.34,
+    "dd": 876.18,
+    "pf": 0.87,
+    "parts": [
+     -491.46,
+     -131.47,
+     -72.41
+    ]
+   },
+   "six": {
+    "n": 213,
+    "perDay": 1.19,
+    "win": 37.56,
+    "net": 37.13,
+    "dd": 99.53,
+    "pf": 1.09,
+    "parts": [
+     26.2,
+     -39.79,
+     50.72
+    ]
+   },
+   "dbl": {
+    "pehle": -1113.73,
+    "six": 0.4
+   }
+  },
+  "padosiEMA": {
+   "n": 48,
+   "pehlePlus": 0,
+   "sixPlus": 30,
+   "donoPlus": 0
+  },
+  "padosiSL": {
+   "n": 9,
+   "donoPlus": 0
+  },
+  "years": {
+   "2021": -363.26,
+   "2022": -123.8,
+   "2023": 13.4,
+   "2024": -175.55,
+   "2025": -150,
+   "2026": 140.83
+  },
+  "khaata": {
+   "100": {
+    "shuru": 69,
+    "khatam3mahine": 15
+   },
+   "200": {
+    "shuru": 69,
+    "khatam3mahine": 0
+   },
+   "300": {
+    "shuru": 69,
+    "khatam3mahine": 0
+   }
+  },
+  "mahina": {
+   "n": 71,
+   "plus": 28,
+   "bura10": -51.38,
+   "aam": -9.61,
+   "achha10": 38.87,
+   "sabseBura": -140.02
+  }
+ },
+ "EURUSD": {
+  "base": {
+   "pehle": {
+    "n": 316,
+    "perDay": 1.21,
+    "win": 32.91,
+    "net": -40.19,
+    "dd": 49.16,
+    "pf": 0.81,
+    "parts": [
+     -21.3,
+     -3.82,
+     -15.07
+    ]
+   },
+   "six": {
+    "n": 152,
+    "perDay": 1.2,
+    "win": 34.21,
+    "net": -20.71,
+    "dd": 21.29,
+    "pf": 0.78,
+    "parts": [
+     -3.05,
+     -6.33,
+     -11.32
+    ]
+   },
+   "dbl": {
+    "pehle": -76.29,
+    "six": -41.31
+   }
+  },
+  "padosiEMA": {
+   "n": 48,
+   "pehlePlus": 0,
+   "sixPlus": 0,
+   "donoPlus": 0
+  },
+  "padosiSL": {
+   "n": 9,
+   "donoPlus": 0
+  },
+  "years": {
+   "2025": -26.49,
+   "2026": -34.4
+  },
+  "khaata": {
+   "100": {
+    "shuru": 15,
+    "khatam3mahine": 0
+   },
+   "200": {
+    "shuru": 15,
+    "khatam3mahine": 0
+   },
+   "300": {
+    "shuru": 15,
+    "khatam3mahine": 0
+   }
+  },
+  "mahina": {
+   "n": 17,
+   "plus": 5,
+   "bura10": -9.74,
+   "aam": -5.22,
+   "achha10": 5.66,
+   "sabseBura": -11.52
+  }
+ },
+ "GBPUSD": {
+  "base": {
+   "pehle": {
+    "n": 334,
+    "perDay": 1.28,
+    "win": 26.35,
+    "net": -122.12,
+    "dd": 126.2,
+    "pf": 0.64,
+    "parts": [
+     -61.01,
+     -21.47,
+     -39.64
+    ]
+   },
+   "six": {
+    "n": 158,
+    "perDay": 1.25,
+    "win": 34.81,
+    "net": -28.43,
+    "dd": 54.35,
+    "pf": 0.77,
+    "parts": [
+     14.83,
+     -17.35,
+     -25.91
+    ]
+   },
+   "dbl": {
+    "pehle": -170.32,
+    "six": -48.98
+   }
+  },
+  "padosiEMA": {
+   "n": 48,
+   "pehlePlus": 0,
+   "sixPlus": 0,
+   "donoPlus": 0
+  },
+  "padosiSL": {
+   "n": 9,
+   "donoPlus": 0
+  },
+  "years": {
+   "2025": -83.27,
+   "2026": -67.33
+  },
+  "khaata": {
+   "100": {
+    "shuru": 15,
+    "khatam3mahine": 0
+   },
+   "200": {
+    "shuru": 15,
+    "khatam3mahine": 0
+   },
+   "300": {
+    "shuru": 15,
+    "khatam3mahine": 0
+   }
+  },
+  "mahina": {
+   "n": 17,
+   "plus": 2,
+   "bura10": -21.93,
+   "aam": -6.44,
+   "achha10": 1.39,
+   "sabseBura": -29.69
+  }
+ }
+}

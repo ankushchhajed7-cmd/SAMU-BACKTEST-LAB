@@ -1,0 +1,4 @@
+// Ek baar: 30m seed (EMA / ATR garam karne ke liye) data/dukascopy-m1 se, 24 Dec 2026 00:00 UTC tak. node live/ema-demo/seed.mjs
+import { writeFileSync, mkdirSync } from 'node:fs'; import { gzipSync } from 'node:zlib'; import { loadM1 } from '../../research/ema-daily/bt.mjs'; import { resample } from '../../research/grid-30/engine.mjs';
+mkdirSync(new URL('seed/', import.meta.url), { recursive: true }); const CUT = Date.UTC(2026, 11, 24);
+for (const s of ['USOIL', 'XAUUSD', 'BTCUSD']) { const H = resample(loadM1(s), 30), L = []; for (let i = 0; i < H.n; i++) if (H.t[i] < CUT) L.push([H.t[i] / 1000, H.o[i], H.h[i], H.l[i], H.c[i]].join(',')); writeFileSync(new URL(`seed/${s}_30m.csv.gz`, import.meta.url), gzipSync(L.join('\n') + '\n', { level: 9 })); console.log(s, L.length, L[0], L.at(-1)); }
