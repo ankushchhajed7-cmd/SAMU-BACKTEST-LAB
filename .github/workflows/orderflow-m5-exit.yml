@@ -1,0 +1,27 @@
+# SAMU Backtest Lab — ORDER FLOW M5 bhaag B (Ankush 29 Dec 2026): app ka asli exit (SL support ke neeche, $0.25 lock, $0.10 trail) 1-second BTC par
+# Kaise: branch feature-orderflow-m5* par research/orderflow-m5/exit-run.json {"run":N} badal kar push. Nateeja usi branch par: results-exit.json, exit-output.txt, trades-exit.csv
+name: ORDERFLOW M5 exit test
+on:
+  push:
+    branches: ['feature-orderflow-m5*']
+    paths: ['research/orderflow-m5/exit-run.json']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  exit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run
+        working-directory: research/orderflow-m5
+        run: node exit.mjs 2>&1 | tee exit-output.txt
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add research/orderflow-m5; git commit -m "orderflow-m5: exit test (BTC 1s)" || echo nothing
+          git pull --rebase origin ${{ github.ref_name }} || true; git push origin HEAD:${{ github.ref_name }}
