@@ -82,13 +82,13 @@ for(let i = 300; i < b5.length; i++){
   const B5 = b5.slice(i - 300, i).concat([cur]);
   const B1 = m1.slice(Math.max(0, iB - 299), iB + 1);
   const j15 = lastClosed(b15, M15, now, H.b15), j1h = lastClosed(b1h, H1, now, H.b1h), j4h = lastClosed(b4h, H4, now, H.b4h), jD = lastClosed(bD, 864e5, now, H.bD);
-  if(j1h < 210 || j4h < 60) continue;
-  const B15 = b15.slice(Math.max(0, j15 - 199), j15 + 1), B1H = b1h.slice(Math.max(0, j1h - 199), j1h + 1);
+  if(j1h < 310 || j4h < 60) continue;
+  const B15 = b15.slice(Math.max(0, j15 - 299), j15 + 1), B1H = b1h.slice(Math.max(0, j1h - 299), j1h + 1);   /* app feed jaisa 300 */
   const bn = SYM === 'BTC/USD' ? m1.slice(Math.max(0, iB - 29), iB + 1).map(b => [b.t, b.o, b.h, b.l, b.c, b.v, b.t + 59999, 0, b.n, b.tb]) : null;
   let p5;
   try{ p5 = pressure5({b1: B1, b5: B5, live, now, sym: SYM === 'XAU/USD' ? 'XAU' : SYM}); p5.of = ofCombine(p5.of, bn ? realFlow(bn, {t0: p5.t0, now}) : null) }catch(e){ continue }   /* gold: scalp-prob table nahi (sym badla) — ATR wala hissa */
   const C = council({p5, b1: B1, b5: B5, b15: B15, b1h: B1H, live, sym: SYM, now, d: SYM === 'USOIL' ? 3 : 2, per: PER, sp: {v: SP, src: 'mt5'}, spDef: SP,
-    news: {ok: true}, bn, rec: null, src: {feed: 'mt5', at: now}});
+    news: {ok: true}, bn, rec: null, src: {feed: 'mt5', at: now}, grp: !!process.env.GRP});   /* GRP=1: app v1.1.13 ka 5 ग्रुप वोट */
   if(C.final === 'WAIT') continue;
   const ag = {}; for(const a of C.agents) if(a.vote) ag[a.k] = a.v === 'BUY' ? 1 : a.v === 'SELL' ? -1 : 0;
   const A5 = p5.atr;
