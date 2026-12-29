@@ -1,0 +1,8 @@
+sikke ki disha se kam se kam 1 khaana paas: 16.1 % {'GOLD-A': 0.0, 'GOLD-B': 0.5, 'GOLD-C': 0.9, 'GOLD-D': 0.0, 'OIL-A': 2.9, 'OIL-B': 7.7, 'OIL-C': 5.8, 'OIL-D': 4.7}
+OIL 2025–Sep 26, H1 roop A {'n': 421, 'win': 40.6, 'avgR': 0.011, 'sumR': 4.7, 'pfR': 1.02, 't': 0.19, 'ddR': 28.1, 'usd': 110.0, 'ddUsd': 172.0, 'pfUsd': 1.07, 'medRisk': 5.17, 'worst': -33.06, 'tp': 20.4, 'sl': 50.1} | -0.047 0.095
+OIL 2025–Sep 26, H1 roop B {'n': 163, 'win': 44.8, 'avgR': 0.133, 'sumR': 21.7, 'pfR': 1.27, 't': 1.35, 'ddR': 9.5, 'usd': 169.0, 'ddUsd': 72.0, 'pfUsd': 1.28, 'medRisk': 5.34, 'worst': -28.02, 'tp': 24.5, 'sl': 46.0} | 0.09 0.19
+OIL 2025–Sep 26, H1 roop C {'n': 124, 'win': 53.2, 'avgR': 0.173, 'sumR': 21.4, 'pfR': 1.52, 't': 1.86, 'ddR': 4.8, 'usd': 237.0, 'ddUsd': 58.0, 'pfUsd': 1.6, 'medRisk': 7.53, 'worst': -50.22, 'tp': 14.5, 'sl': 28.2} | 0.127 0.238
+GOLD B Dec 2024 -> Jun 2026 {'n': 153, 'win': 54.9, 'avgR': 0.207, 'sumR': 31.6, 'pfR': 1.54, 't': 2.3, 'ddR': 7.8, 'usd': 629.0, 'ddUsd': 263.0, 'pfUsd': 1.49, 'medRisk': 20.04, 'worst': -188.19, 'tp': 16.3, 'sl': 34.0}
+GOLD B 2021 -> Nov 2024 {'n': 420, 'win': 37.6, 'avgR': -0.017, 'sumR': -7.0, 'pfR': 0.97, 't': -0.27, 'ddR': 51.9, 'usd': -70.0, 'ddUsd': 288.0, 'pfUsd': 0.95, 'medRisk': 5.87, 'worst': -24.09, 'tp': 23.6, 'sl': 57.1}
+GOLD tootne ke 2 ghante baad wapas ghar me: 499 / 1305 38.2 %
+OIL tootne ke 2 ghante baad wapas ghar me: 157 / 439 35.8 %
