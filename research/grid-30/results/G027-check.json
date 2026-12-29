@@ -1,0 +1,56 @@
+{
+ "G027 (wahi niyam)": {
+  "net": 4209.04,
+  "is": -510.64,
+  "oos": 4719.68,
+  "maxDD": 1420.9,
+  "ddAt": "2026-05-26",
+  "pf": 1.51,
+  "winPct": 22.22,
+  "baskets": 936,
+  "hisse": {
+   "sl": {
+    "basket": 689,
+    "jeet": 208,
+    "net": 5495.87,
+    "21-23": -133.41
+   },
+   "test fail": {
+    "basket": 246,
+    "jeet": 0,
+    "net": -1285.6,
+    "21-23": -376.1
+   },
+   "trend": {
+    "basket": 1,
+    "jeet": 0,
+    "net": -1.05,
+    "21-23": -1.05
+   }
+  }
+ },
+ "Bina pareeksha (8 ghante par kuch band nahi, sirf SL)": {
+  "net": 6725.28,
+  "is": -507.77,
+  "oos": 7233.06,
+  "maxDD": 1976.64,
+  "ddAt": "2026-06-04",
+  "pf": 1.7,
+  "winPct": 27.65,
+  "baskets": 915,
+  "hisse": {
+   "sl": {
+    "basket": 911,
+    "jeet": 253,
+    "net": 6732.65,
+    "21-23": -536.31
+   },
+   "trend": {
+    "basket": 4,
+    "jeet": 0,
+    "net": -7.29,
+    "21-23": -7.26
+   }
+  }
+ }
+}

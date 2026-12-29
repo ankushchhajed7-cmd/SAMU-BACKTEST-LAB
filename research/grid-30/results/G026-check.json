@@ -1,0 +1,74 @@
+{
+ "G026 (wahi niyam)": {
+  "net": 2983.38,
+  "is": 499.19,
+  "oos": 2484.19,
+  "maxDD": 1384.91,
+  "ddAt": "2026-05-26",
+  "pf": 1.18,
+  "winPct": 48.02,
+  "baskets": 1643,
+  "hisse": {
+   "Asia": {
+    "basket": 774,
+    "jeet": 443,
+    "net": 459.11,
+    "21-23": 103.42
+   },
+   "NewYork": {
+    "basket": 461,
+    "jeet": 164,
+    "net": 963.92,
+    "21-23": 344.28
+   },
+   "London": {
+    "basket": 285,
+    "jeet": 154,
+    "net": 546.26,
+    "21-23": 54.56
+   },
+   "Retest": {
+    "basket": 123,
+    "jeet": 28,
+    "net": 1014.03,
+    "21-23": -3.24
+   }
+  }
+ },
+ "Bina report card (chaaron hamesha chalu, wahi 120 din baad se)": {
+  "net": 4716.49,
+  "is": 805.22,
+  "oos": 3911.27,
+  "maxDD": 1382.21,
+  "ddAt": "2026-06-23",
+  "pf": 1.18,
+  "winPct": 47.24,
+  "baskets": 2678,
+  "hisse": {
+   "Asia": {
+    "basket": 1239,
+    "jeet": 711,
+    "net": 578.11,
+    "21-23": 63.44
+   },
+   "NewYork": {
+    "basket": 691,
+    "jeet": 247,
+    "net": 1241.84,
+    "21-23": 581.65
+   },
+   "London": {
+    "basket": 518,
+    "jeet": 264,
+    "net": 958.87,
+    "21-23": -410.44
+   },
+   "Retest": {
+    "basket": 230,
+    "jeet": 43,
+    "net": 1937.54,
+    "21-23": 570.35
+   }
+  }
+ }
+}

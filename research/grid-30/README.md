@@ -21,6 +21,8 @@ Usi raat: "ग्रिड ये सिर्फ गोल्ड के लि�
 | `check-day05.mjs` | G019 hedge ke saath vs bina hedge, G020 core vs line wale trade → `results/G019-check.json`, `results/G020-check.json` |
 | `check-day06.py` | G021 ki alag Python ginti + akela engine / hamesha BUY / poora lot ek saath / faisle ka ghanta se tulna → `results/G021-check.json` |
 | `check-day06.mjs` | G022 trend grid vs range grid, G023 har channel ka hissa, G024 katai vs bina katai → `results/G022-check.json`, `G023-check.json`, `G024-check.json` |
+| `check-day07.py` | G025 ki alag Python ginti + sirf NY / har din same lot / hamesha BUY / faisle ka ghanta se tulna, NY daayre aur lot ka saal-wise hisaab → `results/G025-check.json` |
+| `check-day07.mjs` | G026 report card ke saath vs bina, G027 pareeksha ke saath vs bina, G028 kaagazi level ke saath vs bina → `results/G026-check.json`, `G027-check.json`, `G028-check.json` |
 | `check-data.mjs` | sirf jaanch: purana data (nakli candle ke saath) vs saaf data (results/ nahi badalta) |
 
 ## Pakke niyam (23 Dec 2026, badalna mana)
@@ -112,3 +114,26 @@ G018: bina deewar, wahi seedhi (lot = $150 ÷ ATR) +$7,233, 21–23 +$79, DD $1,
 G022: tez wali trend grid +$5,178 (21–23 −$934), shaant wali range grid −$299 (21–23 −$444). G023: 21–23 me 10 / 20 / 40 din channel +$236 / +$51 / +$71, 80 / 160 din −$192 / −$287. G024: katai ke saath +$925 DD $1,186, bina katai +$520 DD $1,632.
 
 **Day 6 research (6 web call):** sirf do saar padhe: Zarattini aur saathi (2025, kai lambai ke Donchian channel ek saath, crypto) → G023 ka vichaar; CBS thesis (2019, gold Asia ke samay chadhta hai, kharch ke baad fayda bahut kam) → G024 me Asia daayra sirf naapne ke liye. Dono ka data Jun 2026 se pehle ka; koi ank ya setting nahi li gayi.
+
+**Day 7:** G025 (alag Python) bilkul same: $6,444.50, 773 basket, DD $1,048.18. engine.mjs nahi badla.
+
+| G025 ka sawaal | Net | 21–23 | 24–26 | Max DD |
+|---|---|---|---|---|
+| G025 | $6,445 | $2,151 | $4,293 | $1,048 |
+| G021 (NY har din 0.01) | $5,297 | $891 | $4,407 | $1,102 |
+| NY har din 0.02 | $6,607 | $1,541 | $5,067 | $1,840 |
+| NY har din 0.03 | $7,917 | $2,191 | $5,727 | $2,578 |
+| Sirf NY engine, barabar daanv $20 | $2,457 | $1,911 | $547 | $868 |
+| Hamesha BUY (100 din filter nahi) + NY $20 | $6,063 | $2,196 | $3,867 | $1,466 |
+| Seedhi ka faisla 10 / 13 UTC | $6,476 / $6,383 | $2,246 / $2,254 | $4,230 / $4,129 | $1,011 / $1,013 |
+| Seedhi ka faisla 16 / 19 UTC | $5,893 / $6,045 | $1,940 / $1,965 | $3,953 / $4,080 | $992 / $982 |
+
+NY daayre ka beech: 2021 $8.35, 2023 $8.35, 2025 $16.80, 2026 $30.72. NY ka ausat lot 2021 me 0.026, 2026 me 0.007 (2026 me 123 me se 36 din daayra $40 se bada = chhutti).
+
+**G025 ka PASS ab tak sabse achha ratio (1.12), par pakka nahi:** (1) 14 / 14 padosi aur 4 / 4 alag ghante par dono hisse plus; (2) sudhaar barabar daanv ka hai: usi net par 0.02 fix lot ka DD $1,840; (3) **DD kam nahi hua, jagah badli:** 2026 ka DD $1,102 → $918, par 2021 ka $625 → $1,016, aur sabse bada DD ab 17 May 2021 → 11 Jan 2022; bina naye high 603 din (G021 me 311); 2021 phir bhi −$291; (4) 24–26 me NY engine barabar daanv se thoda kam kamata hai (+$547 vs +$660), fayda 21–23 me bade lot se aaya aur woh saal NY engine ke liye achhe the, yeh pehle se pata tha (selection bias); (5) baaki chhahon pair minus; (6) Mar–Jun 2026 chaaron mahine minus. LOCK hi asli jaanch.
+
+G026: chaaron grid hamesha chalu +$4,716 (21–23 +$805, DD $1,382), report card ke saath +$2,983 (+$499, $1,385). Bina card wala jod G017 / G021 jaisa majboot nahi (PF 1.18), par **agle kisi din** barabar daanv ke saath naya idea ban sakta hai. G027: bina 8 ghante ki pareeksha +$6,725 (21–23 −$508), DD $1,977. G028: high se 1 ATR par hi BUY (1 / 1.5 / 2, target poora high) +$502 (21–23 −$271), DD $639.
+
+**Engine ki chhoti baat (nahi badli):** gap ek saath do STOP level paar kar jaaye to pehla level bharta hai, doosra tabhi jab bhaav wapas aakar use dobara paar kare. G003 se ab tak sab ideas par yahi niyam hai. Python jaanch me pehle ek hi order ke tukde alag order maane the, isliye 6 din ka farq ($16.61) aaya tha; ek order = ek saath poora bharna karne par bilkul same.
+
+**Day 7 research (6 web call, poore):** ek hi page padha gaya: Alpha Architect (Mar 2024) par Baur aur Dimpfl ka kaam (US shares, 2000–2021): ghate wale jaldi kaatne se nateeja behtar nahi hua → G027 me yahi baat gold par naapi, wahi nikla. Equity curve se system on / off wala page (Robert Carver, 2015) nahi khul paya, G026 ka vichaar sirf khoj ke sheershakon se. MQL5 ke gold blog Jul 2026 ke baad ke ank rakhte hain, isliye nahi khole. Koi ank ya setting nahi li gayi.

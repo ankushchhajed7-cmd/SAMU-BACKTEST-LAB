@@ -22,6 +22,7 @@ export default {
     'Lot': 'हर trade 0.01',
     'Profit': 'हर grid का अपना नियम; Asia, London और New York वाली उसी दिन बंद',
     'Loss की हद': 'हर grid का अपना SL। ऊपर से report card: लगातार हारने वाली grid अपने आप बंद हो जाती है' },
+  sabak: 'Report card ने नुकसान ही किया: चारों grid हमेशा चालू रखते तो +$4,716 मिलता, report card के साथ सिर्फ़ +$2,983, और DD दोनों में लगभग बराबर ($1,382 और $1,385)। 2021–23 में भी बिना report card बेहतर (+$805 बनाम +$499)। पिछले 120 दिन का profit यह नहीं बताता कि अगला हफ़्ता कैसा जाएगा।',
   params: { days: 120, every: 7, slX: 1 }, vary: ['days', 'every', 'slX'],
   make(P) { return combine(TEAM(P).map(([id, mk]) => [id, gated(mk, P)])); },
 };

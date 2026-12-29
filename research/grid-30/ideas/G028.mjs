@@ -9,6 +9,7 @@ export default {
     'Lot / Level': 'हर trade 0.01। level = $75 ÷ D1 ATR, ज़्यादा से ज़्यादा 3। Gold ज़्यादा उछले तो 2 या 1 ही level',
     'Profit': 'भाव high से 1 ATR नीचे तक लौट आए → सब बंद। 10 दिन में न लौटे → जो मिले उस पर बंद',
     'Loss की हद': 'सबका SL high से 4 ATR नीचे। D1 100 दिन के औसत से नीचे बंद हो → सब बंद। घाटे में बंद हुई basket के बाद 5 दिन छुट्टी' },
+  sabak: 'गहरी गिरावट का इंतज़ार उल्टा पड़ा: 34 बार target मिला (+$2,293), पर 27 बार SL लगा (−$2,450)। 51% basket जीतीं, फिर भी कुल −$334, यानी Win % से धोखा मत खाना। Gold 2 ATR गिर जाए तो अक्सर और गिरता है। छह में से एक भी जाँच पास नहीं।',
   params: { n: 100, look: 20, first: 2, gap: 0.5, sl: 4, tp: 1, life: 10, risk: 75, levels: 3, cool: 5 }, vary: ['n', 'look', 'first', 'gap', 'sl', 'tp', 'life'],
   make(P) { let D, A, M, HH, dd = -1, until = 0, t0 = 0; return {
     init(x) { D = resample(x.B, 1440); A = atr(D, 14); M = sma(D.c, Math.round(P.n)); HH = highest(D.h, Math.round(P.look)); },

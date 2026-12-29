@@ -9,6 +9,7 @@ export default {
     'Lot / Level': 'हर trade 0.01, ज़्यादा से ज़्यादा 5 एक साथ',
     'Profit': 'कोई TP नहीं; हर trade का SL = उसका सबसे अच्छा भाव − 3 H4 ATR, आगे ही खिसकता है',
     'Loss की हद': 'हर trade का SL 1 H4 ATR। दिन में 2 trade घाटे में बंद → कल तक छुट्टी। D1 trend पलटे → सब बंद' },
+  sabak: '8 घंटे की परीक्षा ने profit ज़्यादा काटा, DD कम: परीक्षा के साथ +$4,209 और DD $1,421, बिना परीक्षा +$6,725 और DD $1,977। 2021–23 दोनों तरह से घाटे में (करीब −$510), तीनों साल minus। Win सिर्फ़ 22%, सारी कमाई 2025–26 की तेज़ी की है।',
   params: { emaD: 50, body: 0.5, sl: 1, test: 8, trail: 3, maxN: 5, dayLoss: 2 }, vary: ['emaD', 'body', 'sl', 'test', 'trail'],
   make(P) { let H4, D, E, A, last = -1, side = 0, dn = -1, bad = 0, op = [], no = 0; return {
     init(x) { H4 = resample(x.B, 240); D = resample(x.B, 1440); E = ema(D.c, Math.round(P.emaD)); A = atr(H4, 14); },

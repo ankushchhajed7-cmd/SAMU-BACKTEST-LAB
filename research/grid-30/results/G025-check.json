@@ -1,0 +1,140 @@
+{
+ "G025 (wahi niyam)": {
+  "net": 6444.5,
+  "IS": 2151.26,
+  "OOS": 4293.24,
+  "dd": 1048.18,
+  "ddAt": "2022-01-11",
+  "baskets": 773,
+  "win": 284,
+  "pf": 1.57
+ },
+ "NY ka daayra aur lot": {
+  "2021": {
+   "din": 206,
+   "daayra_beech": 8.35,
+   "lot_ausat": 0.0255,
+   "chhutti": 0
+  },
+  "2022": {
+   "din": 233,
+   "daayra_beech": 8.65,
+   "lot_ausat": 0.0243,
+   "chhutti": 0
+  },
+  "2023": {
+   "din": 234,
+   "daayra_beech": 8.35,
+   "lot_ausat": 0.0264,
+   "chhutti": 0
+  },
+  "2024": {
+   "din": 233,
+   "daayra_beech": 10.89,
+   "lot_ausat": 0.0203,
+   "chhutti": 0
+  },
+  "2025": {
+   "din": 246,
+   "daayra_beech": 16.8,
+   "lot_ausat": 0.0136,
+   "chhutti": 12
+  },
+  "2026": {
+   "din": 123,
+   "daayra_beech": 30.72,
+   "lot_ausat": 0.0072,
+   "chhutti": 36
+  }
+ },
+ "Sirf New York engine, barabar daanv $20": {
+  "net": 2457.33,
+  "IS": 1910.56,
+  "OOS": 546.77,
+  "dd": 868.28,
+  "ddAt": "2026-06-26",
+  "baskets": 703,
+  "win": 253,
+  "pf": 1.28
+ },
+ "Sirf New York engine, har din 0.01 (G010)": {
+  "net": 1310.1,
+  "IS": 649.96,
+  "OOS": 660.14,
+  "dd": 760.13,
+  "ddAt": "2026-06-26",
+  "baskets": 725,
+  "win": 262,
+  "pf": 1.23
+ },
+ "Seedhi + NY har din 0.02": {
+  "net": 6607.38,
+  "IS": 1540.62,
+  "OOS": 5066.75,
+  "dd": 1840.27,
+  "ddAt": "2026-06-26",
+  "baskets": 795,
+  "win": 293,
+  "pf": 1.47
+ },
+ "Seedhi + NY har din 0.03": {
+  "net": 7917.47,
+  "IS": 2190.58,
+  "OOS": 5726.89,
+  "dd": 2578.27,
+  "ddAt": "2026-06-26",
+  "baskets": 795,
+  "win": 293,
+  "pf": 1.4
+ },
+ "Hamesha BUY (100 din filter nahi) + NY $20": {
+  "net": 6063.45,
+  "IS": 2196.44,
+  "OOS": 3867.01,
+  "dd": 1465.63,
+  "ddAt": "2026-06-24",
+  "baskets": 786,
+  "win": 287,
+  "pf": 1.5
+ },
+ "G025, seedhi ka faisla 10 UTC par": {
+  "net": 6475.63,
+  "IS": 2246.01,
+  "OOS": 4229.62,
+  "dd": 1010.97,
+  "ddAt": "2022-01-11",
+  "baskets": 773,
+  "win": 283,
+  "pf": 1.58
+ },
+ "G025, seedhi ka faisla 13 UTC par": {
+  "net": 6383.1,
+  "IS": 2253.88,
+  "OOS": 4129.22,
+  "dd": 1013.13,
+  "ddAt": "2022-01-11",
+  "baskets": 772,
+  "win": 282,
+  "pf": 1.57
+ },
+ "G025, seedhi ka faisla 16 UTC par": {
+  "net": 5892.78,
+  "IS": 1939.64,
+  "OOS": 3953.14,
+  "dd": 991.62,
+  "ddAt": "2022-01-11",
+  "baskets": 773,
+  "win": 285,
+  "pf": 1.53
+ },
+ "G025, seedhi ka faisla 19 UTC par": {
+  "net": 6045.48,
+  "IS": 1965.06,
+  "OOS": 4080.42,
+  "dd": 981.65,
+  "ddAt": "2022-01-11",
+  "baskets": 772,
+  "win": 287,
+  "pf": 1.55
+ }
+}
