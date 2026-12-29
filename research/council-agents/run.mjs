@@ -60,6 +60,13 @@ function outcome(i1, px, A){
     if(!ss){ const w = x.l <= px - SP - 0.35 / PER, l = x.h >= px + 2 / PER; ss = w && l ? -1 : w ? 1 : l ? -1 : 0 }
     if(sb && ss) break }
   r.sb = sb; r.ss = ss;
+  /* k25: Ankush ka asli niyam — +$0.25 saaf munafa (spread ke baad) pehle ya −$2 lock pehle (0.01 lot), 8 ghante */
+  let kb = 0, ks = 0;
+  for(let k = i1 + 1; k < m1.length && m1[k].t - m1[i1].t <= 2 * H4; k++){ const x = m1[k];
+    if(!kb){ const w = x.h >= px + SP + 0.25 / PER, l = x.l <= px + SP - 2 / PER; kb = w && l ? -1 : w ? 1 : l ? -1 : 0 }
+    if(!ks){ const w = x.l <= px - SP - 0.25 / PER, l = x.h >= px - SP + 2 / PER; ks = w && l ? -1 : w ? 1 : l ? -1 : 0 }
+    if(kb && ks) break }
+  r.kb = kb; r.ks = ks;
   const fw = m => { const j = idx1.get(m1[i1].t + m * M1); return j == null ? null : +(m1[j].c - px).toFixed(2) };
   r.f15 = fw(15); r.f60 = fw(60);
   return r;
