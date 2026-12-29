@@ -16,6 +16,44 @@ import {ema, atr, rsi, adx} from './engine.js';
 import {TGT_USD, LOCK_USD, TRAIL_START, TRAIL_STEP, SP_MAX} from './brain.js';
 
 export const CO_VERSION = '1.0.0';
+/* v1.1.13 (user 29 Dec: "जो एक ही भाव मापते या एक ही सिग्नल देते उनका एक ग्रुप बना के उसे एक ही एजेंट में डालो" + "हाँ, बनाओ" + "लैपटॉप वर्जन में पेंडिंग रखना"):
+   5 GROUP, har group ka EK vote (andar ke sub-agent ki majority). Lab v0.9.86/87 (research/council-agents): Price Action–Volume 89%, PA–Order Flow 88%,
+   Trend–Momentum 81% ek jaisa bolte the; group vote BTC −1.9/−1.5 se +0.6/−0.6, gold −0.7/−1.8 se +1.9/+0.8 (random se farak). Sirf phone (grp: true); laptop purana 6 vote. */
+export const GRP_STRONG = 3;
+export const GROUPS = [
+  {k: 'g1', name: 'अभी का दबाव',   en: 'Pressure',    ic: 'drop',    c: '#38d9e8', subs: ['pa', 'of', 'vol'], need: 2},
+  {k: 'g2', name: 'चाल (5m–1H)',   en: 'Move',        ic: 'trend',   c: '#e8c15a', subs: ['trend', 'mom', 'e5200'], need: 2},
+  {k: 'g3', name: 'बड़ा timeframe', en: 'Higher TF',   ic: 'compass', c: '#b388ff', subs: ['e1h200', 'e4h50'], need: 2},
+  {k: 'g4', name: 'Level',         en: 'Level',       ic: 'bank',    c: '#ff8a5c', subs: ['sm', 'pdhl'], need: 1},
+  {k: 'g5', name: 'पीछा रोक',      en: 'Chase stop',  ic: 'shield',  c: '#ff6fcf', subs: ['chase'], need: 1}];
+export const SUBN = {pa: 'Price Action', of: 'Order Flow', vol: 'Volume', trend: 'Trend', mom: 'Momentum', e5200: '5m EMA200', e1h200: '1H EMA200', e4h50: '4H EMA50',
+  sm: 'Smart Money', pdhl: 'कल का high/low', chase: 'पीछा'};
+const gmaj = (vals, need) => { const p = vals.filter(v => v > 0).length, m = vals.filter(v => v < 0).length; return p >= need && !m ? 1 : m >= need && !p ? -1 : 0 };
+function emaLast(vals, n){ if(vals.length < n) return null; const k = 2 / (n + 1); let e = vals[0]; for(const x of vals) e = x * k + e * (1 - k); return e }
+/* nayi jaankari (sub-agent) — sab band candle se, app ke feed jitni (300 × 5m / 1H, 150 × 1m) */
+export function extraSubs({c5 = [], c1 = [], c1h = [], px = 0, A5 = 0, now = Date.now()}){
+  const X = {};
+  { const e = emaLast(c5.map(b => b.c), 200); X.e5200 = e == null ? {v: 0, t: '5m candles कम (200 चाहिए)'} : {v: Math.sign(px - e), t: `5m EMA200 ${e.toFixed(2)} के ${px > e ? 'ऊपर' : 'नीचे'}`} }
+  { const e = emaLast(c1h.map(b => b.c), 200); X.e1h200 = e == null ? {v: 0, t: '1H candles कम (200 चाहिए)'} : {v: Math.sign(px - e), t: `1H EMA200 के ${px > e ? 'ऊपर' : 'नीचे'}`} }
+  { const h4 = []; for(const b of c1h){ const t = Math.floor(b.t / (4 * 3600e3)) * 4 * 3600e3, L = h4[h4.length - 1]; if(!L || L.t !== t) h4.push({t, c: b.c, n: 1}); else { L.c = b.c; L.n++ } }
+    const H = h4.filter((b, i) => i < h4.length - 1 || b.n === 4).map(b => b.c);
+    if(H.length < 54) X.e4h50 = {v: 0, t: '4H candles कम'};
+    else { const e = emaLast(H, 50), e0 = emaLast(H.slice(0, -3), 50), sd = Math.sign(px - e); X.e4h50 = {v: Math.sign(e - e0) === sd ? sd : 0, t: `4H EMA50 के ${px > e ? 'ऊपर' : 'नीचे'}, EMA ${e > e0 ? 'चढ़' : 'उतर'} रही`} } }
+  { const d0 = Math.floor(now / 864e5) * 864e5, y = c1h.filter(b => b.t >= d0 - 864e5 && b.t < d0);
+    if(y.length < 12) X.pdhl = {v: 0, t: 'कल की candles कम'};
+    else { const H = Math.max(...y.map(b => b.h)), L = Math.min(...y.map(b => b.l)); X.pdhl = {v: px > H ? 1 : px < L ? -1 : 0, t: px > H ? `कल का high ${H} ऊपर टूटा` : px < L ? `कल का low ${L} नीचे टूटा` : 'कल के high / low के बीच'} } }
+  { const r = c1.slice(-60), m60 = r.length >= 30 && A5 > 0 ? (px - r[0].o) / A5 : 0;
+    const cl = c5.slice(-20).map(b => b.c), mu = cl.reduce((p, v) => p + v, 0) / (cl.length || 1), sd = Math.sqrt(cl.reduce((p, v) => p + (v - mu) ** 2, 0) / (cl.length || 1)), bb = sd > 0 && cl.length === 20 ? (px - mu) / (2 * sd) : 0;
+    const up = m60 >= 2 || bb >= 1, dn = m60 <= -2 || bb <= -1;
+    X.chase = {v: up && !dn ? -1 : dn && !up ? 1 : 0, m60: Math.round(m60 * 10) / 10, bb: Math.round(bb * 100) / 100,
+      t: up && !dn ? `भाव पहले ही ऊपर भाग चुका (1 घंटे में ${Math.round(m60 * 10) / 10} ATR, Bollinger ${bb >= 1 ? 'के बाहर' : 'के अंदर'}) — BUY का पीछा नहीं` : dn && !up ? `भाव पहले ही नीचे भाग चुका (1 घंटे में ${Math.round(m60 * 10) / 10} ATR) — SELL का पीछा नहीं` : 'भाव ज़्यादा खिंचा नहीं'} }
+  return X;
+}
+export function groupVotes(A, X){
+  const sv = k => A[k] ? (A[k].v === 'BUY' ? 1 : A[k].v === 'SELL' ? -1 : 0) : X[k] ? X[k].v : 0;
+  return GROUPS.map(g => { const sub = g.subs.map(k => ({k, n: SUBN[k], v: sv(k), t: A[k] ? A[k].t : X[k] ? X[k].t : ''})); const v = gmaj(sub.map(x => x.v), g.need);
+    return Object.assign({}, g, {v: v > 0 ? 'BUY' : v < 0 ? 'SELL' : '—', s: v, sub}) });
+}
 export const CO_STRONG = 5, PEND_MIN = 5;
 const TF1 = 60e3, TF5 = 300e3, TF15 = 900e3, TF1H = 3600e3;
 export const COUNCIL = [
@@ -42,7 +80,7 @@ const ist = t => { const d = new Date(t + 5.5 * 3600e3); let h = d.getUTCHours()
    sp = spreadOf() · spDef · news = {ok, locked, next: {t, title, cur}, until, why} · bn = Binance 1m klines (ya null)
    rec = {n, win, sum, ok: {n, win}} isi pair ka 🏛 record · src = {feed: 'mt5'|'td', at} */
 export function council({p5 = null, b1 = [], b5 = [], b15 = [], b1h = [], live = 0, sym = '', now = Date.now(), d = 3, per = 1,
-  sp = {v: null, src: 'none'}, spDef = 0, news = {}, bn = null, rec = null, src = {}, mkt = null, nodata = ''} = {}){
+  sp = {v: null, src: 'none'}, spDef = 0, news = {}, bn = null, rec = null, src = {}, mkt = null, nodata = '', grp = false} = {}){
   const fx = v => isFinite(v) ? (+v).toFixed(d) : '—';
   const feedName = src.feed === 'mt5' ? 'MT5 feed' : src.feed === 'td' ? 'TwelveData' : 'candles';
   const tAt = src.at || now, A = {};
@@ -150,14 +188,24 @@ export function council({p5 = null, b1 = [], b5 = [], b15 = [], b1h = [], live =
       t: R.n ? `🏛 Council के ${R.n} बंद order: ${R.win} जीते, कुल ${R.sum >= 0 ? '+' : '−'}$${Math.abs(R.sum).toFixed(2)}${R.ok && R.ok.n ? ` · पक्के ${R.ok.n} में ${R.ok.win} जीते` : ''}${R.n < 30 ? ' · 30 से कम, अभी भरोसा मत करें' : ''}।` : 'अभी कोई बंद order नहीं — record बनने दें (30 order तक भरोसा मत करें)।',
       key: R.n ? `${R.win}/${R.n}` : '0', src: 'इस phone का record'}) }
 
+  /* ---- v1.1.13 5 group (sub-agent) ---- */
+  const X = extraSubs({c5, c1, c1h, px, A5, now}), GV = groupVotes(A, X);
   /* ---- Chief AI ---- */
   const voters = COUNCIL.filter(a => a.role === 'vote').map(a => a.k);
   const buy = voters.filter(k => A[k].v === 'BUY'), sell = voters.filter(k => A[k].v === 'SELL');
   const bw = buy.reduce((p, k) => p + A[k].conf, 0), sw = sell.reduce((p, k) => p + A[k].conf, 0);
-  let dir = buy.length > sell.length ? 'BUY' : sell.length > buy.length ? 'SELL' : (A.trend.v !== '—' ? A.trend.v : p5 && p5.dir ? p5.dir : (bw >= sw ? 'BUY' : 'SELL'));
-  const tie = buy.length === sell.length, n = dir === 'BUY' ? buy.length : sell.length, against = dir === 'BUY' ? sell.length : buy.length;
-  /* v1.1.4 (user photo 26-27 Dec: 1 ya 3 vote par bhi Score 100): ab sabhi 6 voter se — disha wale ka confidence jod, ulte ka ghata, 6 × 100 me se */
-  const score = Math.max(0, Math.min(100, Math.round(((dir === 'BUY' ? bw : sw) - (dir === 'BUY' ? sw : bw)) / (voters.length * 100) * 100)));
+  let dir, tie, n, against, score;
+  if(grp){
+    const gb = GV.filter(g => g.s > 0).length, gs = GV.filter(g => g.s < 0).length, gt = k => (GV.find(g => g.k === k) || {}).v;
+    dir = gb > gs ? 'BUY' : gs > gb ? 'SELL' : (gt('g3') !== '—' ? gt('g3') : gt('g2') !== '—' ? gt('g2') : A.trend.v !== '—' ? A.trend.v : p5 && p5.dir ? p5.dir : (bw >= sw ? 'BUY' : 'SELL'));
+    tie = gb === gs; n = dir === 'BUY' ? gb : gs; against = dir === 'BUY' ? gs : gb;
+    score = Math.max(0, Math.min(100, Math.round((n - against) / GROUPS.length * 100)));
+  } else {
+    dir = buy.length > sell.length ? 'BUY' : sell.length > buy.length ? 'SELL' : (A.trend.v !== '—' ? A.trend.v : p5 && p5.dir ? p5.dir : (bw >= sw ? 'BUY' : 'SELL'));
+    tie = buy.length === sell.length; n = dir === 'BUY' ? buy.length : sell.length; against = dir === 'BUY' ? sell.length : buy.length;
+    /* v1.1.4 (user photo 26-27 Dec: 1 ya 3 vote par bhi Score 100): ab sabhi 6 voter se — disha wale ka confidence jod, ulte ka ghata, 6 × 100 me se */
+    score = Math.max(0, Math.min(100, Math.round(((dir === 'BUY' ? bw : sw) - (dir === 'BUY' ? sw : bw)) / (voters.length * 100) * 100)));
+  }
   const why = [];
   /* v1.1.1: bazaar band / data nahi = saaf wajah pehle (laptop photo 25 Dec) */
   if(mkt && mkt.closed) why.push(mkt.why);
@@ -167,7 +215,11 @@ export function council({p5 = null, b1 = [], b5 = [], b15 = [], b1h = [], live =
   if(p5 && !news.locked && late) why.push('5m candle बंद हो गई');
   const go = !why.length;
   const weak = [];
-  if(tie) weak.push(`वोट बराबर (${buy.length} BUY · ${sell.length} SELL) — दिशा Trend Navigator से`);
+  if(grp){
+    if(tie) weak.push(`ग्रुप बराबर (${n} BUY · ${against} SELL) — दिशा बड़े timeframe / चाल से`);
+    else if(n < GRP_STRONG || against) weak.push(`5 में से ${n} ग्रुप ${dir} के साथ${against ? `, ${against} उल्टा` : ''} (पक्का = 3+ साथ और कोई उल्टा नहीं)`);
+  }
+  else if(tie) weak.push(`वोट बराबर (${buy.length} BUY · ${sell.length} SELL) — दिशा Trend Navigator से`);
   else if(n < CO_STRONG) weak.push(`6 में से ${n} ${dir} के साथ (पक्का ${CO_STRONG} से)`);
   if(spBad) weak.push('spread ज़्यादा');
   if(hot) weak.push('अभी बहुत बड़ी candle');
@@ -189,9 +241,9 @@ export function council({p5 = null, b1 = [], b5 = [], b15 = [], b1h = [], live =
   const reasons = [];
   if(go){
     const SN = {trend: 'Trend', pa: 'Price Action', mom: 'Momentum', of: 'Order Flow', sm: 'Smart Money', vol: 'Volume'};
-    const sup = voters.filter(say).map(k => SN[k]);
-    const opp = voters.filter(k => A[k].v === (dir === 'BUY' ? 'SELL' : 'BUY')).map(k => COUNCIL.find(a => a.k === k).name);
-    reasons.push(sup.length ? `${sup.join(', ')} — ${sup.length} agent ${dir === 'BUY' ? 'ऊपर' : 'नीचे'} की ओर।` : 'कोई agent साफ़ दिशा में नहीं — सिर्फ़ Trend से दिशा।');
+    const sup = grp ? GV.filter(g => g.v === dir).map(g => g.name) : voters.filter(say).map(k => SN[k]);
+    const opp = grp ? GV.filter(g => g.v === (dir === 'BUY' ? 'SELL' : 'BUY')).map(g => g.name) : voters.filter(k => A[k].v === (dir === 'BUY' ? 'SELL' : 'BUY')).map(k => COUNCIL.find(a => a.k === k).name);
+    reasons.push(sup.length ? `${sup.join(', ')} — ${sup.length} ${grp ? 'ग्रुप' : 'agent'} ${dir === 'BUY' ? 'ऊपर' : 'नीचे'} की ओर।` : `कोई ${grp ? 'ग्रुप' : 'agent'} साफ़ दिशा में नहीं — सिर्फ़ ${grp ? 'बड़े timeframe / चाल' : 'Trend'} से दिशा।`);
     reasons.push(`${A.news.v === 'OK' ? 'News साफ़' : A.news.v === 'WARN' ? 'News calendar नहीं मिला' : 'News lock'}, ${spBad ? 'spread ज़्यादा' : spv != null ? 'spread ठीक' : 'spread पता नहीं'}, बाज़ार ${A.reg.vt === '—' ? '?' : A.reg.vt}।`);
     if(opp.length) reasons.push(`${opp.join(', ')} उल्टा — ${A.sm.v !== dir && A.sm.lv ? `${dir === 'BUY' ? 'ऊपर ' + fx(A.sm.lv.R) : 'नीचे ' + fx(A.sm.lv.S)} पर नज़र रखें` : 'सावधान रहें'}।`);
   }
@@ -201,13 +253,13 @@ export function council({p5 = null, b1 = [], b5 = [], b15 = [], b1h = [], live =
   const lv = go ? {entry: +(+entry).toFixed(d), lockAt: +(entry + s * TRAIL_START / per).toFixed(d), lock: +(entry + s * TGT_USD / per).toFixed(d),
     step: +(TRAIL_STEP / per).toFixed(d + 1), hedge: +(entry - s * LOCK_USD / per).toFixed(d), exp: type === 'MARKET' ? until : now + PEND_MIN * 60e3} : null;
   const gates = [
-    {k: 'team', ok: n >= CO_STRONG && !tie, t: `टीम ${n}/6 ${dir}`},
+    {k: 'team', ok: grp ? n >= GRP_STRONG && !against && !tie : n >= CO_STRONG && !tie, t: grp ? `ग्रुप ${n}/5 ${dir}` : `टीम ${n}/6 ${dir}`},
     {k: 'news', ok: !news.locked, t: A.news.vt === 'साफ़' ? 'News साफ़' : A.news.vt === 'रुको' ? 'News lock' : 'News ?'},
     {k: 'sp', ok: !spBad, info: true, t: spv != null ? `Spread ${fx(spv)}${spBad ? ' ज़्यादा' : ''}` : 'Spread पता नहीं'},
     {k: 'reg', ok: true, info: true, t: 'बाज़ार ' + A.reg.vt}];
   return {v: CO_VERSION, kind: 'council', at: now, sym, closed: !!(mkt && mkt.closed), mkt: mkt && mkt.closed ? mkt.kind : '', nodata: nodata || '',
     big: mkt && mkt.closed ? (mkt.kind === 'stale' ? 'Data रुका' : 'बाज़ार बंद') : nodata ? 'Data नहीं' : '', sub: mkt && mkt.closed ? mkt.tag : nodata ? 'नीचे देखें: keys कैसे डालें' : '', final, type: go ? type : null, ty, q: go ? (strong ? 'ok' : 'weak') : '', weak, dir,
-    waitMin: go ? 0 : 1, why, gates, levels: lv, sp, until, votes: {buy: buy.length, sell: sell.length}, n4: n, n6: n, team: n, against, score, conf: score,
-    even: tie, reasons, wrong, px,
+    waitMin: go ? 0 : 1, why, gates, levels: lv, sp, until, votes: grp ? {buy: dir === 'BUY' ? n : against, sell: dir === 'SELL' ? n : against} : {buy: buy.length, sell: sell.length}, n4: n, n6: n, team: n, against, score, conf: score,
+    even: tie, reasons, wrong, px, mode: grp ? 'group' : 'six', groups: GV, xsub: X,
     agents: COUNCIL.map(a => Object.assign({}, a, A[a.k], {vote: a.role === 'vote', opp: a.role === 'vote' && go && (A[a.k].v === 'BUY' || A[a.k].v === 'SELL') && A[a.k].v !== dir}))};
 }
