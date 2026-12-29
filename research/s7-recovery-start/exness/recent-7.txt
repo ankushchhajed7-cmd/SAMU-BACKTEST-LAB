@@ -1,0 +1,8 @@
+Oct25-Dec26 | TURANT | lock 2194 | $/lock -2.11 | 14 din baad khuli 5 | sabse bura -1687 | max lot 1.22 | -$100 se neeche 74 | intezaar -
+Oct25-Dec26 | T2+VOL 2x | lock 2194 | $/lock -0.12 | 14 din baad khuli 5 (shuru nahi 0) | sabse bura -592 | max lot 0.75 | -$100 se neeche 64 | intezaar 13.4h / 90% 53h
+Oct25-Apr26 | TURANT | lock 1088 | $/lock -2.26 | 14 din baad khuli 2 | sabse bura -1687 | max lot 1.22 | -$100 se neeche 40 | intezaar -
+Oct25-Apr26 | T2+VOL 2x | lock 1088 | $/lock +0.48 | 14 din baad khuli 0 (shuru nahi 0) | sabse bura -513 | max lot 0.71 | -$100 se neeche 36 | intezaar 11.3h / 90% 42h
+May26-Dec26 | TURANT | lock 1106 | $/lock -1.95 | 14 din baad khuli 3 | sabse bura -1222 | max lot 1.03 | -$100 se neeche 34 | intezaar -
+May26-Dec26 | T2+VOL 2x | lock 1106 | $/lock -0.71 | 14 din baad khuli 5 (shuru nahi 0) | sabse bura -592 | max lot 0.75 | -$100 se neeche 28 | intezaar 16.0h / 90% 64h
+Oct-Dec26 | TURANT | lock 395 | $/lock -2.13 | 14 din baad khuli 1 | sabse bura -1188 | max lot 0.86 | -$100 se neeche 11 | intezaar -
+Oct-Dec26 | T2+VOL 2x | lock 395 | $/lock +0.49 | 14 din baad khuli 0 (shuru nahi 0) | sabse bura -172 | max lot 0.32 | -$100 se neeche 6 | intezaar 17.4h / 90% 63h

@@ -14,8 +14,17 @@ const MODE = process.argv[5] || 'fresh';
 function readCsv(f) { return zlib.gunzipSync(fs.readFileSync(f)).toString().trim().split('\n'); }
 
 // ---------- data ----------
+// EXN = Exness BTCUSDm (tick history → M1, volume = 5m tick ginti, jo EA ko MT5 me dikhta). EXNB = wahi bhaav, volume Binance ka.
+// File branch data-exness-ticks se: EXN_FILE=/path/BTCUSDm_M1.csv.gz
 let bars, vol5 = new Map(), tb5 = new Map(), cfg;
-if (SYM === 'BTC') {
+if (SYM === 'EXN' || SYM === 'EXNB') {
+  const L = readCsv(process.env.EXN_FILE); const n = L.length - 1;
+  bars = { t: new Int32Array(n), o: new Float64Array(n), h: new Float64Array(n), l: new Float64Array(n), c: new Float64Array(n) };
+  for (let i = 0; i < n; i++) { const a = L[i + 1].split(','); bars.t[i] = +a[0]; bars.o[i] = +a[1]; bars.h[i] = +a[2]; bars.l[i] = +a[3]; bars.c[i] = +a[4]; if (SYM === 'EXN') { const k = bars.t[i] - (bars.t[i] % 300); vol5.set(k, (vol5.get(k) || 0) + +a[5]); } }
+  if (SYM === 'EXNB') for (const ln of readCsv(path.join(LAB, 'data/binance-flow/BTCUSDT_5m.csv.gz')).slice(1)) { const a = ln.split(','); vol5.set(+a[0], +a[1]); }
+  cfg = { u: 100, spread: +(process.argv[3] || 7), swapShort: 0, swapLong: 0 };
+} else
+if (SYM === "BTC") {
   const L = readCsv(path.join(LAB, 'data/dukascopy-m1/BTCUSD_M1.csv.gz'));
   const n = L.length - 1;
   bars = { t: new Int32Array(n), o: new Float64Array(n), h: new Float64Array(n), l: new Float64Array(n), c: new Float64Array(n) };
