@@ -1,0 +1,162 @@
+[
+ {
+  "id": "OIL-13Y",
+  "trades": 549,
+  "mahine": 150,
+  "mahinaPlus": 55.33,
+  "m30": {
+   "min": -136.41,
+   "p10": -29.13,
+   "median": 5.45,
+   "p90": 45.34,
+   "max": 312.88
+  },
+  "tradePerMahina": {
+   "min": 0,
+   "median": 3,
+   "max": 10
+  },
+  "ekSaalMeKhatam": {
+   "100": {
+    "khatam": 21,
+    "kul": 139,
+    "pct": 15.11
+   },
+   "200": {
+    "khatam": 0,
+    "kul": 139,
+    "pct": 0
+   },
+   "300": {
+    "khatam": 0,
+    "kul": 139,
+    "pct": 0
+   },
+   "500": {
+    "khatam": 0,
+    "kul": 139,
+    "pct": 0
+   }
+  }
+ },
+ {
+  "id": "OIL-2Y",
+  "trades": 63,
+  "mahine": 18,
+  "mahinaPlus": 72.22,
+  "m30": {
+   "min": -46.52,
+   "p10": -26.38,
+   "median": 17.95,
+   "p90": 62.09,
+   "max": 175.9
+  },
+  "tradePerMahina": {
+   "min": 0,
+   "median": 3,
+   "max": 6
+  },
+  "ekSaalMeKhatam": {
+   "100": {
+    "khatam": 0,
+    "kul": 7,
+    "pct": 0
+   },
+   "200": {
+    "khatam": 0,
+    "kul": 7,
+    "pct": 0
+   },
+   "300": {
+    "khatam": 0,
+    "kul": 7,
+    "pct": 0
+   },
+   "500": {
+    "khatam": 0,
+    "kul": 7,
+    "pct": 0
+   }
+  }
+ },
+ {
+  "id": "GOLD",
+  "trades": 119,
+  "mahine": 63,
+  "mahinaPlus": 55.56,
+  "m30": {
+   "min": -86.89,
+   "p10": -30.89,
+   "median": 10.32,
+   "p90": 66.02,
+   "max": 203.75
+  },
+  "tradePerMahina": {
+   "min": 0,
+   "median": 2,
+   "max": 5
+  },
+  "ekSaalMeKhatam": {
+   "100": {
+    "khatam": 3,
+    "kul": 52,
+    "pct": 5.77
+   },
+   "200": {
+    "khatam": 0,
+    "kul": 52,
+    "pct": 0
+   },
+   "300": {
+    "khatam": 0,
+    "kul": 52,
+    "pct": 0
+   },
+   "500": {
+    "khatam": 0,
+    "kul": 52,
+    "pct": 0
+   }
+  }
+ },
+ {
+  "id": "BTC",
+  "trades": 469,
+  "mahine": 68,
+  "mahinaPlus": 52.94,
+  "m30": {
+   "min": -219.54,
+   "p10": -91.48,
+   "median": 2.84,
+   "p90": 136.83,
+   "max": 218.95
+  },
+  "tradePerMahina": {
+   "min": 1,
+   "median": 7,
+   "max": 13
+  },
+  "ekSaalMeKhatam": {
+   "100": {
+    "khatam": 12,
+    "kul": 57,
+    "pct": 21.05
+   },
+   "200": {
+    "khatam": 1,
+    "kul": 57,
+    "pct": 1.75
+   },
+   "300": {
+    "khatam": 0,
+    "kul": 57,
+    "pct": 0
+   },
+   "500": {
+    "khatam": 0,
+    "kul": 57,
+    "pct": 0
+   }
+  }
+ }
+]
