@@ -926,3 +926,40 @@ Hard $4,000 = $10k ka **40%**. Saal-wise hard / blown: 2021 2/0 · 2022 1/0 · 2
 - **B176 / B179:** card bane (process) — scorecard me "bootstrap ruin %" aur "ES @ L5 / L8" column; D1 dono me v1.13 se behtar.
 - **Bacha khatra:** saal-DD ab bhi $9k ($10k ka ~90%) — account-bachaav nahi; Exness sirf 101 din (19 Nov ke baad naya data nahi); i.i.d. ruin mota.
 - **Agla (sujhaav):** README ke "3 idea ⭐⭐⭐" ke liye doosra-teesra idea chahiye — D1 + W1 ki apne-spread kami (2023 / 2025) kholo; B180 rectangle / B181 Asia kinara structure naap; Exness lamba data aane par d_max pathaar dobara (Exness net shart sirf 101 din par tiki).
+
+# Test 21 — B188 TD REI (DeMark) H4 "zone-duration" freeze: lamba oversold / overbought = taakat → us ke khilaaf basket ka L5+ ruko + count-matched random (samay-khiska) mask + D1 ke upar jod + B191 fold-rate column (29 Dec 2026, Lab v0.9.90)
+
+**Niyam (test se pehle, `b188.mjs` header; ek hi set, koi optimize nahi):** H4 (UTC) REI N 8 (DeMark overlap shart ka aam roop), zone ±60, duration 6 band bar. BUY basket ka level ≥ 5 aur REI 6+ band bar se −60 ke neeche → BUY ka naya level / deep nahi (SELL ulta, +60). Sirf pichhla band H4 bar (lookahead nahi). H1 = doosri jaanch. Random = wahi H4 mask TF-bar index par gol khiska (K/4 … 3K/4, 5 seed 1881–1885; pehle run me seed ka rng garam nahi tha → paanchon offset same aaye, theek karke dobara chalaya — neeche wahi doosra run). PASS (⭐⭐⭐) = Exness + 6 saal apna + $0.26 teeno me DD kam AUR net kam nahi + apne spread me random ausat se zyada net aur saal-DD ≤ random median.
+
+**Data:** Exness XAUUSDm M1 INVESTOR-ID se 29 Dec 17:14 IST ko dobara li (sirf CSV), md5 same → **10 Aug 2026 20:26 → 19 Nov 2026 14:24 UTC** (naya data nahi). Dukascopy 2021-01-03 → 2026-12-04. Raw: `shield-result-b188.txt`.
+
+## Exness 101 din, $10k
+| Variant | Net | Max DD | WF-1 net / DD | WF-2 net / DD | L5+ freeze samay |
+|---|---|---|---|---|---|
+| v1.13 | $5,659 | $3,772 | 3,566 / 3,772 | 2,092 / 2,781 | — |
+| REI-H4 | $5,729 | $3,772 | 3,566 / 3,772 | 2,162 / 2,781 | 5.9% |
+| REI-H1 | $5,661 | $3,772 | 3,566 / 3,772 | 2,095 / 2,781 | 0.1% |
+| D1 (B165) | $5,933 | $3,176 | 3,658 / 3,176 | 2,132 / 2,289 | — |
+| D1 + REI-H4 | $6,012 | $3,176 | 3,658 / 3,176 | 2,212 / 2,289 | 5.8% |
+| Random 5 seed | $5,624 – 5,804 | $3,772 | — | — | 0 – 10.2% |
+
+## 6 saal (Dukascopy, $10k har saal alag)
+| Variant | Apna spread kul net | Sabse bura saal-DD | hard / blown | $0.26 kul net | $0.26 saal-DD |
+|---|---|---|---|---|---|
+| v1.13 | −$30,876 | $11,286 | 19 / 3 | −$8,448 | $11,296 |
+| REI-H4 | −$30,461 | $11,286 | 19 / 3 | −$8,344 | $11,296 |
+| REI-H1 | −$26,158 | **$11,799** | 18 / 2 | −$4,478 | $11,296 |
+| Random ausat (5 seed) | −$29,928 (median saal-DD $11,286) | | | −$8,341 (median $11,296) | |
+| D1 (B165) | −$10,639 | $9,016 | 9 / 0 | −$119 | $10,338 |
+| D1 + REI-H4 | −$11,671 | $8,993 | 9 / 0 | −$47 | $10,339 |
+
+- REI-H1 ka fayda lagbhag sirf 2025 (−$17,412 vs −$22,331), par 2025 ka saal-DD $11,799 vs $11,286 (bura); 2021 −$4,194 vs −$3,985.
+- D1 + REI-H4: 2026 apna −$6,664 vs D1 −$5,626 (saal-DD $7,200 vs $6,792) — D1 ke upar bhi kuch nahi jodta.
+- B191 fold-rate (UTC quarter, v1.13 se zyada basket P/L): REI-H4 apna 2 / 8 badle quarter jeeta, $0.26 2 / 7; random 3 / 3 … 5 / 9 — REI random se kam.
+
+## Naap
+- **Zone bahut kam:** 6 saal me zone shuru 60 baar (upar 39, neeche 21); v1.13 ki 1,636 L5 basket me sirf **14** (0.9%) L5 par khilaaf zone me thi — unme L8+ 21.4% / hard 0% / TP 35.7% / ausat +$34 vs baaki 1,622: L8+ 33.5% / hard 1.4% / TP 23.1% / ausat −$33. Yaani jo thodi basket zone me khuli wo **behtar** nikli (ulta — par n 14, kuch saabit nahi). v1.13 ki saari hard / blown basket (19 hard + 3 blown) me ek bhi L5 par zone me nahi thi.
+- **Disha:** zone shuru (6th bar) ke baad agle 4 H4 bar me usi disha chaal: upar 21 / 39 (53.8%), neeche 14 / 21 (66.7%); saal-wise aam 4-bar upar % 48.9–58.2. Neeche ka 66.7% chhota sample, random control ke bina saboot nahi.
+
+## Faisla
+**B188 FAIL** — REI-H4 freeze se max DD kahin nahi ghata (Exness $3,772, 6 saal $11,286 dono same), net ka farak random samay-khiska mask jitna (apna −$30,461 vs random ausat −$29,928 → random se bhi peeche). H1 roop ne 2025 ka net sudhara par saal-DD badhaya. D1 ke upar bhi jodne layak nahi (apna −$1,032). Wajah: gold H4 par "6+ bar ±60" zone itna kam (L5 basket ka 0.9%) ki hard basket ke raaste me aata hi nahi — hard basket aksar REI zone bane bina gehri hoti (test 10 / 15 / 17 jaisi seekh: dheemi lagaataar chaal, ek jhatke wala oscillator nahi pakadta). B188 ⭐ hi (Lab FAIL). Plan 1 Lab-saabit ⭐⭐⭐ ab bhi 1 (B165 D1).
