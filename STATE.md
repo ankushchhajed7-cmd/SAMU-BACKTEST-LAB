@@ -331,6 +331,7 @@ Pichhla: **v0.9.34** (branch `feature-v0.9.34`), 15 Dec 2026 — **LONG-HOLD GOL
 - Ankush (19 Nov): "Final karna" → naam **Trend Pyramid Grid v1.00**, EA bana (PAPER default). Agla: compile + PAPER forward test
 
 ## Pending / next
+- [ ] **EMA 4h LIVE paper demo ($100, VPS ke bina)** (Ankush 29 Dec 2026): plan dikhaya, confirm baaki. GitHub Actions se bhaav (Dukascopy M1) + paper khaata, SAMU FX PRIME me dikhe, 1 mahina. $100 jaanch: `research/ema-9-21-50/account100.mjs` (US OIL 21/139 shuruaat me 1 saal me khaata khatam, $200 me 0). GitHub schedule 6–8 ghante late chalta hai (S6 daily ke run dekhe), isliye engine M1 bhaav se peeche ka hisaab pakka kare.
 - [ ] 📌 **REMINDER list → `REMINDER.md`** (Ankush 29 Dec 2026): R01 Out-of-sample test (plan dikhaya 29 Dec, confirm baaki), R02 Shadow Account, R03 Live suraksha (Ankush ke chune), R04–R09 baaki idea, IN01–IN07 Indian market (aage banana hai). Naya kaam plan karte waqt yeh file dekhna. **Sirf yaad ke liye, Ankush ke kehne se pehle build nahi.**
 - [ ] **AMCBTC v1.01**: DEMO 434151546 par v1.00 hata ke v1.01 lagana (Ankush), Orders me ek bhaav par ek hi order dikhe.
 - [ ] **SAMU Levels v1.00**: TradingView (mobile Chrome) par paste + Add to chart, gold H1; 2–4 hafte score table. Error aaye to line number.
