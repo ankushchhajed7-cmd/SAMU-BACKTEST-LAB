@@ -1,0 +1,70 @@
+zeta* scale c = 24.117
+selftest zeta normal 0.019 | short-vol jaisa (95% +0.25, 5% -5) -2.07 skew -4.11
+EXNESS 100000 bars 2026-08-10T20:26 -> 2026-11-19T14:24
+EX v1.13 baseline   net 5659 maxDD 3772
+EX D1 dm12 c0.6     net 5098 maxDD 3022
+EX D1 dm12 c0.7     net 5098 maxDD 3022
+EX D1 dm12 c0.8     net 5098 maxDD 3022
+EX D1 dm15 c0.6     net 5933 maxDD 3176
+EX D1 dm15 c0.7     net 5933 maxDD 3176
+EX D1 dm15 c0.8     net 5933 maxDD 3176
+EX D1 dm18 c0.6     net 5474 maxDD 3493
+EX D1 dm18 c0.7     net 5474 maxDD 3493
+EX D1 dm18 c0.8     net 5474 maxDD 3493
+--- EX: din 88
+EX v1.13 baseline   net 5659 dinSR 0.2020 | B193 {"zetaDay":0.38,"zetaDayP5P95":[-0.78,1.66],"skewDay":0.25,"SRann":3.21,"SRline":2.97,"SRlineP5P95":[0.09,6.96],"zetaBasket":1.6} | B71 uwDays 1 {"ddSeq":19,"uwShufP":1} | foldQ {"won":0,"of":0}
+EX D1 dm12 c0.6     net 5098 dinSR 0.2147 | B193 {"zetaDay":0.45,"zetaDayP5P95":[-0.76,1.49],"skewDay":0.36,"SRann":3.41,"SRline":3.19,"SRlineP5P95":[0.26,7.06],"zetaBasket":2.28} | B71 uwDays 1 {"ddSeq":19,"uwShufP":1} | foldQ {"won":0,"of":2}
+EX D1 dm12 c0.7     net 5098 dinSR 0.2147 | B193 {"zetaDay":0.45,"zetaDayP5P95":[-0.76,1.49],"skewDay":0.36,"SRann":3.41,"SRline":3.19,"SRlineP5P95":[0.26,7.06],"zetaBasket":2.28} | B71 uwDays 1 {"ddSeq":19,"uwShufP":1} | foldQ {"won":0,"of":2}
+EX D1 dm12 c0.8     net 5098 dinSR 0.2147 | B193 {"zetaDay":0.45,"zetaDayP5P95":[-0.76,1.49],"skewDay":0.36,"SRann":3.41,"SRline":3.19,"SRlineP5P95":[0.26,7.06],"zetaBasket":2.28} | B71 uwDays 1 {"ddSeq":19,"uwShufP":1} | foldQ {"won":0,"of":2}
+EX D1 dm15 c0.6     net 5933 dinSR 0.2390 | B193 {"zetaDay":0.51,"zetaDayP5P95":[-0.58,1.64],"skewDay":0.3,"SRann":3.79,"SRline":3.59,"SRlineP5P95":[0.67,7.59],"zetaBasket":1.58} | B71 uwDays 1 {"ddSeq":19,"uwShufP":1} | foldQ {"won":2,"of":2}
+EX D1 dm15 c0.7     net 5933 dinSR 0.2390 | B193 {"zetaDay":0.51,"zetaDayP5P95":[-0.58,1.64],"skewDay":0.3,"SRann":3.79,"SRline":3.59,"SRlineP5P95":[0.67,7.59],"zetaBasket":1.58} | B71 uwDays 1 {"ddSeq":19,"uwShufP":1} | foldQ {"won":2,"of":2}
+EX D1 dm15 c0.8     net 5933 dinSR 0.2390 | B193 {"zetaDay":0.51,"zetaDayP5P95":[-0.58,1.64],"skewDay":0.3,"SRann":3.79,"SRline":3.59,"SRlineP5P95":[0.67,7.59],"zetaBasket":1.58} | B71 uwDays 1 {"ddSeq":19,"uwShufP":1} | foldQ {"won":2,"of":2}
+EX D1 dm18 c0.6     net 5474 dinSR 0.2072 | B193 {"zetaDay":0.36,"zetaDayP5P95":[-0.73,1.7],"skewDay":0.2,"SRann":3.29,"SRline":3.05,"SRlineP5P95":[0.12,7.07],"zetaBasket":1.67} | B71 uwDays 1 {"ddSeq":19,"uwShufP":1} | foldQ {"won":0,"of":2}
+EX D1 dm18 c0.7     net 5474 dinSR 0.2072 | B193 {"zetaDay":0.36,"zetaDayP5P95":[-0.73,1.7],"skewDay":0.2,"SRann":3.29,"SRline":3.05,"SRlineP5P95":[0.12,7.07],"zetaBasket":1.67} | B71 uwDays 1 {"ddSeq":19,"uwShufP":1} | foldQ {"won":0,"of":2}
+EX D1 dm18 c0.8     net 5474 dinSR 0.2072 | B193 {"zetaDay":0.36,"zetaDayP5P95":[-0.73,1.7],"skewDay":0.2,"SRann":3.29,"SRline":3.05,"SRlineP5P95":[0.12,7.07],"zetaBasket":1.67} | B71 uwDays 1 {"ddSeq":19,"uwShufP":1} | foldQ {"won":0,"of":2}
+EX CSCV S16 sharpe {"T":88,"S":16,"L":5,"combos":12870,"PBO":0.078,"pLoseVsV113":0.064,"medianLogit":1.5,"degSlope":-0.4,"isBestOOSmean":0.3205,"picked":{"v1.13 baseline":85,"D1 dm12 c0.6":1042,"D1 dm15 c0.6":11730,"D1 dm18 c0.6":13}}
+EX CSCV S16 net {"T":88,"S":16,"L":5,"combos":12870,"PBO":0.045,"pLoseVsV113":0.107,"medianLogit":1.5,"degSlope":-1.02,"isBestOOSmean":2932.1877,"picked":{"v1.13 baseline":1374,"D1 dm12 c0.6":1,"D1 dm15 c0.6":11493,"D1 dm18 c0.6":2}}
+EX CSCV S8 sharpe {"T":88,"S":8,"L":11,"combos":70,"PBO":0.057,"pLoseVsV113":0.057,"medianLogit":1.5,"degSlope":-0.42,"isBestOOSmean":0.2998,"picked":{"D1 dm12 c0.6":4,"D1 dm15 c0.6":65,"D1 dm18 c0.6":1}}
+EX CSCV S8 net {"T":88,"S":8,"L":11,"combos":70,"PBO":0.014,"pLoseVsV113":0.071,"medianLogit":1.5,"degSlope":-1.01,"isBestOOSmean":2946.1106,"picked":{"v1.13 baseline":5,"D1 dm15 c0.6":65}}
+EX CSCV S16 sharpe (sirf 9 D1 cell) {"T":88,"S":16,"L":5,"combos":12870,"PBO":0.176,"medianLogit":1.39,"degSlope":-0.4,"isBestOOSmean":0.3205}
+DUKASCOPY 2021 437923 bars 2021-01-03T00:00 -> 2021-12-31T21:59 (4s)
+DUKASCOPY 2022 437921 bars 2022-01-02T00:00 -> 2022-12-30T21:58 (33s)
+DUKASCOPY 2023 436420 bars 2023-01-02T00:00 -> 2023-12-29T21:58 (63s)
+DUKASCOPY 2024 441810 bars 2024-01-01T00:00 -> 2024-12-31T21:58 (96s)
+DUKASCOPY 2025 440185 bars 2025-01-01T00:00 -> 2025-12-31T21:58 (123s)
+DUKASCOPY 2026 407619 bars 2026-01-01T00:00 -> 2026-12-04T21:59 (147s)
+=== 6 SAAL own: kul net {"v1.13 baseline":-30876,"D1 dm12 c0.6":-9232,"D1 dm12 c0.7":-9198,"D1 dm12 c0.8":-5904,"D1 dm15 c0.6":-10807,"D1 dm15 c0.7":-10639,"D1 dm15 c0.8":9076,"D1 dm18 c0.6":-7206,"D1 dm18 c0.7":-6817,"D1 dm18 c0.8":-11876}
+--- 6Y-own: din 1843
+6Y-own v1.13 baseline   net -30875 dinSR -0.0396 | B193 {"zetaDay":-0.77,"zetaDayP5P95":[-1.11,-0.41],"skewDay":-5.07,"SRann":-0.63,"SRline":-1.15,"SRlineP5P95":[-1.77,-0.47],"zetaBasket":-0.4} | B71 uwDays 1731 {"ddSeq":46998,"uwShufP":0.011} | foldQ {"won":0,"of":0}
+6Y-own D1 dm12 c0.6     net -9232 dinSR -0.0159 | B193 {"zetaDay":-0.5,"zetaDayP5P95":[-0.82,-0.17],"skewDay":-3.64,"SRann":-0.25,"SRline":-0.71,"SRlineP5P95":[-1.37,-0.01],"zetaBasket":-0.25} | B71 uwDays 1271 {"ddSeq":9614,"uwShufP":0.984} | foldQ {"won":11,"of":24}
+6Y-own D1 dm12 c0.7     net -9198 dinSR -0.0157 | B193 {"zetaDay":-0.5,"zetaDayP5P95":[-0.82,-0.17],"skewDay":-3.56,"SRann":-0.25,"SRline":-0.71,"SRlineP5P95":[-1.36,-0.01],"zetaBasket":-0.24} | B71 uwDays 1271 {"ddSeq":9580,"uwShufP":0.988} | foldQ {"won":11,"of":24}
+6Y-own D1 dm12 c0.8     net -5904 dinSR -0.0101 | B193 {"zetaDay":-0.46,"zetaDayP5P95":[-0.8,-0.15],"skewDay":-3.7,"SRann":-0.16,"SRline":-0.61,"SRlineP5P95":[-1.31,0.1],"zetaBasket":-0.23} | B71 uwDays 1271 {"ddSeq":8680,"uwShufP":0.996} | foldQ {"won":12,"of":24}
+6Y-own D1 dm15 c0.6     net -10808 dinSR -0.0182 | B193 {"zetaDay":-0.5,"zetaDayP5P95":[-0.83,-0.17],"skewDay":-2.69,"SRann":-0.29,"SRline":-0.75,"SRlineP5P95":[-1.43,-0.04],"zetaBasket":-0.26} | B71 uwDays 1271 {"ddSeq":11406,"uwShufP":0.961} | foldQ {"won":11,"of":24}
+6Y-own D1 dm15 c0.7     net -10639 dinSR -0.0179 | B193 {"zetaDay":-0.51,"zetaDayP5P95":[-0.85,-0.19],"skewDay":-2.84,"SRann":-0.28,"SRline":-0.75,"SRlineP5P95":[-1.44,-0.03],"zetaBasket":-0.26} | B71 uwDays 1271 {"ddSeq":10932,"uwShufP":0.965} | foldQ {"won":12,"of":24}
+6Y-own D1 dm15 c0.8     net 9076 dinSR 0.0160 | B193 {"zetaDay":-0.26,"zetaDayP5P95":[-0.62,0.04],"skewDay":-1.88,"SRann":0.25,"SRline":-0.14,"SRlineP5P95":[-0.87,0.55],"zetaBasket":-0.1} | B71 uwDays 1186 {"ddSeq":10468,"uwShufP":0.358} | foldQ {"won":13,"of":24}
+6Y-own D1 dm18 c0.6     net -7207 dinSR -0.0126 | B193 {"zetaDay":-0.48,"zetaDayP5P95":[-0.82,-0.17],"skewDay":-3.07,"SRann":-0.2,"SRline":-0.65,"SRlineP5P95":[-1.37,0.04],"zetaBasket":-0.24} | B71 uwDays 1271 {"ddSeq":10352,"uwShufP":0.968} | foldQ {"won":12,"of":24}
+6Y-own D1 dm18 c0.7     net -6817 dinSR -0.0116 | B193 {"zetaDay":-0.47,"zetaDayP5P95":[-0.82,-0.14],"skewDay":-2.7,"SRann":-0.18,"SRline":-0.63,"SRlineP5P95":[-1.37,0.08],"zetaBasket":-0.24} | B71 uwDays 1271 {"ddSeq":10098,"uwShufP":0.97} | foldQ {"won":12,"of":24}
+6Y-own D1 dm18 c0.8     net -11875 dinSR -0.0201 | B193 {"zetaDay":-0.58,"zetaDayP5P95":[-0.92,-0.25],"skewDay":-2.87,"SRann":-0.32,"SRline":-0.8,"SRlineP5P95":[-1.51,-0.12],"zetaBasket":-0.25} | B71 uwDays 1271 {"ddSeq":15528,"uwShufP":0.629} | foldQ {"won":11,"of":24}
+6Y-own CSCV S16 sharpe {"T":1843,"S":16,"L":115,"combos":12870,"PBO":0.108,"pLoseVsV113":0.079,"medianLogit":2.3,"degSlope":-0.62,"isBestOOSmean":0.0081,"picked":{"v1.13 baseline":19,"D1 dm12 c0.6":10,"D1 dm12 c0.7":48,"D1 dm12 c0.8":1015,"D1 dm15 c0.7":12,"D1 dm15 c0.8":11146,"D1 dm18 c0.6":82,"D1 dm18 c0.7":177,"D1 dm18 c0.8":361}}
+6Y-own CSCV S16 net {"T":1843,"S":16,"L":115,"combos":12870,"PBO":0.106,"pLoseVsV113":0.068,"medianLogit":2.3,"degSlope":-0.65,"isBestOOSmean":2084.5918,"picked":{"v1.13 baseline":35,"D1 dm12 c0.8":1081,"D1 dm15 c0.7":17,"D1 dm15 c0.8":11149,"D1 dm18 c0.6":49,"D1 dm18 c0.7":212,"D1 dm18 c0.8":327}}
+6Y-own CSCV S8 sharpe {"T":1843,"S":8,"L":230,"combos":70,"PBO":0.257,"pLoseVsV113":0.186,"medianLogit":2.3,"degSlope":-0.61,"isBestOOSmean":0.0002,"picked":{"D1 dm12 c0.8":12,"D1 dm15 c0.8":53,"D1 dm18 c0.8":5}}
+6Y-own CSCV S8 net {"T":1843,"S":8,"L":230,"combos":70,"PBO":0.271,"pLoseVsV113":0.143,"medianLogit":2.3,"degSlope":-0.65,"isBestOOSmean":-49.8516,"picked":{"D1 dm12 c0.8":12,"D1 dm15 c0.8":53,"D1 dm18 c0.8":5}}
+6Y-own CSCV S16 sharpe (sirf 9 D1 cell) {"T":1843,"S":16,"L":115,"combos":12870,"PBO":0.123,"medianLogit":2.2,"degSlope":-0.62,"isBestOOSmean":0.0082}
+=== 6 SAAL 0.26: kul net {"v1.13 baseline":-8448,"D1 dm12 c0.6":7669,"D1 dm12 c0.7":7696,"D1 dm12 c0.8":7301,"D1 dm15 c0.6":2093,"D1 dm15 c0.7":-119,"D1 dm15 c0.8":507,"D1 dm18 c0.6":7946,"D1 dm18 c0.7":8166,"D1 dm18 c0.8":158}
+--- 6Y-0.26: din 1843
+6Y-0.26 v1.13 baseline   net -8448 dinSR -0.0122 | B193 {"zetaDay":-0.5,"zetaDayP5P95":[-0.86,-0.15],"skewDay":-6.01,"SRann":-0.19,"SRline":-0.65,"SRlineP5P95":[-1.32,0.09],"zetaBasket":-0.24} | B71 uwDays 1045 {"ddSeq":28009,"uwShufP":0.035} | foldQ {"won":0,"of":0}
+6Y-0.26 D1 dm12 c0.6     net 7670 dinSR 0.0152 | B193 {"zetaDay":-0.3,"zetaDayP5P95":[-0.64,0],"skewDay":-3.73,"SRann":0.24,"SRline":-0.17,"SRlineP5P95":[-0.88,0.56],"zetaBasket":-0.11} | B71 uwDays 647 {"ddSeq":12551,"uwShufP":0.16} | foldQ {"won":11,"of":24}
+6Y-0.26 D1 dm12 c0.7     net 7696 dinSR 0.0152 | B193 {"zetaDay":-0.29,"zetaDayP5P95":[-0.64,0.01],"skewDay":-3.72,"SRann":0.24,"SRline":-0.17,"SRlineP5P95":[-0.86,0.56],"zetaBasket":-0.11} | B71 uwDays 647 {"ddSeq":12549,"uwShufP":0.17} | foldQ {"won":11,"of":24}
+6Y-0.26 D1 dm12 c0.8     net 7302 dinSR 0.0147 | B193 {"zetaDay":-0.32,"zetaDayP5P95":[-0.66,-0.02],"skewDay":-4.26,"SRann":0.23,"SRline":-0.18,"SRlineP5P95":[-0.88,0.57],"zetaBasket":-0.11} | B71 uwDays 657 {"ddSeq":12688,"uwShufP":0.148} | foldQ {"won":11,"of":24}
+6Y-0.26 D1 dm15 c0.6     net 2094 dinSR 0.0045 | B193 {"zetaDay":-0.42,"zetaDayP5P95":[-0.78,-0.11],"skewDay":-2.78,"SRann":0.07,"SRline":-0.37,"SRlineP5P95":[-1.07,0.36],"zetaBasket":-0.15} | B71 uwDays 1720 {"ddSeq":12888,"uwShufP":0.326} | foldQ {"won":10,"of":24}
+6Y-0.26 D1 dm15 c0.7     net -118 dinSR -0.0003 | B193 {"zetaDay":-0.49,"zetaDayP5P95":[-0.86,-0.18],"skewDay":-3.32,"SRann":0,"SRline":-0.46,"SRlineP5P95":[-1.17,0.27],"zetaBasket":-0.15} | B71 uwDays 1731 {"ddSeq":12546,"uwShufP":0.338} | foldQ {"won":10,"of":24}
+6Y-0.26 D1 dm15 c0.8     net 506 dinSR 0.0011 | B193 {"zetaDay":-0.45,"zetaDayP5P95":[-0.83,-0.13],"skewDay":-2.91,"SRann":0.02,"SRline":-0.43,"SRlineP5P95":[-1.16,0.32],"zetaBasket":-0.17} | B71 uwDays 1357 {"ddSeq":15726,"uwShufP":0.199} | foldQ {"won":10,"of":24}
+6Y-0.26 D1 dm18 c0.6     net 7946 dinSR 0.0175 | B193 {"zetaDay":-0.33,"zetaDayP5P95":[-0.68,-0.03],"skewDay":-3.37,"SRann":0.28,"SRline":-0.14,"SRlineP5P95":[-0.84,0.61],"zetaBasket":-0.11} | B71 uwDays 650 {"ddSeq":12561,"uwShufP":0.16} | foldQ {"won":10,"of":24}
+6Y-0.26 D1 dm18 c0.7     net 8166 dinSR 0.0173 | B193 {"zetaDay":-0.32,"zetaDayP5P95":[-0.67,-0.01],"skewDay":-2.85,"SRann":0.27,"SRline":-0.14,"SRlineP5P95":[-0.87,0.6],"zetaBasket":-0.11} | B71 uwDays 649 {"ddSeq":12500,"uwShufP":0.172} | foldQ {"won":10,"of":24}
+6Y-0.26 D1 dm18 c0.8     net 157 dinSR 0.0003 | B193 {"zetaDay":-0.44,"zetaDayP5P95":[-0.81,-0.11],"skewDay":-3.24,"SRann":0,"SRline":-0.44,"SRlineP5P95":[-1.13,0.31],"zetaBasket":-0.17} | B71 uwDays 672 {"ddSeq":22458,"uwShufP":0.015} | foldQ {"won":10,"of":24}
+6Y-0.26 CSCV S16 sharpe {"T":1843,"S":16,"L":115,"combos":12870,"PBO":0.734,"pLoseVsV113":0.37,"medianLogit":-1.5,"degSlope":-0.86,"isBestOOSmean":-0.0057,"picked":{"v1.13 baseline":1401,"D1 dm12 c0.6":166,"D1 dm12 c0.7":505,"D1 dm12 c0.8":177,"D1 dm15 c0.6":2670,"D1 dm15 c0.7":658,"D1 dm15 c0.8":1444,"D1 dm18 c0.6":2165,"D1 dm18 c0.7":2461,"D1 dm18 c0.8":1223}}
+6Y-0.26 CSCV S16 net {"T":1843,"S":16,"L":115,"combos":12870,"PBO":0.74,"pLoseVsV113":0.322,"medianLogit":-1.5,"degSlope":-1,"isBestOOSmean":-2300.8638,"picked":{"v1.13 baseline":1577,"D1 dm12 c0.6":435,"D1 dm12 c0.7":482,"D1 dm12 c0.8":5,"D1 dm15 c0.6":2386,"D1 dm15 c0.7":325,"D1 dm15 c0.8":1342,"D1 dm18 c0.6":735,"D1 dm18 c0.7":3869,"D1 dm18 c0.8":1714}}
+6Y-0.26 CSCV S8 sharpe {"T":1843,"S":8,"L":230,"combos":70,"PBO":0.829,"pLoseVsV113":0.457,"medianLogit":-1.5,"degSlope":-0.79,"isBestOOSmean":-0.01,"picked":{"v1.13 baseline":11,"D1 dm12 c0.7":5,"D1 dm12 c0.8":1,"D1 dm15 c0.6":2,"D1 dm15 c0.7":8,"D1 dm15 c0.8":15,"D1 dm18 c0.6":8,"D1 dm18 c0.7":13,"D1 dm18 c0.8":7}}
+6Y-0.26 CSCV S8 net {"T":1843,"S":8,"L":230,"combos":70,"PBO":0.729,"pLoseVsV113":0.329,"medianLogit":-1.5,"degSlope":-0.94,"isBestOOSmean":-2593.4972,"picked":{"v1.13 baseline":9,"D1 dm12 c0.7":4,"D1 dm15 c0.7":5,"D1 dm15 c0.8":13,"D1 dm18 c0.6":3,"D1 dm18 c0.7":25,"D1 dm18 c0.8":11}}
+6Y-0.26 CSCV S16 sharpe (sirf 9 D1 cell) {"T":1843,"S":16,"L":115,"combos":12870,"PBO":0.777,"medianLogit":-1.39,"degSlope":-0.93,"isBestOOSmean":-0.0004}
+done 178 s

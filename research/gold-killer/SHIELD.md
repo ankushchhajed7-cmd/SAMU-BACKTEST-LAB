@@ -963,3 +963,46 @@ Hard $4,000 = $10k ka **40%**. Saal-wise hard / blown: 2021 2/0 · 2022 1/0 · 2
 
 ## Faisla
 **B188 FAIL** — REI-H4 freeze se max DD kahin nahi ghata (Exness $3,772, 6 saal $11,286 dono same), net ka farak random samay-khiska mask jitna (apna −$30,461 vs random ausat −$29,928 → random se bhi peeche). H1 roop ne 2025 ka net sudhara par saal-DD badhaya. D1 ke upar bhi jodne layak nahi (apna −$1,032). Wajah: gold H4 par "6+ bar ±60" zone itna kam (L5 basket ka 0.9%) ki hard basket ke raaste me aata hi nahi — hard basket aksar REI zone bane bina gehri hoti (test 10 / 15 / 17 jaisi seekh: dheemi lagaataar chaal, ek jhatke wala oscillator nahi pakadta). B188 ⭐ hi (Lab FAIL). Plan 1 Lab-saabit ⭐⭐⭐ ab bhi 1 (B165 D1).
+
+# Test 22 — B192 / B51 CSCV PBO: B165 D1 ke 9 pathaar cell + v1.13 ki imaandari + B193 zetaStar / SRline + B71 uwDays / uwShufP + B191 foldQ (30 Dec 2026, Lab v0.9.95)
+
+**Script:** `b192.mjs` (niyam header me, run se pehle tay), raw `shield-result-b192.txt`. **Koi naya trading niyam nahi** — sirf naap. Engine me ek naap-hook `eqDay` (har UTC din ke aakhri ghante ka cum P/L, khula float samet); niyam par asar nahi (Exness v1.13 $5,659 / DD $3,772 same, saare `tests/*.test.js` PASS).
+
+**Data:** Exness gold M1 INVESTOR-ID se 30 Dec 17:14 IST ko dobara li (sirf CSV, `.json` nahi), md5 same → **10 Aug 2026 20:26 → 19 Nov 2026 14:24 UTC** (naya data nahi). Dukascopy 2021 → 4 Dec 2026 (har saal $10k alag), din 1,843.
+
+**Imaandari note:** pehla run din-wise P/L ko basket-close (realized) se bana raha tha — Exness par float DD chhup gaya (uwDays 0). Isliye 6 saal ke nateeje dekhe **bina** MTM (`eqDay`) par badla aur barabar-rank ko mid-rank kiya (Exness par 3-3 cell bilkul same the). Upar ke saare number MTM run ke.
+
+## CSCV PBO (S = 16 block, 12,870 jode; metric din-wise Sharpe)
+| Data | PBO | P(IS-best OOS me v1.13 se peeche) | median logit | sirf 9 D1 cell ka PBO |
+|---|---|---|---|---|
+| Exness 88 din | 0.078 | 0.064 | 1.50 | 0.176 |
+| 6 saal apna spread | **0.108** | 0.079 | 2.30 | 0.123 |
+| 6 saal $0.26 | **0.734** | 0.370 | −1.50 | 0.777 |
+
+- Doosre metric / block bhi same disha: apna S16 net 0.106, S8 Sharpe 0.257; $0.26 S16 net 0.740, S8 Sharpe 0.829.
+- Apne spread me IS-best lagbhag hamesha `dm15 c0.8` (11,146 / 12,870) — wahi cell jiska 6 saal net +$9,076 (test 20 ka "naazuk net"). $0.26 par IS-best har jode me badalta (v1.13 khud 1,401 baar) → koi cell tika nahi.
+
+## B193 ζ* + SRline (din-wise MTM; bootstrap 1,000 P5–P95)
+| | apna: ζ* | apna: SR saalana | apna: SRline | $0.26: ζ* | $0.26: SRline |
+|---|---|---|---|---|---|
+| v1.13 | −0.77 (−1.11…−0.41) | −0.63 | −1.15 | −0.50 | −0.65 |
+| D1 dm15 c0.7 | −0.51 (−0.85…−0.19) | −0.28 | −0.75 | −0.49 | −0.46 |
+| D1 9 cell range | −0.26 … −0.58 | −0.32 … +0.25 | −0.80 … −0.14 | −0.29 … −0.49 | −0.46 … −0.14 |
+
+- 9 / 9 cell dono spread me ζ* v1.13 se kam manfi (ya barabar) aur SRline upar → pehle-se-tay padhaai: **"poonch ke hisaab se behtar"** (sirf net nahi). Par har variant ka SRline ab bhi **manfi** — GK rekha (SR ≈ 1/3 − ζ*/4) ke neeche: kamai poonch-khatre ke kiraye se bhi kam.
+- Aam skew (din-wise) v1.13 −5.07 / −6.01 — moment-skew bahut bada (B190 chetavni); ζ* se tulna saaf.
+
+## B71 (6 saal, MTM / basket-kram)
+| | apna uwDays | apna basket-kram DD / uwShufP | $0.26 uwDays | $0.26 DD / uwShufP |
+|---|---|---|---|---|
+| v1.13 | 1,731 / 1,843 | $46,998 / **0.011** | 1,045 | $28,009 / **0.035** |
+| D1 dm15 c0.7 | 1,271 | $10,932 / 0.965 | 1,731 | $12,546 / 0.338 |
+
+- v1.13 ka basket-kram DD 2,000 shuffle me se sirf 1.1% / 3.5% me utna bada → nuksaan **jhund me** aate (daur), kismat ka kram nahi. D1 ke baad kram shuffle jaisa (p 0.97 / 0.34) → D1 ka asli kaam = jhund todna (chhote lot se haar ki lagaataar kadi chhoti).
+- **foldQ (B191):** D1 cell 11–13 / 24 quarter (apna), 10–11 / 24 ($0.26) — kul fayda kuch bade bachaav se, zyaadatar quarter barabar / thode peeche.
+
+## Faisla
+- **Apna spread: PBO 0.108 < 0.2 → pathaar ka chunaav imaandar** (D1 parivaar OOS me v1.13 se sirf 7.9% jode me peeche).
+- **$0.26: PBO 0.734 > 0.5 → "achha daur"**: cell ka chunaav OOS me median se neeche; IS-best 37% jode me v1.13 se bhi peeche. Pehle-se-tay shart "PBO < 0.2 **dono** spread" → **FAIL**.
+- Isliye **B165 ⭐⭐⭐ hi** (⭐⭐⭐⭐ nahi — test 20 ka Exness pathaar 3 / 9 bhi abhi FAIL). B192 process naap ho gaya. B193 card: D1 = kam manfi poonch (asli sudhaar ka saboot), par GK abhi bhi poonch ke hisaab se ghaate ka sauda. B71: v1.13 ka DD jhund se — D1 jhund todta.
+- Agla imaandar kadam: D1 ka cell **pehle se fix** (dm15 c0.7, test 19) — naya Exness data aane par sirf usi cell ka forward naap; "best cell" dobara mat chuno.
