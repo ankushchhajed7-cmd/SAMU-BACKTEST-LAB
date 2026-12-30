@@ -1,0 +1,93 @@
+{
+ "G032 (wahi niyam)": {
+  "net": 1147.54,
+  "IS": 425.61,
+  "OOS": 721.93,
+  "dd": 459.25,
+  "ddAt": "2022-03-09",
+  "baskets": 94,
+  "win": 46,
+  "pf": 1.91,
+  "ratio": 0.46,
+  "din": 102,
+  "chhutti (0.01 bhi bada)": 8
+ },
+ "Sirf BUY": {
+  "net": 491.58,
+  "IS": 241.23,
+  "OOS": 250.35,
+  "dd": 397.25,
+  "ddAt": "2022-09-28",
+  "baskets": 40,
+  "win": 18,
+  "pf": 2.01,
+  "ratio": 0.23,
+  "din": 102,
+  "chhutti (0.01 bhi bada)": 8
+ },
+ "Sirf SELL": {
+  "net": 655.96,
+  "IS": 184.38,
+  "OOS": 471.58,
+  "dd": 311.69,
+  "ddAt": "2025-04-04",
+  "baskets": 54,
+  "win": 28,
+  "pf": 1.84,
+  "ratio": 0.38,
+  "din": 102,
+  "chhutti (0.01 bhi bada)": 8
+ },
+ "Chhote din bhi (1 SD)": {
+  "net": 176.83,
+  "IS": 454.06,
+  "OOS": -277.23,
+  "dd": 1465.79,
+  "ddAt": "2022-11-04",
+  "baskets": 535,
+  "win": 173,
+  "pf": 1.01,
+  "ratio": 0.02,
+  "din": 537,
+  "chhutti (0.01 bhi bada)": 2
+ },
+ "Aam din (0.5 SD)": {
+  "net": 1355.04,
+  "IS": -210.94,
+  "OOS": 1565.97,
+  "dd": 3007.1,
+  "ddAt": "2022-10-26",
+  "baskets": 1135,
+  "win": 198,
+  "pf": 1.04,
+  "ratio": 0.08,
+  "din": 1135,
+  "chhutti (0.01 bhi bada)": 0
+ },
+ "Har dhamaake par 0.01 (chhutti nahi)": {
+  "net": 635.44,
+  "IS": 71.67,
+  "OOS": 563.77,
+  "dd": 1437.89,
+  "ddAt": "2026-05-06",
+  "baskets": 102,
+  "win": 47,
+  "pf": 1.39,
+  "ratio": 0.08,
+  "din": 102,
+  "chhutti (0.01 bhi bada)": 0
+ },
+ "Seedhi nahi, 1 hi level": {
+  "net": 498.88,
+  "IS": 186.14,
+  "OOS": 312.74,
+  "dd": 226.02,
+  "ddAt": "2022-03-08",
+  "baskets": 94,
+  "win": 50,
+  "pf": 1.56,
+  "ratio": 0.4,
+  "din": 102,
+  "chhutti (0.01 bhi bada)": 8
+ }
+}
