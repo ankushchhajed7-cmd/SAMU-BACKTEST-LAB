@@ -183,7 +183,7 @@ export function runShield(M, cfg, from = 0, to = M.n) {
   let pbN = 0, pbSum = 0, pbBank = 0;
   const ist = t => (Math.floor((t + 19800) / 60) % 1440 + 1440) % 1440;
   let bal = C.balance, peak = C.balance, maxDD = 0, maxDDpct = 0, pnl = 0, worstFloat = 0, bPeak = C.balance, balDD = 0;
-  const baskets = [], blows = [], R = [];
+  const baskets = [], blows = [], R = [], EQD = new Map();
   let armed = false, armEnd = 0, armT0 = 0, armPx = 0, armTP = 0, lastArm = -1, safeN = 0, starts = 0;
   const A15 = (C.rf || C.sw) ? atr15(M) : null, frz = { '1': 0, '-1': 0 }; let rfN = 0, rfBlock = 0;
   const SW = C.sw ? swings(M, C.sw.n) : null; let swBlock = 0, swAllow = 0;
@@ -309,14 +309,16 @@ export function runShield(M, cfg, from = 0, to = M.n) {
       }
     }
     if (C.rf) { const d = roundCross(M, i, C.rf, A15); if (d) { rfN++; const k = String(-d); frz[k] = Math.max(frz[k], t + 60 + C.rf.min * 60); } }
-    if (m % 60 === 0) { const eq = bal + side.reduce((x, S) => x + prof(S, c, c + sp), 0); R.push(Math.max(0, (peak - eq) / peak * 100)); }
+    if (m % 60 === 0) { const eq = bal + side.reduce((x, S) => x + prof(S, c, c + sp), 0); R.push(Math.max(0, (peak - eq) / peak * 100));
+      if (C.eqDay) EQD.set(Math.floor(t / 86400), pnl + eq - C.balance); }   // test 22: din-wise MTM cum P/L (sirf naap, niyam par asar nahi)
   }
   const L = to - 1, b = M.c[L], a = b + (M.s[L] || 0.2);
   const openPL = side.reduce((x, S) => x + prof(S, b, a), 0);
   pnl += bal - C.balance;
   const net = pnl + openPL;
   const ui = Math.sqrt(R.reduce((x, y) => x + y * y, 0) / Math.max(1, R.length));
-  return { net, openPL, maxDD, maxDDpct, balDD, worstFloat, blows, baskets, starts, safeN, ui, rfN, rfBlock, swBlock, exBlock, exDays: exDays.size, jfN, jfBlock, vtBlock, vtOffDays: vtOff.size, tgBlock, mfElig, mfOn, mfBlock, pbN, pbSum, pbBank, efDays: EF ? EF.days : 0, efHalf: EF ? EF.half : 0, efAvg: EF && EF.days ? EF.sSum / EF.days : 1, wxN, wxCut, dmTrig: DM ? DM.trig : 0, dmRestart: DM ? DM.rs : 0, dmSeq: DM ? DM.seq : null, dmSeq5: DM ? DM.seq5 : null, R, martin: ui > 0 ? (net / C.balance * 100) / ui : null,
+  if (C.eqDay) EQD.set(Math.floor(M.t[L] / 86400), net);
+  return { EQD, net, openPL, maxDD, maxDDpct, balDD, worstFloat, blows, baskets, starts, safeN, ui, rfN, rfBlock, swBlock, exBlock, exDays: exDays.size, jfN, jfBlock, vtBlock, vtOffDays: vtOff.size, tgBlock, mfElig, mfOn, mfBlock, pbN, pbSum, pbBank, efDays: EF ? EF.days : 0, efHalf: EF ? EF.half : 0, efAvg: EF && EF.days ? EF.sSum / EF.days : 1, wxN, wxCut, dmTrig: DM ? DM.trig : 0, dmRestart: DM ? DM.rs : 0, dmSeq: DM ? DM.seq : null, dmSeq5: DM ? DM.seq5 : null, R, martin: ui > 0 ? (net / C.balance * 100) / ui : null,
     maxLv: Math.max(0, ...baskets.map(x => x.lv), ...side.map(S => S.lv)), worstBasket: Math.min(0, ...baskets.map(x => x.pl)), days: (M.t[L] - M.t[from]) / 86400 };
 }
 
