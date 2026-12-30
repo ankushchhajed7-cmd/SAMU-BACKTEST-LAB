@@ -9,6 +9,7 @@ export default {
     'Lot / Level': 'हर trade 0.01, कुल level = $100 ÷ D1 ATR, 8 तक',
     'Profit': 'कोई TP नहीं; SL रोज़ आगे खिसकता है। दोनों में से एक भी शर्त टूटे → सब बंद',
     'Loss की हद': 'सबका SL = सबसे अच्छा भाव − 2 D1 ATR। SL लगे तो 5 दिन छुट्टी' },
+  sabak: 'Franc वाला साथी trend नहीं पकड़ पाया: साढ़े 5 साल में सिर्फ़ +$804 और DD $1,050। 2021–23 में −$72, और साल 2022 में −$429। दो बाज़ार की "हाँ" से filter मज़बूत नहीं हुआ, बस trade कम हुए। Gold पर नहीं, AUDNZD पर ⭐।',
   params: { n: 50, nF: 50, risk: 100, maxU: 8, trail: 2, cool: 5 }, vary: ['n', 'nF', 'risk', 'trail', 'cool'],
   make(P) { let D, A, M, F, MF; return dailyBuy({ cool: P.cool,
     init(x) { D = resample(x.B, 1440); A = atr(D, 14); M = sma(D.c, Math.round(P.n)); F = resample(loadBars('EURCHF', { final: x.B.t[x.B.n - 1] >= SYMS.XAUUSD.lock }), 1440); MF = sma(F.c, Math.round(P.nF)); },

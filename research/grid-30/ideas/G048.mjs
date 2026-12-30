@@ -9,6 +9,7 @@ export default {
     'Lot / Level': 'ज़्यादा से ज़्यादा 3 level; lot = $20 ÷ SL की दूरी। 0.01 भी बड़ा पड़े तो छुट्टी',
     'Profit': 'कोई TP नहीं; 20:00 UTC (01:30 IST) पर सब बंद',
     'Loss की हद': 'SL औसत लाइन से 0.25 D1 ATR पार। दिन में ज़्यादा से ज़्यादा 2 कोशिश' },
+  sabak: 'दोनों हिस्से profit में, पर 2021–23 में सिर्फ़ +$104। 1,378 trade में 28% जीत और PF 1.10; लगभग सारी कमाई अकेले 2025 की (+$1,317)। Spread दुगना करें तो +$728।',
   params: { n: 50, w: 0.25, g: 0.25, risk: 20, levels: 3, tries: 2 }, vary: ['n', 'w', 'g', 'risk'],
   make(P) { let D, A, M, Q, dn = -1, sum, cnt, c; const nw = fresh(); return ladder({
     init(x) { D = resample(x.B, 1440); A = atr(D, 14); M = sma(D.c, Math.round(P.n)); Q = resample(x.B, 15); },

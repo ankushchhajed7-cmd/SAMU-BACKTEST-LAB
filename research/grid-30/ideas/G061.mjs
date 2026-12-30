@@ -9,6 +9,7 @@ export default {
     'Lot / Level': 'ज़्यादा से ज़्यादा 8 level; lot = $30 ÷ SL की दूरी, सबका बराबर। 0.01 भी बड़ा पड़े तो छुट्टी',
     'Profit': 'कोई TP नहीं; चलता SL ही profit लॉक करता है',
     'Loss की हद': 'सबका SL = सबसे अच्छा भाव − 2 H4 ATR। पूरी basket का सबसे बुरा loss हमेशा करीब $30 (gap छोड़कर)' },
+  sabak: 'जोखिम सच में 1 trade जितना रहा, पर सिर्फ़ 10% basket जीतीं: 204 में से ज़्यादातर छोटे loss। कुल +$560, 2021–23 में −$376 और DD $1,470। Level बहुत जल्दी जुड़ते हैं, इसलिए मामूली वापसी में सब कट जाता है।',
   params: { don: 40, emaD: 50, w: 2, risk: 30, levels: 8 }, vary: ['don', 'emaD', 'w', 'risk'],
   make(P) { let Q, D, E, A4, HI, LO; const nw = fresh(); return ladder({
     init(x) { Q = resample(x.B, 240); D = resample(x.B, 1440); E = ema(D.c, Math.round(P.emaD)); A4 = atr(Q, 14); HI = highest(Q.h, Math.round(P.don)); LO = lowest(Q.l, Math.round(P.don)); },

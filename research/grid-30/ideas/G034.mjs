@@ -10,6 +10,7 @@ export default {
     'Lot / Level': 'ज़्यादा से ज़्यादा 3 level; lot = $30 ÷ SL की दूरी। 0.01 भी बड़ा पड़े तो छुट्टी',
     'Profit': '20:00 UTC (01:30 IST) पर सब बंद, swap शून्य',
     'Loss की हद': 'SL 0.4 D1 ATR; हर नए level पर सबका SL आगे' },
+  sabak: 'Asia और London की "हाँ" New York को नहीं बाँधती: 281 basket में 34% जीत, कुल सिर्फ़ +$352। 2021–23 में +$487 था, 2024–26 में −$135, यानी असर टिका नहीं।',
   params: { n: 50, min: 0.2, w: 0.4, g: 0.2, risk: 30, levels: 3 }, vary: ['n', 'min', 'w', 'g', 'risk'],
   make(P) { let D, A, M, dn = -1, o0, p7, done; return ladder({
     init(x) { D = resample(x.B, 1440); A = atr(D, 14); M = sma(D.c, Math.round(P.n)); },

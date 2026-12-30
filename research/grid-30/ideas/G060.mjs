@@ -9,6 +9,7 @@ export default {
     'Lot / Level': 'ज़्यादा से ज़्यादा 4 level; lot = $150 ÷ SL की दूरी। 0.01 भी बड़ा पड़े तो छुट्टी',
     'Profit': 'चलता SL 3 ATR पीछे से शुरू; हर 1 ATR profit पर आधा ATR और पास, सबसे पास 1 ATR',
     'Loss की हद': 'पहला SL 3 D1 ATR, यानी करीब $150' },
+  sabak: '6/6 और profit ÷ DD अब तक का सबसे अच्छा (1.53): +$9,387, DD $1,116। पास आता SL सच में काम आया: SL हमेशा 3 ATR रखते तो 2021–23 में −$460 और DD $1,673 होता। सबसे बड़ी 5 basket हटा दें तब भी +$3,017। सावधानी: सिर्फ़ 46 basket, एक चौथाई कमाई जनवरी 2026 की एक ही basket से (+$2,426), 2021 में −$293, और फ़रवरी से जून 2026 तक एक भी trade नहीं, क्योंकि 0.01 भी बड़ा पड़ रहा था।',
   params: { look: 20, n: 100, w: 3, tight: 0.5, min: 1, g: 0.5, risk: 150, levels: 4 }, vary: ['look', 'n', 'w', 'tight', 'g', 'risk'],
   make(P) { let D, A, M, HI; const go = daily(7); return ladder({
     init(x) { D = resample(x.B, 1440); A = atr(D, 14); M = sma(D.c, Math.round(P.n)); HI = highest(D.c, Math.round(P.look)); },

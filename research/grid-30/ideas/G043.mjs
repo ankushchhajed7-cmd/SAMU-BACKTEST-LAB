@@ -9,6 +9,7 @@ export default {
     'Lot / Level': 'ज़्यादा से ज़्यादा 3 level (R1, बीच, R2); lot = $30 ÷ SL की दूरी। 0.01 भी बड़ा पड़े तो छुट्टी',
     'Profit': 'कोई TP नहीं; 20:00 UTC (01:30 IST) पर सब बंद',
     'Loss की हद': 'SL = Pivot की लाइन; हर नए level पर सबका SL आगे' },
+  sabak: 'Pivot की लाइनों से दोनों हिस्से profit में (+$790 और +$388), पर PF 1.09 बहुत पतला है और 2025 में −$828। 617 trade, spread दुगना करें तो कमाई आधी (+$594)।',
   params: { slX: 1, gX: 0.5, risk: 30, from: 7, levels: 3 }, vary: ['slX', 'gX', 'risk', 'from'],
   make(P) { let D, done = -1; return ladder({
     init(x) { D = resample(x.B, 1440); },

@@ -9,6 +9,7 @@ export default {
     'Lot / Level': 'हर trade 0.01, कुल level = $75 ÷ D1 ATR, 6 तक',
     'Profit': 'कोई TP नहीं; KAMA नीचे मुड़े → सब बंद। लाइन सपाट हो तो पुराने trade रखो, नया मत लो',
     'Loss की हद': 'सबका SL = KAMA − 1.5 D1 ATR, आगे ही खिसकता है। SL लगे तो 3 दिन छुट्टी' },
+  sabak: '6/6 पास, DD $727 छोटा और 2021–23 भी profit में (+$482)। पर नाज़ुक है: साल का सिर्फ़ $455, सिर्फ़ 43 basket, और फ़ैसला 19 UTC पर लें तो 2021–23 सिर्फ़ +$7 रह जाता है।',
   params: { er: 10, up: 0.05, pad: 1.5, risk: 75, maxU: 6, cool: 3 }, vary: ['er', 'up', 'pad', 'risk'],
   make(P) { let D, A, KA; const kama = (v, n) => { const r = new Float64Array(v.length).fill(NaN); let e = NaN; for (let i = n; i < v.length; i++) { let q = 0; for (let j = i - n + 1; j <= i; j++) q += Math.abs(v[j] - v[j - 1]); const er = q ? Math.abs(v[i] - v[i - n]) / q : 0, c = (er * (2 / 3 - 2 / 31) + 2 / 31) ** 2; e = isNaN(e) ? v[i] : e + c * (v[i] - e); r[i] = e; } return r; };
     return dailyBuy({ cool: P.cool, init(x) { D = resample(x.B, 1440); A = atr(D, 14); KA = kama(D.c, Math.round(P.er)); },

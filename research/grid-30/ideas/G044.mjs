@@ -10,6 +10,7 @@ export default {
     'Lot / Level': 'ज़्यादा से ज़्यादा 3 level; lot = $20 ÷ SL की दूरी। 0.01 भी बड़ा पड़े तो छुट्टी',
     'Profit': '07:00 UTC (12:30 IST) पर सब बंद',
     'Loss की हद': 'SL दायरे की 1 चौड़ाई' },
+  sabak: 'New York वाली बात Tokyo में नहीं चली: 943 में 23% जीत, 2021 से 2024 चारों साल घाटे में। जो +$115 बचा वह भी spread दुगना करने पर −$865 हो जाता है। छह में से एक भी जाँच पास नहीं।',
   params: { n: 50, len: 1, w: 1, g: 0.5, risk: 20, levels: 3 }, vary: ['n', 'len', 'w', 'g', 'risk'],
   make(P) { let D, A, M, dn = -1, hi, lo, done; return ladder({
     init(x) { D = resample(x.B, 1440); A = atr(D, 14); M = sma(D.c, Math.round(P.n)); },

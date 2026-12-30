@@ -9,6 +9,7 @@ export default {
     'Lot / Level': 'ज़्यादा से ज़्यादा 3 level; lot = $50 ÷ SL की दूरी। 0.01 भी बड़ा पड़े तो छुट्टी',
     'Profit': 'सोमवार 13:00 UTC (18:30 IST) पर सब बंद',
     'Loss की हद': 'हर trade का SL 1.5 D1 ATR। ध्यान: weekend का gap SL के पार भी खुल सकता है' },
+  sabak: 'Weekend पकड़ने का इनाम बहुत छोटा: 142 weekend में कुल +$307, DD $1,317। 2021–23 में सिर्फ़ +$17, और 2024 में −$558। Gap का जोखिम इस कमाई के लायक नहीं।',
   params: { n: 50, sl: 1.5, risk: 50, out: 13 }, vary: ['n', 'sl', 'risk', 'out'],
   make(P) { let D, A, M, key = -1, end = 0; return {
     init(x) { D = resample(x.B, 1440); A = atr(D, 14); M = sma(D.c, Math.round(P.n)); },

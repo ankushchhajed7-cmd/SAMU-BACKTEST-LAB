@@ -10,6 +10,7 @@ export default {
     'Lot / Level': 'ज़्यादा से ज़्यादा 3 level; lot = $75 ÷ SL की दूरी। 0.01 भी बड़ा पड़े तो छुट्टी',
     'Profit': 'कोई TP नहीं; महीने के आख़िरी दिनों में (27 तारीख़ से) सब बंद',
     'Loss की हद': 'SL = लाइन के 0.25 ATR पार, रोज़ लाइन के साथ आगे आता है, पीछे कभी नहीं। SL लगे तो 3 दिन छुट्टी' },
+  sabak: 'दोनों हिस्से profit में (+$1,384 और +$779) और आस-पास की हर setting भी, पर DD $2,744 कुल कमाई (+$2,163) से बड़ा। महीने के अंत तक टिकी 49 basket ने +$11,418 कमाया, 86 SL ने −$9,256 वापस लिया।',
   params: { pad: 0.25, risk: 75, levels: 3, cool: 3, first: 5, last: 27 }, vary: ['pad', 'risk', 'cool', 'first'],
   make(P) { let D, A, h1, mk = -1, sum = 0, n = 0, sl = 0, side = 0, u = 0, until = 0; const go = daily(7), nw = fresh(); return {
     init(x) { D = resample(x.B, 1440); A = atr(D, 14); h1 = resample(x.B, 60); },

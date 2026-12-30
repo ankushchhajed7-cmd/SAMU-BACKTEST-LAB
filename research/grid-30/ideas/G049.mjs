@@ -10,6 +10,7 @@ export default {
     'Lot / Level': 'ज़्यादा से ज़्यादा 3 level; lot = $20 ÷ SL की दूरी। 0.01 भी बड़ा पड़े तो छुट्टी',
     'Profit': 'NY 16:30 पर सब बंद',
     'Loss की हद': 'SL 0.25 D1 ATR; हर नए level पर सबका SL आगे' },
+  sabak: 'दोपहर तक भागा दिन आख़िरी ढाई घंटे में आगे नहीं भागता: 402 trade में −$76। New York की चाल सुबह की टूट पर पकड़नी पड़ती है, आख़िर में नहीं।',
   params: { min: 0.5, near: 0.25, w: 0.25, g: 0.1, risk: 20, levels: 3 }, vary: ['min', 'near', 'w', 'g', 'risk'],
   make(P) { let D, A, dn = -1, o0, hi, lo, done; return ladder({
     init(x) { D = resample(x.B, 1440); A = atr(D, 14); },

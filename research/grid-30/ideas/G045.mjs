@@ -11,6 +11,7 @@ export default {
     'Profit': 'NY 11:00 पर सब बंद',
     'Loss की हद': 'SL 0.24 D1 ATR',
     'चेतावनी': 'ख़बर के समय असली खाते में spread और slippage बहुत बढ़ते हैं; यह backtest में नहीं गिना' },
+  sabak: 'ख़बर के समय दोनों तरफ़ STOP रखना बराबरी का खेल है: 1,009 trade में PF 1.02। Spread दुगना करते ही −$860, और ख़बर के समय असली spread उससे भी बड़ा होता है। इसे छोड़ो।',
   params: { d: 0.12, w: 0.24, g: 0.12, risk: 20, levels: 3, out: 11 }, vary: ['d', 'w', 'g', 'risk', 'out'],
   make(P) { let D, A, done = -1; return ladder({
     init(x) { D = resample(x.B, 1440); A = atr(D, 14); },

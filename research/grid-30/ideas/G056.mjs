@@ -9,6 +9,7 @@ export default {
     'Lot / Level': 'सिर्फ़ 2 level; lot = $40 ÷ SL की दूरी, कभी नहीं बढ़ता। 0.01 भी बड़ा पड़े तो छुट्टी',
     'Profit': 'पहले trade से 0.5 D1 ATR पर सब बंद; 20:00 UTC (01:30 IST) पर तो भी बंद',
     'Loss की हद': 'दोनों का एक SL: पहले trade से 0.75 D1 ATR' },
+  sabak: 'बड़ी चाल के अगले दिन उल्टा दाँव घाटे में: −$592, 53% जीत के बाद भी। आस-पास की एक भी setting profit में नहीं। Research ने भी इसे कमज़ोर कहा था, वही निकला।',
   params: { n: 50, sd: 2, g: 0.25, w: 0.75, tp: 0.5, risk: 40 }, vary: ['n', 'sd', 'g', 'w', 'tp', 'risk'],
   make(P) { let D, A, r, m, s, done = -1; return ladder({
     init(x) { D = resample(x.B, 1440); A = atr(D, 14); r = D.c.map((c, i) => c / D.o[i] - 1); m = sma(r, Math.round(P.n)); s = stdev(r, Math.round(P.n)); },

@@ -9,6 +9,7 @@ export default {
     'Lot / Level': 'ज़्यादा से ज़्यादा 3 level; lot = $50 ÷ SL की दूरी। 0.01 भी बड़ा पड़े तो छुट्टी',
     'Profit': 'नए महीने के चौथे कामकाजी दिन 07:00 UTC पर सब बंद',
     'Loss की हद': 'हर trade का SL 1.5 D1 ATR' },
+  sabak: '56% basket जीतीं और PF 2.10 दिखता है, पर सारा profit 2024–25 की तेज़ी का है; 2021–23 में −$192। साढ़े 5 साल में सिर्फ़ 39 basket, 2026 में एक भी नहीं (0.01 भी बड़ा पड़ा)।',
   params: { n: 100, sl: 1.5, risk: 50, out: 4 }, vary: ['n', 'sl', 'risk', 'out'],
   make(P) { let D, A, M; const go = daily(7), biz = (t) => { const d = new Date(t), y = d.getUTCFullYear(), m = d.getUTCMonth(), dd = d.getUTCDate(), L = new Date(Date.UTC(y, m + 1, 0)).getUTCDate(); let i = 0, l = 0; for (let k = 1; k <= L; k++) if (new Date(Date.UTC(y, m, k)).getUTCDay() % 6) { if (k <= dd) i++; else l++; } return [i, l]; }; return {
     init(x) { D = resample(x.B, 1440); A = atr(D, 14); M = sma(D.c, Math.round(P.n)); },

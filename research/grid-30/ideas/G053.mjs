@@ -9,6 +9,7 @@ export default {
     'Lot / Level': 'सिर्फ़ 3 level; lot = $30 ÷ पहले SL की दूरी, कभी नहीं बढ़ता। 0.01 भी बड़ा पड़े तो छुट्टी',
     'Profit': 'भाव पुराने high (SELL में low) पर लौटे → सब बंद। 10 दिन में न लौटे तो भी बंद',
     'Loss की हद': 'सबका एक SL 78.6% पर। Order 5 दिन पुराने हों तो हटाओ; एक चाल पर 1 ही कोशिश' },
+  sabak: '56% जीत के बाद भी −$320: 96 बार target मिला (+$5,628), 79 बार SL लगा (−$5,893)। Fibonacci की लाइनों पर gold ख़ास नहीं रुकता। छह में से एक भी जाँच पास नहीं।',
   params: { look: 30, imp: 4, n: 50, slF: 0.786, risk: 30 }, vary: ['look', 'imp', 'n', 'slF', 'risk'],
   make(P) { let D, M, Q, A4, used = -1; const nw = fresh(); return ladder({
     init(x) { D = resample(x.B, 1440); M = sma(D.c, Math.round(P.n)); Q = resample(x.B, 240); A4 = atr(Q, 14); },

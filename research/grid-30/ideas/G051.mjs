@@ -9,6 +9,7 @@ export default {
     'Lot / Level': 'ज़्यादा से ज़्यादा 3 level; lot = $75 ÷ SL की दूरी। 0.01 भी बड़ा पड़े तो छुट्टी',
     'Profit': 'कोई TP नहीं; SL सबसे अच्छे भाव से 1.5 D1 ATR पीछे चलता है। 10 दिन बाद सब बंद',
     'Loss की हद': 'SL 3 दिन के सबसे नीचे भाव के पास, पर 1.5 D1 ATR से दूर कभी नहीं' },
+  sabak: '5/6 जाँच और PF 2.47, पर 2021–23 में −$694, इसलिए फेल। सिर्फ़ 35 basket। पलटने का सबूत माँगने से G028 (−$334) से बहुत बेहतर हुआ (+$3,751), पर सपाट बाज़ार में यह भी घाटे में है।',
   params: { n: 100, g: 0.5, trail: 1.5, life: 10, risk: 75, levels: 3 }, vary: ['n', 'g', 'trail', 'life', 'risk'],
   make(P) { let D, A, M, done = -1; return ladder({
     init(x) { D = resample(x.B, 1440); A = atr(D, 14); M = sma(D.c, Math.round(P.n)); },

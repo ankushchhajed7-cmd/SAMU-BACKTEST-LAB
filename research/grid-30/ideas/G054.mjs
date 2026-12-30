@@ -9,6 +9,7 @@ export default {
     'Lot / Level': 'ज़्यादा से ज़्यादा 3 level; lot = $30 ÷ SL की दूरी। 0.01 भी बड़ा पड़े तो छुट्टी',
     'Profit': 'कोई TP नहीं; SL सबसे अच्छे भाव से 1.5 गुना SL की दूरी पर चलता है। 5 दिन बाद सब बंद',
     'Loss की हद': 'SL पूँछ के 0.1 ATR पार' },
+  sabak: 'पूँछ वाली candle अकेले काफ़ी नहीं: 175 में 25% जीत, कुल +$849 और DD $946। 2021–23 में −$39, और आस-पास की सिर्फ़ 8% setting में दोनों हिस्से profit में।',
   params: { n: 50, tail: 0.6, big: 1, trail: 1.5, life: 5, risk: 30, levels: 3 }, vary: ['n', 'tail', 'big', 'trail', 'life', 'risk'],
   make(P) { let D, M, Q, A4; const nw = fresh(); return ladder({
     init(x) { D = resample(x.B, 1440); M = sma(D.c, Math.round(P.n)); Q = resample(x.B, 240); A4 = atr(Q, 14); },

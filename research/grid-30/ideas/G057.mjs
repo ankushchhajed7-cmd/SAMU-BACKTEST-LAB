@@ -9,6 +9,7 @@ export default {
     'Lot / Level': 'ज़्यादा से ज़्यादा 4 level; lot = $45 ÷ SL की दूरी। 0.01 भी बड़ा पड़े तो छुट्टी',
     'Profit': 'H4 candle Kijun के पार बंद हो → सब बंद',
     'Loss की हद': 'SL 2.5 H4 ATR; हर नए level पर सबका SL आगे' },
+  sabak: '5/6 और कमाई बड़ी (+$7,369), दोनों हिस्से और हर आस-पास की setting भी profit में। पर DD $3,264 बहुत बड़ा है और सिर्फ़ 19% basket जीतती हैं। Ichimoku का signal काम करता है, lot और SL बाँधना बाक़ी है।',
   params: { a: 9, b: 26, c: 52, w: 2.5, g: 1, risk: 45, levels: 4 }, vary: ['a', 'b', 'c', 'w', 'g', 'risk'],
   make(P) { let Q, A4, T, J, S2, isNew = false; const nw = fresh(), mid = (n) => { const h = highest(Q.h, n), l = lowest(Q.l, n); return h.map((v, i) => (v + l[i]) / 2); }; return ladder({
     init(x) { Q = resample(x.B, 240); A4 = atr(Q, 14); T = mid(Math.round(P.a)); J = mid(Math.round(P.b)); S2 = mid(Math.round(P.c)); },

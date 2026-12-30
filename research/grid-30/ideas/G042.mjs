@@ -9,6 +9,7 @@ export default {
     'Lot / Level': 'ज़्यादा से ज़्यादा 3 level; lot = $30 ÷ SL की दूरी। 0.01 भी बड़ा पड़े तो छुट्टी',
     'Profit': 'कोई TP नहीं; 20:30 UTC (02:00 IST) पर सब बंद, swap शून्य',
     'Loss की हद': 'SL कल के दायरे का आधा; हर नए level पर सबका SL आगे' },
+  sabak: '857 trade में PF सिर्फ़ 1.05, और spread दुगना करते ही +$969 से +$141 रह गया। रोज़ trade करने का ख़र्च ही सारी कमाई खा जाता है। US OIL पर ⭐, पर वहाँ data सिर्फ़ 2025–26 का है।',
   params: { k: 0.6, w: 0.5, g: 0.2, risk: 30, levels: 3 }, vary: ['k', 'w', 'g', 'risk'],
   make(P) { let D, done = -1; return ladder({
     init(x) { D = resample(x.B, 1440); },

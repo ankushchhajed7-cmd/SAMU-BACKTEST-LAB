@@ -9,6 +9,7 @@ export default {
     'Lot / Level': 'हर trade 0.01, ज़्यादा से ज़्यादा 4 level',
     'Profit': 'दिन का profit $60 → सब बंद, कल तक छुट्टी। 20:00 UTC (01:30 IST) पर भी सब बंद',
     'Loss की हद': 'दिन का loss $30 → सब बंद, कल तक छुट्टी (हर मिनट जाँच)। हर trade का SL 0.5 D1 ATR' },
+  sabak: 'दिन का loss cap loss को बाँधता है, profit नहीं बनाता: 259 दिन −$30 वाली हद लगी (−$8,460) और 144 दिन $60 का target मिला (+$9,178)। कुल सिर्फ़ +$279, और spread दुगना करने पर −$212।',
   params: { look: 8, sl: 0.5, loss: 30, goal: 60, levels: 4 }, vary: ['look', 'sl', 'loss', 'goal'],
   make(P) { let D, A, E1, E2, h1, HI, LO, dn = -1, base = 0, off = false; const nw = fresh(); return {
     init(x) { D = resample(x.B, 1440); A = atr(D, 14); E1 = ema(D.c, 20); E2 = ema(D.c, 50); h1 = resample(x.B, 60); HI = highest(h1.c, Math.round(P.look)); LO = lowest(h1.c, Math.round(P.look)); },

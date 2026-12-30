@@ -9,6 +9,7 @@ export default {
     'Lot / Level': 'सिर्फ़ 2 level; lot = $20 ÷ SL की दूरी, कभी नहीं बढ़ता। 0.01 भी बड़ा पड़े तो छुट्टी',
     'Profit': 'चाल का आधा लौट आए → सब बंद; London 19:00 पर तो भी सब बंद',
     'Loss की हद': 'दोनों का एक SL: पहले trade से 0.45 D1 ATR' },
+  sabak: '66% जीत, पर कमाई सिर्फ़ +$250: 163 target ने +$2,130 दिए और 50 SL ने −$1,737 ले लिए। Win % से धोखा मत खाना। अच्छी बात: DD सिर्फ़ $330, यानी अब तक के सबसे छोटे में से एक।',
   params: { min: 0.3, g: 0.15, w: 0.45, back: 0.5, risk: 20 }, vary: ['min', 'g', 'w', 'back', 'risk'],
   make(P) { let D, A, dn = -1, p0, done; return ladder({
     init(x) { D = resample(x.B, 1440); A = atr(D, 14); },

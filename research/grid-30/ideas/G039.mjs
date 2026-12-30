@@ -9,6 +9,7 @@ export default {
     'Lot / Level': 'ज़्यादा से ज़्यादा 3 level; lot = $75 ÷ SL की दूरी। 0.01 भी बड़ा पड़े तो छुट्टी',
     'Profit': 'कोई TP नहीं; शुक्रवार 19:00 UTC (00:30 IST) पर सब बंद',
     'Loss की हद': 'SL दायरे का आधा; हर नए level पर सबका SL आगे' },
+  sabak: '5/6: 4 साल profit में, पर DD $1,813 बड़ा है और 2021–23 में सिर्फ़ +$317। पिछले हफ़्ते के high-low में दम है (US OIL पर भी ⭐), पर जोखिम कम करना बाक़ी है।',
   params: { n: 50, w: 0.5, g: 0.25, risk: 75, levels: 3 }, vary: ['n', 'w', 'g', 'risk'],
   make(P) { let D, A, M, W, done = -1; return ladder({
     init(x) { D = resample(x.B, 1440); A = atr(D, 14); M = sma(D.c, Math.round(P.n)); W = weekly(D); },

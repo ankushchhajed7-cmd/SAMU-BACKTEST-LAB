@@ -25,6 +25,9 @@ Usi raat: "ग्रिड ये सिर्फ गोल्ड के लि�
 | `check-day07.mjs` | G026 report card ke saath vs bina, G027 pareeksha ke saath vs bina, G028 kaagazi level ke saath vs bina → `results/G026-check.json`, `G027-check.json`, `G028-check.json` |
 | `check-day08.py` | G029, G031 aur G032 ki alag Python ginti (LIMIT order bhi) + G029 bina teesra engine / G025 ka daanv 1.5 guna, G031 sab SL 2 ATR, G032 chhote din / sirf BUY / sirf SELL se tulna → `results/G029-check.json`, `G031-check.json`, `G032-check.json` |
 | `check-day08.mjs` | G030 ka BUY aur SELL hissa, 1 hi level → `results/G030-check.json` |
+| `kit.mjs` | G033 se aage ke saanjhe purze (profit side seedhi, roz wali BUY seedhi, hafte ki candle, London ki ghadi). Badlo to G033–G063 ke ank same rehne chahiye |
+| `check-day08b.py` | G059, G060, G062, G063, G064 ki alag Python ginti (TP, LIMIT aur poore khaate ka stop bhi) → `results/khep2-python.json` |
+| `check-day08b.mjs` | G060 kitni basket par tika, kasta SL vs fix SL, hamesha BUY, faisle ka ghanta, spread, aadha lot; G059 / G062 / G063 / G064 ki tulna → `results/G0XX-check.json` |
 | `check-data.mjs` | sirf jaanch: purana data (nakli candle ke saath) vs saaf data (results/ nahi badalta) |
 
 ## Pakke niyam (23 Dec 2026, badalna mana)
@@ -161,3 +164,28 @@ G032 (94 trade): BUY +$492, SELL +$656, 1 hi level +$499 DD $226; 1 SD wale din 
 **Day 8 research (3 khoj + 3 page = 6; ek page ne ek redirect diya):** Caporale aur Plastun (CESifo WP 8445, gold 2009–2020): bahut badi chaal wale din, din ke ant tak chaal usi taraf; agle din ka ulta trade random se alag nahi → G032 (2 SD ki had wahin se, 50 din aur lot hamare). Unki ginti me kharch nahi tha aur 59 / 74 trade hi the. CXO Advisory (2020, aadha page band) aur arXiv 2510.23150 (Oct 2025): kai lambai ke trend saath rakhna; nikaas ki seedhi par kuch nahi, G031 hamara apna vichaar. Khoj me MQL5 ke blog dikhe, Jul 2026 ke baad ke ank ho sakte hain isliye nahi khole.
 
 Day 8 me chaaron ke niyam nateeje se pehle likhe gaye (nateeja dekhkar koi niyam / setting nahi badli), par unka alag commit pehle nahi bana (Day 7 me bana tha). Pehle run se pehle ek code ki galti theek hui: portfolio ke andar portfolio engine me nahi chalta, isliye G029 me teeno engine seedhe jode; niyam wahi.
+
+**Day 8 ki badi khep (30 Dec 2026, raat):** Ankush ne kaha "88 आइडिया में से आज कम से कम 30 आइडिया आज ही चेक कर लेना, नए आइडिया" → **32 naye idea G033–G064 ek hi raat me** (`khep: 2`, day 8 me hi). Niyam pehle commit hue (`ec39849`), backtest uske baad. Pehle sirf dhaancha jaancha (basket ginti, SL, lot), profit dekhe bina.
+- **Aage ki ginti:** ab 64/120. Roz 4 ke hisaab se 120 pure honge Day 22 (13 Jan 2027) ko, FINAL uske agle run me. **Agla run = Day 9, ID G065 se.**
+- **Bug (niyam nahi badla):** G064 me jis din Asia grid ka 0.01 bhi bada tha, pehla level chhoot jaata par doosra lag jaata tha. Alag Python ne pakda (−6%). Theek karke dobara: +$10,428.88 → **+$10,350.93**, DD $2,327.81 → $2,160.71.
+- Paanchon PASS alag Python se bilkul same: G059 $2,499.16 / 43 · G060 $9,386.89 / 46 · G062 $4,677.21 / 69 · G063 $6,654.74 / 766 · G064 $10,350.93 / 2,501 basket (DD bhi same).
+- **Kismat ka hissa:** ek raat me 32 test ka matlab 1-2 idea sirf kismat se bhi achhe dikh sakte hain, aur ab 64 me se sabse upar wala chuna ja raha hai. Isliye G060 par bhi LOCK se pehle bharosa nahi.
+- Dollar (EURUSD, USDJPY, USDCHF) aur US30 ka saath wala filter nahi ban paaya: Lab me unka data Jul 2024 se hai. Uski jagah EURCHF (G033).
+
+| G060 ka sawaal | Net | 21–23 | 24–26 | Max DD | Ratio |
+|---|---|---|---|---|---|
+| G060 (kasta SL) | $9,387 | $1,941 | $7,446 | $1,116 | 1.53 |
+| SL hamesha 3 ATR | $9,040 | −$460 | $9,500 | $1,673 | 0.98 |
+| SL hamesha 2 ATR (lot bhi bada) | $13,498 | $2,471 | $11,027 | $1,511 | 1.63 |
+| 1 hi level | $2,085 | $317 | $1,768 | $518 | 0.73 |
+| Hamesha BUY (koi filter nahi) | $9,459 | −$615 | $10,073 | $3,209 | 0.54 |
+| Bina 100 din filter | $9,169 | $1,723 | $7,446 | $1,394 | 1.20 |
+| Lot aadha ($75) | $2,767 | $916 | $1,851 | $761 | 0.66 |
+| Faisla 1 / 4 / 10 / 13 UTC | $10,410 / $9,502 / $9,514 / $10,242 | $1,784 / $2,045 / $1,425 / $1,251 | | $1,054 / $1,089 / $1,135 / $1,228 | 1.80 / 1.59 / 1.53 / 1.52 |
+| Faisla 16 / 19 UTC | $8,526 / $7,329 | $415 / −$243 | | $1,272 / $1,563 | 1.22 / 0.85 |
+
+**G060 ab tak sabse achha, par pakka nahi:** (1) 12 / 12 padosi aur 6 me se 5 alag ghante par dono hisse plus; (2) hamesha BUY jitna hi net, DD ek tihai; (3) kasta SL ka asar asli dikhta hai (21–23 minus se plus); (4) kami: sirf 46 basket, sabse badi 1 basket (Jan 2026) = 26% kamai, sabse badi 5 hatao to +$3,017; 2021 −$293; (5) **Feb–Jun 2026 me ek bhi trade nahi**, D1 ATR $100 se upar hone par 0.01 bhi bada padta hai, yaani 2026 ka chhota DD kuch had tak chhutti ki wajah se hai aur LOCK me bhi trade bahut kam ho sakte hain; (6) lot aadha karne par kamai aadhi nahi, 29% rah jaati hai (0.01 ke tukde), isliye chhote khaate par yahi nateeja mat maano; (7) sirf BUY, baaki chhahon pair me ⭐ nahi. "SL 2 ATR" ka behtar ank test ke BAAD dikha, isliye G060 nahi badla.
+
+G062: mausam filter hatao to +$4,839 DD $862, yaani filter bekaar; sabse badi 5 basket hatao to −$183. G063: deewar sirf 2 baar lagi (15 Jun 2021, 14 May 2026). G059: faisla 13 / 16 / 19 UTC par ratio 0.49 / 0.47 / 0.37 (0.5 se neeche), kamzor PASS. G064 ke hisse: Retest +$5,595, New York +$4,132, Asia +$962, London −$338.
+
+**Agle dino ke liye disha (naya ID, naya din):** G060 + New York ($20) ek khaate me; G060 ka lot D1 ATR bada hone par bhi chalta rahe aisa SL; saathi engine G032 / G041 / G052 (chhota DD, alag tarah ke signal); G057 (Cloud) barabar daanv aur kasta SL ke saath.

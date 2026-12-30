@@ -9,6 +9,7 @@ export default {
     'Lot / Level': 'ज़्यादा से ज़्यादा 3 level; lot = $50 ÷ SL की दूरी। 0.01 भी बड़ा पड़े तो छुट्टी',
     'Profit': 'कोई TP नहीं; अगले दिन 20:00 UTC (01:30 IST) पर सब बंद',
     'Loss की हद': 'हर trade का SL 0.75 D1 ATR' },
+  sabak: 'मज़बूत बंद होने के अगले दिन कोई बढ़त नहीं मिली: 281 basket में कुल −$37, PF 1.00, यानी सिक्का उछालने जैसा। DD $1,785।',
   params: { big: 1, edge: 0.2, sl: 0.75, risk: 50, days: 1 }, vary: ['big', 'edge', 'sl', 'risk'],
   make(P) { let D, A, key = -1, side = 0, u = 0, w = 0, end = 0, dq = -1; return {
     init(x) { D = resample(x.B, 1440); A = atr(D, 14); },

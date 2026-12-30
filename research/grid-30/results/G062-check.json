@@ -1,0 +1,108 @@
+{
+ "G062 (wahi niyam)": {
+  "net": 4677.21,
+  "is": 440.85,
+  "oos": 4236.36,
+  "maxDD": 871.03,
+  "pf": 2.8,
+  "winPct": 26.09,
+  "baskets": 69,
+  "ratio": 0.98,
+  "underDays": 602,
+  "sabse badi 5": [
+   [
+    "2025-08-21",
+    "2025-10-17",
+    1927.97
+   ],
+   [
+    "2026-01-09",
+    "2026-01-29",
+    1080.95
+   ],
+   [
+    "2024-03-01",
+    "2024-04-15",
+    865.68
+   ],
+   [
+    "2025-01-09",
+    "2025-02-28",
+    509.21
+   ],
+   [
+    "2023-11-14",
+    "2023-12-04",
+    476.33
+   ]
+  ],
+  "top 3 hatao": 802.6,
+  "top 5 hatao": -182.93
+ },
+ "Bina mausam filter (na shaant, na toofan)": {
+  "net": 4838.52,
+  "is": 652.77,
+  "oos": 4185.75,
+  "maxDD": 861.54,
+  "pf": 2.66,
+  "winPct": 28,
+  "baskets": 75,
+  "ratio": 1.02,
+  "underDays": 591
+ },
+ "Sirf toofan wali shart": {
+  "net": 5299.48,
+  "is": 857.45,
+  "oos": 4442.03,
+  "maxDD": 861.54,
+  "pf": 2.95,
+  "winPct": 30.67,
+  "baskets": 75,
+  "ratio": 1.12,
+  "underDays": 584
+ },
+ "Faisla 10 UTC par": {
+  "net": 4752.78,
+  "is": 384.71,
+  "oos": 4368.07,
+  "maxDD": 845.3,
+  "pf": 2.99,
+  "winPct": 31.88,
+  "baskets": 69,
+  "ratio": 1.02,
+  "underDays": 598
+ },
+ "Faisla 13 UTC par": {
+  "net": 5229.59,
+  "is": 600.97,
+  "oos": 4628.62,
+  "maxDD": 802.03,
+  "pf": 3.21,
+  "winPct": 39.13,
+  "baskets": 69,
+  "ratio": 1.19,
+  "underDays": 590
+ },
+ "Faisla 16 UTC par": {
+  "net": 4324.49,
+  "is": 244.77,
+  "oos": 4079.72,
+  "maxDD": 860.07,
+  "pf": 2.96,
+  "winPct": 44.93,
+  "baskets": 69,
+  "ratio": 0.92,
+  "underDays": 323
+ },
+ "Faisla 19 UTC par": {
+  "net": 4315.61,
+  "is": 159.61,
+  "oos": 4156,
+  "maxDD": 852.39,
+  "pf": 2.88,
+  "winPct": 40.58,
+  "baskets": 69,
+  "ratio": 0.92,
+  "underDays": 323
+ }
+}
