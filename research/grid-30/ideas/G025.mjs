@@ -1,7 +1,7 @@
 import { combine, resample, atr, sma } from '../engine.mjs';
 import G010 from './G010.mjs';
 // Engine 1 = G021 ki dheemi seedhi jaisi ki taisi. Engine 2 = G010 ke wahi signal, bas lot ab us din ke daayre se: 0.01 x round($risk2 / SL ki doori $ me). 0 aaye to us din order hi nahi.
-const slow = (P) => { let D, A, M, dd = -1, best = 0, sl = 0, until = 0; return {
+export const slow = (P) => { let D, A, M, dd = -1, best = 0, sl = 0, until = 0; return {
   init(x) { D = resample(x.B, 1440); A = atr(D, 14); M = sma(D.c, Math.round(P.n)); },
   onBar(x) {
     if (x.nPos && x.bid > best) best = x.bid;

@@ -23,6 +23,8 @@ Usi raat: "ग्रिड ये सिर्फ गोल्ड के लि�
 | `check-day06.mjs` | G022 trend grid vs range grid, G023 har channel ka hissa, G024 katai vs bina katai → `results/G022-check.json`, `G023-check.json`, `G024-check.json` |
 | `check-day07.py` | G025 ki alag Python ginti + sirf NY / har din same lot / hamesha BUY / faisle ka ghanta se tulna, NY daayre aur lot ka saal-wise hisaab → `results/G025-check.json` |
 | `check-day07.mjs` | G026 report card ke saath vs bina, G027 pareeksha ke saath vs bina, G028 kaagazi level ke saath vs bina → `results/G026-check.json`, `G027-check.json`, `G028-check.json` |
+| `check-day08.py` | G029, G031 aur G032 ki alag Python ginti (LIMIT order bhi) + G029 bina teesra engine / G025 ka daanv 1.5 guna, G031 sab SL 2 ATR, G032 chhote din / sirf BUY / sirf SELL se tulna → `results/G029-check.json`, `G031-check.json`, `G032-check.json` |
+| `check-day08.mjs` | G030 ka BUY aur SELL hissa, 1 hi level → `results/G030-check.json` |
 | `check-data.mjs` | sirf jaanch: purana data (nakli candle ke saath) vs saaf data (results/ nahi badalta) |
 
 ## Pakke niyam (23 Dec 2026, badalna mana)
@@ -137,3 +139,25 @@ G026: chaaron grid hamesha chalu +$4,716 (21–23 +$805, DD $1,382), report card
 **Engine ki chhoti baat (nahi badli):** gap ek saath do STOP level paar kar jaaye to pehla level bharta hai, doosra tabhi jab bhaav wapas aakar use dobara paar kare. G003 se ab tak sab ideas par yahi niyam hai. Python jaanch me pehle ek hi order ke tukde alag order maane the, isliye 6 din ka farq ($16.61) aaya tha; ek order = ek saath poora bharna karne par bilkul same.
 
 **Day 7 research (6 web call, poore):** ek hi page padha gaya: Alpha Architect (Mar 2024) par Baur aur Dimpfl ka kaam (US shares, 2000–2021): ghate wale jaldi kaatne se nateeja behtar nahi hua → G027 me yahi baat gold par naapi, wahi nikla. Equity curve se system on / off wala page (Robert Carver, 2015) nahi khul paya, G026 ka vichaar sirf khoj ke sheershakon se. MQL5 ke gold blog Jul 2026 ke baad ke ank rakhte hain, isliye nahi khole. Koi ank ya setting nahi li gayi.
+
+**Day 8:** teen idea alag Python se bilkul same: G029 $9,902.67 (993 basket, DD $1,531.43), G031 $4,916.45 (274, $1,022.86), G032 $1,147.54 (94, $459.25). engine.mjs nahi badla. G025.mjs me sirf `export` juda (G029 usi seedhi ko istemaal karta hai; G025 Python me phir $6,444.50).
+
+| G029 ka sawaal | Net | 21–23 | 24–26 | Max DD | Ratio |
+|---|---|---|---|---|---|
+| G029 | $9,903 | $3,432 | $6,470 | $1,531 | 1.18 |
+| G025 (bina teesra engine) | $6,445 | $2,151 | $4,293 | $1,048 | 1.12 |
+| **G025, daanv 1.5 guna ($112 / $30)** | $9,673 | $3,105 | $6,568 | **$1,392** | **1.27** |
+| Sirf Retest engine, $20 | $3,458 | $1,281 | $2,177 | $1,648 | 0.38 |
+| Retest sirf BUY / sirf SELL | $8,948 / $7,399 | $2,232 / $3,352 | $6,717 / $4,047 | $1,366 / $1,252 | 1.19 / 1.08 |
+| Hamesha BUY (100 din filter nahi) + NY + Retest | $9,522 | $3,478 | $6,044 | $1,744 | 0.99 |
+| Seedhi ka faisla 10 / 13 / 16 / 19 UTC | $9,934 / $9,841 / $9,351 / $9,504 | $3,527 / $3,535 / $3,221 / $3,246 | $6,407 / $6,306 / $6,130 / $6,257 | $1,454 / $1,504 / $1,574 / $1,563 | 1.24 / 1.19 / 1.08 / 1.11 |
+
+**G029 ka PASS G025 se asli sudhaar NAHI hai:** (1) 2021 sudhra (−$291 → +$532) par 2022 bigda (+$594 → −$253); (2) DD 46% badha; (3) naya high na banne ka daur wahi 604 din; (4) sirf lot badhane se (G025 x 1.5) lagbhag wahi net kam DD me milta hai. Tracker me ratio 1.18 sabse upar dikhega, FINAL me **G025 ko hi aage maano** jab tak LOCK kuch aur na kahe. "G025 x 1.5" naya idea nahi hai, sirf lot ka hisaab (ratio 1.12 → 1.27 ka farq shayad lot ke gol hone aur 0.05 ki had se; alag se nahi jaancha).
+
+G031: sab paanch ka SL 2 ATR → +$5,771 DD $1,035 (alag nikaas se behtar), bina 100 din filter +$4,850. Faisla 10 / 13 / 16 / 19 UTC par 21–23 sirf +$40 / +$136 / +$5 / +$48, yaani yeh PASS naazuk hai. G030: BUY +$1,680 (21–23 −$196), SELL +$156 (21–23 −$332), 1 hi level +$797 DD $787.
+
+G032 (94 trade): BUY +$492, SELL +$656, 1 hi level +$499 DD $226; 1 SD wale din +$177 (PF 1.01), 0.5 SD wale din +$1,355 par DD $3,007. 102 signal me se 8 par 0.01 bhi bada tha (chhutti); un par bhi 0.01 lagate to DD $1,438. **Agle kisi din:** G032 ko barabar daanv wale jod me saathi engine banakar dekho (naya ID).
+
+**Day 8 research (3 khoj + 3 page = 6; ek page ne ek redirect diya):** Caporale aur Plastun (CESifo WP 8445, gold 2009–2020): bahut badi chaal wale din, din ke ant tak chaal usi taraf; agle din ka ulta trade random se alag nahi → G032 (2 SD ki had wahin se, 50 din aur lot hamare). Unki ginti me kharch nahi tha aur 59 / 74 trade hi the. CXO Advisory (2020, aadha page band) aur arXiv 2510.23150 (Oct 2025): kai lambai ke trend saath rakhna; nikaas ki seedhi par kuch nahi, G031 hamara apna vichaar. Khoj me MQL5 ke blog dikhe, Jul 2026 ke baad ke ank ho sakte hain isliye nahi khole.
+
+Day 8 me chaaron ke niyam nateeje se pehle likhe gaye (nateeja dekhkar koi niyam / setting nahi badli), par unka alag commit pehle nahi bana (Day 7 me bana tha). Pehle run se pehle ek code ki galti theek hui: portfolio ke andar portfolio engine me nahi chalta, isliye G029 me teeno engine seedhe jode; niyam wahi.
