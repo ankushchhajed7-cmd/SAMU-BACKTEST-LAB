@@ -1,0 +1,207 @@
+{
+ "G060 (wahi niyam)": {
+  "net": 9386.89,
+  "is": 1940.86,
+  "oos": 7446.02,
+  "maxDD": 1115.64,
+  "pf": 3.11,
+  "winPct": 47.83,
+  "baskets": 46,
+  "ratio": 1.53,
+  "underDays": 310,
+  "sabse badi 5": [
+   [
+    "2026-01-22",
+    "2026-01-28",
+    2426.24
+   ],
+   [
+    "2024-03-01",
+    "2024-03-08",
+    1236.36
+   ],
+   [
+    "2025-01-13",
+    "2025-02-06",
+    1023.62
+   ],
+   [
+    "2022-03-01",
+    "2022-03-08",
+    872.37
+   ],
+   [
+    "2022-11-11",
+    "2023-01-18",
+    811.59
+   ]
+  ],
+  "top 3 hatao": 4700.67,
+  "top 5 hatao": 3016.71
+ },
+ "Bina kasav (SL hamesha 3 ATR peeche)": {
+  "net": 9039.92,
+  "is": -460.44,
+  "oos": 9500.37,
+  "maxDD": 1672.88,
+  "pf": 2.96,
+  "winPct": 36.36,
+  "baskets": 33,
+  "ratio": 0.98,
+  "underDays": 354
+ },
+ "SL hamesha 2 ATR peeche": {
+  "net": 13498.27,
+  "is": 2471.46,
+  "oos": 11026.81,
+  "maxDD": 1510.83,
+  "pf": 3.77,
+  "winPct": 42.86,
+  "baskets": 42,
+  "ratio": 1.63,
+  "underDays": 310
+ },
+ "Seedhi nahi, 1 hi level": {
+  "net": 2085.34,
+  "is": 317.49,
+  "oos": 1767.85,
+  "maxDD": 518.26,
+  "pf": 1.9,
+  "winPct": 54.35,
+  "baskets": 46,
+  "ratio": 0.73,
+  "underDays": 313
+ },
+ "Hamesha BUY (na 20 din ka high, na 100 din filter)": {
+  "net": 9458.51,
+  "is": -614.58,
+  "oos": 10073.09,
+  "maxDD": 3209.29,
+  "pf": 1.9,
+  "winPct": 46.51,
+  "baskets": 86,
+  "ratio": 0.54,
+  "underDays": 755
+ },
+ "Bina 100 din filter": {
+  "net": 9168.59,
+  "is": 1722.57,
+  "oos": 7446.02,
+  "maxDD": 1394.08,
+  "pf": 2.82,
+  "winPct": 46,
+  "baskets": 50,
+  "ratio": 1.2,
+  "underDays": 374
+ },
+ "Faisla 1 UTC par": {
+  "net": 10409.54,
+  "is": 1784.22,
+  "oos": 8625.32,
+  "maxDD": 1053.84,
+  "pf": 3.27,
+  "winPct": 50,
+  "baskets": 44,
+  "ratio": 1.8,
+  "underDays": 310
+ },
+ "Faisla 4 UTC par": {
+  "net": 9502.05,
+  "is": 2045.12,
+  "oos": 7456.93,
+  "maxDD": 1088.58,
+  "pf": 3.3,
+  "winPct": 48.89,
+  "baskets": 45,
+  "ratio": 1.59,
+  "underDays": 304
+ },
+ "Faisla 10 UTC par": {
+  "net": 9514.43,
+  "is": 1425.4,
+  "oos": 8089.03,
+  "maxDD": 1135.33,
+  "pf": 3,
+  "winPct": 48.94,
+  "baskets": 47,
+  "ratio": 1.53,
+  "underDays": 327
+ },
+ "Faisla 13 UTC par": {
+  "net": 10242.11,
+  "is": 1251.44,
+  "oos": 8990.68,
+  "maxDD": 1228.01,
+  "pf": 3.06,
+  "winPct": 48.98,
+  "baskets": 49,
+  "ratio": 1.52,
+  "underDays": 327
+ },
+ "Faisla 16 UTC par": {
+  "net": 8526.01,
+  "is": 414.59,
+  "oos": 8111.43,
+  "maxDD": 1271.53,
+  "pf": 2.74,
+  "winPct": 52,
+  "baskets": 50,
+  "ratio": 1.22,
+  "underDays": 329
+ },
+ "Faisla 19 UTC par": {
+  "net": 7328.74,
+  "is": -242.83,
+  "oos": 7571.57,
+  "maxDD": 1563.26,
+  "pf": 2.23,
+  "winPct": 50,
+  "baskets": 52,
+  "ratio": 0.85,
+  "underDays": 353
+ },
+ "Spread 0.1": {
+  "net": 9408.89,
+  "is": 1951.16,
+  "oos": 7457.72,
+  "maxDD": 1114.94,
+  "pf": 3.11,
+  "winPct": 47.83,
+  "baskets": 46,
+  "ratio": 1.54,
+  "underDays": 310
+ },
+ "Spread 0.3": {
+  "net": 10602.73,
+  "is": 1930.56,
+  "oos": 8672.16,
+  "maxDD": 1116.34,
+  "pf": 3.43,
+  "winPct": 48.89,
+  "baskets": 45,
+  "ratio": 1.73,
+  "underDays": 310
+ },
+ "Spread 0.5": {
+  "net": 10559.53,
+  "is": 1909.96,
+  "oos": 8649.56,
+  "maxDD": 1117.74,
+  "pf": 3.41,
+  "winPct": 48.89,
+  "baskets": 45,
+  "ratio": 1.72,
+  "underDays": 310
+ },
+ "Lot aadha ($75)": {
+  "net": 2767.05,
+  "is": 916.43,
+  "oos": 1850.62,
+  "maxDD": 760.68,
+  "pf": 2.12,
+  "winPct": 45.95,
+  "baskets": 37,
+  "ratio": 0.66,
+  "underDays": 311
+ }
+}

@@ -1,0 +1,39 @@
+{
+ "G063 (wahi niyam)": {
+  "net": 6654.74,
+  "is": 2188.48,
+  "oos": 4466.25,
+  "maxDD": 1010.96,
+  "pf": 1.6,
+  "winPct": 37.08,
+  "baskets": 766,
+  "ratio": 1.2,
+  "underDays": 603,
+  "deewar lagi": [
+   "2021-06-15",
+   "2026-05-14"
+  ]
+ },
+ "Deewar nahi (G025)": {
+  "net": 6444.5,
+  "is": 2151.26,
+  "oos": 4293.24,
+  "maxDD": 1048.18,
+  "pf": 1.57,
+  "winPct": 36.74,
+  "baskets": 773,
+  "ratio": 1.12,
+  "underDays": 603
+ },
+ "Deewar $150": {
+  "net": 6417.81,
+  "is": 2192.59,
+  "oos": 4225.22,
+  "maxDD": 928.45,
+  "pf": 1.63,
+  "winPct": 36.82,
+  "baskets": 717,
+  "ratio": 1.26,
+  "underDays": 311
+ }
+}
