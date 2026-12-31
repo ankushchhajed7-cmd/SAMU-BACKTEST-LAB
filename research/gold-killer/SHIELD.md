@@ -1006,3 +1006,31 @@ Hard $4,000 = $10k ka **40%**. Saal-wise hard / blown: 2021 2/0 · 2022 1/0 · 2
 - **$0.26: PBO 0.734 > 0.5 → "achha daur"**: cell ka chunaav OOS me median se neeche; IS-best 37% jode me v1.13 se bhi peeche. Pehle-se-tay shart "PBO < 0.2 **dono** spread" → **FAIL**.
 - Isliye **B165 ⭐⭐⭐ hi** (⭐⭐⭐⭐ nahi — test 20 ka Exness pathaar 3 / 9 bhi abhi FAIL). B192 process naap ho gaya. B193 card: D1 = kam manfi poonch (asli sudhaar ka saboot), par GK abhi bhi poonch ke hisaab se ghaate ka sauda. B71: v1.13 ka DD jhund se — D1 jhund todta.
 - Agla imaandar kadam: D1 ka cell **pehle se fix** (dm15 c0.7, test 19) — naya Exness data aane par sirf usi cell ka forward naap; "best cell" dobara mat chuno.
+
+# Test 23 — B202 "bar ka raasta" pathaar: v1.13 vs B165 D1 har intrabar raaste par (31 Dec 2026, Lab v0.9.96)
+
+**Script:** `b202.mjs` (niyam header me, run se pehle tay), raw `shield-result-b202.txt`. **Koi naya trading niyam nahi.** Engine me `path` option (`barPath()`): `auto` (purana default — close ki disha se bull O-L-H-C / bear O-H-L-C; Exness v1.13 $5,659 / DD $3,772 same, saare `tests/*.test.js` PASS), `ohlc`, `olhc`, `mc` (MultiCharts: Open High ke paas → O-H-L-C), `adv` (bar ke open par jis basket ka |floating| bada uske khilaaf extreme pehle), `bb` (random kram, P(High pehle) = L-pehle raaste ki lambai ÷ jod; 20 seed 2101–2120). Har raaste par v1.13 aur D1 (dmax 15%, eps 1.5%, cut 0.7) dono usi raaste par.
+
+**Data:** Exness gold M1 INVESTOR-ID se 31 Dec 17:14 IST ko dobara li (sirf CSV, `.json` nahi), md5 same → **10 Aug 2026 20:26 → 19 Nov 2026 14:24 UTC** (naya data nahi). Dukascopy 2021 → 4 Dec 2026 (har saal $10k alag).
+
+**Pehle se tay shart:** raaste ka PASS = Exness D1 max DD < v1.13 AUR net ≥ v1.13, AUR 6 saal apna spread D1 sabse bura saal-DD < v1.13 AUR net ≥ v1.13. Kul 6 (auto / ohlc / olhc / mc / adv / bb; bb = 20 me ≥ 16) me ≥ 5 → "raasta-pakka", warna "raasta-naazuk".
+
+## Nateeja — **RAASTA-NAAZUK (3 / 6)**
+| Raasta | Exness v1.13 net / DD | Exness D1 net / DD | 6 saal apna v1.13 net / saal-DD / hard | 6 saal apna D1 | $0.26 v1.13 → D1 net | PASS |
+|---|---|---|---|---|---|---|
+| auto (purana) | $5,659 / $3,772 | $5,933 / $3,176 | −$30,876 / $11,286 / 19 | −$10,639 / $9,016 / 9 | −$8,448 → −$119 | ✅ |
+| ohlc | $2,361 / $4,211 | $1,817 / $4,194 | −$73,799 / $14,227 / 30 | −$22,829 / $10,695 / 12 | −$45,848 → −$12,988 | ❌ (Exness net) |
+| olhc | $2,690 / $4,615 | $6,567 / $3,543 | −$56,285 / $11,809 / 24 | −$14,898 / $11,694 / 11 | −$28,356 → −$15,024 | ✅ |
+| mc | $5,697 / $3,771 | $5,957 / $3,175 | −$28,805 / $11,328 / 19 | −$15,445 / $10,640 / 10 | −$12,010 → **+$7,577** | ✅ |
+| adv | $2,721 / $4,493 | $6,639 / $3,655 | −$77,296 / $12,451 / 29 | −$29,238 / **$14,150** / 14 | −$32,689 → −$21,112 | ❌ (saal-DD) |
+| bb 20 seed (median) | $6,025 / $3,924 | $5,733 / $3,585 | −$45,198 | −$23,355 | −$19,632 → −$15,340 | ❌ (4 / 20 PASS) |
+
+**25 raaste (5 + 20 bb) par D1 vs v1.13 ginti:** Exness DD kam 24 / 25, **Exness net kam nahi sirf 10 / 25**; 6 saal apna net behtar 24 / 25, saal-DD kam 20 / 25, hard kam 25 / 25; $0.26 net behtar 18 / 25, saal-DD kam 23 / 25. bb me 16 seed ka FAIL zyadatar Exness net (D1 $100–$800 kam) se; 2102 / 2105 / 2106 / 2118 me 6 saal saal-DD bhi bada (D1 2026 akela −$19.9k … −$26.9k).
+
+**Ghatna kahan:** Exness M1 bar me 94.3% ki range ≥ $0.80 (gap), aur fill + close ghatna ka 98–99.6% aise bar me; Dukascopy 6 saal me 31.1% bar, ghatna ka 63–71%. Yaani Exness 101 din ka har nateeja lagbhag poora intrabar kram par tika.
+
+## Seekh
+1. **Purana `auto` raasta v1.13 ke liye sabse meherbaan raaston me se:** 6 saal v1.13 −$30,876 (auto) vs bb median −$45,198, ohlc −$73,799, adv −$77,296; Exness 25 me se 6 raaste par v1.13 net < $2,400 aur ek hard basket. Test 1–22 ke saare v1.13 / variant number isi ek raaste ke the → GK ka asli nateeja upar dikhe se kharab ho sakta (asli tick data ke bina pakka nahi).
+2. **D1 ka "6 saal nuksaan aadha" lagbhag har raaste par tika** (24 / 25 net, 25 / 25 hard kam) — ye B165 ka mazboot hissa. **Kamzor hissa:** Exness 101 din par "net kam nahi" sirf 10 / 25, aur kuch raaston par saal-DD bada.
+3. Pehle se tay shart → **B165 ⭐⭐⭐ par "raasta-naazuk" jhanda**; "BANA SAKTE HAIN" ki ginti me tabhi jab Exness real-tick khidki par bhi tike (B202 Dhyan c). ⭐⭐⭐⭐ nahi (test 20 / 22 pehle se).
+4. Aage ke har Shield test me kam se kam {auto, ohlc, olhc, mc, adv} + bb 10 seed — ek raaste ka FAIL / PASS ab akela faisla nahi.

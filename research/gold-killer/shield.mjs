@@ -167,6 +167,23 @@ export function crossStudy(M, rf, from = 0, to = M.n) {
   return r;
 }
 
+// Test 23 B202 (31 Dec 2026): M1 bar ke andar bhaav ka raasta. 'auto' = purana (close ki disha: bull O-L-H-C, bear O-H-L-C) — default, purane number same.
+//  'ohlc' hamesha O-H-L-C; 'olhc' hamesha O-L-H-C; 'mc' MultiCharts (Open High ke paas -> O-H-L-C, warna O-L-H-C);
+//  'adv' khuli basket ke khilaaf extreme pehle (bar ke OPEN par jis side ka |floating| bada: BUY -> Low pehle, SELL -> High pehle; koi khuli nahi -> auto);
+//  'bb' random kram, seed C.seed: P(High pehle) = L-pehle raaste ki lambai / dono lambai ka jod (chhota raasta zyada sambhav — Brownian-bridge jaisa sasta roop).
+export function barPath(P, o, h, l, c, side, prof, sp, PR) {
+  const up = [o, l, h, c], dn = [o, h, l, c];
+  if (!P || P === 'auto') return c >= o ? up : dn;
+  if (P === 'ohlc') return dn;
+  if (P === 'olhc') return up;
+  if (P === 'mc') return (h - o) <= (o - l) ? dn : up;
+  if (P === 'adv') { const B = side[0], S = side[1], pb = B.pos.length ? Math.abs(prof(B, o, o + sp)) : -1, ps = S.pos.length ? Math.abs(prof(S, o, o + sp)) : -1;
+    if (pb < 0 && ps < 0) return c >= o ? up : dn; return pb >= ps ? up : dn; }
+  if (P === 'bb') { const lenH = (h - o) + (h - l) + (c - l), lenL = (o - l) + (h - l) + (h - c), tot = lenH + lenL;
+    return PR() < (tot > 0 ? lenL / tot : 0.5) ? dn : up; }
+  throw new Error('path? ' + P);
+}
+
 export function runShield(M, cfg, from = 0, to = M.n) {
   const C = Object.assign({}, BASE, cfg);
   const r2 = x => Math.round(x * 100) / 100;
@@ -180,6 +197,8 @@ export function runShield(M, cfg, from = 0, to = M.n) {
   const val = (p, b, a) => p.s > 0 ? (b - p.e) * p.lot * 100 : (p.e - a) * p.lot * 100;
   const prof = (S, b, a) => S.pos.reduce((x, p) => x + val(p, b, a), 0);
   const side = [1, -1].map(d => ({ d, pos: [], pend: null, nb: 0, mae: 0, t0: 0, lv: 0, cut: 0, bank: 0 }));
+  let prS = C.seed || 2021; const PR = () => (prS = (prS * 16807) % 2147483647) / 2147483647; for (let w = 0; w < 5; w++) PR();
+  let curWide = false, wideBars = 0, evN = 0, evWide = 0;   // B202: kitni ghatna (fill / close) aise bar me jahan H - L >= gap
   let pbN = 0, pbSum = 0, pbBank = 0;
   const ist = t => (Math.floor((t + 19800) / 60) % 1440 + 1440) % 1440;
   let bal = C.balance, peak = C.balance, maxDD = 0, maxDDpct = 0, pnl = 0, worstFloat = 0, bPeak = C.balance, balDD = 0;
@@ -190,6 +209,7 @@ export function runShield(M, cfg, from = 0, to = M.n) {
   const swOk = (S, b, i) => { const t0 = Math.floor(S.t0 / 900) * 900, a = A15[i] || 0;
     return S.d > 0 ? (SW.Lt[i] >= t0 && b >= SW.L[i] - C.sw.k * a) : (SW.Ht[i] >= t0 && b <= SW.H[i] + C.sw.k * a); };
   const closeSide = (S, b, a, t, why) => {
+    evN++; if (curWide) evWide++;
     const fpl = prof(S, b, a); bal += fpl; if (bal > bPeak) bPeak = bal; if (bPeak - bal > balDD) balDD = bPeak - bal;
     const pl = fpl + S.cut;
     if (C.pb && pl > 0) for (const O of side) if (O !== S && O.pos.length) { O.bank += C.pb.share * pl; pbBank += C.pb.share * pl; }
@@ -219,6 +239,7 @@ export function runShield(M, cfg, from = 0, to = M.n) {
   const EF = C.ef ? { day: -1, ema: C.balance, s: 1, days: 0, half: 0, sSum: 0 } : null, efA = C.ef ? 2 / (C.ef.N + 1) : 0;
   for (let i = from; i < to; i++) {
     const t = M.t[i], sp = M.s[i] || 0.2, o = M.o[i], h = M.h[i], l = M.l[i], c = M.c[i], m = ist(t);
+    curWide = h - l >= C.gap; if (curWide) wideBars++;
     const exDir = C.ex ? (C.ex.map.get(Math.floor(t / 86400)) || 0) : 0; if (exDir) exDays.add(Math.floor(t / 86400));
     let vs = C.vt ? (C.vt.map.has(Math.floor(t / 86400)) ? C.vt.map.get(Math.floor(t / 86400)) : 1) : 1;
     if (EF) { const dd = Math.floor(t / 86400);
@@ -242,7 +263,7 @@ export function runShield(M, cfg, from = 0, to = M.n) {
     let hi5 = -1e9, lo5 = 1e9;
     for (let j = Math.max(from, i - 4); j < i; j++) if (M.t[j] + 60 > armT0) { hi5 = Math.max(hi5, M.h[j]); lo5 = Math.min(lo5, M.l[j]); }
     const ref15 = t - armT0 < 900 ? armPx : (i - 15 >= from ? M.o[i - 15] : armPx);
-    const path = c >= o ? [o, l, h, c] : [o, h, l, c];
+    const path = barPath(C.path, o, h, l, c, side, prof, sp, PR);
     for (const b of path) {
       const a = b + sp;
       if (armed) {   // SAFE EXIT
@@ -287,6 +308,7 @@ export function runShield(M, cfg, from = 0, to = M.n) {
           const e = S.d > 0 ? Math.max(a, S.pend.px) : Math.min(b, S.pend.px);
           if (!n) { S.t0 = t; S.vs = sc; S.ki = nStart; S.m5 = 1; if (C.lsf5) S.s5 = C.lsf5(nStart); nStart++; if (DM) { DM.seq.push(sc); DM.seq5.push(1); } }
           if (DM && n && k >= 5 && !deep) { S.m5 = Math.min(S.m5, sc); DM.seq5[S.ki] = S.m5; }
+          evN++; if (curWide) evWide++;
           S.pos.push({ s: S.d, e, lot, dp: !!deep }); S.pend = null; if (deep) S.nb++; else { S.lv = k; if (k === 5) S.t5 = t; }
         }
       }
@@ -318,7 +340,7 @@ export function runShield(M, cfg, from = 0, to = M.n) {
   const net = pnl + openPL;
   const ui = Math.sqrt(R.reduce((x, y) => x + y * y, 0) / Math.max(1, R.length));
   if (C.eqDay) EQD.set(Math.floor(M.t[L] / 86400), net);
-  return { EQD, net, openPL, maxDD, maxDDpct, balDD, worstFloat, blows, baskets, starts, safeN, ui, rfN, rfBlock, swBlock, exBlock, exDays: exDays.size, jfN, jfBlock, vtBlock, vtOffDays: vtOff.size, tgBlock, mfElig, mfOn, mfBlock, pbN, pbSum, pbBank, efDays: EF ? EF.days : 0, efHalf: EF ? EF.half : 0, efAvg: EF && EF.days ? EF.sSum / EF.days : 1, wxN, wxCut, dmTrig: DM ? DM.trig : 0, dmRestart: DM ? DM.rs : 0, dmSeq: DM ? DM.seq : null, dmSeq5: DM ? DM.seq5 : null, R, martin: ui > 0 ? (net / C.balance * 100) / ui : null,
+  return { wideBars, evN, evWide, EQD, net, openPL, maxDD, maxDDpct, balDD, worstFloat, blows, baskets, starts, safeN, ui, rfN, rfBlock, swBlock, exBlock, exDays: exDays.size, jfN, jfBlock, vtBlock, vtOffDays: vtOff.size, tgBlock, mfElig, mfOn, mfBlock, pbN, pbSum, pbBank, efDays: EF ? EF.days : 0, efHalf: EF ? EF.half : 0, efAvg: EF && EF.days ? EF.sSum / EF.days : 1, wxN, wxCut, dmTrig: DM ? DM.trig : 0, dmRestart: DM ? DM.rs : 0, dmSeq: DM ? DM.seq : null, dmSeq5: DM ? DM.seq5 : null, R, martin: ui > 0 ? (net / C.balance * 100) / ui : null,
     maxLv: Math.max(0, ...baskets.map(x => x.lv), ...side.map(S => S.lv)), worstBasket: Math.min(0, ...baskets.map(x => x.pl)), days: (M.t[L] - M.t[from]) / 86400 };
 }
 
