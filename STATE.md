@@ -2,7 +2,9 @@
 
 ## Current version
 
-**GRID 30:** Day 9/30, 31 Dec 2026 (branch `feature-grid30-day09`) — 4 naye idea, gold 2021 → Jun 2026 (saaf data): **G066 Noose New York Duo Grid PASS 6/6** +$11,844 DD $1,200 PF 1.90, ratio 1.80 (ab tak sabse achha), 21–23 +$3,851 (G060 + New York $20 ek khaate me; 2021 −$304) · **G065 Hard Cap Noose Grid PASS 6/6** +$9,014 DD $970 PF 2.96, ratio 1.69 (G060 ka pehla SL kabhi $150 se bada nahi; farq sirf 11 basket) · **G068 Second Wind Grid PASS 6/6** +$3,236 DD $616 PF 3.56 (sirf 32 basket, kachcha; pehli toot par +$4,406) · G067 Night Buy Day Sell Grid FAIL 3/6 +$1,787 DD $1,154, 21–23 −$273. Kul 68/120, PASS 14. Chaaron alag Python se bilkul same. Selection bias hai, LOCK band, asli jaanch FINAL me. G033–G064 ke "doosre pair" ke gayab ank wapas bhare (mukhya ank same). Bas `research/grid-30/`, EA / app nahi chhua. Agla: Day 10, G069 se.
+**SAMU 3 Color Scalper v1.05** (branch `feature-samu-3color-v1.05`), 31 Dec 2026 raat — **auto alert** (Ankush: "बाय एंट्री के बाद auto alert का option add करना है"; "Trading view का paid plan नहीं है मेरा"). File `indicators/SAMU 3 Color Scalper v1.05.pine`. **Badlav:** naya input group "7) Auto alert" — 5 alag on/off (default sab chalu): BUY entry, SELL entry, TP1 laga, SL laga, trend khatm (peeli). Sab `alert()` se, isliye TradingView me EK alert ("Any alert() function call") se sab aate hain (free plan me alert kam milte hain, isliye ek hi). Message me symbol, timeframe, BUY/SELL, Entry, TP1, SL (+ BUY/SELL STOP, TP/SL par bhaav). Entry/exit alert candle band hone par (repaint nahi); TP1/SL alert candle ke beech chhoote hi, har trade me ek hi baar (`varip`). SL yahan sirf jaankari hai, rang sirf ATR trailing exit par peela hota hai (v1.02 jaisa). 2 naye alertcondition bhi (🎯 TP1 लगा, 🛑 SL लगा). Rang, candles, 3 lines v1.04 jaise. **Mobile paste:** sirf aakhri 5 alert line me 4 space indent (Pine me `if` ke bina alert() nahi chalta), baaki koi indent/khali line nahi. **Jaanch:** TextToQuant poori file compile 0 error (28 plot). **Nahi jaancha:** TradingView par asli alert aana, Ankush karega. Webhook nahi (paid).
+
+Pichhla: **GRID 30:** Day 9/30, 31 Dec 2026 (branch `feature-grid30-day09`) — 4 naye idea, gold 2021 → Jun 2026 (saaf data): **G066 Noose New York Duo Grid PASS 6/6** +$11,844 DD $1,200 PF 1.90, ratio 1.80 (ab tak sabse achha), 21–23 +$3,851 (G060 + New York $20 ek khaate me; 2021 −$304) · **G065 Hard Cap Noose Grid PASS 6/6** +$9,014 DD $970 PF 2.96, ratio 1.69 (G060 ka pehla SL kabhi $150 se bada nahi; farq sirf 11 basket) · **G068 Second Wind Grid PASS 6/6** +$3,236 DD $616 PF 3.56 (sirf 32 basket, kachcha; pehli toot par +$4,406) · G067 Night Buy Day Sell Grid FAIL 3/6 +$1,787 DD $1,154, 21–23 −$273. Kul 68/120, PASS 14. Chaaron alag Python se bilkul same. Selection bias hai, LOCK band, asli jaanch FINAL me. G033–G064 ke "doosre pair" ke gayab ank wapas bhare (mukhya ank same). Bas `research/grid-30/`, EA / app nahi chhua. Agla: Day 10, G069 se.
 
 Pichhla: **GOLD VOICE SIGNAL** (branch `feature-gold-voice-signal`), 31 Dec 2026 raat — **GOLD-SIGNAL-VOICE APK ke liye GitHub analysis ke niyam** (Ankush: "हाँ, पहला रास्ता"). Naya `research/gold-voice-signal/` (`rules.py` = GOLD-SIGNAL-VOICE `tools/rules.py`, `bt.py`, `variants.py`, `REPORT.md`). Dukascopy XAUUSD M1 2021→Dec 2026, 0.01 lot: V1 MARKET (routine jaisa) −$397 DD $731; V4 LIMIT $5 + ATR≥30 +$758 DD $241 par 2021–23 −$60; koi roop dono aadhe plus nahi → sirf haal ka daur. App analysis band, Ankush ka faisla.
 
@@ -269,6 +271,7 @@ Pichhla: **v0.9.34** (branch `feature-v0.9.34`), 15 Dec 2026 — **LONG-HOLD GOL
 ## Files
 | File | Kaam |
 |---|---|
+| `indicators/SAMU 3 Color Scalper v1.05.pine` | v1.05: v1.04 + auto alert (BUY, SELL, TP1, SL, exit; ek "Any alert() function call" alert) |
 | `indicators/SAMU 3 Color Scalper v1.04.pine` | v1.04: v1.03 + chalu trade ki Entry / TP1 / SL lines |
 | `indicators/preview-v1.04/` | v1.04 ki 2 preview tasveer |
 | `indicators/SAMU 3 Color Scalper v1.03.pine` | v1.03: rang candles par (chart ke upar), line option me default band |
@@ -389,7 +392,7 @@ Pichhla: **v0.9.34** (branch `feature-v0.9.34`), 15 Dec 2026 — **LONG-HOLD GOL
 - Ankush (19 Nov): "Final karna" → naam **Trend Pyramid Grid v1.00**, EA bana (PAPER default). Agla: compile + PAPER forward test
 
 ## Pending / next
-- [ ] **SAMU 3 Color Scalper v1.04**: Ankush purana hata kar v1.04 paste kare, XAUUSD 5m par candles + 3 lines dekhe. Jo badalna ho wo uske kehne par v1.05.
+- [ ] **SAMU 3 Color Scalper v1.05**: Ankush purana hata kar v1.05 paste kare, ek "Any alert() function call" alert banaye, phone par alert aaye ya nahi dekhe. Jo badalna ho wo uske kehne par v1.06.
 - [ ] **EMA DEMO chal raha hai** (`live/ema-demo/`, start 29 Dec 2026 13:30 IST): 29 Jan 2027 ko Ankush ke saath pehli jaanch, 29 Mar 2027 ko faisla. `config.json` badalna nahi. $100 par gold khaate khatam ho sakte hain (12 me 4 shuruaat), tab `poora` dekhna.
 - [x] **R01 US OIL EMA 4h**: PASS (nyoontam), EA nahi. LOCK (1 Oct 2026 se) R01 ke liye abhi band.
 - [ ] 📌 **REMINDER list → `REMINDER.md`** (Ankush 29 Dec 2026): R01 Out-of-sample test (plan dikhaya 29 Dec, confirm baaki), R02 Shadow Account, R03 Live suraksha (Ankush ke chune), R04–R09 baaki idea, IN01–IN07 Indian market (aage banana hai). Naya kaam plan karte waqt yeh file dekhna. **Sirf yaad ke liye, Ankush ke kehne se pehle build nahi.**

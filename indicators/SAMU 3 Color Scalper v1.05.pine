@@ -1,0 +1,357 @@
+//@version=6
+// SAMU 3 Color Scalper v1.05 - Ankush ke liye, sirf apne istemal ke liye (personal use).
+// Ek line, sirf 3 rang: HARI = BUY trend, LAAL = SELL trend, PEELI = ruko / no trade.
+// Niyam: peeli ke baad hari = BUY, peeli aane tak rakho. Peeli ke baad laal = SELL, peeli aane tak rakho.
+// Disha (direction) wala hissa "Confluence by Niraj" (c) NSFX se liya aur badla gaya (derivative work).
+// Licence: CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/ - bechna ya paid EA/app me dalna mana.
+// Zone ka ganit "Adaptive Demand & Supply Zones" page par likhe formula se, unka code copy nahi kiya.
+// Regime (efficiency ratio + slope) aur N candle confirm ka idea "Market Regime Dynamics", aur relative volatility ka idea
+// "Relative Volatility Dynamics" se - dono (c) QuantNomad, Mozilla Public License 2.0 https://mozilla.org/MPL/2.0/ (idea liya, code apna).
+// Mobile paste ke liye: koi khali line nahi, indent sirf aakhri 5 alert lines me. Rang sirf candle band hone par badalta hai (repaint nahi).
+// v1.04: trend ke beech rang nahi badalta. Hari/laal sirf ek exit par khatm hoti hai: ATR trailing stop (bhaav trend ke saath
+// aage badhta stop) ke paar candle band. Exit ke baad peeli, aur kuch peeli candle ke baad hi naya trend. Line ZLSMA jaisi smooth.
+// v1.03: rang candles par (body, border, wick ek rang), line option me (default band). Indicator chart ke upar banta hai.
+// v1.04: chalu trade ki sirf 3 lines - Entry (safed), TP1 (hari dashed), SL (laal dashed); trade khatm (peeli) hote hi chhup jaati hain.
+// v1.05: auto alert - BUY entry, SELL entry, TP1 laga, SL laga, trend khatm (peeli). Har ek ka alag on/off. TradingView me EK alert
+// "Any alert() function call" se sab aate hain. Sirf neeche ke 5 "if" ki agli line ke shuru me 4 space hain - wo zaroori hain, mat hatana.
+indicator("SAMU 3 Color Scalper v1.05", shorttitle = "SAMU 3C v1.05", overlay = true, max_labels_count = 50, behind_chart = false)
+// ---------- INPUTS ----------
+string G0 = "1) Line aur dikhawa"
+string G1 = "2) Disha - Niraj ki 3 jaanch"
+string G2 = "3) Filters (inme se koi fail = PEELI)"
+string G3 = "4) Zone (ADSZ) - ulta zone me entry nahi"
+string G4 = "5) Entry, SL, TP1"
+int lineLen = input.int(50, "Line ZLSMA length", minval = 2, group = G0, display = display.none)
+bool colorCandles = input.bool(true, "Candles ko rang do (hari / laal / peeli)", group = G0, display = display.none)
+bool showLine = input.bool(false, "Line bhi dikhao", group = G0, display = display.none)
+bool showLines = input.bool(true, "Chalu trade ki 3 lines (Entry, TP1, SL)", group = G0, display = display.none)
+bool showLabel = input.bool(false, "Bada label box (Entry, STOP, SL, TP1)", group = G0, display = display.none)
+int dirNeed = input.int(2, "Niraj ki 3 me se kitni jaanch ek taraf (entry)", minval = 1, maxval = 3, group = G1, display = display.none)
+bool showDash = input.bool(true, "Dashboard dikhao", group = G0, display = display.none)
+bool showZones = input.bool(false, "Zone level dikhao", group = G0, display = display.none)
+int rsiLen = input.int(9, "RSI length", minval = 2, group = G1, display = display.none)
+int fastLen = input.int(5, "Kalman fast", minval = 2, group = G1, display = display.none)
+int slowLen = input.int(21, "Kalman slow", minval = 2, group = G1, display = display.none)
+int arsiLen = input.int(9, "Adaptive RSI length", minval = 2, group = G1, display = display.none)
+float kProcN = input.float(0.01, "ARSI Kalman Proc N", minval = 0.0001, step = 0.001, group = G1, display = display.none)
+float kMeasN = input.float(0.10, "ARSI Kalman Meas N", minval = 0.0001, step = 0.01, group = G1, display = display.none)
+int stAtrLen = input.int(10, "ARSI Supertrend ATR", minval = 1, group = G1, display = display.none)
+float stFactor = input.float(1.5, "ARSI Supertrend factor", minval = 0.1, step = 0.1, group = G1, display = display.none)
+int swingLen = input.int(3, "Swing length (structure)", minval = 2, maxval = 20, group = G1, display = display.none)
+bool htfOn = input.bool(true, "Bade timeframe ki haan", group = G2, display = display.none)
+string htfTf = input.timeframe("15", "Bada timeframe", group = G2, display = display.none)
+int hSlowLen = input.int(21, "Bade TF ki EMA (close iske upar = UP)", minval = 3, group = G2, display = display.none)
+bool volOn = input.bool(true, "Volume / dabav ki haan", group = G2, display = display.none)
+int volLen = input.int(10, "Volume candles", minval = 2, group = G2, display = display.none)
+float volMin = input.float(50.0, "Kam se kam dabav %", minval = 50.0, maxval = 90.0, step = 1.0, group = G2, display = display.none)
+bool atrOn = input.bool(true, "Sust bazaar = PEELI (relative volatility kam)", group = G2, display = display.none)
+bool spikeOn = input.bool(true, "Bahut tez uchhal (news jaisa) = PEELI", group = G2, display = display.none)
+int atrLen = input.int(14, "ATR length", minval = 1, group = G2, display = display.none)
+int atrAvgLen = input.int(50, "Volatility average (pichhli candles)", minval = 10, group = G2, display = display.none)
+float atrMinRatio = input.float(0.6, "Relative volatility kam se kam", minval = 0.1, maxval = 2.0, step = 0.05, group = G2, display = display.none)
+float rvMax = input.float(2.5, "Relative volatility zyada se zyada", minval = 1.2, maxval = 10.0, step = 0.1, group = G2, display = display.none)
+bool regOn = input.bool(true, "Range bazaar = PEELI (efficiency ratio + slope)", group = G2, display = display.none)
+int erLen = input.int(14, "Efficiency / slope candles", minval = 3, group = G2, display = display.none)
+float erMin = input.float(0.20, "Efficiency kam se kam (0-1)", minval = 0.0, maxval = 1.0, step = 0.05, group = G2, display = display.none)
+float slopeMin = input.float(0.0, "Slope kam se kam (ATR per candle)", minval = 0.0, step = 0.01, group = G2, display = display.none)
+int confN = input.int(1, "Naya rang kitni band candles se pakka (1 = turant)", minval = 1, maxval = 5, group = G2, display = display.none)
+bool adxOn = input.bool(true, "Trend dheela = PEELI (ADX)", group = G2, display = display.none)
+int adxLen = input.int(10, "ADX length", minval = 2, group = G2, display = display.none)
+float adxMin = input.float(15.0, "ADX kam se kam", minval = 1.0, step = 1.0, group = G2, display = display.none)
+bool lineExit = input.bool(true, "Entry sirf line ke sahi taraf close par", group = G2, display = display.none)
+string G5 = "6) Exit - trend kab khatm"
+int trAtrLen = input.int(14, "Exit ATR length", minval = 1, group = G5, display = display.none)
+float trMult = input.float(2.5, "Exit stop doori (ATR x)", minval = 0.5, step = 0.1, group = G5, display = display.none)
+int coolN = input.int(3, "Exit ke baad kam se kam peeli candles", minval = 1, maxval = 50, group = G5, display = display.none)
+bool zoneOn = input.bool(true, "Zone filter chalu", group = G3, display = display.none)
+bool useDaily = input.bool(true, "Daily zone", group = G3, display = display.none)
+bool useWeekly = input.bool(true, "Weekly zone", group = G3, display = display.none)
+bool useStrong = input.bool(true, "Strong zone (entry rokta)", group = G3, display = display.none)
+bool useWeak = input.bool(false, "Weak zone (sirf entry)", group = G3, display = display.none)
+float slMinAtr = input.float(0.5, "SL kam se kam (ATR)", minval = 0.1, step = 0.1, group = G4, display = display.none)
+float slMaxAtr = input.float(1.5, "SL zyada se zyada (ATR)", minval = 0.2, step = 0.1, group = G4, display = display.none)
+float structBuf = input.float(0.25, "SL swing ke paar buffer (ATR)", minval = 0.0, step = 0.05, group = G4, display = display.none)
+float tpRR = input.float(1.0, "TP1 = SL x", minval = 0.2, step = 0.1, group = G4, display = display.none)
+float stopBufAtr = input.float(0.1, "BUY STOP / SELL STOP candle ke paar (ATR)", minval = 0.0, step = 0.05, group = G4, display = display.none)
+string G6 = "7) Auto alert (TradingView me Any alert() function call)"
+bool alBuy = input.bool(true, "BUY entry par alert", group = G6, display = display.none)
+bool alSell = input.bool(true, "SELL entry par alert", group = G6, display = display.none)
+bool alTp = input.bool(true, "TP1 lagne par alert", group = G6, display = display.none)
+bool alSl = input.bool(true, "SL lagne par alert", group = G6, display = display.none)
+bool alExit = input.bool(true, "Trend khatm (peeli) par alert", group = G6, display = display.none)
+// ---------- RANG ----------
+color colG = color.new(#00c853, 0)
+color colR = color.new(#ff1744, 0)
+color colY = color.new(#ffd600, 0)
+// ---------- 1) KALMAN RSI (Niraj) ----------
+float rsiV = ta.rsi(close, rsiLen)
+var float kfX = na
+var float kfP = 1.0
+var float ksX = na
+var float ksP = 1.0
+float kfK = kfP / (kfP + 0.01)
+kfX := nz(kfX, rsiV) + kfK * (rsiV - nz(kfX, rsiV))
+kfP := (1.0 - kfK) * kfP + 0.001
+float ksK = ksP / (ksP + 0.01 * (float(slowLen) / fastLen))
+ksX := nz(ksX, rsiV) + ksK * (rsiV - nz(ksX, rsiV))
+ksP := (1.0 - ksK) * ksP + 0.001
+bool kBull = kfX > ksX
+bool kBear = kfX < ksX
+// ---------- 2) ADAPTIVE RSI + SUPERTREND (Niraj) ----------
+float aU = ta.highest(close, arsiLen)
+float aL = ta.lowest(close, arsiLen)
+float aR = aU - aL
+float aDiff = aU > aU[1] ? aR : aL < aL[1] ? -aR : close - close[1]
+float aNum = ta.rma(aDiff, arsiLen)
+float aDen = ta.rma(math.abs(aDiff), arsiLen)
+float arsi = aDen != 0 ? aNum / aDen * 50 + 50 : 50
+var float aEst = na
+var float aCov = 1.0
+float aCovP = aCov + kProcN
+float aGain = aCovP / (aCovP + kMeasN)
+aEst := na(aEst) ? arsi : aEst + aGain * (arsi - aEst)
+aCov := (1 - aGain) * aCovP
+float arsiAtr = ta.rma(math.abs(arsi - arsi[1]), stAtrLen)
+float upBand = arsi + stFactor * arsiAtr
+float dnBand = arsi - stFactor * arsiAtr
+var float stLine = na
+var bool stUp = true
+float prevStLine = stLine
+bool prevStUp = stUp
+stUp := na(prevStLine) ? true : arsi > prevStLine ? true : arsi < prevStLine ? false : prevStUp
+stLine := na(prevStLine) ? upBand : stUp ? math.max(dnBand, prevStLine) : math.min(upBand, prevStLine)
+float aMerged = na(stLine) ? aEst : (aEst + stLine) / 2
+bool aBull = arsi > aMerged
+bool aBear = arsi < aMerged
+// ---------- 3) STRUCTURE (swing toota) ----------
+float ph = ta.pivothigh(high, swingLen, swingLen)
+float pl = ta.pivotlow(low, swingLen, swingLen)
+var float lastSH = na
+var float lastSL = na
+lastSH := na(ph) ? lastSH : ph
+lastSL := na(pl) ? lastSL : pl
+var int structDir = 0
+structDir := not na(lastSH) and close > lastSH ? 1 : not na(lastSL) and close < lastSL ? -1 : structDir
+bool sBull = structDir == 1
+bool sBear = structDir == -1
+// ---------- FILTER: bade timeframe ki haan (sirf band candle, lookahead nahi) ----------
+float lS = ta.ema(close, hSlowLen)
+[hC, hSl] = request.security(syminfo.tickerid, htfTf, [close[1], ta.ema(close, hSlowLen)[1]], lookahead = barmerge.lookahead_on)
+bool htfLocal = timeframe.in_seconds() >= timeframe.in_seconds(htfTf)
+bool htfUp = htfLocal ? close > lS : hC > hSl
+bool htfDn = htfLocal ? close < lS : hC < hSl
+bool htfBullOk = not htfOn or htfUp
+bool htfBearOk = not htfOn or htfDn
+// ---------- FILTER: volume / dabav ----------
+float upV = math.sum(close > open ? nz(volume) : 0.0, volLen)
+float dnV = math.sum(close < open ? nz(volume) : 0.0, volLen)
+float totV = upV + dnV
+float buyPct = totV > 0 ? upV / totV * 100 : 50.0
+bool volBullOk = not volOn or totV <= 0 or buyPct >= volMin
+bool volBearOk = not volOn or totV <= 0 or 100 - buyPct >= volMin
+// ---------- FILTER: sust bazaar (ATR) aur trend ka zor (ADX) ----------
+float atrV = ta.atr(atrLen)
+float atrPct = close != 0 ? 100.0 * atrV / close : na
+float atrPctAvg = ta.sma(atrPct, atrAvgLen)[1]
+float relVol = atrPctAvg > 0 ? atrPct / atrPctAvg : na
+bool atrOk = (not atrOn or na(relVol) or relVol >= atrMinRatio) and (not spikeOn or na(relVol) or relVol <= rvMax)
+[diP, diM, adxV] = ta.dmi(adxLen, adxLen)
+bool adxOk = not adxOn or adxV >= adxMin
+// ---------- FILTER: range ya trend (efficiency ratio + slope ATR per candle) ----------
+float erPath = math.sum(math.abs(close - close[1]), erLen)
+float effR = erPath > 0 ? math.abs(close - close[erLen]) / erPath : 0.0
+float lrNow = ta.linreg(close, erLen, 0)
+float lrPrev = ta.linreg(close, erLen, 1)
+float slopeN = atrV > 0 ? (lrNow - lrPrev) / atrV : 0.0
+bool regBullOk = not regOn or (effR >= erMin and slopeN >= slopeMin)
+bool regBearOk = not regOn or (effR >= erMin and slopeN <= -slopeMin)
+// ---------- ZONE (ADSZ ganit): sigma = slope x pichhle band din/hafte ka ATR ----------
+[dO, dA] = request.security(syminfo.tickerid, "D", [open, ta.atr(20)[1]], lookahead = barmerge.lookahead_on)
+[wO, wA] = request.security(syminfo.tickerid, "W", [open, ta.atr(5)[1]], lookahead = barmerge.lookahead_on)
+float dSig = 0.69 * dA
+float wSig = 0.68 * wA
+f_touch(float lvl, float half) => close >= lvl - half and close <= lvl + half
+bool dsOn = zoneOn and useDaily and useStrong
+bool dwOn = zoneOn and useDaily and useWeak
+bool wsOn = zoneOn and useWeekly and useStrong
+bool wwOn = zoneOn and useWeekly and useWeak
+bool inSupply = (dsOn and f_touch(dO + dSig, dSig / 8)) or (dwOn and f_touch(dO + dSig / 2.8284, dSig / 12.944)) or (wsOn and f_touch(wO + wSig, wSig / 8)) or (wwOn and f_touch(wO + wSig / 2.8284, wSig / 12.944))
+bool inDemand = (dsOn and f_touch(dO - dSig, dSig / 8)) or (dwOn and f_touch(dO - dSig / 2.8284, dSig / 12.944)) or (wsOn and f_touch(wO - wSig, wSig / 8)) or (wwOn and f_touch(wO - wSig / 2.8284, wSig / 12.944))
+// ---------- LINE ----------
+float lsma1 = ta.linreg(close, lineLen, 0)
+float lsma2 = ta.linreg(lsma1, lineLen, 0)
+float lineV = lsma1 + (lsma1 - lsma2)
+bool lineBullOk = not lineExit or close > lineV
+bool lineBearOk = not lineExit or close < lineV
+// ---------- 3 RANG KA FAISLA ----------
+int bullVotes = (kBull ? 1 : 0) + (aBull ? 1 : 0) + (sBull ? 1 : 0)
+int bearVotes = (kBear ? 1 : 0) + (aBear ? 1 : 0) + (sBear ? 1 : 0)
+bool dirBull = bullVotes >= dirNeed and not sBear
+bool dirBear = bearVotes >= dirNeed and not sBull
+// Shuru (peeli se hari/laal): sab jaanch
+bool entryBullRaw = dirBull and htfBullOk and volBullOk and atrOk and adxOk and regBullOk and lineBullOk and not inSupply
+bool entryBearRaw = dirBear and htfBearOk and volBearOk and atrOk and adxOk and regBearOk and lineBearOk and not inDemand
+// Chalu rehna: sirf ATR trailing stop ke paar candle band ho to peeli (beech me koi aur rang nahi)
+float trAtr = ta.atr(trAtrLen)
+var float trL = na
+var float trS = na
+var int yb = 100
+bool keepBull = not na(trL) and close >= trL
+bool keepBear = not na(trS) and close <= trS
+var int bullRun = 0
+var int bearRun = 0
+int bullRunNow = entryBullRaw ? bullRun + 1 : 0
+int bearRunNow = entryBearRaw ? bearRun + 1 : 0
+bullRun := barstate.isconfirmed ? bullRunNow : bullRun
+bearRun := barstate.isconfirmed ? bearRunNow : bearRun
+bool entryBull = entryBullRaw and bullRunNow >= confN
+bool entryBear = entryBearRaw and bearRunNow >= confN
+var int st = 0
+int stBefore = st
+int newSt = st == 1 ? (keepBull ? 1 : 0) : st == -1 ? (keepBear ? -1 : 0) : yb >= coolN and entryBull ? 1 : yb >= coolN and entryBear ? -1 : 0
+float trLNew = newSt == 1 ? (st == 1 ? math.max(trL, close - trMult * trAtr) : close - trMult * trAtr) : na
+float trSNew = newSt == -1 ? (st == -1 ? math.min(trS, close + trMult * trAtr) : close + trMult * trAtr) : na
+int ybNew = newSt == 0 ? (st == 0 ? yb + 1 : 1) : 0
+trL := barstate.isconfirmed ? trLNew : trL
+trS := barstate.isconfirmed ? trSNew : trS
+yb := barstate.isconfirmed ? ybNew : yb
+st := barstate.isconfirmed ? newSt : st
+bool startBuy = barstate.isconfirmed and newSt == 1 and stBefore != 1
+bool startSell = barstate.isconfirmed and newSt == -1 and stBefore != -1
+bool goYellow = barstate.isconfirmed and newSt == 0 and stBefore != 0
+color lineCol = st == 1 ? colG : st == -1 ? colR : colY
+// ---------- ENTRY, BUY STOP / SELL STOP, SL, TP1 (rang shuru hote hi) ----------
+float minRisk = slMinAtr * atrV
+float maxRisk = slMaxAtr * atrV
+float rawRiskB = na(lastSL) ? maxRisk : close - (lastSL - structBuf * atrV)
+float rawRiskS = na(lastSH) ? maxRisk : (lastSH + structBuf * atrV) - close
+float riskB = math.min(math.max(rawRiskB, minRisk), maxRisk)
+float riskS = math.min(math.max(rawRiskS, minRisk), maxRisk)
+var float eLvl = na
+var float stopLvl = na
+var float slLvl = na
+var float tpLvl = na
+eLvl := startBuy or startSell ? close : eLvl
+stopLvl := startBuy ? high + stopBufAtr * atrV : startSell ? low - stopBufAtr * atrV : stopLvl
+slLvl := startBuy ? close - riskB : startSell ? close + riskS : slLvl
+tpLvl := startBuy ? close + riskB * tpRR : startSell ? close - riskS * tpRR : tpLvl
+// ---------- CHART PAR ----------
+plot(showLine ? lineV : na, "SAMU Line", color = lineCol, linewidth = 3, display = display.pane)
+plot(st != 0 ? eLvl : na, "Entry", display = display.none)
+plot(st != 0 ? stopLvl : na, "STOP entry", display = display.none)
+plot(st != 0 ? slLvl : na, "SL", display = display.none)
+plot(st != 0 ? tpLvl : na, "TP1", display = display.none)
+plot(st, "State", display = display.none)
+// Candle ki body, border aur wick teeno ek hi rang (chart ke hare/laal border upar se dhak jaate hain)
+barcolor(colorCandles ? lineCol : na)
+plotcandle(colorCandles ? open : na, colorCandles ? high : na, colorCandles ? low : na, colorCandles ? close : na, "SAMU candle", color = lineCol, wickcolor = lineCol, bordercolor = lineCol, display = display.pane)
+plot(showZones and zoneOn and useDaily ? dO + dSig : na, "Daily supply", color = color.new(colR, 50), style = plot.style_linebr, display = display.pane)
+plot(showZones and zoneOn and useDaily ? dO - dSig : na, "Daily demand", color = color.new(colG, 50), style = plot.style_linebr, display = display.pane)
+plot(showZones and zoneOn and useWeekly ? wO + wSig : na, "Weekly supply", color = color.new(colR, 30), style = plot.style_linebr, linewidth = 2, display = display.pane)
+plot(showZones and zoneOn and useWeekly ? wO - wSig : na, "Weekly demand", color = color.new(colG, 30), style = plot.style_linebr, linewidth = 2, display = display.pane)
+plotshape(startBuy, "BUY shuru", shape.triangleup, location.belowbar, colG, text = "BUY", textcolor = colG, size = size.small)
+plotshape(startSell, "SELL shuru", shape.triangledown, location.abovebar, colR, text = "SELL", textcolor = colR, size = size.small)
+plotshape(goYellow, "RUKO", shape.circle, location.abovebar, colY, size = size.tiny)
+// ---------- AAKHRI TRADE KA LABEL ----------
+string fmtE = str.tostring(eLvl, format.mintick)
+string fmtStop = str.tostring(stopLvl, format.mintick)
+string fmtSl = str.tostring(slLvl, format.mintick)
+string fmtTp = str.tostring(tpLvl, format.mintick)
+string lbTxt = st == 1 ? "BUY chalu\nEntry " + fmtE + "\nBUY STOP " + fmtStop + "\nSL " + fmtSl + "\nTP1 " + fmtTp : st == -1 ? "SELL chalu\nEntry " + fmtE + "\nSELL STOP " + fmtStop + "\nSL " + fmtSl + "\nTP1 " + fmtTp : "RUKO - koi trade nahi"
+var label lb = label.new(bar_index, close, "", style = label.style_label_left, textcolor = color.black, size = size.small)
+bool lbOn = showLabel and st != 0
+label.set_xy(lb, bar_index + 16, close)
+label.set_text(lb, lbOn ? lbTxt : "")
+label.set_color(lb, lbOn ? lineCol : color.new(color.black, 100))
+// ---------- CHALU TRADE KI 3 LINES: ENTRY, TP1, SL ----------
+var int eBar = na
+eBar := startBuy or startSell ? bar_index : eBar
+bool lnOn = showLines and st != 0 and not na(eBar)
+int lnX1 = lnOn ? eBar : bar_index
+int lnX2 = bar_index + 8
+float yE = lnOn ? eLvl : close
+float yT = lnOn ? tpLvl : close
+float yS = lnOn ? slLvl : close
+color cHide = color.new(color.black, 100)
+var line lnE = line.new(bar_index, close, bar_index, close, color = cHide, width = 2, style = line.style_solid)
+var line lnT = line.new(bar_index, close, bar_index, close, color = cHide, width = 2, style = line.style_dashed)
+var line lnS = line.new(bar_index, close, bar_index, close, color = cHide, width = 2, style = line.style_dashed)
+line.set_xy1(lnE, lnX1, yE)
+line.set_xy2(lnE, lnX2, yE)
+line.set_color(lnE, lnOn ? color.white : cHide)
+line.set_xy1(lnT, lnX1, yT)
+line.set_xy2(lnT, lnX2, yT)
+line.set_color(lnT, lnOn ? color.new(#00e676, 0) : cHide)
+line.set_xy1(lnS, lnX1, yS)
+line.set_xy2(lnS, lnX2, yS)
+line.set_color(lnS, lnOn ? color.new(#ff5252, 0) : cHide)
+var label lbE = label.new(bar_index, close, "", style = label.style_label_left, size = size.small, color = cHide, textcolor = color.white)
+var label lbT = label.new(bar_index, close, "", style = label.style_label_left, size = size.small, color = cHide, textcolor = color.new(#00e676, 0))
+var label lbS = label.new(bar_index, close, "", style = label.style_label_left, size = size.small, color = cHide, textcolor = color.new(#ff5252, 0))
+label.set_xy(lbE, lnX2, yE)
+label.set_xy(lbT, lnX2, yT)
+label.set_xy(lbS, lnX2, yS)
+label.set_text(lbE, lnOn ? "Entry " + fmtE : "")
+label.set_text(lbT, lnOn ? "TP1 " + fmtTp : "")
+label.set_text(lbS, lnOn ? "SL " + fmtSl : "")
+// ---------- DASHBOARD ----------
+var table tb = table.new(position.top_right, 2, 10, bgcolor = color.new(color.black, 25), border_width = 1)
+color cOk = color.new(#00e676, 0)
+color cNo = color.new(#ff5252, 0)
+color cMid = color.new(#ffd600, 0)
+color tW = color.white
+string stTxt = st == 1 ? "BUY" : st == -1 ? "SELL" : "RUKO"
+table.cell(tb, 0, 0, showDash ? "SAMU 3C v1.05" : "", text_color = tW, text_size = size.small, text_halign = text.align_left)
+table.cell(tb, 1, 0, showDash ? stTxt : "", text_color = color.black, bgcolor = showDash ? lineCol : na, text_size = size.small)
+table.cell(tb, 0, 1, showDash ? "1 Kalman RSI" : "", text_color = tW, text_size = size.small, text_halign = text.align_left)
+table.cell(tb, 1, 1, showDash ? (kBull ? "UP" : kBear ? "DOWN" : "-") : "", text_color = kBull ? cOk : kBear ? cNo : cMid, text_size = size.small)
+table.cell(tb, 0, 2, showDash ? "2 ARSI + ST" : "", text_color = tW, text_size = size.small, text_halign = text.align_left)
+table.cell(tb, 1, 2, showDash ? (aBull ? "UP" : aBear ? "DOWN" : "-") : "", text_color = aBull ? cOk : aBear ? cNo : cMid, text_size = size.small)
+table.cell(tb, 0, 3, showDash ? "3 Structure" : "", text_color = tW, text_size = size.small, text_halign = text.align_left)
+table.cell(tb, 1, 3, showDash ? (sBull ? "UP" : sBear ? "DOWN" : "-") : "", text_color = sBull ? cOk : sBear ? cNo : cMid, text_size = size.small)
+table.cell(tb, 0, 4, showDash ? "Bada TF " + htfTf : "", text_color = tW, text_size = size.small, text_halign = text.align_left)
+table.cell(tb, 1, 4, showDash ? (not htfOn ? "off" : htfUp ? "UP" : htfDn ? "DOWN" : "-") : "", text_color = not htfOn ? tW : htfUp ? cOk : htfDn ? cNo : cMid, text_size = size.small)
+table.cell(tb, 0, 5, showDash ? "Volume dabav" : "", text_color = tW, text_size = size.small, text_halign = text.align_left)
+table.cell(tb, 1, 5, showDash ? (totV > 0 ? "Buy " + str.tostring(math.round(buyPct)) + "%" : "data nahi") : "", text_color = buyPct >= volMin ? cOk : 100 - buyPct >= volMin ? cNo : cMid, text_size = size.small)
+table.cell(tb, 0, 6, showDash ? "Volatility (RV)" : "", text_color = tW, text_size = size.small, text_halign = text.align_left)
+table.cell(tb, 1, 6, showDash ? (na(relVol) ? "-" : str.tostring(relVol, "#.00") + (atrOk ? " OK" : relVol < atrMinRatio ? " SUST" : " TEZ")) : "", text_color = atrOk ? cOk : cMid, text_size = size.small)
+table.cell(tb, 0, 7, showDash ? "ADX" : "", text_color = tW, text_size = size.small, text_halign = text.align_left)
+table.cell(tb, 1, 7, showDash ? str.tostring(adxV, "#.0") : "", text_color = adxOk ? cOk : cMid, text_size = size.small)
+table.cell(tb, 0, 9, showDash ? "Regime (ER)" : "", text_color = tW, text_size = size.small, text_halign = text.align_left)
+table.cell(tb, 1, 9, showDash ? str.tostring(effR, "0.00") + (effR < erMin ? " RANGE" : slopeN > 0 ? " UP" : " DOWN") : "", text_color = effR < erMin ? cMid : slopeN > 0 ? cOk : cNo, text_size = size.small)
+table.cell(tb, 0, 8, showDash ? "Zone" : "", text_color = tW, text_size = size.small, text_halign = text.align_left)
+table.cell(tb, 1, 8, showDash ? (inSupply ? "Supply" : inDemand ? "Demand" : "Bahar") : "", text_color = inSupply ? cNo : inDemand ? cOk : tW, text_size = size.small)
+// ---------- ALERTS (candle band hone par) ----------
+alertcondition(startBuy, "🟢 BUY शुरू", '🟢 BUY शुरू {{ticker}} ({{interval}}) Entry {{plot("Entry")}} BUY STOP {{plot("STOP entry")}} SL {{plot("SL")}} TP1 {{plot("TP1")}}')
+alertcondition(startSell, "🔴 SELL शुरू", '🔴 SELL शुरू {{ticker}} ({{interval}}) Entry {{plot("Entry")}} SELL STOP {{plot("STOP entry")}} SL {{plot("SL")}} TP1 {{plot("TP1")}}')
+alertcondition(goYellow, "🟡 रुको", '🟡 रुको {{ticker}} ({{interval}}) trend ruka, bhav {{close}}')
+alertcondition(startBuy or startSell or goYellow, "SAMU rang badla (teeno ek alert me)", 'SAMU {{ticker}} ({{interval}}) naya rang {{plot("State")}} (1 = 🟢 BUY, -1 = 🔴 SELL, 0 = 🟡 रुको) bhav {{close}}')
+// ---------- AUTO ALERT: TP1 / SL lagna (chalu trade me ek hi baar, candle ke beech bhi) ----------
+varip bool tpSent = false
+varip bool slSent = false
+tpSent := startBuy or startSell ? false : tpSent
+slSent := startBuy or startSell ? false : slSent
+bool inTrade = st != 0 and not na(eBar) and bar_index > eBar
+bool tpTouch = inTrade and (st == 1 ? high >= tpLvl : low <= tpLvl)
+bool slTouch = inTrade and (st == 1 ? low <= slLvl : high >= slLvl)
+bool tpNew = tpTouch and not tpSent
+bool slNew = slTouch and not slSent
+tpSent := tpSent or tpTouch
+slSent := slSent or slTouch
+string sideTxt = st == 1 ? "BUY" : st == -1 ? "SELL" : "-"
+string tagTxt = syminfo.ticker + " (" + timeframe.period + ")"
+string lvlTxt = " | Entry " + fmtE + " | TP1 " + fmtTp + " | SL " + fmtSl
+string nowTxt = " | bhav " + str.tostring(close, format.mintick)
+alertcondition(tpNew, "🎯 TP1 लगा", '🎯 TP1 लगा {{ticker}} ({{interval}}) TP1 {{plot("TP1")}} bhav {{close}}')
+alertcondition(slNew, "🛑 SL लगा", '🛑 SL लगा {{ticker}} ({{interval}}) SL {{plot("SL")}} bhav {{close}}')
+if alBuy and startBuy
+    alert("🟢 BUY शुरू " + tagTxt + lvlTxt + " | BUY STOP " + fmtStop, alert.freq_all)
+if alSell and startSell
+    alert("🔴 SELL शुरू " + tagTxt + lvlTxt + " | SELL STOP " + fmtStop, alert.freq_all)
+if alTp and tpNew
+    alert("🎯 TP1 लगा " + sideTxt + " " + tagTxt + lvlTxt + nowTxt, alert.freq_all)
+if alSl and slNew
+    alert("🛑 SL लगा " + sideTxt + " " + tagTxt + lvlTxt + nowTxt, alert.freq_all)
+if alExit and goYellow
+    alert("🟡 रुको " + tagTxt + " trend khatm" + nowTxt, alert.freq_all)
+// END - SAMU 3 Color Scalper v1.05 (yeh aakhri line hai, yeh dikhe to poora paste hua)
