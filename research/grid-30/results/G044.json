@@ -5,14 +5,56 @@
  "lot": "हर level 0.01 से 0.05 (पहला SL करीब $20)",
  "name": "Tokyo Open Ladder",
  "symbol": "XAUUSD",
- "others": [
-  "USOIL",
-  "AUDCAD",
-  "AUDNZD",
-  "NZDCAD",
-  "EURGBP",
-  "EURCHF"
- ],
+ "others": {
+  "USOIL": {
+   "net": -495.27,
+   "dd": 661.94,
+   "pf": 0.85,
+   "is": -466.76,
+   "oos": -28.51,
+   "baskets": 271
+  },
+  "AUDCAD": {
+   "net": -781.54,
+   "dd": 849.22,
+   "pf": 0.73,
+   "is": -111.78,
+   "oos": -669.77,
+   "baskets": 617
+  },
+  "AUDNZD": {
+   "net": -426.49,
+   "dd": 618.85,
+   "pf": 0.78,
+   "is": -320.23,
+   "oos": -106.26,
+   "baskets": 524
+  },
+  "NZDCAD": {
+   "net": -628.87,
+   "dd": 697.17,
+   "pf": 0.71,
+   "is": -454.01,
+   "oos": -174.86,
+   "baskets": 507
+  },
+  "EURGBP": {
+   "net": -755.46,
+   "dd": 770.79,
+   "pf": 0.43,
+   "is": -682.43,
+   "oos": -73.03,
+   "baskets": 250
+  },
+  "EURCHF": {
+   "net": -809.48,
+   "dd": 912.22,
+   "pf": 0.37,
+   "is": -411.49,
+   "oos": -397.99,
+   "baskets": 218
+  }
+ },
  "soch": "New York की टूट (G010) चलती है, तो Tokyo की भी देखो। Tokyo के पहले एक घंटे का दायरा, सिर्फ़ trend की तरफ़ की टूट, London खुलने से पहले सब बंद।",
  "plan": {
   "शुरुआत": "00:00 से 01:00 UTC (05:30 से 06:30 IST) का दायरा। D1 50 दिन के औसत से ऊपर → high पर BUY STOP, नीचे → low पर SELL STOP। 05:00 UTC (10:30 IST) तक न भरे तो हटाओ",

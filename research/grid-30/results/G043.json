@@ -5,14 +5,56 @@
  "lot": "हर level 0.01 से 0.05 (पहला SL करीब $30)",
  "name": "Pivot Step Grid",
  "symbol": "XAUUSD",
- "others": [
-  "USOIL",
-  "AUDCAD",
-  "AUDNZD",
-  "NZDCAD",
-  "EURGBP",
-  "EURCHF"
- ],
+ "others": {
+  "USOIL": {
+   "net": -336.66,
+   "dd": 1462.06,
+   "pf": 0.91,
+   "is": -1038.71,
+   "oos": 702.05,
+   "baskets": 203
+  },
+  "AUDCAD": {
+   "net": -1038.1,
+   "dd": 1163.76,
+   "pf": 0.67,
+   "is": -711.02,
+   "oos": -327.08,
+   "baskets": 479
+  },
+  "AUDNZD": {
+   "net": -615.52,
+   "dd": 632.78,
+   "pf": 0.58,
+   "is": -468.04,
+   "oos": -147.47,
+   "baskets": 355
+  },
+  "NZDCAD": {
+   "net": -727.44,
+   "dd": 926.98,
+   "pf": 0.76,
+   "is": -537.64,
+   "oos": -189.8,
+   "baskets": 455
+  },
+  "EURGBP": {
+   "net": -1196.53,
+   "dd": 1292.58,
+   "pf": 0.76,
+   "is": -604.16,
+   "oos": -592.37,
+   "baskets": 498
+  },
+  "EURCHF": {
+   "net": -489.78,
+   "dd": 1034.38,
+   "pf": 0.89,
+   "is": -317.64,
+   "oos": -172.14,
+   "baskets": 474
+  }
+ },
  "soch": "Pivot, R1, R2, S1, S2 पुराने floor trader की लाइनें हैं जो कल के high, low और बंद भाव से बनती हैं। भाव R1 तोड़े तो R2 की तरफ़ सीढ़ी, S1 तोड़े तो S2 की तरफ़।",
  "plan": {
   "शुरुआत": "07:00 UTC (12:30 IST): भाव Pivot से ऊपर → R1 पर BUY STOP; नीचे → S1 पर SELL STOP। दिन में 1 कोशिश",

@@ -10,7 +10,8 @@ export default {
     'Gap': '0.5 D1 ATR profit में जाए → एक और trade',
     'Lot / Level': 'ज़्यादा से ज़्यादा 4 level; lot = $150 ÷ SL की दूरी, 0.01 से 0.05',
     'Profit': 'चलता SL उतनी ही दूरी से शुरू; हर 1 ATR profit पर आधा ATR और पास, सबसे पास 1 ATR',
-    'Loss की हद': 'हर level का पहला SL करीब $150। नया level जुड़ते ही सबका SL आगे आता है' },
+    'Loss की हद': 'हर level का पहला SL करीब $150। नया level जुड़ते ही सबका SL आगे आता है; चारों level भरकर भाव सीधा पलटे तो पूरी basket में $450 तक (gap छोड़कर)' },
+  sabak: '6/6 पास। DD $1,116 (G060) से घटकर $970 हुआ और profit ÷ DD 1.53 से 1.69, पर profit भी $9,387 से घटकर $9,014 रहा। फ़र्क़ सिर्फ़ 11 basket का है, 2021–23 में एक भी नहीं बदली, इसलिए इसे छोटा सुधार मानो। जनवरी 2026 की एक ही बड़ी चाल में G060 ने $2,426 कमाए थे, यहाँ उसी चाल से $1,853 मिले। कमी वही: सिर्फ़ 50 basket, 2021 में −$293, सबसे बुरी basket −$456, और फ़ैसला 19 UTC पर लें तो 2021–23 घाटे में (−$243)।',
   params: { look: 20, n: 100, w: 3, tight: 0.5, min: 1, g: 0.5, risk: 150, levels: 4 }, vary: ['look', 'n', 'w', 'tight', 'g', 'risk'],
   make(P) { let D, A, M, HI; const go = daily(7); return ladder({
     init(x) { D = resample(x.B, 1440); A = atr(D, 14); M = sma(D.c, Math.round(P.n)); HI = highest(D.c, Math.round(P.look)); },

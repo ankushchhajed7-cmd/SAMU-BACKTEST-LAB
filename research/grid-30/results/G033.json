@@ -4,14 +4,56 @@
  "khep": 2,
  "name": "Swiss Compass Grid",
  "symbol": "XAUUSD",
- "others": [
-  "USOIL",
-  "AUDCAD",
-  "AUDNZD",
-  "NZDCAD",
-  "EURGBP",
-  "EURCHF"
- ],
+ "others": {
+  "USOIL": {
+   "net": -46.84,
+   "dd": 536.04,
+   "pf": 0.9,
+   "is": -175.96,
+   "oos": 129.12,
+   "baskets": 12
+  },
+  "AUDCAD": {
+   "net": -339.75,
+   "dd": 347.82,
+   "pf": 0.26,
+   "is": -147.64,
+   "oos": -192.12,
+   "baskets": 76
+  },
+  "AUDNZD": {
+   "net": 171.21,
+   "dd": 103.37,
+   "pf": 1.61,
+   "is": 17.5,
+   "oos": 153.72,
+   "baskets": 81
+  },
+  "NZDCAD": {
+   "net": -377.97,
+   "dd": 395.79,
+   "pf": 0.18,
+   "is": -193.5,
+   "oos": -184.47,
+   "baskets": 69
+  },
+  "EURGBP": {
+   "net": -72.39,
+   "dd": 271.82,
+   "pf": 0.84,
+   "is": 22.05,
+   "oos": -94.44,
+   "baskets": 66
+  },
+  "EURCHF": {
+   "net": 0,
+   "dd": 0,
+   "pf": 0,
+   "is": 0,
+   "oos": 0,
+   "baskets": 0
+  }
+ },
  "soch": "Gold और Swiss Franc दोनों डर के समय ख़रीदे जाते हैं। तो gold का trend तभी मानो जब Franc भी मज़बूत हो रहा हो। दो अलग बाज़ार एक ही बात कहें, तभी सीढ़ी।",
  "plan": {
   "शुरुआत": "रोज़ 07:00 UTC (12:30 IST): gold का D1 बंद भाव 50 दिन के औसत से ऊपर, और EURCHF अपने 50 दिन के औसत से नीचे (Franc मज़बूत) → 0.01 BUY। SELL नहीं",

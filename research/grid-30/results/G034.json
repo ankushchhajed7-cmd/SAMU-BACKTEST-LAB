@@ -5,14 +5,56 @@
  "lot": "हर level 0.01 से 0.05 (पहला SL करीब $30)",
  "name": "Two Yes Grid",
  "symbol": "XAUUSD",
- "others": [
-  "USOIL",
-  "AUDCAD",
-  "AUDNZD",
-  "NZDCAD",
-  "EURGBP",
-  "EURCHF"
- ],
+ "others": {
+  "USOIL": {
+   "net": 421.71,
+   "dd": 370.66,
+   "pf": 1.29,
+   "is": 479.19,
+   "oos": -57.48,
+   "baskets": 78
+  },
+  "AUDCAD": {
+   "net": -433.78,
+   "dd": 564.39,
+   "pf": 0.76,
+   "is": -433.07,
+   "oos": -0.71,
+   "baskets": 295
+  },
+  "AUDNZD": {
+   "net": -418.09,
+   "dd": 452.54,
+   "pf": 0.63,
+   "is": -170.26,
+   "oos": -247.83,
+   "baskets": 328
+  },
+  "NZDCAD": {
+   "net": -947.96,
+   "dd": 1004.89,
+   "pf": 0.49,
+   "is": -649.93,
+   "oos": -298.02,
+   "baskets": 277
+  },
+  "EURGBP": {
+   "net": -1008.39,
+   "dd": 1094.96,
+   "pf": 0.56,
+   "is": -597.26,
+   "oos": -411.13,
+   "baskets": 262
+  },
+  "EURCHF": {
+   "net": -788.54,
+   "dd": 847.13,
+   "pf": 0.64,
+   "is": -650.8,
+   "oos": -137.74,
+   "baskets": 280
+  }
+ },
  "soch": "दिन के तीन हिस्से: Asia, London, New York। Asia और London दोनों एक ही तरफ़ चले हों और बड़ा trend भी उसी तरफ़ हो, तभी New York में उसी तरफ़ छोटी सीढ़ी। तीन \"हाँ\" के बिना trade नहीं।",
  "plan": {
   "शुरुआत": "12:30 UTC (18:00 IST) पर: Asia की चाल (03:30 से 12:30 IST), London की चाल (12:30 से 18:00 IST) और D1 का 50 दिन वाला trend, तीनों एक तरफ़ → उसी तरफ़ trade (BUY या SELL)",
