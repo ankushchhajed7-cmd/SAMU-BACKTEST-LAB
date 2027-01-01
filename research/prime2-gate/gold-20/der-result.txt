@@ -1,0 +1,5 @@
+turant (backtest wala)      328 trade 62% $+507 | 408 trade (4.0/hafta) 85% $+2071 | DD $543 | sabse bura $-258 | signal chhoda 0
+jaanch 15 min + user  0 min   298 trade 61% $+510 | 313 trade (3.1/hafta) 84% $+1674 | DD $612 | sabse bura $-220 | signal chhoda 18
+jaanch 15 min + user  3 min   299 trade 62% $+688 | 316 trade (3.1/hafta) 83% $+1690 | DD $429 | sabse bura $-160 | signal chhoda 18
+jaanch 15 min + user 10 min   301 trade 61% $+600 | 306 trade (3.0/hafta) 83% $+1500 | DD $624 | sabse bura $-219 | signal chhoda 18
+jaanch 15 min + user 20 min   301 trade 61% $+558 | 315 trade (3.1/hafta) 83% $+1700 | DD $640 | sabse bura $-197 | signal chhoda 17
