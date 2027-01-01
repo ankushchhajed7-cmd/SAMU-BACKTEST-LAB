@@ -20,6 +20,7 @@ Niyam (strong.mjs): 1h close>EMA20>EMA50 · 15m/5m close EMA20 ke upar · 3 hari
 | [2026-12-28](out/daily/2026-12-28/REPORT.md) | 2 | 2 | 1 | 1 | 0 | -2.5 | 0 / 2 | 1 | -25.00 |
 | [2026-12-29](out/daily/2026-12-29/REPORT.md) | 10 | 8 | 5 | 3 | 0 | -6.5 | 0 / 8 | -6.5 | -31.50 |
 | [2026-12-30](out/daily/2026-12-30/REPORT.md) | 31 | 19 | 14 | 5 | 0 | -8 | 0 / 19 | -6.41 | -39.50 |
+| [2026-12-31](out/daily/2026-12-31/REPORT.md) | 8 | 7 | 5 | 2 | 0 | -3.5 | 4 / 3 | 0 | -43.00 |
 
 ## Bina repo access ke padhna (routine / koi bhi session)
 
