@@ -1,0 +1,44 @@
+GOLD chaal chalu 25% samay
+GOLD $2/$2 ruko 30m        seekh  5.1/din 43.8% -0.124R $ -1162 | pariksha  7.9/din 44.6% -0.109R $  -885 DD   905 | 2x $ -2002 | random se aage  95% (random -0.137R) amb 2% 
+GOLD $2/$2 ruko 60m        seekh  3.7/din 42.5% -0.151R $ -1041 | pariksha  5.3/din 44.8% -0.105R $  -564 DD   590 | 2x $ -1251 | random se aage 100% (random -0.147R) amb 3% 
+GOLD $2/$2 ruko 120m       seekh  2.6/din 43.0% -0.142R $  -672 | pariksha  3.3/din 46.0% -0.080R $  -270 DD   298 | 2x $  -728 | random se aage 100% (random -0.142R) amb 2% 
+GOLD $3/$3 ruko 30m        seekh  3.6/din 45.3% -0.096R $  -959 | pariksha  7.1/din 46.8% -0.065R $  -708 DD   796 | 2x $ -1573 | random se aage 100% (random -0.101R) amb 1% 
+GOLD $3/$3 ruko 60m        seekh  2.9/din 45.8% -0.084R $  -668 | pariksha  4.8/din 48.1% -0.039R $  -290 DD   380 | 2x $  -806 | random se aage 100% (random -0.094R) amb 1% 
+GOLD $3/$3 ruko 120m       seekh  2.1/din 44.9% -0.103R $  -597 | pariksha  3.1/din 47.0% -0.060R $  -288 DD   459 | 2x $  -668 | random se aage  95% (random -0.103R) amb 1% 
+GOLD $5/$5 ruko 30m        seekh  2.1/din 46.8% -0.065R $  -629 | pariksha  5.5/din 50.8% +0.012R $  +162 DD   328 | 2x $  -429 | random se aage 100% (random -0.049R) amb 0% 
+GOLD $5/$5 ruko 60m        seekh  1.8/din 47.0% -0.060R $  -510 | pariksha  4.0/din 50.4% +0.007R $   +67 DD   254 | 2x $  -453 | random se aage 100% (random -0.049R) amb 0% 
+GOLD $5/$5 ruko 120m       seekh  1.5/din 45.3% -0.095R $  -648 | pariksha  2.7/din 49.9% -0.007R $   -45 DD   242 | 2x $  -332 | random se aage  90% (random -0.049R) amb 0% 
+GOLD $3/$6 ruko 30m        seekh  2.6/din 63.4% -0.049R $  -697 | pariksha  6.0/din 64.9% -0.028R $  -521 DD   610 | 2x $  -998 | random se aage 100% (random -0.053R) amb 0% 
+GOLD $3/$6 ruko 60m        seekh  2.2/din 62.9% -0.056R $  -670 | pariksha  4.3/din 64.8% -0.029R $  -381 DD   530 | 2x $  -812 | random se aage  98% (random -0.056R) amb 0% 
+GOLD $3/$6 ruko 120m       seekh  1.7/din 62.3% -0.066R $  -618 | pariksha  2.9/din 65.6% -0.021R $  -186 DD   314 | 2x $  -445 | random se aage  98% (random -0.054R) amb 0% 
+GOLD $3/$9 ruko 30m        seekh  2.1/din 72.8% -0.029R $  -513 | pariksha  5.4/din 73.8% -0.017R $  -436 DD   613 | 2x $  -981 | random se aage 100% (random -0.036R) amb 0% 
+GOLD $3/$9 ruko 60m        seekh  1.9/din 72.1% -0.039R $  -606 | pariksha  3.9/din 74.0% -0.013R $  -239 DD   371 | 2x $  -689 | random se aage  92% (random -0.035R) amb 0% 
+GOLD $3/$9 ruko 120m       seekh  1.5/din 72.7% -0.031R $  -384 | pariksha  2.7/din 74.8% -0.003R $   -38 DD   245 | 2x $  -264 | random se aage  95% (random -0.028R) amb 0% 
+GOLD 1/1 ATR ruko 30m      seekh  2.1/din 47.1% -0.058R $  -502 | pariksha  2.4/din 52.7% +0.053R $  +681 DD   481 | 2x $  +498 | random se aage 100% (random -0.020R) amb 0% 
+GOLD 1/1 ATR ruko 60m      seekh  1.8/din 46.8% -0.065R $  -552 | pariksha  2.1/din 53.4% +0.067R $  +890 DD   362 | 2x $  +739 | random se aage 100% (random -0.022R) amb 0% 
+GOLD 1/1 ATR ruko 120m     seekh  1.5/din 47.2% -0.056R $  -389 | pariksha  1.7/din 51.9% +0.035R $  +352 DD   311 | 2x $  +273 | random se aage  98% (random -0.031R) amb 0% 
+GOLD 0.5/1 ATR ruko 30m    seekh  3.2/din 62.8% -0.058R $  -752 | pariksha  3.7/din 68.8% +0.030R $  +824 DD   370 | 2x $  +310 | random se aage 100% (random -0.027R) amb 0% 
+GOLD 0.5/1 ATR ruko 60m    seekh  2.6/din 63.5% -0.047R $  -546 | pariksha  3.0/din 69.0% +0.033R $  +646 DD   213 | 2x $  +175 | random se aage 100% (random -0.026R) amb 0% 
+GOLD 0.5/1 ATR ruko 120m   seekh  1.9/din 62.0% -0.071R $  -624 | pariksha  2.2/din 68.3% +0.023R $  +350 DD   272 | 2x $  +124 | random se aage 100% (random -0.032R) amb 0% 
+BTC chaal chalu 22% samay
+BTC $2/$2 ruko 30m         seekh  4.0/din 44.7% -0.106R $ -1084 | pariksha  5.9/din 45.1% -0.098R $ -1002 DD  1076 | 2x $ -2012 | random se aage  40% (random -0.098R) amb 2% 
+BTC $2/$2 ruko 60m         seekh  3.0/din 45.2% -0.095R $  -732 | pariksha  4.1/din 44.2% -0.116R $  -834 DD   886 | 2x $ -1402 | random se aage  40% (random -0.108R) amb 2% 
+BTC $2/$2 ruko 120m        seekh  2.1/din 45.8% -0.084R $  -450 | pariksha  2.7/din 45.1% -0.098R $  -466 DD   530 | 2x $  -948 | random se aage  42% (random -0.094R) amb 2% 
+BTC $3/$3 ruko 30m         seekh  2.9/din 46.2% -0.076R $  -849 | pariksha  4.5/din 45.6% -0.088R $ -1035 DD  1179 | 2x $ -1821 | random se aage  12% (random -0.071R) amb 1% 
+BTC $3/$3 ruko 60m         seekh  2.3/din 46.9% -0.062R $  -543 | pariksha  3.4/din 45.7% -0.087R $  -765 DD   867 | 2x $ -1197 | random se aage  15% (random -0.065R) amb 1% 
+BTC $3/$3 ruko 120m        seekh  1.7/din 49.0% -0.020R $  -132 | pariksha  2.4/din 45.7% -0.087R $  -534 DD   612 | 2x $  -936 | random se aage  20% (random -0.069R) amb 0% 
+BTC $5/$5 ruko 30m         seekh  1.7/din 48.0% -0.041R $  -450 | pariksha  2.8/din 47.6% -0.049R $  -600 DD   815 | 2x $ -1140 | random se aage  30% (random -0.039R) amb 0% 
+BTC $5/$5 ruko 60m         seekh  1.5/din 48.8% -0.025R $  -235 | pariksha  2.3/din 48.0% -0.040R $  -400 DD   575 | 2x $  -805 | random se aage  32% (random -0.030R) amb 0% 
+BTC $5/$5 ruko 120m        seekh  1.2/din 49.3% -0.014R $  -105 | pariksha  1.8/din 47.1% -0.059R $  -460 DD   630 | 2x $  -815 | random se aage  18% (random -0.029R) amb 0% 
+BTC $3/$6 ruko 30m         seekh  2.1/din 64.7% -0.029R $  -468 | pariksha  3.3/din 64.0% -0.040R $  -696 DD   888 | 2x $ -1197 | random se aage  22% (random -0.032R) amb 0% 
+BTC $3/$6 ruko 60m         seekh  1.7/din 65.8% -0.014R $  -180 | pariksha  2.6/din 62.7% -0.059R $  -813 DD   948 | 2x $ -1038 | random se aage  22% (random -0.044R) amb 0% 
+BTC $3/$6 ruko 120m        seekh  1.4/din 66.4% -0.004R $   -45 | pariksha  2.0/din 62.6% -0.061R $  -630 DD   747 | 2x $  -876 | random se aage   8% (random -0.038R) amb 0% 
+BTC $3/$9 ruko 30m         seekh  1.7/din 73.7% -0.018R $  -354 | pariksha  2.7/din 73.1% -0.025R $  -531 DD   822 | 2x $  -942 | random se aage  30% (random -0.018R) amb 0% 
+BTC $3/$9 ruko 60m         seekh  1.5/din 74.0% -0.014R $  -237 | pariksha  2.2/din 73.8% -0.017R $  -291 DD   615 | 2x $  -528 | random se aage  50% (random -0.018R) amb 0% 
+BTC $3/$9 ruko 120m        seekh  1.2/din 74.3% -0.009R $  -126 | pariksha  1.7/din 71.4% -0.048R $  -654 DD   864 | 2x $  -828 | random se aage   8% (random -0.022R) amb 0% 
+BTC 1/1 ATR ruko 30m       seekh  2.2/din 48.0% -0.040R $  -473 | pariksha  2.4/din 47.5% -0.049R $  -655 DD   891 | 2x $ -1123 | random se aage  32% (random -0.039R) amb 0% 
+BTC 1/1 ATR ruko 60m       seekh  1.8/din 47.5% -0.050R $  -269 | pariksha  2.1/din 47.5% -0.049R $  -548 DD   745 | 2x $  -885 | random se aage  30% (random -0.038R) amb 0% 
+BTC 1/1 ATR ruko 120m      seekh  1.5/din 48.3% -0.035R $   -92 | pariksha  1.7/din 48.2% -0.036R $  -355 DD   533 | 2x $  -687 | random se aage  52% (random -0.041R) amb 0% 
+BTC 0.5/1 ATR ruko 30m     seekh  3.2/din 63.1% -0.053R $  -686 | pariksha  3.5/din 63.4% -0.049R $  -951 DD  1076 | 2x $ -1640 | random se aage  12% (random -0.038R) amb 0% 
+BTC 0.5/1 ATR ruko 60m     seekh  2.6/din 63.1% -0.053R $  -542 | pariksha  2.8/din 64.2% -0.037R $  -555 DD   732 | 2x $ -1030 | random se aage  62% (random -0.040R) amb 0% 
+BTC 0.5/1 ATR ruko 120m    seekh  1.9/din 63.3% -0.051R $  -387 | pariksha  2.1/din 63.0% -0.054R $  -666 DD   781 | 2x $  -970 | random se aage  20% (random -0.040R) amb 0% 
