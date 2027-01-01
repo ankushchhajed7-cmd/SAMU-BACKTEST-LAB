@@ -1,0 +1,7 @@
+A: 19 trade | TP 18 EXIT 0 (EXIT ausat $nan, sabse bura $-2025) KHULA 1 | jeet 94.7% | 2021-Jul24 19 $-1665 95% | baad 0 $+0 nan% | DD $2025 | ek trade ka sabse bada khula ghaata $-3617 | sabse lamba 932 din | saal {2021: 200, 2022: 120, 2023: -1985}
+    2021-02-23 BUY TP 73 din, khula ghaata $-139
+    2021-05-26 BUY TP 274 din, khula ghaata $-234
+    2022-03-08 BUY TP 635 din, khula ghaata $-455
+    2023-12-11 SELL KHULA 932 din, khula ghaata $-3617
+B: 736 trade | TP 545 EXIT 191 (EXIT ausat $-44, sabse bura $-258) KHULA 0 | jeet 74.3% | 2021-Jul24 328 $+507 62% | baad 408 $+2071 85% | DD $543 | ek trade ka sabse bada khula ghaata $-273 | sabse lamba 16 din | saal {2021: -138, 2022: 16, 2023: 547, 2024: 366, 2025: 646, 2026: 1141}
+C: 1156 trade | TP 542 EXIT 614 (EXIT ausat $-15, sabse bura $-116) KHULA 0 | jeet 49.9% | 2021-Jul24 614 $-1 35% | baad 542 $+1665 67% | DD $470 | ek trade ka sabse bada khula ghaata $-142 | sabse lamba 5 din | saal {2021: -211, 2022: -36, 2023: 230, 2024: 342, 2025: 341, 2026: 999}
