@@ -29,3 +29,22 @@ Ankush: "$50 के DD के बाद हमारा फिर से नय�
 | LIMIT, max 3 खुले | 17 | +$340 | 3 | −$4,233 | −$3,893 | 3 | −$9,641 | 421 दिन |
 
 **नतीजा:** ज़्यादातर entry जल्दी TP पर बंद होती हैं (आधी 9 घंटे से कम में), पर जो उलटी फँसती हैं वे महीनों खुली रहती हैं और उनका घाटा सारे मुनाफ़े से बड़ा हो जाता है। हर रूप आख़िर में घाटे में। Ankush से पूछना बाकी कि ऐसे ही बनाएँ या नहीं।
+
+## BTC in the main $20 signal (1 Jan 2027, `bt_btc.py`)
+
+Ankush: "गोल्ड का डेली टारगेट का सिग्नल ... $20 का प्रॉफिट ... उसमें मुझे BTC भी ऐड करना है". Same rules and no-SL plan as gold; only $ sizes scaled
+(GAP = 2.5 x TP, LIMIT offset = TP/4, D1 ATR floor = 1.5 x TP). Dukascopy BTCUSD 15m -> H1, spread $15. $ below = price move per 1 BTC; divide by 100 for 0.01 BTC.
+
+| TP (price move) | days | TP hits | closed $ | open at end | net $ | worst floating $ | max open | hold p90 / max days |
+|---|---|---|---|---|---|---|---|---|
+| TP $300 | Mon-Fri | 754 | 226,200 | 7 | -143,763 | -415,804 | 12 | 2.5 / 849.9 |
+| TP $300 | har din | 938 | 281,400 | 8 | -134,540 | -470,287 | 14 | 2.5 / 849.9 |
+| TP $500 | Mon-Fri | 542 | 271,000 | 7 | -98,320 | -415,433 | 12 | 5.1 / 849.9 |
+| TP $500 | har din | 626 | 313,000 | 9 | -106,772 | -469,865 | 14 | 5.0 / 849.9 |
+| TP $1000 | Mon-Fri | 284 | 284,000 | 5 | 55,325 | -257,850 | 9 | 17.7 / 849.9 |
+| TP $1000 | har din | 327 | 327,000 | 5 | 98,325 | -257,850 | 9 | 16.4 / 849.9 |
+| TP $2000 | Mon-Fri | 67 | 134,000 | 2 | 63,966 | -91,705 | 5 | 41.8 / 298.9 |
+| TP $2000 | har din | 74 | 148,000 | 2 | 77,966 | -91,705 | 5 | 39.1 / 298.9 |
+
+Read: TP $300/$500 (same % as gold's $20) end in loss (stuck BUYs from the 2025 top). TP $1,000 and $2,000 end in plus, but trades can stay open for months
+and the worst floating loss is large (TP $2,000: -$91,705 per BTC = -$917 on 0.01 BTC). Every day (weekends too) gives a few more TP hits than Mon-Fri.
