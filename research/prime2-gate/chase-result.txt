@@ -1,0 +1,12 @@
+GOLD   1h chaal >= 1 ATR:  140 trade +0.135R | baaki  465 +0.069R
+GOLD   1h chaal >= 2 ATR:   38 trade +0.342R | baaki  567 +0.067R
+GOLD   3h chaal >= 2 ATR:  121 trade +0.165R | baaki  484 +0.064R
+GOLD   3h chaal >= 3 ATR:   53 trade +0.075R | baaki  552 +0.085R
+BTC    1h chaal >= 1 ATR:  206 trade +0.180R | baaki  651 +0.014R
+BTC    1h chaal >= 2 ATR:   59 trade +0.119R | baaki  798 +0.049R
+BTC    3h chaal >= 2 ATR:  186 trade +0.081R | baaki  671 +0.046R
+BTC    3h chaal >= 3 ATR:   84 trade +0.214R | baaki  773 +0.036R
+OILH1  1h chaal >= 1 ATR:  375 trade -0.112R | baaki 1028 -0.011R
+OILH1  1h chaal >= 2 ATR:  110 trade -0.073R | baaki 1293 -0.035R
+OILH1  3h chaal >= 2 ATR:  339 trade -0.124R | baaki 1064 -0.010R
+OILH1  3h chaal >= 3 ATR:  136 trade -0.072R | baaki 1267 -0.034R

@@ -1,0 +1,170 @@
+{
+ "SAMU Levels GOLD|pair+disha|30": {
+  "lo": 323,
+  "loR": 0.1661,
+  "ch": 222,
+  "chR": -0.0123,
+  "p": 0.102
+ },
+ "SAMU Levels GOLD|pair+disha|50": {
+  "lo": 283,
+  "loR": 0.1942,
+  "ch": 222,
+  "chR": 0.0134,
+  "p": 0.12
+ },
+ "SAMU Levels GOLD|pair+disha|100": {
+  "lo": 203,
+  "loR": 0.2957,
+  "ch": 202,
+  "chR": 0.0392,
+  "p": 0.083
+ },
+ "SAMU Levels GOLD|pair|30": {
+  "lo": 338,
+  "loR": 0.099,
+  "ch": 237,
+  "chR": 0.0863,
+  "p": 0.37
+ },
+ "SAMU Levels GOLD|pair|50": {
+  "lo": 350,
+  "loR": 0.1114,
+  "ch": 205,
+  "chR": 0.0534,
+  "p": 0.219
+ },
+ "SAMU Levels GOLD|pair|100": {
+  "lo": 302,
+  "loR": 0.1488,
+  "ch": 203,
+  "chR": 0.064,
+  "p": 0.175
+ },
+ "SAMU Levels BTC|pair+disha|30": {
+  "lo": 444,
+  "loR": 0.0068,
+  "ch": 353,
+  "chR": 0.1048,
+  "p": 0.836
+ },
+ "SAMU Levels BTC|pair+disha|50": {
+  "lo": 464,
+  "loR": 0.0668,
+  "ch": 293,
+  "chR": 0.0546,
+  "p": 0.452
+ },
+ "SAMU Levels BTC|pair+disha|100": {
+  "lo": 439,
+  "loR": 0.0866,
+  "ch": 218,
+  "chR": 0.0183,
+  "p": 0.273
+ },
+ "SAMU Levels BTC|pair|30": {
+  "lo": 533,
+  "loR": 0.0188,
+  "ch": 294,
+  "chR": 0.1122,
+  "p": 0.783
+ },
+ "SAMU Levels BTC|pair|50": {
+  "lo": 541,
+  "loR": -0.0018,
+  "ch": 266,
+  "chR": 0.1729,
+  "p": 0.92
+ },
+ "SAMU Levels BTC|pair|100": {
+  "lo": 592,
+  "loR": 0.0389,
+  "ch": 165,
+  "chR": 0.1636,
+  "p": 0.795
+ },
+ "SAMU Levels OILH1|pair+disha|30": {
+  "lo": 548,
+  "loR": -0.0593,
+  "ch": 795,
+  "chR": -0.0269,
+  "p": 0.619
+ },
+ "SAMU Levels OILH1|pair+disha|50": {
+  "lo": 549,
+  "loR": -0.0391,
+  "ch": 754,
+  "chR": -0.0383,
+  "p": 0.466
+ },
+ "SAMU Levels OILH1|pair+disha|100": {
+  "lo": 375,
+  "loR": -0.11,
+  "ch": 828,
+  "chR": -0.024,
+  "p": 0.821
+ },
+ "SAMU Levels OILH1|pair|30": {
+  "lo": 555,
+  "loR": -0.0947,
+  "ch": 818,
+  "chR": -0.003,
+  "p": 0.856
+ },
+ "SAMU Levels OILH1|pair|50": {
+  "lo": 540,
+  "loR": -0.1107,
+  "ch": 813,
+  "chR": 0.0136,
+  "p": 0.926
+ },
+ "SAMU Levels OILH1|pair|100": {
+  "lo": 440,
+  "loR": -0.129,
+  "ch": 863,
+  "chR": -0.0056,
+  "p": 0.899
+ },
+ "Screener STRONG (32 pair)|pair+disha|30": {
+  "lo": 3331,
+  "loR": -0.1012,
+  "ch": 12072,
+  "chR": -0.2064,
+  "p": 0.297
+ },
+ "Screener STRONG (32 pair)|pair+disha|50": {
+  "lo": 2306,
+  "loR": -0.1043,
+  "ch": 11815,
+  "chR": -0.1953,
+  "p": 0.86
+ },
+ "Screener STRONG (32 pair)|pair+disha|100": {
+  "lo": 1184,
+  "loR": -0.061,
+  "ch": 9759,
+  "chR": -0.186,
+  "p": 0.567
+ },
+ "Screener STRONG (32 pair)|pair|30": {
+  "lo": 3588,
+  "loR": -0.1025,
+  "ch": 12775,
+  "chR": -0.2098,
+  "p": 0.233
+ },
+ "Screener STRONG (32 pair)|pair|50": {
+  "lo": 2687,
+  "loR": -0.0976,
+  "ch": 13039,
+  "chR": -0.2069,
+  "p": 0.443
+ },
+ "Screener STRONG (32 pair)|pair|100": {
+  "lo": 1444,
+  "loR": -0.0885,
+  "ch": 12683,
+  "chR": -0.1962,
+  "p": 0.79
+ }
+}

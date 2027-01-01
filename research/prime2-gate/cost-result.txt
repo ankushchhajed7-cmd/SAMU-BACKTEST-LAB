@@ -1,0 +1,5 @@
+  0-5% | STRONG   3254 net -0.017 (hisse -0.018 -0.053 +0.014) bina spread +0.007 | random  41984 net -0.027 (hisse -0.033 -0.027 -0.021) bina spread -0.003
+  5-10% | STRONG   3665 net -0.151 (hisse -0.162 -0.152 -0.140) bina spread -0.073 | random  53142 net -0.081 (hisse -0.081 -0.080 -0.082) bina spread -0.002
+ 10-20% | STRONG   6538 net -0.149 (hisse -0.106 -0.197 -0.150) bina spread -0.011 | random  94230 net -0.142 (hisse -0.138 -0.141 -0.144) bina spread -0.003
+ 20-40% | STRONG   3390 net -0.351 (hisse -0.336 -0.401 -0.328) bina spread -0.077 | random  56768 net -0.283 (hisse -0.282 -0.288 -0.280) bina spread -0.005
+ 40-999% | STRONG    484 net -0.470 (hisse -0.406 -0.417 -0.496) bina spread -0.005 | random   9592 net -0.475 (hisse -0.451 -0.444 -0.486) bina spread -0.008

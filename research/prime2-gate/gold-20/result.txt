@@ -1,0 +1,17 @@
+1) TP $20, SL alag
+ SL $15: chahiye 43% | seekh 463 (0.50/din) 45.6% $+440 DD 250 random 95% | pariksha 643 (1.26/din) 48.7% $+1308 DD 170 random 100% | saal {2021: 40, 2022: -20, 2023: 375, 2024: 215, 2025: 543, 2026: 595}
+ SL $20: chahiye 50% | seekh 397 (0.43/din) 52.6% $+420 DD 240 random 92% | pariksha 597 (1.17/din) 57.5% $+1716 DD 260 random 100% | saal {2021: -80, 2022: 0, 2023: 400, 2024: 300, 2025: 514, 2026: 1001}
+ SL $30: chahiye 60% | seekh 306 (0.33/din) 62.4% $+367 DD 320 random 88% | pariksha 537 (1.05/din) 65.7% $+1489 DD 415 random 100% | saal {2021: -170, 2022: 10, 2023: 387, 2024: 360, 2025: 245, 2026: 1025}
+ SL $40: chahiye 67% | seekh 247 (0.27/din) 73.3% $+980 DD 240 random 98% | pariksha 493 (0.96/din) 73.6% $+2006 DD 435 random 100% | saal {2021: 180, 2022: 180, 2023: 400, 2024: 480, 2025: 545, 2026: 1200}
+ SL $50: chahiye 71% | seekh 209 (0.23/din) 73.2% $+253 DD 390 random 70% | pariksha 466 (0.91/din) 77.9% $+2091 DD 405 random 100% | saal {2021: -60, 2022: -10, 2023: 323, 2024: 460, 2025: 585, 2026: 1047}
+2) unke abhi ke niyam, 4H disha saath / ulti
+  market sab   n 540 jeet 48.7% kul $-382 | 2021-Jul24 $-279 | baad $-103
+  market saath n 483 jeet 48.7% kul $-483 | 2021-Jul24 $-231 | baad $-253
+  market ulti  n 57 jeet 49.1% kul $+101 | 2021-Jul24 $-49 | baad $+150
+  limit sab   n 459 jeet 52.3% kul $+667 | 2021-Jul24 $-172 | baad $+840
+  limit saath n 406 jeet 51.0% kul $+273 | 2021-Jul24 $-200 | baad $+473
+  limit ulti  n 53 jeet 62.3% kul $+395 | 2021-Jul24 $+28 | baad $+367
+3) SL nahi, $50 ulta par agla signal
+  entry 614 | $20 par band 589 = $11780 | khule 25 ghaata $-33884 | kul $-22104 | ek saath max 29 | sabse bada khula ghaata $-73777 | hold median 0.9 din, 90% 18 din, max 635 din
+  saal-wise sabse bada khula ghaata {2021: -721, 2022: -2060, 2023: -2002, 2024: -8803, 2025: -46366, 2026: -73777}
+  saal-wise entry {2021: 46, 2022: 59, 2023: 59, 2024: 93, 2025: 199, 2026: 158} | khule: [('2022-09-28', 'SELL', 1620), ('2022-10-20', 'SELL', 1624), ('2022-11-23', 'SELL', 1733), ('2023-02-28', 'SELL', 1810), ('2023-11-10', 'SELL', 1937), ('2024-02-13', 'SELL', 1992), ('2024-04-23', 'SELL', 2295), ('2024-04-30', 'SELL', 2293), ('2024-06-07', 'SELL', 2304), ('2024-07-25', 'SELL', 2367), ('2024-08-05', 'SELL', 2383), ('2024-09-04', 'SELL', 2472)]
