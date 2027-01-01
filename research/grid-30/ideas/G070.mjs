@@ -11,6 +11,7 @@ export default {
     'Lot / Level': 'ज़्यादा से ज़्यादा 6 level। नए level का lot = (बटुए में बची रकम, पर $75 से ज़्यादा नहीं) ÷ SL की दूरी, नीचे की तरफ़ गोल। कभी loss में trade नहीं जुड़ता',
     'Profit': 'कोई TP नहीं; चलता SL 3 ATR से शुरू, हर 1 ATR profit पर आधा ATR और पास, सबसे पास 1 ATR। सबका SL एक',
     'Loss की हद': 'SL लगे तो पूरी basket का loss $150 से ज़्यादा कभी नहीं, चाहे 1 level खुला हो या 6 (gap और swap छोड़कर)' },
+  sabak: '6/6 पास, और loss की हद पहली बार सच में टिकी: सबसे बुरी basket −$150 (G065 में −$456), DD $776। कीमत: profit $9,014 से घटकर $4,161 रहा, यानी profit ÷ DD 0.98 (G065 में 1.69)। अच्छी बात: फ़ैसले का समय 1, 4, 10, 13, 16 या 19 UTC करें तब भी 2021–23 और 2024–26 दोनों profit में। कमी: सिर्फ़ 50 basket, 2021 में −$184, और सबसे बड़ी 5 basket हटा दें तो +$1,119 बचता है।',
   params: { look: 20, n: 100, w: 3, tight: 0.5, min: 1, g: 0.5, purse: 150, share: 0.5, levels: 6, maxU: 5 }, vary: ['look', 'n', 'w', 'tight', 'g', 'purse', 'share'],
   make(P) { let D, A, M, HI, a = 0, w0 = 0, b0 = 0, best = 0, sl = 0, last = 0; const go = daily(7), lots = (rs, door, uv) => Math.min(P.maxU, Math.floor(rs / (door * uv) + 1e-9)); return {
     init(x) { D = resample(x.B, 1440); A = atr(D, 14); M = sma(D.c, Math.round(P.n)); HI = highest(D.c, Math.round(P.look)); },

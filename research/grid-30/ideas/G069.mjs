@@ -16,6 +16,7 @@ export default {
     'Lot': 'हर इंजन का lot = उसका दाँव ÷ SL की दूरी: Noose $150, New York $20, दिन का SELL $30। 0.01 से 0.05',
     'Profit': 'Noose: चलता SL, profit बढ़ने पर पास आता है। New York: NY 16:00 पर बंद। दिन का SELL: 20:00 UTC (01:30 IST) पर बंद, रात पार नहीं',
     'Loss की हद': 'Noose: पहला SL $150 तक, चारों level भरकर सीधा पलटे तो करीब $500 तक। New York: दिन का करीब $30। दिन का SELL: SL 0.5 D1 ATR, करीब $30, दिन में 1 कोशिश' },
+  sabak: '6/6 पास, पर सुधार नहीं निकला: तीसरे इंजन (दिन का SELL) ने साढ़े 5 साल में सिर्फ़ +$809 जोड़े और DD $1,200 से बढ़ाकर $1,472 कर दिया। जिस कमी के लिए उसे जोड़ा था वही और बिगड़ी: 2021 −$304 से −$573 हो गया। इसलिए profit ÷ DD 1.52 है, G066 के 1.80 से कम, और G066 ही आगे रहेगा।',
   params: { ...G065.params, risk2: 20, maxU2: 5, risk3: 30, sl3: 0.5, gap3: 0.25 }, vary: ['look', 'n', 'w', 'tight', 'risk', 'risk2', 'risk3', 'sl3'],
   make(P) { return combine([['Z', G065.make(P)], ['N', sized(G010.make(G010.params), P.risk2, P.maxU2)], ['S', dinSell(P)]]); },
 };

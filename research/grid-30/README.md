@@ -30,6 +30,8 @@ Usi raat: "ग्रिड ये सिर्फ गोल्ड के लि�
 | `check-day08b.mjs` | G060 kitni basket par tika, kasta SL vs fix SL, hamesha BUY, faisle ka ghanta, spread, aadha lot; G059 / G062 / G063 / G064 ki tulna → `results/G0XX-check.json` |
 | `check-day09.py` | G065–G068 ki alag Python ginti → `results/day09-python.json` |
 | `check-day09.mjs` | G065 vs G060 basket-dar-basket + faisle ka ghanta + spread, G066 ke hisse aur mahine ka rishta, G067 BUY / SELL / ulti ghadi, G068 pehli toot aur daanv → `results/G065-check.json` … `G068-check.json` |
+| `check-day10.py` | G069–G072 ki alag Python ginti → `results/day10-python.json` |
+| `check-day10.mjs` | G069 ke teeno hisse (teesra engine kaam ka?), G070 vs G065 + faisle ka ghanta, G071 BUY / SELL / trend filter, G072 R² filter aur line ki lambai → `results/G069-check.json` … `G072-check.json` |
 | `check-data.mjs` | sirf jaanch: purana data (nakli candle ke saath) vs saaf data (results/ nahi badalta) |
 
 ## Pakke niyam (23 Dec 2026, badalna mana)
@@ -217,3 +219,31 @@ G062: mausam filter hatao to +$4,839 DD $862, yaani filter bekaar; sabse badi 5 
 **Report ki galti theek (Day 9):** Day 8 ki badi khep (G033–G064) ki results file me "doosre pair" ke ank gayab the (save karte waqt list ne unhe mita diya tha). Wahi niyam dobara chalaye: mukhya ank, padosi, faisla sab bilkul same, sirf doosre pair ki table wapas bhari.
 
 **Agle dino ke liye disha (naya ID, naya din):** G065 + New York ($20) ek khaate me; G066 + chhote DD wala saathi (G032 / G068); din ka SELL (G067 ka SELL hissa) sirf girte trend me, kaste SL ke saath, BUY wale system ke saathi ki tarah; 2021 ka minus ab bhi sab trend ideas me hai.
+
+**Day 10 (1 Jan 2027):** G069–G072, niyam pehle commit hue (`2f20eb0`), backtest uske baad. engine.mjs aur kit.mjs nahi badle. Chaaron alag Python se bilkul same: G069 $12,280.34 / 1,089 · G070 $4,161.47 / 50 · G071 $9,350.56 / 175 · G072 $942.30 / 37 basket (DD bhi same).
+
+| Day 10 ka sawaal | Net | 21–23 | 24–26 | Max DD | Ratio |
+|---|---|---|---|---|---|
+| **G069** (G065 + New York $20 + din ka SELL $30) | $12,280 | $4,073 | $8,208 | $1,472 | 1.52 |
+| G065 + New York $20 (bina SELL) | $11,471 | $3,851 | $7,620 | $1,200 | 1.74 |
+| G066 (G060 + New York $20) | $11,844 | $3,851 | $7,993 | $1,200 | 1.80 |
+| Sirf din ka SELL | $809 | $221 | $588 | $723 | 0.20 |
+| **G070** (poori basket ka batua $150) | $4,161 | $1,225 | $2,937 | $776 | 0.98 |
+| G070, batua $300 | $7,950 | $2,432 | $5,519 | $1,134 | 1.28 |
+| G065 (har level $150) | $9,014 | $1,941 | $7,073 | $970 | 1.69 |
+| G065, 2 hi level | $4,650 | $892 | $3,758 | $695 | 1.22 |
+| G070, faisla 1 / 4 / 10 / 13 UTC | $6,187 / $4,439 / $4,832 / $4,781 | $1,238 / $1,282 / $1,011 / $895 | | $723 / $788 / $728 / $895 | 1.56 / 1.03 / 1.21 / 0.97 |
+| G070, faisla 16 / 19 UTC | $4,754 / $4,596 | $335 / $415 | | $959 / $930 | 0.90 / 0.90 |
+| **G071** (eent) | $9,351 | $64 | $9,286 | $1,739 | 0.98 |
+| G071 sirf BUY / sirf SELL | $9,391 / −$41 | $105 / −$41 | $9,286 / $0 | $1,372 / $1,083 | 1.25 / −0.01 |
+| **G072** (seedhi line) | $942 | −$582 | $1,524 | $1,504 | 0.11 |
+| G072 bina R² filter | $5,697 | $2,303 | $3,394 | $1,678 | 0.62 |
+| G072, line 40 / 50 / 70 / 80 / 100 din | $7,816 / $4,561 / $4,535 / $4,972 / $3,061 | $166 / −$248 / $184 / −$39 / −$936 | | $1,141 / $947 / $1,378 / $1,446 / $2,228 | 1.25 / 0.88 / 0.60 / 0.63 / 0.25 |
+
+**Nateeja:** G066 hi sabse aage. (1) G069 me SELL engine ne 2021 ko sudhara nahi, bigaada (−$304 → −$573); din ka SELL ab band disha samjho. Engine 2 / 3 ke signal pehle dekhe hue the (selection bias). (2) **G070 kaam ki cheez deta hai:** poori basket ki sachchi hadd ($150), aur 6 / 6 alag ghante par dono hisse plus (G065 me 19 UTC par minus tha). Keemat: profit aadhe se kam, isliye profit ÷ DD me G065 se peeche. "Batua $300" ka ank test ke BAAD dikha, isliye G070 nahi badla. (3) G071 ka PASS kamzor: 21–23 me sirf +$64, spread 0.50 par −$100; sabse badi 5 basket = 72% kamai. (4) G072: R² filter ulta pada; line ki lambai badalne se nateeja bahut hilta hai.
+
+**Basket ki asli hadd (G065 / G066 / G069):** chaaron level bharkar seedha palte to ek basket me $450 nahi, lot gol hone se $500 tak (SL par ginti; asal me sabse buri −$456).
+
+**Day 10 research (4 web call: 2 khoj, 2 page):** Baltas aur Kosowski (2013, 75 futures, 1974–2013): trend tabhi jab dhalaan ank ke hisaab se pakki ho, warna chhutti; trade do tihai kam, nateeja lagbhag wahi → G072 (unka 12 mahine / t-stat tha, 60 din aur R² hamare). Gold futures wala paper (arXiv 2511.08571, 2015–2025): uske ank (Sharpe 2.88, DD 0.52%) bharose layak nahi lage, kuch nahi liya. MQL5 ke page nahi khole. Koi ank ya setting nahi li gayi.
+
+**Agle dino ke liye disha (naya ID, naya din):** G070 ka batua + New York ($20) ek khaate me; 2021 ka minus (G066 me −$304) ab bhi khula sawaal, par SELL se nahi; G072 ka "line ke paas khareedna" bina R² filter ke, alag bazaar jaanch ke saath.
