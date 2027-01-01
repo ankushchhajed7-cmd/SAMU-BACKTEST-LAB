@@ -1,0 +1,16 @@
+{
+  "naam": "Badi Chaal",
+  "start": "2027-01-01T14:00:00Z",
+  "note": "Niyam aur start pehle se tay (1 Jan 2027). Chalu hone ke baad badalna nahi; badalna ho to naya khaata naye id se.",
+  "lot": 0.01,
+  "khaate": [
+    { "id": "bg", "grp": "badi", "sym": "XAUUSD", "tp": 20, "palta": true },
+    { "id": "bb", "grp": "badi", "sym": "BTCUSD", "tpAtr": 2, "slAtr": 2 },
+    { "id": "cg", "grp": "c3", "sym": "XAUUSD" },
+    { "id": "cb", "grp": "c3", "sym": "BTCUSD" }
+  ],
+  "symbols": {
+    "XAUUSD": { "src": "Dukascopy", "uv": 1, "spread": 0.25, "dp": 2 },
+    "BTCUSD": { "src": "Coinbase", "uv": 0.01, "spread": 18, "dp": 0 }
+  }
+}

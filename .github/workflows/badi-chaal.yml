@@ -1,0 +1,51 @@
+# BADI CHAAL — SAMU FX PRIME ke "बड़ी चाल" page ka paper hisaab (Ankush 1 Jan 2027: "ये नया पेज बना देना, नया ऑप्शन बना देना")
+# Kab: har ghante :02 :17 :32 :47 par maanga hai (GitHub aksar late chalata hai; M1 bhaav se peeche ka hisaab bhi sahi nikalta hai) + haath se "Run workflow".
+# Kahan: branch `badi-chaal-data` me state.json. main par commit nahi. Koi asli order, secret ya key nahi.
+name: Badi Chaal
+on:
+  schedule:
+    - cron: '2,17,32,47 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main, 'feature-badi-chaal*']
+    paths: ['live/badi-chaal/**', '.github/workflows/badi-chaal.yml']
+permissions:
+  contents: write
+concurrency:
+  group: badi-chaal
+  cancel-in-progress: false
+jobs:
+  hisaab:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: live
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Data branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          URL="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          if git ls-remote --exit-code --heads "$URL" badi-chaal-data >/dev/null; then
+            git clone -q --depth 1 --branch badi-chaal-data "$URL" "$RUNNER_TEMP/data"
+          else
+            mkdir -p "$RUNNER_TEMP/data" && cd "$RUNNER_TEMP/data" && git init -q -b badi-chaal-data && git remote add origin "$URL"
+            printf '# Badi Chaal ka data\n\n`state.json` = SAMU FX PRIME yahin se padhta hai. `m1/` = poore din ke M1 bhaav (gold Dukascopy bid, BTC Coinbase). Code: main branch, `live/badi-chaal/`.\n' > README.md
+          fi
+      - name: Gold ka bhaav (Dukascopy M1)
+        run: |
+          D="$RUNNER_TEMP/data"; mkdir -p dl; T=$(date -u -d '+1 day' +%F); L=$(ls "$D/m1/XAUUSD" 2>/dev/null | sort | tail -1 | cut -c1-10); F=${L:-2026-12-24}
+          for i in 1 2 3; do npx -y dukascopy-node@1.52.0 -i xauusd -from "$F" -to "$T" -t m1 -p bid -v -f csv -dir dl -fn XAUUSD -r 5 -rp 1500 -bs 8 -bp 1000 && [ -s dl/XAUUSD.csv ] && break; echo "retry $i"; sleep 10; done
+          echo "$F -> $T: $(wc -l < dl/XAUUSD.csv 2>/dev/null) line"; head -2 dl/XAUUSD.csv; tail -1 dl/XAUUSD.csv
+      - name: Hisaab (BTC Coinbase se yahin)
+        run: node live/badi-chaal/run.mjs --dl dl --data "$RUNNER_TEMP/data"
+      - name: Save
+        run: |
+          cd "$RUNNER_TEMP/data"
+          git config user.name "github-actions[bot]"; git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A; git commit -q -m "Badi chaal $(date -u +'%F %H:%M') UTC"
+          for i in 1 2 3; do git push -q origin HEAD:badi-chaal-data && exit 0; sleep 5; git pull -q --rebase origin badi-chaal-data; done; exit 1
