@@ -1,0 +1,34 @@
+  NAYA badi chaal 1:1                n   347 ( 3.4/hafta) jeet 57.9% ausat +0.156R kul $ +2080 DD $  404 PF 1.36 hisse +0.058/+0.259 | random -0.023R, 100% se aage
+  NAYA badi chaal 1:2                n   214 ( 2.1/hafta) jeet 40.2% ausat +0.203R kul $ +1513 DD $  598 PF 1.29 hisse -0.021/+0.484 | random -0.008R, 98% se aage
+   (upar: naya, GOLD spread 0.25 )
+== GOLD 15m: 2024-07-15 -> 2026-07-01
+  PURANA TP1 / SL (1:1)              n  1170 (11.4/hafta) jeet 49.0% ausat -0.042R kul $  -605 DD $  617 PF 0.91 hisse -0.019/-0.065 | random -0.048R jeet 48.9%, 63% se aage
+  PURANA peeli tak, SL ke saath      n  1170 (11.4/hafta) jeet 27.7% ausat +0.061R kul $  +522 DD $  719 PF 1.06 hisse +0.066/+0.056 | random +0.015R jeet 32.5%, 87% se aage
+  PURANA + kharcha 5%                n   895 ( 8.8/hafta) jeet 48.7% ausat -0.039R kul $  -551 DD $  595 PF 0.91 hisse +0.003/-0.067 | random -0.034R jeet 49.3%, 43% se aage
+  PURANA + 4H disha                  n   570 ( 5.6/hafta) jeet 49.3% ausat -0.042R kul $  -497 DD $  630 PF 0.85 hisse -0.040/-0.043 | random -0.042R jeet 49.1%, 48% se aage
+  PURANA + dono                      n   435 ( 4.3/hafta) jeet 48.5% ausat -0.048R kul $  -484 DD $  633 PF 0.84 hisse -0.048/-0.048 | random -0.042R jeet 48.8%, 43% se aage
+  PURANA + dono, peeli tak           n   435 ( 4.3/hafta) jeet 29.7% ausat +0.148R kul $  +345 DD $  765 PF 1.10 hisse +0.171/+0.134 | random +0.065R jeet 33.7%, 93% se aage
+== GOLD 5m: 2024-07-15 -> 2026-07-01
+  PURANA TP1 / SL (1:1)              n  3296 (32.2/hafta) jeet 47.5% ausat -0.078R kul $ -1159 DD $ 1320 PF 0.89 hisse -0.096/-0.060 | random -0.076R jeet 48.0%, 45% se aage
+  PURANA peeli tak, SL ke saath      n  3296 (32.2/hafta) jeet 26.3% ausat -0.035R kul $  -443 DD $ 1096 PF 0.97 hisse -0.072/+0.002 | random -0.057R jeet 31.1%, 77% se aage
+  PURANA + kharcha 5%                n  1438 (14.1/hafta) jeet 48.1% ausat -0.047R kul $  -719 DD $  947 PF 0.90 hisse -0.050/-0.047 | random -0.043R jeet 48.8%, 47% se aage
+  PURANA + 4H disha                  n  1639 (16.0/hafta) jeet 47.8% ausat -0.083R kul $  -681 DD $  860 PF 0.87 hisse -0.120/-0.047 | random -0.082R jeet 47.7%, 50% se aage
+  PURANA + dono                      n   699 ( 6.8/hafta) jeet 48.6% ausat -0.040R kul $  -431 DD $  604 PF 0.88 hisse -0.104/-0.027 | random -0.037R jeet 48.9%, 43% se aage
+  PURANA + dono, peeli tak           n   699 ( 6.8/hafta) jeet 27.9% ausat +0.052R kul $   +18 DD $  572 PF 1.00 hisse -0.118/+0.088 | random -0.007R jeet 32.0%, 82% se aage
+  NAYA badi chaal 1:1                n   569 ( 4.6/hafta) jeet 53.1% ausat +0.062R kul $  +323 DD $  280 PF 1.07 hisse +0.071/+0.053 | random -0.003R, 97% se aage
+  NAYA badi chaal 1:2                n   356 ( 2.9/hafta) jeet 36.0% ausat +0.079R kul $  +266 DD $  332 PF 1.07 hisse +0.118/+0.043 | random +0.015R, 85% se aage
+   (upar: naya, BTC spread 18.0 )
+== BTC 15m: 2024-07-15 -> 2026-12-01
+  PURANA TP1 / SL (1:1)              n  2040 (16.4/hafta) jeet 48.8% ausat -0.047R kul $  -280 DD $  390 PF 0.93 hisse -0.026/-0.071 | random -0.050R jeet 48.9%, 58% se aage
+  PURANA peeli tak, SL ke saath      n  2040 (16.4/hafta) jeet 27.0% ausat +0.020R kul $   -11 DD $  311 PF 1.00 hisse -0.008/+0.054 | random -0.031R jeet 31.5%, 90% se aage
+  PURANA + kharcha 5%                n  1060 ( 8.5/hafta) jeet 51.2% ausat +0.013R kul $   -11 DD $  228 PF 1.00 hisse +0.045/-0.025 | random -0.035R jeet 49.2%, 98% se aage
+  PURANA + 4H disha                  n   973 ( 7.8/hafta) jeet 48.0% ausat -0.070R kul $  -214 DD $  331 PF 0.90 hisse -0.013/-0.135 | random -0.049R jeet 49.0%, 33% se aage
+  PURANA + dono                      n   504 ( 4.1/hafta) jeet 49.0% ausat -0.037R kul $  -107 DD $  192 PF 0.92 hisse +0.006/-0.088 | random -0.035R jeet 49.1%, 48% se aage
+  PURANA + dono, peeli tak           n   504 ( 4.1/hafta) jeet 28.6% ausat +0.019R kul $   -80 DD $  232 PF 0.96 hisse -0.031/+0.080 | random -0.031R jeet 31.8%, 72% se aage
+== BTC 5m: 2024-07-15 -> 2026-12-01
+  PURANA TP1 / SL (1:1)              n  6770 (54.5/hafta) jeet 45.6% ausat -0.153R kul $ -1473 DD $ 1493 PF 0.80 hisse -0.150/-0.156 | random -0.131R jeet 46.8%, 2% se aage
+  PURANA peeli tak, SL ke saath      n  6770 (54.5/hafta) jeet 24.1% ausat -0.152R kul $ -1657 DD $ 1676 PF 0.83 hisse -0.171/-0.132 | random -0.105R jeet 30.9%, 0% se aage
+  PURANA + kharcha 5%                n   662 ( 5.3/hafta) jeet 49.5% ausat -0.023R kul $  -103 DD $  162 PF 0.94 hisse -0.005/-0.052 | random -0.050R jeet 48.4%, 73% se aage
+  PURANA + 4H disha                  n  3294 (26.5/hafta) jeet 46.0% ausat -0.148R kul $  -666 DD $  670 PF 0.82 hisse -0.130/-0.166 | random -0.132R jeet 46.7%, 22% se aage
+  PURANA + dono                      n   343 ( 2.8/hafta) jeet 50.1% ausat -0.008R kul $   -40 DD $  120 PF 0.95 hisse -0.026/+0.021 | random -0.046R jeet 48.6%, 75% se aage
+  PURANA + dono, peeli tak           n   343 ( 2.8/hafta) jeet 29.4% ausat -0.003R kul $    +9 DD $  138 PF 1.01 hisse +0.056/-0.098 | random -0.022R jeet 33.2%, 62% se aage

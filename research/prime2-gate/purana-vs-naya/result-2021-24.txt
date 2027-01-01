@@ -1,0 +1,31 @@
+GOLD {'TP': 743, 'SL': 634, 'peeliSL': 93, 'peeliTP': 0, 'kuch_nahi': 32} | alert wali ginti TP/(TP+SL) 54.0% | asli 50.5%
+BTC {'TP': 1063, 'SL': 893, 'peeliSL': 131, 'peeliTP': 0, 'kuch_nahi': 44} | alert wali ginti TP/(TP+SL) 54.3% | asli 50.9%
+#### 2021-02 -> 2024-07
+  NAYA badi chaal 1:1                n   603 ( 3.4/hafta) jeet 50.4% ausat +0.008R kul $  +126 DD $  325 PF 1.03 hisse -0.032/+0.043 | random -0.019R, 85% se aage
+  NAYA badi chaal 1:2                n   378 ( 2.1/hafta) jeet 34.1% ausat +0.022R kul $  +107 DD $  284 PF 1.03 hisse -0.055/+0.094 | random -0.066R, 90% se aage
+== GOLD 15m: 2021-02-15 -> 2024-07-15
+  PURANA TP1 / SL (1:1)              n  2026 (11.4/hafta) jeet 47.1% ausat -0.093R kul $  -590 DD $  605 PF 0.84 hisse -0.108/-0.078 | random -0.089R jeet 47.8%, 48% se aage
+  PURANA peeli tak, SL ke saath      n  2026 (11.4/hafta) jeet 23.9% ausat -0.116R kul $  -596 DD $  782 PF 0.88 hisse -0.112/-0.120 | random -0.087R jeet 30.5%, 12% se aage
+  PURANA + kharcha 5%                n   281 ( 1.6/hafta) jeet 45.2% ausat -0.097R kul $  -181 DD $  252 PF 0.81 hisse -0.117/-0.080 | random -0.040R jeet 49.2%, 10% se aage
+  PURANA + 4H disha                  n   988 ( 5.6/hafta) jeet 48.6% ausat -0.071R kul $  -228 DD $  238 PF 0.87 hisse -0.119/-0.023 | random -0.093R jeet 47.6%, 78% se aage
+  PURANA + dono                      n   137 ( 0.8/hafta) jeet 47.4% ausat -0.047R kul $   -55 DD $  129 PF 0.88 hisse -0.107/+0.007 | random -0.042R jeet 49.0%, 45% se aage
+  PURANA + dono, peeli tak           n   137 ( 0.8/hafta) jeet 32.8% ausat +0.005R kul $   -22 DD $  194 PF 0.96 hisse -0.075/+0.076 | random -0.012R jeet 37.3%, 53% se aage
+#### 2021-02 -> 2024-07
+  NAYA badi chaal 1:1                n   746 ( 4.2/hafta) jeet 48.0% ausat -0.040R kul $  -147 DD $  468 PF 0.96 hisse -0.076/-0.008 | random -0.035R, 43% se aage
+  NAYA badi chaal 1:2                n   484 ( 2.7/hafta) jeet 34.5% ausat +0.035R kul $  +178 DD $  301 PF 1.05 hisse +0.004/+0.068 | random +0.009R, 63% se aage
+   volume kab se 2024-07-01
+== BTC 15m: 2021-02-15 -> 2024-07-15
+  PURANA TP1 / SL (1:1)              n  2892 (16.2/hafta) jeet 44.4% ausat -0.174R kul $  -913 DD $  992 PF 0.78 hisse -0.114/-0.234 | random -0.150R jeet 45.7%, 7% se aage
+  PURANA peeli tak, SL ke saath      n  2892 (16.2/hafta) jeet 22.5% ausat -0.098R kul $  -705 DD $  827 PF 0.87 hisse -0.042/-0.154 | random -0.101R jeet 29.0%, 58% se aage
+  PURANA + kharcha 5%                n   720 ( 4.0/hafta) jeet 47.1% ausat -0.068R kul $  -357 DD $  464 PF 0.83 hisse -0.071/-0.060 | random -0.038R jeet 49.0%, 17% se aage
+  PURANA + 4H disha                  n  1367 ( 7.7/hafta) jeet 44.9% ausat -0.165R kul $  -414 DD $  534 PF 0.79 hisse -0.140/-0.190 | random -0.150R jeet 45.7%, 33% se aage
+  PURANA + dono                      n   316 ( 1.8/hafta) jeet 47.5% ausat -0.063R kul $  -157 DD $  259 PF 0.82 hisse -0.053/-0.097 | random -0.030R jeet 49.5%, 35% se aage
+  PURANA + dono, peeli tak           n   316 ( 1.8/hafta) jeet 24.4% ausat +0.051R kul $   -36 DD $  219 PF 0.97 hisse +0.040/+0.085 | random +0.029R jeet 30.6%, 60% se aage
+GOLD 1:1 BUY 214 jeet 63.6% ausat +0.267R
+GOLD 1:1 SELL 133 jeet 48.9% ausat -0.023R
+GOLD 1:2 BUY 131 jeet 45.8% ausat +0.367R
+GOLD 1:2 SELL 83 jeet 31.3% ausat -0.056R
+BTC 1:1 BUY 289 jeet 52.2% ausat +0.045R
+BTC 1:1 SELL 280 jeet 53.9% ausat +0.080R
+BTC 1:2 BUY 181 jeet 37.0% ausat +0.110R
+BTC 1:2 SELL 175 jeet 34.9% ausat +0.046R
