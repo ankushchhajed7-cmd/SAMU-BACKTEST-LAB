@@ -1034,3 +1034,31 @@ Hard $4,000 = $10k ka **40%**. Saal-wise hard / blown: 2021 2/0 · 2022 1/0 · 2
 2. **D1 ka "6 saal nuksaan aadha" lagbhag har raaste par tika** (24 / 25 net, 25 / 25 hard kam) — ye B165 ka mazboot hissa. **Kamzor hissa:** Exness 101 din par "net kam nahi" sirf 10 / 25, aur kuch raaston par saal-DD bada.
 3. Pehle se tay shart → **B165 ⭐⭐⭐ par "raasta-naazuk" jhanda**; "BANA SAKTE HAIN" ki ginti me tabhi jab Exness real-tick khidki par bhi tike (B202 Dhyan c). ⭐⭐⭐⭐ nahi (test 20 / 22 pehle se).
 4. Aage ke har Shield test me kam se kam {auto, ohlc, olhc, mc, adv} + bb 10 seed — ek raaste ka FAIL / PASS ab akela faisla nahi.
+
+# Test 24 — B205 "mahine ka reset-farsh" (Elder 6% + Nielsen periodic-reset Kelly): M1 lot + band, M2 sirf band — v1.13 / B165 D1 / count-matched random, 15 raaste (1 Jan 2027, Lab v0.9.97)
+
+**Script:** `b205.mjs` (niyam header me, run se pehle alag commit `7369736`), raw `shield-result-b205.txt`. Engine me naya `mr` hook (`mr: null` par purane number same — Exness v1.13 $5,659 / DD $3,772, saare `tests/*.test.js` PASS).
+
+**Niyam (pehle se tay, IDEAS B205):** har UTC mahine ke pehle bar ke OPEN par farsh F = equity × (1 − 6%) (c ek hi maan, optimize nahi); equity ≤ F → mahine ke ant tak naya START band (khuli basket ka TP / hard / NET / level chalu). **M1** = lot × s, s = clamp((1 − F / equity) ÷ c, 0, 1), basket shuru par lock, L5+ / deep par min(lock, abhi) + band. **M2** = sirf band. Random (5 fixed raaste × 3 seed): M2 ki har band-khidki jitne din kisi random mahine ke aakhri din; M1R = wahi + M1 ke scalar shuffle. Raaste: auto / ohlc / olhc / mc / adv + bb 10 seed. Naya column: sabse bura UTC mahina (din-wise MTM).
+
+**Data:** Exness gold M1 INVESTOR-ID se 1 Jan 17:14 IST ko dobara li (sirf CSV, `.json` nahi), md5 same → **10 Aug 2026 20:26 → 19 Nov 2026 14:24 UTC** (naya data nahi). Dukascopy 2021 → 4 Dec 2026 (har saal $10k alag).
+
+**PASS shart (raasta):** Exness X DD < v1.13 AUR net ≥ v1.13, AUR 6 saal apna saal-DD < v1.13 AUR net ≥ v1.13, AUR sabse bura mahina kam bura. ⭐⭐⭐ = 6 me ≥ 4 raaste (bb = 10 me ≥ 8) AUR random se behtar ≥ 3 / 5.
+
+## Nateeja — **M1 FAIL, M2 FAIL (dono 0 / 6 raaste — har raaste par Exness net shart toota)**
+| Raasta | Exness v1.13 net / DD | M1 | M2 | D1 | 6 saal apna v1.13 net / saal-DD / hard / bura mahina | M1 | M2 | D1 |
+|---|---|---|---|---|---|---|---|---|
+| auto | $5,659 / $3,772 | $3,961 / $3,772 | $4,454 / $3,772 | $5,933 / $3,176 | −$30,876 / $11,286 / 19 / −$3,938 | −$9,172 / $8,095 / 8 / −$3,878 | −$28,640 / $11,974 / 12 / −$4,025 | −$10,639 / $9,016 / 9 / −$3,878 |
+| ohlc | $2,361 / $4,211 | −$321 / $4,110 | −$229 / $4,110 | $1,817 / $4,194 | −$73,799 / $14,227 / 30 / −$10,912 | −$25,719 / $10,450 / 11 / −$3,992 | −$23,036 / $10,600 / 10 / −$4,057 | −$22,829 / $10,695 / 12 / −$6,380 |
+| olhc | $2,690 / $4,615 | $1,826 / $3,100 | $1,366 / $1,917 | $6,567 / $3,543 | −$56,285 / $11,809 / 24 / −$7,896 | −$25,311 / $10,315 / 10 / −$4,417 | −$35,401 / $11,252 / 12 / −$4,101 | −$14,898 / $11,694 / 11 / −$4,332 |
+| mc | $5,697 / $3,771 | $3,857 / $3,771 | $4,217 / $3,771 | $5,957 / $3,175 | −$28,805 / $11,328 / 19 / −$7,294 | −$7,449 / $9,534 / 8 / −$3,942 | −$29,201 / $11,311 / 12 / −$4,025 | −$15,445 / $10,640 / 10 / −$5,550 |
+| adv | $2,721 / $4,493 | $1,860 / $1,083 | $1,688 / $1,117 | $6,639 / $3,655 | −$77,296 / $12,451 / 29 / −$10,387 | −$15,830 / $11,493 / 10 / −$3,932 | −$24,689 / $11,163 / 10 / −$4,066 | −$29,238 / $14,150 / 14 / −$7,730 |
+| bb 10 seed (median) | $6,028 | $4,664 | $3,143 | $5,733 | −$48,437 / $12,603 / — / −$7,813 | −$19,992 / $10,650 / — / −$4,024 | −$28,159 / $11,653 / — / −$4,032 | −$25,686 / $11,844 / — / −$7,174 |
+
+**15 raaste ginti (vs v1.13):** M1 — Exness net kam nahi **0 / 15** (median 68% of v1.13), Exness DD kam 5 / 15; 6 saal apna net behtar **15 / 15**, saal-DD kam **15 / 15**, bura mahina kam **15 / 15**, hard kam 15 / 15; $0.26 net 11 / 15, saal-DD 13 / 15. **M1 vs D1 (6 saal apna): saal-DD kam 15 / 15, net behtar 12 / 15.** Random se behtar: M1 5 / 5, M2 3 / 5. M2 — Exness net 0 / 15 (median 51%), 6 saal net 14 / 15, par D1 se net sirf 7 / 15.
+
+## Seekh
+1. **Pehle se tay shart → B205 FAIL (M1 aur M2).** Exness 101 din (GK ka achha daur) me farsh 2–4 mahine chhua aur 24–91 din START band → kamai ~⅓ (M1) / ~½ (M2) kam; Exness ka max DD zyaadatar raaston par same (DD farsh se PEHLE ek hi basket me — Dhyan b sach).
+2. **Par 6 saal me M1 ab tak ka sabse saaf DD-ilaaj:** har raaste par (15 / 15) net, saal-DD, bura mahina aur hard sab behtar, random lot + band se 5 / 5 behtar, aur D1 se bhi saal-DD har raaste par kam. Bura mahina ~−$4,000 par ruka (6% = $600 nahi — ek hard basket ek hi din me farsh ke bahut paar, jaisa pehle se likha tha).
+3. M2 (sirf band, lot same) kamzor — auto / mc par v1.13 jitna bura; yaani fayda zyaadatar **farsh ke paas lot ghatane** se, band se kam.
+4. D1 ki tarah M1 ka bhi wahi jhagda: bure saal bachata, achhe daur me kamai kaatta. Score badhana nahi (shart FAIL). Agla sawaal (naya test, naye niyam ke saath): "bura mahina / saal-DD" ko README ki mukhya kasauti banana ho to Ankush se poochna — number ke bina nahi.
