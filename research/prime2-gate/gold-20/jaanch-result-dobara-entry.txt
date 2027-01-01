@@ -1,0 +1,8 @@
+TP20 SL40 24 ghante    2021-Jul24 288 trade jeet 70.5% $+660 DD 220 lagatar haar 4 | hold median 61h 90% 261h | BUY 167 74% $+700 SELL 121 66% $-40 | signal wale din 243
+TP20 SL40 24 ghante    baad       854 trade jeet 72.4% $+2860 DD 408 lagatar haar 6 | hold median 3h 90% 42h | BUY 424 77% $+2491 SELL 430 68% $+369 | signal wale din 345
+TP20 SL20 24 ghante    2021-Jul24 496 trade jeet 49.8% $-40 DD 560 lagatar haar 10 | hold median 28h 90% 131h | BUY 280 51% $+80 SELL 216 49% $-120 | signal wale din 408
+TP20 SL20 24 ghante    baad       1109 trade jeet 54.4% $+1892 DD 320 lagatar haar 6 | hold median 1h 90% 22h | BUY 530 58% $+1753 SELL 579 51% $+139 | signal wale din 390
+TP20 SL40 7-23 IST     2021-Jul24 281 trade jeet 68.3% $+279 DD 320 lagatar haar 4 | hold median 61h 90% 261h | BUY 163 72% $+560 SELL 118 63% $-281 | signal wale din 250
+TP20 SL40 7-23 IST     baad       617 trade jeet 72.6% $+2131 DD 325 lagatar haar 5 | hold median 4h 90% 50h | BUY 309 77% $+1811 SELL 308 69% $+320 | signal wale din 298
+TP20 SL20 7-23 IST     2021-Jul24 446 trade jeet 50.2% $+31 DD 440 lagatar haar 9 | hold median 29h 90% 142h | BUY 254 51% $+120 SELL 192 49% $-89 | signal wale din 385
+TP20 SL20 7-23 IST     baad       763 trade jeet 54.0% $+1172 DD 300 lagatar haar 7 | hold median 2h 90% 25h | BUY 368 57% $+993 SELL 395 51% $+179 | signal wale din 342
