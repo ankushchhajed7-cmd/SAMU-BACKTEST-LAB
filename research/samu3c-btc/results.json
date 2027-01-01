@@ -1,0 +1,48 @@
+[
+ {
+  "market": "BTCUSD 15m",
+  "bars": 87026,
+  "start": "2024-07-01 00:00:00+00:00",
+  "end": "2026-12-26 23:45:00+00:00",
+  "days": 908,
+  "trades": 2130,
+  "per_day": 2.35,
+  "tp_first": 1063,
+  "sl_first": 882,
+  "both_same_candle": 10,
+  "none": 175,
+  "tp_pct": 54.4,
+  "avg_risk_usd": 411.5,
+  "yellow_pct": 26.5,
+  "weekend_trades": 594,
+  "ist_7_23_pct": 68.6,
+  "by_year_trades": {
+   "2024": 460,
+   "2025": 894,
+   "2026": 776
+  }
+ },
+ {
+  "market": "XAUUSD 15m",
+  "bars": 59024,
+  "start": "2024-07-01 00:00:00+00:00",
+  "end": "2026-12-24 18:30:00+00:00",
+  "days": 906,
+  "trades": 1502,
+  "per_day": 1.66,
+  "tp_first": 743,
+  "sl_first": 629,
+  "both_same_candle": 5,
+  "none": 125,
+  "tp_pct": 54.0,
+  "avg_risk_usd": 11.0,
+  "yellow_pct": 29.0,
+  "weekend_trades": 38,
+  "ist_7_23_pct": 75.7,
+  "by_year_trades": {
+   "2024": 311,
+   "2025": 592,
+   "2026": 599
+  }
+ }
+]
