@@ -1,0 +1,28 @@
+== SAMU Levels GOLD: 605 signal, ausat +0.084 R
+  pair+disha  K= 30 lo   323 +0.166R | chhodo   222 -0.012R | farq +0.178 | kismat se itna ya zyada 10%
+  pair+disha  K= 50 lo   283 +0.194R | chhodo   222 +0.013R | farq +0.181 | kismat se itna ya zyada 12%
+  pair+disha  K=100 lo   203 +0.296R | chhodo   202 +0.039R | farq +0.257 | kismat se itna ya zyada 8%
+  pair        K= 30 lo   338 +0.099R | chhodo   237 +0.086R | farq +0.013 | kismat se itna ya zyada 37%
+  pair        K= 50 lo   350 +0.111R | chhodo   205 +0.053R | farq +0.058 | kismat se itna ya zyada 22%
+  pair        K=100 lo   302 +0.149R | chhodo   203 +0.064R | farq +0.085 | kismat se itna ya zyada 18%
+== SAMU Levels BTC: 857 signal, ausat +0.054 R
+  pair+disha  K= 30 lo   444 +0.007R | chhodo   353 +0.105R | farq -0.098 | kismat se itna ya zyada 84%
+  pair+disha  K= 50 lo   464 +0.067R | chhodo   293 +0.055R | farq +0.012 | kismat se itna ya zyada 45%
+  pair+disha  K=100 lo   439 +0.087R | chhodo   218 +0.018R | farq +0.068 | kismat se itna ya zyada 27%
+  pair        K= 30 lo   533 +0.019R | chhodo   294 +0.112R | farq -0.093 | kismat se itna ya zyada 78%
+  pair        K= 50 lo   541 -0.002R | chhodo   266 +0.173R | farq -0.175 | kismat se itna ya zyada 92%
+  pair        K=100 lo   592 +0.039R | chhodo   165 +0.164R | farq -0.125 | kismat se itna ya zyada 80%
+== SAMU Levels OILH1: 1403 signal, ausat -0.038 R
+  pair+disha  K= 30 lo   548 -0.059R | chhodo   795 -0.027R | farq -0.032 | kismat se itna ya zyada 62%
+  pair+disha  K= 50 lo   549 -0.039R | chhodo   754 -0.038R | farq -0.001 | kismat se itna ya zyada 47%
+  pair+disha  K=100 lo   375 -0.110R | chhodo   828 -0.024R | farq -0.086 | kismat se itna ya zyada 82%
+  pair        K= 30 lo   555 -0.095R | chhodo   818 -0.003R | farq -0.092 | kismat se itna ya zyada 86%
+  pair        K= 50 lo   540 -0.111R | chhodo   813 +0.014R | farq -0.124 | kismat se itna ya zyada 93%
+  pair        K=100 lo   440 -0.129R | chhodo   863 -0.006R | farq -0.123 | kismat se itna ya zyada 90%
+== Screener STRONG (32 pair): 17331 signal, ausat -0.173 R
+  pair+disha  K= 30 lo  3331 -0.101R | chhodo 12072 -0.206R | farq +0.105 | kismat se itna ya zyada 30%
+  pair+disha  K= 50 lo  2306 -0.104R | chhodo 11815 -0.195R | farq +0.091 | kismat se itna ya zyada 86%
+  pair+disha  K=100 lo  1184 -0.061R | chhodo  9759 -0.186R | farq +0.125 | kismat se itna ya zyada 57%
+  pair        K= 30 lo  3588 -0.102R | chhodo 12775 -0.210R | farq +0.107 | kismat se itna ya zyada 23%
+  pair        K= 50 lo  2687 -0.098R | chhodo 13039 -0.207R | farq +0.109 | kismat se itna ya zyada 44%
+  pair        K=100 lo  1444 -0.088R | chhodo 12683 -0.196R | farq +0.108 | kismat se itna ya zyada 79%
