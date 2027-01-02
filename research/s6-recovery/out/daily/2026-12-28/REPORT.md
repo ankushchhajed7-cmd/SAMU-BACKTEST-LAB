@@ -6,31 +6,29 @@ Contract maana: 1000 bbl / lot → 0.01 lot = 10 bbl ($0.10 chaal = $1) → TP =
 
 ## 2026-12-28 (IST) · 1000 bbl/lot · spread nahi
 
-Signal 2 (khule trade ke dauraan gine: 0) · Trade 2: TP 1 · SL 1 · 3 ghante band 0 · **$ -2.5** · ausat MAE $1.65
-BUY 0 (jeet 0, $ 0) · SELL 2 (jeet 1, $ -2.5) · ULTI disha: jeet 2/2, $ 1
+Signal 1 (khule trade ke dauraan gine: 0) · Trade 1: TP 1 · SL 0 · 3 ghante band 0 · **$ 0.5** · ausat MAE $0.3
+BUY 0 (jeet 0, $ 0) · SELL 1 (jeet 1, $ 0.5) · ULTI disha: jeet 1/1, $ 0.5
 
 | # | Samay | Disha | Entry | RSI | Nateeja | $ | MAE $ | Min | Ulti disha |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | 06:45 | SELL | 79.94 | 29.8 | SL | -3 | 3 | 17 | TP 0.5 |
-| 2 | 22:00 | SELL | 79.565 | 36.6 | TP | 0.5 | 0.3 | 1 | TP 0.5 |
+| 1 | 22:00 | SELL | 79.565 | 36.6 | TP | 0.5 | 0.3 | 1 | TP 0.5 |
 
 ## 2026-12-28 (IST) · 1000 bbl/lot · asli Dukascopy spread (ausat 0.05)
 
-Signal 2 (khule trade ke dauraan gine: 0) · Trade 2: TP 1 · SL 1 · 3 ghante band 0 · **$ -2.5** · ausat MAE $1.9
-BUY 0 (jeet 0, $ 0) · SELL 2 (jeet 1, $ -2.5) · ULTI disha: jeet 2/2, $ 1
+Signal 1 (khule trade ke dauraan gine: 0) · Trade 1: TP 1 · SL 0 · 3 ghante band 0 · **$ 0.5** · ausat MAE $0.8
+BUY 0 (jeet 0, $ 0) · SELL 1 (jeet 1, $ 0.5) · ULTI disha: jeet 1/1, $ 0.5
 
 | # | Samay | Disha | Entry | RSI | Nateeja | $ | MAE $ | Min | Ulti disha |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | 06:45 | SELL | 79.94 | 29.8 | SL | -3 | 3 | 16 | TP 0.5 |
-| 2 | 22:00 | SELL | 79.565 | 36.6 | TP | 0.5 | 0.8 | 4 | TP 0.5 |
+| 1 | 22:00 | SELL | 79.565 | 36.6 | TP | 0.5 | 0.8 | 4 | TP 0.5 |
 
 ## 2026-12-28 (IST) · 100 bbl/lot · spread nahi
 
-Signal 2 (khule trade ke dauraan gine: 0) · Trade 2: TP 0 · SL 0 · 3 ghante band 2 · **$ -1.41** · ausat MAE $0.95
-BUY 0 (jeet 0, $ 0) · SELL 2 (jeet 0, $ -1.41) · ULTI disha: jeet 2/2, $ 1
+Signal 1 (khule trade ke dauraan gine: 0) · Trade 1: TP 0 · SL 0 · 3 ghante band 1 · **$ -0.28** · ausat MAE $0.5
+BUY 0 (jeet 0, $ 0) · SELL 1 (jeet 0, $ -0.28) · ULTI disha: jeet 1/1, $ 0.5
 
 ## 2026-12-28 (IST) · 100 bbl/lot · asli Dukascopy spread (ausat 0.05)
 
-Signal 2 (khule trade ke dauraan gine: 0) · Trade 2: TP 0 · SL 0 · 3 ghante band 2 · **$ -1.5** · ausat MAE $1
-BUY 0 (jeet 0, $ 0) · SELL 2 (jeet 0, $ -1.5) · ULTI disha: jeet 1/2, $ 0.73
+Signal 1 (khule trade ke dauraan gine: 0) · Trade 1: TP 0 · SL 0 · 3 ghante band 1 · **$ -0.33** · ausat MAE $0.55
+BUY 0 (jeet 0, $ 0) · SELL 1 (jeet 0, $ -0.33) · ULTI disha: jeet 0/1, $ 0.23
 
