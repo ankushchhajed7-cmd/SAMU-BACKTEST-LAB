@@ -32,6 +32,8 @@ Usi raat: "ग्रिड ये सिर्फ गोल्ड के लि�
 | `check-day09.mjs` | G065 vs G060 basket-dar-basket + faisle ka ghanta + spread, G066 ke hisse aur mahine ka rishta, G067 BUY / SELL / ulti ghadi, G068 pehli toot aur daanv → `results/G065-check.json` … `G068-check.json` |
 | `check-day10.py` | G069–G072 ki alag Python ginti → `results/day10-python.json` |
 | `check-day10.mjs` | G069 ke teeno hisse (teesra engine kaam ka?), G070 vs G065 + faisle ka ghanta, G071 BUY / SELL / trend filter, G072 R² filter aur line ki lambai → `results/G069-check.json` … `G072-check.json` |
+| `check-day11.py` | G073–G076 ki alag Python ginti → `results/day11-python.json` |
+| `check-day11.mjs` | G073 ke teeno hisse + G066 se tulna + faisle ka ghanta, G074 ghadi ke saath vs bina, G075 BUY / SELL / ulta, G076 har line ka hissa → `results/G073-check.json` … `G076-check.json` |
 | `check-data.mjs` | sirf jaanch: purana data (nakli candle ke saath) vs saaf data (results/ nahi badalta) |
 
 ## Pakke niyam (23 Dec 2026, badalna mana)
@@ -247,3 +249,31 @@ G062: mausam filter hatao to +$4,839 DD $862, yaani filter bekaar; sabse badi 5 
 **Day 10 research (4 web call: 2 khoj, 2 page):** Baltas aur Kosowski (2013, 75 futures, 1974–2013): trend tabhi jab dhalaan ank ke hisaab se pakki ho, warna chhutti; trade do tihai kam, nateeja lagbhag wahi → G072 (unka 12 mahine / t-stat tha, 60 din aur R² hamare). Gold futures wala paper (arXiv 2511.08571, 2015–2025): uske ank (Sharpe 2.88, DD 0.52%) bharose layak nahi lage, kuch nahi liya. MQL5 ke page nahi khole. Koi ank ya setting nahi li gayi.
 
 **Agle dino ke liye disha (naya ID, naya din):** G070 ka batua + New York ($20) ek khaate me; 2021 ka minus (G066 me −$304) ab bhi khula sawaal, par SELL se nahi; G072 ka "line ke paas khareedna" bina R² filter ke, alag bazaar jaanch ke saath.
+
+**Day 11 (2 Jan 2027):** G073–G076, niyam pehle commit hue (`23932df`), backtest uske baad. engine.mjs aur kit.mjs nahi badle. Chaaron alag Python se bilkul same: G073 $7,766.33 / 847 · G074 $6,366.30 / 52 · G075 −$30.98 / 79 · G076 $5,306.19 / 66 basket (DD bhi same).
+
+**Bug (niyam nahi badla):** G074 me SL lagne ke agle hi minute purani H4 candle par dobara entry ho jaati thi (2 baar: 24 Feb 2022, 4 Dec 2023), jabki likha niyam "H4 candle band ho tab" hai. Theek karke dobara: +$6,656.64 → **+$6,366.30** (21–23 +$944 → +$654), DD wahi $1,020.75.
+
+| Day 11 ka sawaal | Net | 21–23 | 24–26 | Max DD | Ratio |
+|---|---|---|---|---|---|
+| **G073** (G070 batua + New York $20 + dhamaaka $40) | $7,766 | $3,561 | $4,205 | $982 | 1.44 |
+| G066 (ab tak sabse aage) | $11,844 | $3,851 | $7,993 | $1,200 | 1.80 |
+| Bina dhamaaka engine (batua + New York) | $6,619 | $3,135 | $3,483 | $945 | 1.28 |
+| Bina New York (batua + dhamaaka) | $5,309 | $1,651 | $3,658 | $771 | 1.26 |
+| Sirf New York + dhamaaka | $3,605 | $2,336 | $1,269 | $822 | 0.80 |
+| G073, batua $300 | $11,555 | $4,768 | $6,788 | $1,346 | 1.56 |
+| G073, teeno daanv 1.22 guna | $9,688 | $4,197 | $5,491 | $1,183 | 1.49 |
+| G073, batua ka faisla 1 / 4 / 10 UTC | $9,792 / $8,043 / $8,437 | $3,574 / $3,618 / $3,347 | | $1,053 / $975 / $991 | 1.69 / 1.50 / 1.55 |
+| G073, batua ka faisla 13 / 16 / 19 UTC | $8,386 / $8,359 / $8,201 | $3,232 / $2,671 / $2,751 | | $961 / $977 / $990 | 1.59 / 1.56 / 1.51 |
+| **G074** (SL samay se kasta) | $6,366 | $654 | $5,713 | $1,021 | 1.14 |
+| G074 bina ghadi (SL hamesha 2.5 ATR) | $7,065 | $352 | $6,713 | $1,202 | 1.07 |
+| G074, ghadi ka check 1 / 4 / 10 / 13 / 16 / 19 UTC | $6,435 se $7,426 | $644 se $908 | | $1,016 se $1,066 | 1.15 se 1.33 |
+| **G075** (weekend gap bharna) | −$31 | $109 | −$140 | $500 | −0.01 |
+| G075 sirf BUY / sirf SELL | $492 / −$523 | $297 / −$188 | $195 / −$335 | $238 / $610 | 0.38 / −0.16 |
+| **G076** (saal ka high) | $5,306 | −$183 | $5,490 | $1,170 | 0.83 |
+
+**Nateeja:** G066 hi sabse aage (ratio). (1) **G073 surakshit roop hai:** sabse buri basket −$150 (G066 −$456), sabse badi 5 basket = kul ka 39% (G066 me 54%), 6 / 6 alag ghante par ratio 1.50+ aur dono hisse plus. Par barabar DD par bhi G066 se kam kamata hai. Dhamaaka (G032) achha saathi: DD +$37, net +$1,148. Selection bias: teeno engine dekhe hue nateeje se chune; spread 0.50 par net $6,108. 2021 ab bhi −$256 (batua −$219, dhamaaka −$61). "Batua $300" ka ank test ke BAAD dikha, isliye G073 nahi badla. (2) G074: ghadi 2021 ko −$448 se −$196 karti hai aur DD 15% ghatati hai, par profit 10% bhi; `min` setting ka koi asar hi nahi (padosi dono same), top 5 basket hatao to +$586. (3) G075: gold me upar wala gap bharta nahi, neeche wala zyada bharta hai (71% jeet, par sirf 35 basket; yeh ank test ke baad dikha). (4) G076: 21–23 me teeno line minus; faisla 10 / 13 UTC par woh hissa sirf +$13 / +$27, baaki ghanton me minus.
+
+**Day 11 research (6 web call, poore: 3 khoj, 3 page):** Bianchi, Drew aur Fan (2016, commodity futures, sirf saaraansh): 52 hafte ke high wala momentum kharch ke baad bhi plus aur aam momentum se behtar → G076. Nam Nguyen ka blog (Mar 2025) Janse van Rensburg aur Van Zyl ke paper par (DJIA, NASDAQ 100, DAX; gold nahi): chhote-mazhle gap hamesha nahi bharte → G075 me loss ki hadd chhoti aur bade gap chhode. CXO Advisory (2013, 39 futures, 2000–2012): roz ke signal hafte wale se khaas behtar nahi; stop-loss wala hissa band tha. MQL5 ke weekend gap aur time stop wale blog khoj me dikhe, LOCK ke samay ke ank ho sakte hain isliye nahi khole. Koi ank ya setting nahi li gayi.
+
+**Agle dino ke liye disha (naya ID, naya din):** G065 / G070 wale SL me profit + samay dono ki ghadi; G066 + dhamaaka engine (G032); neeche wale weekend gap ka BUY (G075 ka BUY hissa) saathi ki tarah, par trade bahut kam; 2021 ka minus ab bhi khula.
