@@ -1081,7 +1081,7 @@ Hard $4,000 = $10k ka **40%**. Saal-wise hard / blown: 2021 2/0 · 2022 1/0 · 2
 | adv | −$77,296 / $12,451 | 3 / 5 | −$32,689 / $11,700 | 2 / 5 | ❌ naazuk |
 | bb 2101 / 2102 / 2103 | −$33,404 / −$39,595 / −$35,663 | 5 / 4 / 5 | −$19,632 / −$21,822 / −$18,240 | 5 / 4 / 5 | ✅ (3 / 3) |
 
-**Kul 80 CPCV raaste (8 intrabar × 2 spread × 5):** PASS 68 / 80. Fail sab saal-DD shart se (net lagbhag har jagah v1.13 se behtar).
+**Kul 80 CPCV raaste (8 intrabar × 2 spread × 5):** PASS 68 / 80. 12 fail me se 12 me saal-DD shart tooti; 4 me net bhi v1.13 se kam ($0.26 auto raasta 2 / 3 / 5: −$10,588 / −$10,514 / −$10,229 vs −$8,448; $0.26 bb 2102 raasta 2).
 
 **Chunaav ka asli sawaal (jaankari line, faisla nahi):** CPCV raaste ka median net vs "random chunaav" (har saal 9 cell ka ausat) → chunaav behtar sirf **7 / 16**; vs FIXED D1 (dm15 c0.7, koi chunaav nahi) → sirf **6 / 16**. $0.26 auto par train-best cell OOS me median −$10,229 vs random +$4,602 / fixed −$119 (test 22 ka PBO 0.734 yahi baat). Raaste 1–4 aksar ek jaise — jab 4 train saal ka best cell same rahe to raaste alag nahi (raaste swatantra nahi).
 
