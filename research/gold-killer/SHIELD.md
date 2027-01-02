@@ -1062,3 +1062,31 @@ Hard $4,000 = $10k ka **40%**. Saal-wise hard / blown: 2021 2/0 · 2022 1/0 · 2
 2. **Par 6 saal me M1 ab tak ka sabse saaf DD-ilaaj:** har raaste par (15 / 15) net, saal-DD, bura mahina aur hard sab behtar, random lot + band se 5 / 5 behtar, aur D1 se bhi saal-DD har raaste par kam. Bura mahina ~−$4,000 par ruka (6% = $600 nahi — ek hard basket ek hi din me farsh ke bahut paar, jaisa pehle se likha tha).
 3. M2 (sirf band, lot same) kamzor — auto / mc par v1.13 jitna bura; yaani fayda zyaadatar **farsh ke paas lot ghatane** se, band se kam.
 4. D1 ki tarah M1 ka bhi wahi jhagda: bure saal bachata, achhe daur me kamai kaatta. Score badhana nahi (shart FAIL). Agla sawaal (naya test, naye niyam ke saath): "bura mahina / saal-DD" ko README ki mukhya kasauti banana ho to Ankush se poochna — number ke bina nahi.
+
+# Test 25 — B206 CPCV (N 6 saal, k 2 → 15 split, 5 OOS raaste): B165 D1 ke 9 cell ka CHUNAAV har raaste par v1.13 se aage? (2 Jan 2027, Lab v0.9.98)
+
+**Script:** `b206.mjs` (niyam header me, run se pehle alag commit `c5e2858`), raw `shield-result-b206.txt` + per-saal `shield-result-b206.jsonl`. **Koi naya trading niyam nahi, engine nahi badla** (sirf purana `runShield` + `path`).
+
+**Niyam (pehle se tay, IDEAS B206):** Dukascopy 2021 → 4 Dec 2026, har saal $10k alag sim → 6 group (saal). Har split me 2 saal TEST, 4 TRAIN. Har saal alag sim (balance reset, koi basket saal paar nahi) → purge / embargo apne aap poora. Umeedwar = B165 D1 ke 9 cell (dmax 12 / 15 / 18% × cut 0.6 / 0.7 / 0.8). TRAIN chunaav = (4 saal kul net) − (4 saal me sabse bura saal-DD). Raasta PASS = 6-saal net ≥ v1.13 AUR sabse bura saal-DD < v1.13. Intrabar raasta "WF-pakka" = 5 me ≥ 4 PASS, apna AUR $0.26 dono. Faisla: 6 intrabar raaste (auto / ohlc / olhc / mc / adv / bb 3 seed me ≥ 2) me ≥ 4 WF-pakka → "CPCV WF-pakka".
+
+**Data:** Exness gold M1 INVESTOR-ID se 2 Jan 2027 17:14 IST ko dobara li (sirf CSV, `.json` nahi), md5 same (`47b75359…`) → **10 Aug 2026 20:26 → 19 Nov 2026 14:24 UTC** (naya data nahi; CPCV me Exness ka istemaal nahi — 101 din bahut chhota). Dukascopy 2021 → 4 Dec 2026. Jaanch: auto raasta par v1.13 −$30,876 / $11,286 aur FIXED D1 −$10,639 / $9,016 (apna), $0.26 v1.13 −$8,448 / D1 −$119 — test 19 / 23 jaise hi.
+
+## Nateeja — **CPCV WF-PAKKA (4 / 6 intrabar raaste)** — par chunaav se koi fayda nahi
+| Intrabar raasta | apna: v1.13 net / saal-DD | apna CPCV PASS | $0.26: v1.13 net / saal-DD | $0.26 CPCV PASS | WF |
+|---|---|---|---|---|---|
+| auto (purana) | −$30,876 / $11,286 | **5 / 5** (raasta net −$6,021 … +$7,305, saal-DD $9,031) | −$8,448 / $11,296 | **1 / 5** (4 raaste saal-DD $11,307 ≥ v1.13) | ❌ naazuk |
+| ohlc | −$73,799 / $14,227 | 5 / 5 | −$45,848 / $12,075 | 5 / 5 | ✅ |
+| olhc | −$56,285 / $11,809 | 4 / 5 | −$28,356 / $11,257 | 5 / 5 | ✅ |
+| mc | −$28,805 / $11,328 | 5 / 5 | −$12,010 / $11,333 | 5 / 5 | ✅ |
+| adv | −$77,296 / $12,451 | 3 / 5 | −$32,689 / $11,700 | 2 / 5 | ❌ naazuk |
+| bb 2101 / 2102 / 2103 | −$33,404 / −$39,595 / −$35,663 | 5 / 4 / 5 | −$19,632 / −$21,822 / −$18,240 | 5 / 4 / 5 | ✅ (3 / 3) |
+
+**Kul 80 CPCV raaste (8 intrabar × 2 spread × 5):** PASS 68 / 80. Fail sab saal-DD shart se (net lagbhag har jagah v1.13 se behtar).
+
+**Chunaav ka asli sawaal (jaankari line, faisla nahi):** CPCV raaste ka median net vs "random chunaav" (har saal 9 cell ka ausat) → chunaav behtar sirf **7 / 16**; vs FIXED D1 (dm15 c0.7, koi chunaav nahi) → sirf **6 / 16**. $0.26 auto par train-best cell OOS me median −$10,229 vs random +$4,602 / fixed −$119 (test 22 ka PBO 0.734 yahi baat). Raaste 1–4 aksar ek jaise — jab 4 train saal ka best cell same rahe to raaste alag nahi (raaste swatantra nahi).
+
+## Seekh
+1. **Pehle se tay shart → B165 "CPCV WF-pakka" (4 / 6)** — D1 **parivaar** ka fayda (6 saal net + saal-DD) alag-alag train / test saal ke jod par bhi tikta; 80 me 68 raaste PASS. README ⭐⭐⭐⭐ ka "walk-forward" hissa ab 60/40 ke ek kate ki jagah 5 raaston par.
+2. **Par cell CHUNNE se kuch nahi milta** (7 / 16 random se, 6 / 16 fixed se behtar) → fayda D1 ke dhaanche ka, setting chunne ka nahi. Test 22 ka faisla sahi: cell **fix** (dm15 c0.7), dobara mat chuno.
+3. Kamzor jagah wahi purani: **auto + $0.26** (1 / 5) aur **adv** (3 / 5, 2 / 5) — ek bure saal (2025) me chuna cell v1.13 jitna hi gehra (saal-DD $11,307). Test 23 ka "raasta-naazuk" jhanda bana rahega.
+4. **Score nahi badla: B165 ⭐⭐⭐** — ⭐⭐⭐⭐ ki baaki shart pehle se FAIL (Exness pathaar 3 / 9, PBO $0.26 0.734) aur CPCV sirf Dukascopy 6 saal par (Exness real-tick khidki baaki). B206 process: ho gaya.
